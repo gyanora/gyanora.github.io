@@ -22,8 +22,108 @@
       "live": true
     },
     {
-      "id": "pdf-tools",
+      "id": "income-tax",
+      "icon": "🧾",
+      "title": "आयकर गणना (GA-55A + Form 124)",
+      "description": "IFMS 3.0 GA-55A PDF ऑटो-सिंक, Old vs New टैक्स तुलना, A4 Landscape GA-55A व Form 124 PDF।",
+      "search": "income tax ga55 ga-55a form 124 ifms आयकर टैक्स गणना",
+      "url": "./tools/incometax.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "seniority-search",
+      "icon": "🏅",
+      "title": "Seniority Search (वरिष्ठता खोज)",
+      "description": "Principal, Vice Principal, Lecturer, 2nd Grade व 3rd Grade मण्डलवार वरिष्ठता खोज, सीनियर गणना व आपत्ति पत्र।",
+      "search": "seniority search principal vice principal lecturer 2nd 3rd grade वरिष्ठता",
+      "url": "./tools/seniority-search.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "sessional-marks",
+      "icon": "📊",
+      "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)",
+      "description": "कक्षा 5 व 8 के विषयवार सत्रांक, समेकित शीट, विद्यालय स्तरीय विषय (100 अंक/ग्रेड) व Excel बल्क अपलोड।",
+      "search": "sessional marks board class 5 8 सत्रांक मूल्यांकन परीक्षा",
+      "url": "./tools/sessional-marks.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "question-paper",
       "icon": "📄",
+      "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)",
+      "description": "अर्द्धवार्षिक व वार्षिक परीक्षा के ऑटो रैंडम प्रश्न पत्र, सभी 7 विषय (उर्दू सहित), उत्तर कुंजी व A4 PDF।",
+      "search": "question paper maker rbse class 6 7 8 exam answer key प्रश्न पत्र परीक्षा",
+      "url": "./tools/question-paper.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "pl-order",
+      "icon": "📝",
+      "title": "PL आदेश मेकर (4-in-1)",
+      "description": "उपार्जित अवकाश (PL) जमा आवेदन, कार्यालय आदेश, 15 दिन समर्पण व नकद भुगतान आदेश (PDF/Word/Excel)।",
+      "search": "pl order surrender earned leave application उपार्जित अवकाश समर्पण आदेश",
+      "url": "./tools/pl-order.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "arrear-maker",
+      "icon": "💰",
+      "title": "एरियर मेकर (Auto & Manual)",
+      "description": "DA एरियर, ACP/MACP, फिक्सेशन, वेतन वृद्धि व बकाया वेतन अंतर गणना शीट (A4 Landscape PDF व Excel)।",
+      "search": "arrear maker da acp macp fixation increment salary एरियर वेतन अंतर",
+      "url": "./tools/arrear.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "si-emi-calculator",
+      "icon": "🏦",
+      "title": "SI Loan Interest & EMI कैलकुलेटर",
+      "description": "राज्य बीमा (SI) लोन ब्याज गणना (DoD स्लैब), 60+ माह कटौती, बैंक EMI व तुलनात्मक रिपोर्ट।",
+      "search": "si loan interest emi calculator sipf राज्य बीमा लोन ब्याज ईएमआई",
+      "url": "./tools/si-emi-calculator.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "staffing-elementary",
+      "icon": "🏫",
+      "title": "प्रारम्भिक शिक्षा स्टाफिंग पैटर्न 2026",
+      "description": "PS/UPS स्वीकृत पद गणना, विषय आवंटन, अधिशेष (Surplus) विश्लेषण व 41 जिला/संभाग कोटा।",
+      "search": "staffing pattern elementary ps ups surplus पद गणना स्टाफिंग प्रारम्भिक",
+      "url": "./tools/staffing-tool.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "staffing-secondary",
+      "icon": "🏛️",
+      "title": "माध्यमिक शिक्षा स्टाफिंग पैटर्न",
+      "description": "उ.मा.वि. (1–4 संकाय), संकायवार व्याख्याता विषय, MGGS, नवक्रमोन्नत, लैब, मंत्रालयिक व PEEO पद गणना।",
+      "search": "secondary staffing pattern gsss mggs peeo माध्यमिक स्टाफिंग पैटर्न",
+      "url": "./tools/secondary-staffing-tool.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "circulars",
+      "icon": "📢",
+      "title": "आदेश एवं परिपत्र (Circulars)",
+      "description": "विभागीय आदेश, परिपत्र एवं नवीनतम शिक्षा सूचनाएँ — लाइव PDF प्रीव्यू व डाउनलोड।",
+      "search": "circulars orders notification pdf आदेश परिपत्र सूचना",
+      "url": "./tools/circular.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "pdf-tools",
+      "icon": "📑",
       "title": "PDF Tools",
       "description": "PDF से जुड़े उपयोगी कार्यों के लिए डिजिटल टूल्स।",
       "search": "pdf tools पीडीएफ",
@@ -43,7 +143,7 @@
     },
     {
       "id": "excel-tools",
-      "icon": "📊",
+      "icon": "📈",
       "title": "Excel Tools",
       "description": "डेटा और स्प्रेडशीट से जुड़े उपयोगी संसाधन।",
       "search": "excel spreadsheet",
@@ -60,46 +160,6 @@
       "status": "जल्द उपलब्ध",
       "url": "#",
       "live": false
-    },
-    {
-      "id": "seniority-search",
-      "icon": "🔎",
-      "title": "Seniority Search",
-      "description": "कर्मचारी वरिष्ठता संबंधी जानकारी खोजने का पोर्टल।",
-      "search": "seniority search वरिष्ठता",
-      "status": "जल्द उपलब्ध",
-      "url": "#",
-      "live": false
-    },
-    {
-      "id": "school-tools",
-      "icon": "🏫",
-      "title": "School Tools",
-      "description": "विद्यालय प्रबंधन और दैनिक कार्यों में सहायक सुविधाएं।",
-      "search": "school management विद्यालय",
-      "status": "जल्द उपलब्ध",
-      "url": "#",
-      "live": false
-    },
-    {
-      "id": "teacher-corner",
-      "icon": "👩‍🏫",
-      "title": "Teacher Corner",
-      "description": "शिक्षकों के लिए जानकारी, उपयोगी लिंक और संसाधन।",
-      "search": "teacher staff शिक्षक",
-      "status": "जल्द उपलब्ध",
-      "url": "#",
-      "live": false
-    },
-    {
-      "id": "student-corner",
-      "icon": "🎓",
-      "title": "Student Corner",
-      "description": "विद्यार्थियों के लिए अध्ययन सामग्री और उपयोगी जानकारी।",
-      "search": "student विद्यार्थी",
-      "status": "जल्द उपलब्ध",
-      "url": "#",
-      "live": false
     }
   ],
   "teacherLinks": [
@@ -110,36 +170,48 @@
       "status": "खोलें"
     },
     {
-      "icon": "📚",
-      "title": "शिक्षा विभाग की योजनाएं",
-      "url": "#",
-      "status": "जल्द उपलब्ध"
+      "icon": "🧾",
+      "title": "आयकर गणना (GA-55A + Form 124)",
+      "url": "./tools/incometax.html",
+      "status": "खोलें"
     },
     {
-      "icon": "🔍",
-      "title": "वरिष्ठता एवं कर्मचारी खोज",
-      "url": "#",
-      "status": "जल्द उपलब्ध"
+      "icon": "🏅",
+      "title": "वरिष्ठता एवं कर्मचारी खोज (Seniority)",
+      "url": "./tools/seniority-search.html",
+      "status": "खोलें"
     },
     {
-      "icon": "🔗",
-      "title": "शिक्षक उपयोगी लिंक",
-      "url": "#",
-      "status": "जल्द उपलब्ध"
+      "icon": "🏫",
+      "title": "स्टाफिंग पैटर्न (प्रारम्भिक 2026)",
+      "url": "./tools/staffing-tool.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "🏛️",
+      "title": "स्टाफिंग पैटर्न (माध्यमिक शिक्षा)",
+      "url": "./tools/secondary-staffing-tool.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "📢",
+      "title": "विभागीय आदेश एवं परिपत्र (Circulars)",
+      "url": "./tools/circular.html",
+      "status": "खोलें"
     }
   ],
   "studentLinks": [
     {
-      "icon": "📝",
-      "title": "परीक्षा एवं समय सारणी",
-      "url": "#",
-      "status": "जल्द उपलब्ध"
+      "icon": "📄",
+      "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)",
+      "url": "./tools/question-paper.html",
+      "status": "खोलें"
     },
     {
-      "icon": "📖",
-      "title": "अध्ययन सामग्री",
-      "url": "#",
-      "status": "जल्द उपलब्ध"
+      "icon": "📊",
+      "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)",
+      "url": "./tools/sessional-marks.html",
+      "status": "खोलें"
     },
     {
       "icon": "🏅",
