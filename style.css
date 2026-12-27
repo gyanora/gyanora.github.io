@@ -39,3 +39,12 @@ footer{background:#0c2d63;color:#dbe8ff;margin-top:25px}.foot{max-width:1180px;m
 .empty{display:none;color:var(--muted);padding:18px;text-align:center;grid-column:1/-1}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero-inner{grid-template-columns:1fr .7fr}.quick{grid-template-columns:repeat(2,1fr)}nav{gap:13px}}
 @media(max-width:650px){.nav{padding:11px 16px}.menu-btn{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:16px 22px 20px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.brand{font-size:21px}.logo{width:42px;height:42px}.hero-inner{grid-template-columns:1fr;padding:48px 20px 42px}.hero-art{min-height:210px}.orbit{width:190px;height:190px}.bookmark{width:112px;height:112px;border-radius:30px}.bookmark svg{width:76px;height:76px}.f1{right:-18px}.f2{left:-24px}.hero p{font-size:15px}main{padding:0 16px 40px}.section{padding-top:36px}.section-head{align-items:flex-start;flex-direction:column}h2{font-size:23px}.grid{gap:11px}.card{padding:15px;min-height:170px}.quick{grid-template-columns:1fr}.notice{align-items:flex-start;flex-direction:column}.topbar{font-size:11px}}
+/* Gyanora live/soon badges and flex cards */
+.card{display:flex;flex-direction:column}
+.card .go{margin-top:auto;padding-top:12px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.badge-live{background:#e7f8ee;color:#12703d}
+.badge-soon{background:#f1f5f9;color:#64748b}
+.card.is-soon{opacity:.82;cursor:default}
+.card.is-soon:hover{transform:none;box-shadow:0 4px 18px #123b8008}

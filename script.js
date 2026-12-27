@@ -10,23 +10,44 @@
   function renderTools(items) {
     const grid = byId("toolGrid");
     if (!grid) return;
-    grid.innerHTML = items.map((item) => `
-      <a class="card" href="${safe(item.url || "#")}" data-search="${safe(item.search || "")}">
-        <div class="ico">${safe(item.icon)}</div>
+    grid.innerHTML = items.map((item) => {
+      const hasUrl = Boolean(item.url && item.url !== "#");
+      const isLive = item.live !== false && hasUrl;
+      const attrs = isLive
+        ? `href="${safe(item.url)}" target="_blank" rel="noopener noreferrer"`
+        : `href="#" aria-disabled="true" data-disabled="true"`;
+
+      return `
+      <a class="card ${isLive ? "is-live" : "is-soon"}" ${attrs} data-search="${safe(item.search || "")}">
+        <div class="card-top">
+          <div class="ico">${safe(item.icon)}</div>
+          <span class="badge ${isLive ? "badge-live" : "badge-soon"}">${isLive ? "लाइव" : "जल्द"}</span>
+        </div>
         <h3>${safe(item.title)}</h3>
         <p>${safe(item.description)}</p>
-        <span class="go">${safe(item.status || "खोलें")} →</span>
-      </a>`).join("") + '<div class="empty" id="emptyState">कोई मिलान वाला टूल नहीं मिला।</div>';
+        <span class="go">${safe(item.status || (isLive ? "खोलें" : "जल्द उपलब्ध"))} →</span>
+      </a>`;
+    }).join("") + '<div class="empty" id="emptyState">कोई मिलान वाला टूल नहीं मिला।</div>';
   }
 
   function renderQuickLinks(targetId, items) {
     const target = byId(targetId);
     if (!target) return;
-    target.innerHTML = items.map((item) => `
-      <a href="${safe(item.url || "#")}" ${item.url && item.url !== "#" ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true"'}
+    target.innerHTML = items.map((item) => {
+      const hasUrl = Boolean(item.url && item.url !== "#");
+      return `
+      <a href="${safe(item.url || "#")}" ${hasUrl ? 'target="_blank" rel="noopener noreferrer"' : 'aria-disabled="true" data-disabled="true"'}
          title="${safe(item.status || item.title)}">
         <span>${safe(item.icon)}</span>${safe(item.title)}
-      </a>`).join("");
+      </a>`;
+    }).join("");
+  }
+
+  function blockDisabledLinks() {
+    document.addEventListener("click", (event) => {
+      const disabledLink = event.target.closest('a[data-disabled="true"]');
+      if (disabledLink) event.preventDefault();
+    });
   }
 
   function setupSearch() {
@@ -65,6 +86,7 @@
 
   async function init() {
     setupNavigation();
+    blockDisabledLinks();
     const year = byId("year");
     if (year) year.textContent = new Date().getFullYear();
 
@@ -84,4 +106,4 @@
   }
 
   document.addEventListener("DOMContentLoaded", init);
-})(); 
+})();

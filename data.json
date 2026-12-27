@@ -12,12 +12,24 @@
   },
   "tools": [
     {
+      "id": "mdm-calculator",
+      "icon": "🍲",
+      "title": "MDM Calculator",
+      "description": "दैनिक व बल्क एंट्री, स्टॉक रजिस्टर, मासिक UC, CBEO दूध सूचना, ADCF और 9-शीट लिंक्ड A4 Excel/PDF टूल।",
+      "search": "mdm calculator mid day meal posahar uc cbeo adcf पोषाहार एमडीएम",
+      "url": "./tools/mdm/",
+      "status": "खोलें",
+      "live": true
+    },
+    {
       "id": "pdf-tools",
       "icon": "📄",
       "title": "PDF Tools",
       "description": "PDF से जुड़े उपयोगी कार्यों के लिए डिजिटल टूल्स।",
       "search": "pdf tools पीडीएफ",
-      "status": "जल्द उपलब्ध"
+      "status": "जल्द उपलब्ध",
+      "url": "#",
+      "live": false
     },
     {
       "id": "json-tools",
@@ -25,7 +37,9 @@
       "title": "JSON Tools",
       "description": "JSON डेटा को व्यवस्थित करने और उपयोग करने की सुविधा।",
       "search": "json data upload download",
-      "status": "जल्द उपलब्ध"
+      "status": "जल्द उपलब्ध",
+      "url": "#",
+      "live": false
     },
     {
       "id": "excel-tools",
@@ -33,7 +47,9 @@
       "title": "Excel Tools",
       "description": "डेटा और स्प्रेडशीट से जुड़े उपयोगी संसाधन।",
       "search": "excel spreadsheet",
-      "status": "जल्द उपलब्ध"
+      "status": "जल्द उपलब्ध",
+      "url": "#",
+      "live": false
     },
     {
       "id": "image-tools",
@@ -41,7 +57,9 @@
       "title": "Image Tools",
       "description": "फोटो का आकार बदलने और इमेज उपयोग के टूल्स।",
       "search": "image photo resize compress",
-      "status": "जल्द उपलब्ध"
+      "status": "जल्द उपलब्ध",
+      "url": "#",
+      "live": false
     },
     {
       "id": "seniority-search",
@@ -49,7 +67,9 @@
       "title": "Seniority Search",
       "description": "कर्मचारी वरिष्ठता संबंधी जानकारी खोजने का पोर्टल।",
       "search": "seniority search वरिष्ठता",
-      "status": "जल्द उपलब्ध"
+      "status": "जल्द उपलब्ध",
+      "url": "#",
+      "live": false
     },
     {
       "id": "school-tools",
@@ -57,7 +77,9 @@
       "title": "School Tools",
       "description": "विद्यालय प्रबंधन और दैनिक कार्यों में सहायक सुविधाएं।",
       "search": "school management विद्यालय",
-      "status": "जल्द उपलब्ध"
+      "status": "जल्द उपलब्ध",
+      "url": "#",
+      "live": false
     },
     {
       "id": "teacher-corner",
@@ -65,7 +87,9 @@
       "title": "Teacher Corner",
       "description": "शिक्षकों के लिए जानकारी, उपयोगी लिंक और संसाधन।",
       "search": "teacher staff शिक्षक",
-      "status": "जल्द उपलब्ध"
+      "status": "जल्द उपलब्ध",
+      "url": "#",
+      "live": false
     },
     {
       "id": "student-corner",
@@ -73,10 +97,18 @@
       "title": "Student Corner",
       "description": "विद्यार्थियों के लिए अध्ययन सामग्री और उपयोगी जानकारी।",
       "search": "student विद्यार्थी",
-      "status": "जल्द उपलब्ध"
+      "status": "जल्द उपलब्ध",
+      "url": "#",
+      "live": false
     }
   ],
   "teacherLinks": [
+    {
+      "icon": "🍲",
+      "title": "MDM कैलकुलेटर (पोषाहार व UC)",
+      "url": "./tools/mdm/",
+      "status": "खोलें"
+    },
     {
       "icon": "📚",
       "title": "शिक्षा विभाग की योजनाएं",
