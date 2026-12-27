@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apar-acr-offline-v3';
+const CACHE_NAME = 'gyanora-apar-acr-v1';
 const ASSETS = [
   './',
   './index.html',

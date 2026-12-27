@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ACR / APAR फॉर्म मेकर — वार्षिक कार्य मूल्यांकन प्रतिवेदन एवं IPR</title>
+<title>ACR / APAR फॉर्म मेकर — Gyanora | वार्षिक कार्य मूल्यांकन प्रतिवेदन एवं IPR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -489,23 +489,23 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
 <meta name="theme-color" content="#1d4ed8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="icon" type="image/png" href="icon.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="icon" type="image/png" href="./icon.png">
 </head>
 <body>
 
 <header class="topbar no-print">
     <div class="topbar-inner">
         <div style="display:flex;align-items:center;gap:12px;">
-            <img src="icon.png" alt="APAR / ACR Logo" style="width:48px;height:48px;border-radius:10px;background:#fff;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,0.2);object-fit:contain;flex-shrink:0;">
+            <img src="./icon.png" alt="APAR / ACR Logo" style="width:48px;height:48px;border-radius:10px;background:#fff;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,0.2);object-fit:contain;flex-shrink:0;">
             <div>
             <h1>ACR / APAR फॉर्म मेकर (वार्षिक कार्य मूल्यांकन प्रतिवेदन + IPR)</h1>
             <p>भाग-I, II, III, IV (A4 Portrait) + स्थावर सम्पत्ति विवरण IPR (A4 Landscape) • ऑटो हिंदी जन्म तिथि • PDF, Word, Excel व प्रिंट</p>
             </div>
         </div>
         <div class="btn-row">
-            <a href="index.html" class="btn btn-outline btn-sm">🏠 मुख्य पृष्ठ</a>
+            <a href="../../index.html" class="btn btn-outline btn-sm">🏠 Gyanora होम</a>
             <button type="button" id="btn-install-pwa" class="btn btn-pink btn-sm" style="display:none;">📲 ऐप इंस्टॉल करें</button>
             <button type="button" id="btn-rules" class="btn btn-amber btn-sm">📖 निर्देश व नियम</button>
             <button type="button" id="btn-save-draft" class="btn btn-green btn-sm">💾 सेव करें</button>
@@ -620,7 +620,7 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
                     <div><label>पद का नाम</label><input type="text" data-sync="f-post"></div>
                     <div><label>विषय</label><input type="text" data-sync="f-subject"></div>
                     <div><label>जन्म तिथि (DD/MM/YYYY)</label><input type="text" data-sync="f-dob"></div>
-                    <div><label>मोबाइल नं.</label><input type="text" data-sync="f-mobile"></div>
+                    <div><label>मोबाइल नं. (10 अंक, 6-9 से)</label><input type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="6-9 से शुरू 10 अंक" data-sync="f-mobile"></div>
                     <div><label>गृह जिला</label><input type="text" data-sync="f-dist"></div>
                     <div><label>प्रस्तुत दिनांक</label><input type="text" data-sync="f-submit-date"></div>
                     <div class="full"><label>सेवा / संवर्ग का नाम</label><input type="text" data-sync="f-service"></div>
@@ -738,7 +738,7 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
                 </div>
                 <div>
                     <label>मोबाइल नं.</label>
-                    <input type="text" id="f-mobile" value="9876543210">
+                    <input type="tel" id="f-mobile" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="6-9 से शुरू 10 अंक" value="9876543210">
                 </div>
                 <div>
                     <label>सेवा / संवर्ग का नाम</label>
@@ -1727,7 +1727,42 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
             '.wbox { border: 1pt solid #000; padding: 4pt 6pt; min-height: 24pt; margin: 3pt 0 5pt; }' +
             '.wfoot { margin-top: 8pt; border-top: 1pt solid #475569; padding-top: 3pt; font-size: 8.5pt; font-weight: bold; color: #1e293b; }' +
             'p { margin: 3pt 0; }' +
-            '</style></head><body><div class="Section1">' + masterPage + p1Html + p2Html + p3Html + '</div>' + (p4Html ? '<br clear="all" style="page-break-before:always;mso-break-type:section-break">' + p4Html : '') + '</body></html>';
+            '</style></head><body><div class="Section1">' + masterPage + p1Html + p2Html + p3Html + '</div>' + (p4Html ? '<br clear="all" style="page-break-before:always;mso-break-type:section-break">' + p4Html : '') + '
+<footer class="no-print" style="background:#0c2d63;color:#dbe8ff;text-align:center;padding:16px 14px;margin-top:24px;font-size:12.5px;">
+    <strong style="color:#fff;font-size:14px;">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+    ACR / APAR एवं IPR ऑफलाइन फॉर्म मेकर • Developed &amp; Managed by <strong style="color:#fde047;">FD Sir</strong>
+</footer>
+
+<script>
+(function () {
+    function sanitizeMob(el) {
+        if (!el) return;
+        var d = String(el.value || '').replace(/\D/g, '');
+        if (d.length === 12 && d.indexOf('91') === 0 && /^[6-9]/.test(d.slice(2))) d = d.slice(2);
+        else if (d.length === 11 && d.indexOf('0') === 0 && /^[6-9]/.test(d.slice(1))) d = d.slice(1);
+        d = d.replace(/^[0-5]+/, '').slice(0, 10);
+        if (el.value !== d) el.value = d;
+        if (d.length === 10 && /^[6-9]\d{9}$/.test(d)) {
+            el.style.borderColor = '#16a34a';
+            el.setCustomValidity('');
+        } else if (d.length > 0) {
+            el.style.borderColor = '#e11d48';
+            el.setCustomValidity('मोबाइल नंबर 6, 7, 8 या 9 से शुरू होने वाले 10 अंकों का होना चाहिए');
+        } else {
+            el.style.borderColor = '';
+            el.setCustomValidity('');
+        }
+    }
+    var mainMob = document.getElementById('f-mobile');
+    var syncMob = document.querySelector('[data-sync="f-mobile"]');
+    [mainMob, syncMob].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', function () { sanitizeMob(el); });
+        sanitizeMob(el);
+    });
+})();
+</script>
+</body></html>';
     }
 
     $('btn-word').onclick = function () {
@@ -2201,6 +2236,41 @@ if (installBtn) {
 window.addEventListener('appinstalled', function () {
     if (installBtn) installBtn.style.display = 'none';
 });
+</script>
+
+<footer class="no-print" style="background:#0c2d63;color:#dbe8ff;text-align:center;padding:16px 14px;margin-top:24px;font-size:12.5px;">
+    <strong style="color:#fff;font-size:14px;">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+    ACR / APAR एवं IPR ऑफलाइन फॉर्म मेकर • Developed &amp; Managed by <strong style="color:#fde047;">FD Sir</strong>
+</footer>
+
+<script>
+(function () {
+    function sanitizeMob(el) {
+        if (!el) return;
+        var d = String(el.value || '').replace(/\D/g, '');
+        if (d.length === 12 && d.indexOf('91') === 0 && /^[6-9]/.test(d.slice(2))) d = d.slice(2);
+        else if (d.length === 11 && d.indexOf('0') === 0 && /^[6-9]/.test(d.slice(1))) d = d.slice(1);
+        d = d.replace(/^[0-5]+/, '').slice(0, 10);
+        if (el.value !== d) el.value = d;
+        if (d.length === 10 && /^[6-9]\d{9}$/.test(d)) {
+            el.style.borderColor = '#16a34a';
+            el.setCustomValidity('');
+        } else if (d.length > 0) {
+            el.style.borderColor = '#e11d48';
+            el.setCustomValidity('मोबाइल नंबर 6, 7, 8 या 9 से शुरू होने वाले 10 अंकों का होना चाहिए');
+        } else {
+            el.style.borderColor = '';
+            el.setCustomValidity('');
+        }
+    }
+    var mainMob = document.getElementById('f-mobile');
+    var syncMob = document.querySelector('[data-sync="f-mobile"]');
+    [mainMob, syncMob].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', function () { sanitizeMob(el); });
+        sanitizeMob(el);
+    });
+})();
 </script>
 </body>
 </html>
