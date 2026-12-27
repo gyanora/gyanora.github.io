@@ -42,6 +42,16 @@
       "live": true
     },
     {
+      "id": "apar-acr",
+      "icon": "📋",
+      "title": "ACR / APAR फॉर्म मेकर (+ IPR)",
+      "description": "वार्षिक कार्य मूल्यांकन प्रतिवेदन (भाग I से IV), स्थावर सम्पत्ति विवरण (IPR), सत्रवार वॉल्ट, Batch Print, Word व Excel।",
+      "search": "apar acr ipr annual performance appraisal report वार्षिक कार्य मूल्यांकन प्रतिवेदन स्थावर सम्पत्ति",
+      "url": "./tools/apar-acr/",
+      "status": "खोलें",
+      "live": true
+    },
+    {
       "id": "sessional-marks",
       "icon": "📊",
       "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)",
@@ -179,6 +189,12 @@
       "icon": "🏅",
       "title": "वरिष्ठता एवं कर्मचारी खोज (Seniority)",
       "url": "./tools/seniority-search.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "📋",
+      "title": "ACR / APAR फॉर्म मेकर (IPR सहित)",
+      "url": "./tools/apar-acr/",
       "status": "खोलें"
     },
     {
