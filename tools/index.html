@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACR / APAR फॉर्म मेकर — वार्षिक कार्य मूल्यांकन प्रतिवेदन एवं IPR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #1d4ed8;
+    --primary-dark: #1e1b4b;
+    --accent: #ec4899;
+    --accent-dark: #db2777;
+    --bg: #f5f3ff;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #e11d48;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.48;
+}
+.topbar {
+    background: linear-gradient(90deg, #1d4ed8 0%, #7c3aed 55%, #db2777 100%);
+    color: #fff;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.22);
+}
+.topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.topbar h1 { margin: 0; font-size: 18px; font-weight: 800; }
+.topbar p { margin: 2px 0 0; font-size: 12px; opacity: 0.92; }
+.container { max-width: 1560px; margin: 14px auto 36px; padding: 0 14px; }
+.apar-workspace {
+    display: grid;
+    grid-template-columns: minmax(320px, 34%) minmax(0, 66%);
+    gap: 14px;
+    align-items: start;
+}
+.apar-left-col { min-width: 0; }
+.apar-left-col .grid-3,
+.apar-left-col .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.apar-left-col .card { padding: 13px; }
+.apar-left-col input[type="text"],
+.apar-left-col input[type="number"],
+.apar-left-col input[type="date"],
+.apar-left-col select,
+.apar-left-col textarea {
+    padding: 7px 8px;
+    font-size: 12.5px;
+}
+.apar-right-col {
+    min-width: 0;
+    position: sticky;
+    top: 76px;
+}
+.apar-right-col .preview-stage {
+    max-height: calc(100vh - 155px);
+    overflow: auto;
+    padding: 12px;
+}
+.apar-right-col .a4-page {
+    transform-origin: top center;
+}
+@media (max-width: 1120px) {
+    .apar-workspace { grid-template-columns: 1fr; }
+    .apar-right-col { position: static; }
+    .apar-right-col .preview-stage { max-height: none; }
+}
+.card {
+    background: var(--card);
+    border: 1px solid #e0e7ff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(29, 78, 216, 0.08);
+}
+.card-title {
+    margin: 0 0 12px;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--primary);
+    border-bottom: 2px solid #e0e7ff;
+    padding-bottom: 7px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 13px; border-radius: 9px; border: none; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 700; color: #fff;
+    text-decoration: none; transition: 0.16s;
+}
+.btn:hover { opacity: 0.92; transform: translateY(-1px); }
+.btn-blue { background: #1d4ed8; }
+.btn-pink { background: #db2777; }
+.btn-green { background: #16a34a; }
+.btn-amber { background: #d97706; }
+.btn-purple { background: #7c3aed; }
+.btn-slate { background: #334155; }
+.btn-red { background: #e11d48; }
+.btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.full { grid-column: 1 / -1; }
+label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; padding: 8px 10px; border: 1.5px solid var(--border);
+    border-radius: 9px; font-family: inherit; font-size: 13px; color: var(--text);
+    background: #fff; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+.readonly-box {
+    background: #f0fdf4; border: 1.5px solid #86efac; color: #14532d;
+    padding: 8px 10px; border-radius: 9px; font-size: 13px; font-weight: 700;
+}
+.format-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.format-btn {
+    padding: 11px 12px; border-radius: 11px; border: 2px solid var(--border);
+    background: #f8fafc; color: var(--text); font-family: inherit; font-size: 13px;
+    font-weight: 800; cursor: pointer; text-align: left; transition: 0.16s;
+}
+.format-btn.active {
+    background: linear-gradient(135deg, #eff6ff 0%, #fdf2f8 100%);
+    border-color: var(--accent); color: var(--primary-dark);
+    box-shadow: 0 3px 12px rgba(236, 72, 153, 0.18);
+}
+.tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab-btn {
+    padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: #fff; color: var(--text); font-family: inherit; font-size: 13px;
+    font-weight: 700; cursor: pointer;
+}
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.check-bar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 12px; font-size: 13px; font-weight: 700;
+}
+.check-bar label { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text); cursor: pointer; }
+.check-bar input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+
+.tbl-wrap { width: 100%; overflow-x: auto; }
+table.edit-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 6px; }
+table.edit-tbl th, table.edit-tbl td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; }
+table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
+.tick-cell { text-align: center !important; cursor: pointer; font-size: 16px; font-weight: 800; color: #16a34a; user-select: none; min-width: 58px; }
+.tick-cell:hover { background: #f0fdf4; }
+
+/* ===== आधिकारिक A4 प्रिंट प्रीव्यू शीट (PDF प्रारूप अनुसार) ===== */
+.preview-stage {
+    background: #cbd5e1;
+    padding: 16px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+.a4-page {
+    background: #fff;
+    color: #000;
+    width: 794px;
+    min-height: 1080px;
+    margin: 0 auto 18px;
+    padding: 22px 28px 18px;
+    border: 1px solid #64748b;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.16);
+    font-size: 11.8px;
+    line-height: 1.44;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.a4-page.landscape {
+    width: 1080px;
+    min-height: 750px;
+}
+.a4-page h2, .a4-page h3 { margin: 3px 0; text-align: center; color: #000; }
+.a4-page table { width: 100%; border-collapse: collapse; margin: 5px 0; font-size: 11.3px; }
+.a4-page th, .a4-page td { border: 1px solid #000; padding: 4px 6px; vertical-align: middle; color: #000; }
+.a4-page th { background: #f1f5f9; font-weight: 800; text-align: center; }
+.a4-top-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px 10px;
+    border: 1.5px solid #000;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    font-size: 11.3px;
+    font-weight: 700;
+}
+.a4-part-bar {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 800;
+    background: #f1f5f9;
+    border: 1px solid #000;
+    padding: 4px 8px;
+    margin: 6px 0 8px;
+}
+.a4-line-row { margin: 4px 0; font-size: 11.6px; }
+.a4-box { border: 1px solid #000; padding: 6px 8px; min-height: 36px; margin: 4px 0 7px; font-size: 11.5px; }
+.a4-sign { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; font-weight: 700; font-size: 11.6px; gap: 14px; }
+.a4-foot { margin-top: 10px; border-top: 1px solid #475569; padding-top: 4px; display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: #1e293b; }
+
+.modal {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(15, 23, 42, 0.72); padding: 14px;
+    align-items: center; justify-content: center; overflow-y: auto;
+}
+.modal.open { display: flex; }
+.modal-box {
+    background: #fff; color: var(--text); width: 100%; max-width: 640px;
+    border-radius: 14px; padding: 18px 20px; max-height: 90vh; overflow-y: auto;
+}
+.toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 300;
+    background: #1e1b4b; color: #fff; padding: 10px 16px;
+    border-radius: 10px; border-left: 4px solid var(--accent);
+    font-size: 13px; font-weight: 700; display: none;
+}
+.toast.show { display: block; }
+
+
+/* ===== सभी भागों के लिए अलग-अलग हल्के रंग (Soft Pastel Themes) ===== */
+
+.tab-btn[data-tab="t-master"] { background: #ecfeff; border-color: #67e8f9; color: #155e75; }
+.tab-btn[data-tab="t-master"].active { background: #0891b2; border-color: #0e7490; color: #fff; }
+#t-master.form-pane {
+    background: #ecfeff;
+    border: 1.5px solid #a5f3fc;
+    border-radius: 12px;
+    padding: 12px;
+}
+.master-sec-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0891b2;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+.master-sec-box h4 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.tab-btn[data-tab="t-part1"] { background: #eff6ff; border-color: #93c5fd; color: #1e40af; }
+.tab-btn[data-tab="t-part1"].active { background: #2563eb; border-color: #1d4ed8; color: #fff; }
+
+.tab-btn[data-tab="t-part2"] { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.tab-btn[data-tab="t-part2"].active { background: #16a34a; border-color: #15803d; color: #fff; }
+
+.tab-btn[data-tab="t-part34"] { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+.tab-btn[data-tab="t-part34"].active { background: #d97706; border-color: #b45309; color: #fff; }
+
+.tab-btn[data-tab="t-ipr"] { background: #fdf2f8; border-color: #f9a8d4; color: #9d174d; }
+.tab-btn[data-tab="t-ipr"].active { background: #db2777; border-color: #be185d; color: #fff; }
+
+#t-part1.form-pane {
+    background: #f0f7ff;
+    border: 1.5px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 12px;
+}
+#t-part2.form-pane {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 12px;
+}
+#t-part34 .part3-box {
+    background: #fffbeb;
+    border: 1.5px solid #fde68a;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+#t-part34 .part4-box {
+    background: #f5f3ff;
+    border: 1.5px solid #ddd6fe;
+    border-radius: 12px;
+    padding: 12px;
+}
+#t-ipr.form-pane {
+    background: #fdf2f8;
+    border: 1.5px solid #fbcfe8;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+/* प्रीव्यू शीट में प्रत्येक भाग के लिए हल्का रंगीन हेडर व बॉर्डर टच */
+.a4-page.pg-part1 { border-top: 5px solid #60a5fa; }
+.a4-page.pg-part2 { border-top: 5px solid #4ade80; }
+.a4-page.pg-part34 { border-top: 5px solid #fbbf24; }
+.a4-page.pg-ipr { border-top: 5px solid #f472b6; }
+
+.a4-part-bar.bar-p1 { background: #dbeafe !important; color: #1e3a8a; }
+.a4-part-bar.bar-p2 { background: #dcfce7 !important; color: #14532d; }
+.a4-part-bar.bar-p3 { background: #fef3c7 !important; color: #78350f; }
+.a4-part-bar.bar-p4 { background: #ede9fe !important; color: #4c1d95; }
+.a4-ipr-banner { background: #fce7f3; border: 1px solid #000; padding: 5px 8px; margin-bottom: 8px; text-align: center; font-weight: 800; font-size: 14px; color: #831843; }
+
+.a4-page.pg-part1 .a4-top-grid,
+.a4-page.pg-part2 .a4-top-grid,
+.a4-page.pg-part34 .a4-top-grid {
+    color: #dc2626 !important;
+    border-color: #dc2626 !important;
+}
+.a4-page.pg-part1 .a4-top-grid { background: #f8fbff; }
+.a4-page.pg-part2 .a4-top-grid { background: #f7fef9; }
+.a4-page.pg-part34 .a4-top-grid { background: #fffdf5; }
+.a4-page.pg-ipr .ipr-meta-box { background: #fff7fb; }
+
+
+/* ===== सत्रवार सेव्ड ACR वॉल्ट (Multi-Session Save & Batch Print) ===== */
+.vault-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+}
+.vault-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+.vault-chip.active-sess {
+    background: #dcfce7;
+    border-color: #22c55e;
+    color: #14532d;
+}
+.vault-chip input[type="checkbox"] {
+    width: 15px;
+    height: 15px;
+    accent-color: #db2777;
+    cursor: pointer;
+}
+.vault-chip button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 800;
+    padding: 0 2px;
+    font-size: 12px;
+}
+#batch-print-root { display: none; }
+
+
+/* ===== बड़े व स्पष्ट IPR प्रविष्टि कार्ड्स (Master Form व IPR Tab दोनों के लिए) ===== */
+.ipr-cards-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+}
+.ipr-entry-card {
+    background: #ffffff;
+    border: 1.5px solid #f472b6;
+    border-left: 4px solid #db2777;
+    border-radius: 10px;
+    padding: 10px;
+}
+.ipr-entry-hd {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed #fbcfe8;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #9d174d;
+}
+.ipr-entry-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+.ipr-entry-grid .ipr-row-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+.ipr-entry-card label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #831843;
+    margin-bottom: 3px;
+}
+.ipr-entry-card textarea,
+.ipr-entry-card input[type="text"] {
+    width: 100%;
+    min-width: 100%;
+    padding: 7px 9px;
+    font-size: 13px;
+    line-height: 1.4;
+    border: 1.5px solid #f9a8d4;
+    border-radius: 8px;
+    background: #fff;
+    color: #0f172a;
+    resize: vertical;
+}
+.ipr-entry-card textarea:focus,
+.ipr-entry-card input[type="text"]:focus {
+    border-color: #db2777;
+    background: #fff7fb;
+}
+
+@media (max-width: 820px) {
+    .grid-2, .grid-3, .grid-4, .format-grid { grid-template-columns: 1fr; }
+}
+@page { size: A4 portrait; margin: 6mm; }
+@page a4_landscape { size: A4 landscape; margin: 6mm; }
+@media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #fff !important; margin: 0 !important; }
+    body.batch-printing main.container { display: none !important; }
+    body.batch-printing #batch-print-root { display: block !important; }
+    .no-print { display: none !important; }
+    .container { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+    .apar-workspace { display: block !important; }
+    .apar-right-col { position: static !important; width: 100% !important; }
+    .apar-right-col .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
+    .apar-right-col .preview-stage, .preview-stage { max-height: none !important; overflow: visible !important; padding: 0 !important; background: #fff !important; }
+    .a4-page {
+        width: 100% !important;
+        min-height: 277mm !important;
+        margin: 0 !important;
+        padding: 6mm 8mm 5mm !important;
+        border: 1px solid #64748b !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+    }
+    .a4-page.pg-part1 { border-top: 5px solid #60a5fa !important; }
+    .a4-page.pg-part2 { border-top: 5px solid #4ade80 !important; }
+    .a4-page.pg-part34 { border-top: 5px solid #fbbf24 !important; }
+    .a4-page.pg-ipr { border-top: 5px solid #f472b6 !important; }
+    .a4-page.landscape {
+        page: a4_landscape;
+        width: 100% !important;
+        min-height: 192mm !important;
+    }
+    .a4-page:last-child { page-break-after: auto; break-after: auto; }
+}
+</style>
+<meta name="theme-color" content="#1d4ed8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+</head>
+<body>
+
+<header class="topbar no-print">
+    <div class="topbar-inner">
+        <div style="display:flex;align-items:center;gap:12px;">
+            <img src="icon.png" alt="APAR / ACR Logo" style="width:48px;height:48px;border-radius:10px;background:#fff;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,0.2);object-fit:contain;flex-shrink:0;">
+            <div>
+            <h1>ACR / APAR फॉर्म मेकर (वार्षिक कार्य मूल्यांकन प्रतिवेदन + IPR)</h1>
+            <p>भाग-I, II, III, IV (A4 Portrait) + स्थावर सम्पत्ति विवरण IPR (A4 Landscape) • ऑटो हिंदी जन्म तिथि • PDF, Word, Excel व प्रिंट</p>
+            </div>
+        </div>
+        <div class="btn-row">
+            <a href="index.html" class="btn btn-outline btn-sm">🏠 मुख्य पृष्ठ</a>
+            <button type="button" id="btn-install-pwa" class="btn btn-pink btn-sm" style="display:none;">📲 ऐप इंस्टॉल करें</button>
+            <button type="button" id="btn-rules" class="btn btn-amber btn-sm">📖 निर्देश व नियम</button>
+            <button type="button" id="btn-save-draft" class="btn btn-green btn-sm">💾 सेव करें</button>
+            <button type="button" id="btn-reset" class="btn btn-red btn-sm">🔄 रीसेट</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- प्रारूप एवं क्विक सैंपल -->
+    <div class="card no-print">
+        <div class="card-title">
+            <span>⚙️ APAR प्रारूप एवं क्विक सैंपल चुनें</span>
+            <span style="font-size:12px;color:#16a34a;">✅ ब्राउज़र ऑटो-सेव सक्रिय</span>
+        </div>
+        <div class="format-grid" id="format-grid">
+            <button type="button" class="format-btn active" data-fmt="office">प्रारूप-1: कार्यालय स्तर ऑफलाइन APAR (डिफ़ॉल्ट)</button>
+            <button type="button" class="format-btn" data-fmt="edu">प्रारूप-2: शिक्षा सेवा (ACR — L-1 / L-2 / व.अ.)</button>
+            <button type="button" class="format-btn" data-fmt="min">प्रारूप-3: अधीनस्थ एवं मंत्रालयिक सेवा</button>
+        </div>
+        <div class="btn-row">
+            <span style="font-size:12.5px;font-weight:700;color:var(--muted);">क्विक सैंपल:</span>
+            <button type="button" class="btn btn-purple btn-sm" data-sample="l1">कार्यालय स्तर (L-1)</button>
+            <button type="button" class="btn btn-blue btn-sm" data-sample="l2">तृतीय श्रेणी (L-2)</button>
+            <button type="button" class="btn btn-pink btn-sm" data-sample="sr">वरिष्ठ अध्यापक</button>
+            <button type="button" class="btn btn-slate btn-sm" data-sample="min">मंत्रालयिक सैंपल</button>
+            <button type="button" class="btn btn-amber btn-sm" data-sample="blank">खाली प्रिंट प्रारूप</button>
+        </div>
+    </div>
+
+    <!-- मुख्य एक्सपोर्ट एवं प्रिंट नियंत्रण -->
+    <div class="card no-print">
+        <div class="card-title"><span>📤 संयुक्त PDF / Word / Excel / A4 प्रिंट में शामिल पृष्ठ</span></div>
+        <div class="check-bar">
+            <label><input type="checkbox" id="chk-p1" checked> पृष्ठ 1 (भाग-I प्रतिवेदित)</label>
+            <label><input type="checkbox" id="chk-p2" checked> पृष्ठ 2 (भाग-II प्रतिवेदक)</label>
+            <label><input type="checkbox" id="chk-p3" checked> पृष्ठ 3 (भाग-III व IV)</label>
+            <label><input type="checkbox" id="chk-p4" checked> पृष्ठ 4 (स्थावर सम्पत्ति IPR)</label>
+        </div>
+        <div class="btn-row">
+            <button type="button" id="btn-print-all-4" class="btn btn-purple">🖨️ Print All 4 Pages (सभी 4 पृष्ठ)</button>
+            <button type="button" id="btn-print-all" class="btn btn-pink">🖨️ चयनित PDF / A4 प्रिंट</button>
+            <button type="button" id="btn-word" class="btn btn-blue">📄 लिंक्ड MS Word (Master + Print All 4 Pages)</button>
+            <button type="button" id="btn-word-4p" class="btn btn-slate">📄 Word (केवल Print All 4 Pages)</button>
+            <button type="button" id="btn-excel" class="btn btn-green">📊 लिंक्ड Excel (Master + Print_All_4_Pages)</button>
+            <button type="button" id="btn-wa" class="btn btn-green" style="background:#15803d;">💬 WhatsApp शेयर</button>
+        </div>
+    </div>
+
+    <!-- सत्रवार ACR सेव एवं एक साथ प्रिंट (Multi-Session Vault) -->
+    <div class="card no-print" style="border-left:5px solid #0891b2;background:linear-gradient(135deg,#f0f9ff 0%,#fdf2f8 100%);">
+        <div class="card-title" style="color:#0e7490;">
+            <span>🗂️ सत्रवार सेव्ड ACR / APAR रिकॉर्ड (2015-16 से 2026-27 — जब चाहें प्रिंट करें)</span>
+            <span id="vault-count-badge" style="font-size:12px;color:#15803d;">सेव्ड सत्र: 0</span>
+        </div>
+        <div class="btn-row">
+            <button type="button" id="btn-save-session" class="btn btn-green btn-sm">💾 वर्तमान सत्र (<span id="lbl-cur-sess">2025-26</span>) पोर्टल पर सेव करें</button>
+            <button type="button" id="btn-batch-print" class="btn btn-pink btn-sm">🖨️ चयनित सभी सत्र एक साथ प्रिंट करें (Batch Print)</button>
+            <button type="button" id="btn-select-all-sess" class="btn btn-outline btn-sm">☑️ सभी चुनें</button>
+            <button type="button" id="btn-export-vault" class="btn btn-slate btn-sm">⬇️ बैकअप (JSON)</button>
+            <label class="btn btn-amber btn-sm" style="margin:0;cursor:pointer;">⬆️ रीस्टोर (JSON)<input type="file" id="in-import-vault" accept=".json" style="display:none;"></label>
+        </div>
+        <div id="vault-list" class="vault-bar">
+            <span style="font-size:12.5px;color:#475569;">अभी कोई सत्र सेव नहीं है। सत्र चुनें, विवरण भरें और <strong>"वर्तमान सत्र पोर्टल पर सेव करें"</strong> दबाएं।</span>
+        </div>
+    </div>
+
+    <!-- 2-कॉलम वर्कस्पेस: बायीं तरफ फॉर्म फीडिंग (भाग 1 से 4), दायीं तरफ A4 प्रीव्यू -->
+    <div class="apar-workspace">
+    <div class="apar-left-col no-print">
+    <!-- फॉर्म प्रविष्टि टैब्स -->
+    <div class="card no-print" style="margin-bottom:0;">
+        <div class="tabs-bar" id="form-tabs">
+            <button type="button" class="tab-btn active" data-tab="t-master">🗂️ मास्टर फॉर्म (सभी विवरण एक साथ)</button>
+            <button type="button" class="tab-btn" data-tab="t-part1">1️⃣ भाग-I: कार्मिक विवरण, कार्य व परिणाम</button>
+            <button type="button" class="tab-btn" data-tab="t-part2">2️⃣ भाग-II: प्रतिवेदक मूल्यांकन</button>
+            <button type="button" class="tab-btn" data-tab="t-part34">3️⃣ भाग-III व IV: समीक्षक व स्वीकारकर्ता</button>
+            <button type="button" class="tab-btn" data-tab="t-ipr">4️⃣ पृष्ठ-4: स्थावर सम्पत्ति (IPR)</button>
+        </div>
+
+                <!-- TAB 0: MASTER FORM (All Form Details Linked to Parts 1-4 & IPR) -->
+        <div id="t-master" class="form-pane">
+            <div style="font-size:12px;font-weight:700;color:#155e75;background:#cffafe;padding:7px 10px;border-radius:8px;margin-bottom:10px;">
+                🔗 <strong>मास्टर फॉर्म:</strong> यहाँ भरी गई सभी जानकारी भाग-I, भाग-II, भाग-III, भाग-IV, IPR तथा डाउनलोड होने वाली Excel व Word फाइल में स्वतः लिंक हो जाएगी।
+            </div>
+
+            <div class="master-sec-box" style="border-left-color:#2563eb;background:#f8fbff;">
+                <h4 style="color:#1e40af;">📘 1. कार्मिक एवं सत्र विवरण (भाग-I से IV व IPR में लिंक)</h4>
+                <div class="grid-2">
+                    <div><label>मूल्यांकन वर्ष</label>
+                        <select data-sync="f-year">
+                            <option value="2026-27">2026-27</option>
+                            <option value="2025-26" selected>2025-26</option>
+                            <option value="2024-25">2024-25</option>
+                            <option value="2023-24">2023-24</option>
+                            <option value="2022-23">2022-23</option>
+                            <option value="2021-22">2021-22</option>
+                            <option value="2020-21">2020-21</option>
+                            <option value="2019-20">2019-20</option>
+                            <option value="2018-19">2018-19</option>
+                            <option value="2017-18">2017-18</option>
+                            <option value="2016-17">2016-17</option>
+                            <option value="2015-16">2015-16</option>
+                        </select>
+                    </div>
+                    <div><label>कार्मिक ID</label><input type="text" data-sync="f-empid"></div>
+                    <div><label>अवधि से</label><input type="text" data-sync="f-from"></div>
+                    <div><label>अवधि तक</label><input type="text" data-sync="f-to"></div>
+                    <div><label>कार्मिक का नाम</label><input type="text" data-sync="f-name"></div>
+                    <div><label>पिता / पति का नाम</label><input type="text" data-sync="f-father"></div>
+                    <div><label>पद का नाम</label><input type="text" data-sync="f-post"></div>
+                    <div><label>विषय</label><input type="text" data-sync="f-subject"></div>
+                    <div><label>जन्म तिथि (DD/MM/YYYY)</label><input type="text" data-sync="f-dob"></div>
+                    <div><label>मोबाइल नं.</label><input type="text" data-sync="f-mobile"></div>
+                    <div><label>गृह जिला</label><input type="text" data-sync="f-dist"></div>
+                    <div><label>प्रस्तुत दिनांक</label><input type="text" data-sync="f-submit-date"></div>
+                    <div class="full"><label>सेवा / संवर्ग का नाम</label><input type="text" data-sync="f-service"></div>
+                    <div class="full"><label>पदस्थापन स्थान (विद्यालय / कार्यालय)</label><input type="text" data-sync="f-place"></div>
+                </div>
+            </div>
+
+            <div class="master-sec-box" style="border-left-color:#16a34a;background:#f7fef9;">
+                <h4 style="color:#166534;">📗 2. प्रतिवेदक अधिकारी (भाग-II)</h4>
+                <div class="grid-2">
+                    <div><label>प्रतिवेदक का नाम</label><input type="text" data-sync="r-name"></div>
+                    <div><label>पदनाम</label><input type="text" data-sync="r-post"></div>
+                    <div><label>समग्र ग्रेड (भाग-II)</label>
+                        <select data-sync="r-grade">
+                            <option value="उत्कृष्ट">उत्कृष्ट</option>
+                            <option value="बहुत अच्छा">बहुत अच्छा</option>
+                            <option value="अच्छा">अच्छा</option>
+                            <option value="संतोषप्रद" selected>संतोषप्रद</option>
+                            <option value="असंतोषप्रद">असंतोषप्रद</option>
+                        </select>
+                    </div>
+                    <div><label>दिनांक</label><input type="text" data-sync="r-date"></div>
+                </div>
+            </div>
+
+            <div class="master-sec-box" style="border-left-color:#d97706;background:#fffdf5;">
+                <h4 style="color:#b45309;">📙 3. समीक्षक (भाग-III) व स्वीकारकर्ता (भाग-IV)</h4>
+                <div class="grid-2">
+                    <div><label>समीक्षक का नाम</label><input type="text" data-sync="rv-name"></div>
+                    <div><label>समीक्षक पदनाम</label><input type="text" data-sync="rv-post"></div>
+                    <div><label>समीक्षक ग्रेड</label>
+                        <select data-sync="rv-grade">
+                            <option value="उत्कृष्ट">उत्कृष्ट</option>
+                            <option value="बहुत अच्छा">बहुत अच्छा</option>
+                            <option value="अच्छा">अच्छा</option>
+                            <option value="संतोषप्रद" selected>संतोषप्रद</option>
+                            <option value="असंतोषप्रद">असंतोषप्रद</option>
+                        </select>
+                    </div>
+                    <div><label>समीक्षक दिनांक</label><input type="text" data-sync="rv-date"></div>
+                    <div><label>स्वीकारकर्ता का नाम</label><input type="text" data-sync="ac-name"></div>
+                    <div><label>स्वीकारकर्ता पदनाम</label><input type="text" data-sync="ac-post"></div>
+                </div>
+            </div>
+
+            <div class="master-sec-box" style="border-left-color:#db2777;background:#fff7fb;margin-bottom:0;">
+                <h4 style="color:#9d174d;">📕 4. स्थावर सम्पत्ति विवरण (IPR — पृष्ठ 4)</h4>
+                <div class="grid-2">
+                    <div><label>1 जनवरी वर्ष (IPR)</label><input type="text" data-sync="ipr-year"></div>
+                    <div><label>वर्तमान वेतन</label><input type="text" data-sync="ipr-pay"></div>
+                    <div class="full"><label>संवर्ग (Cadre)</label><input type="text" data-sync="ipr-cadre"></div>
+                </div>
+                <div class="btn-row" style="margin-top:10px;">
+                    <button type="button" class="btn btn-amber btn-sm" data-ipr-action="nil">NIL (कोई स्थावर सम्पत्ति नहीं)</button>
+                    <button type="button" class="btn btn-green btn-sm" data-ipr-action="add">➕ नई सम्पत्ति जोड़ें</button>
+                </div>
+                <div id="master-ipr-cards" class="ipr-cards-wrap"></div>
+            </div>
+        </div>
+
+        <!-- TAB 1: PART-I -->
+        <div id="t-part1" class="form-pane" style="display:none;">
+            <div class="grid-3">
+                <div>
+                    <label>मूल्यांकन वर्ष चुनें</label>
+                    <select id="f-year">
+                        <option value="2026-27">2026-27</option>
+                        <option value="2025-26" selected>2025-26</option>
+                        <option value="2024-25">2024-25</option>
+                        <option value="2023-24">2023-24</option>
+                        <option value="2022-23">2022-23</option>
+                        <option value="2021-22">2021-22</option>
+                        <option value="2020-21">2020-21</option>
+                        <option value="2019-20">2019-20</option>
+                        <option value="2018-19">2018-19</option>
+                        <option value="2017-18">2017-18</option>
+                        <option value="2016-17">2016-17</option>
+                        <option value="2015-16">2015-16</option>
+                    </select>
+                </div>
+                <div>
+                    <label>4. सेवा अवधि दिनांक (से)</label>
+                    <input type="text" id="f-from" value="01/07/2025">
+                </div>
+                <div>
+                    <label>सेवा अवधि दिनांक (तक)</label>
+                    <input type="text" id="f-to" value="30/06/2026">
+                </div>
+                <div>
+                    <label>कार्मिक ID (Employee ID)</label>
+                    <input type="text" id="f-empid" value="RJJO200800001234">
+                </div>
+                <div>
+                    <label>सूची क्र. (निदेशालय)</label>
+                    <input type="text" id="f-listno" value="-">
+                </div>
+                <div>
+                    <label>वरिष्ठता क्र.</label>
+                    <input type="text" id="f-senno" value="-">
+                </div>
+                <div>
+                    <label>1. कार्मिक का नाम</label>
+                    <input type="text" id="f-name" value="श्री फकरूदीन">
+                </div>
+                <div>
+                    <label>संबंध व पिता / पति का नाम</label>
+                    <div style="display:flex;gap:6px;">
+                        <select id="f-rel" style="width:105px;flex-shrink:0;">
+                            <option value="पुत्र श्री">पुत्र श्री</option>
+                            <option value="पुत्री श्री">पुत्री श्री</option>
+                            <option value="पत्नी श्री">पत्नी श्री</option>
+                        </select>
+                        <input type="text" id="f-father" value="श्री अब्दुल रहीम">
+                    </div>
+                </div>
+                <div>
+                    <label>मोबाइल नं.</label>
+                    <input type="text" id="f-mobile" value="9876543210">
+                </div>
+                <div>
+                    <label>सेवा / संवर्ग का नाम</label>
+                    <input type="text" id="f-service" value="राजस्थान अधीनस्थ शिक्षा सेवा (तृतीय श्रेणी)">
+                </div>
+                <div>
+                    <label>पद का नाम</label>
+                    <input type="text" id="f-post" value="अध्यापक लेवल-द्वितीय (तृतीय श्रेणी)">
+                </div>
+                <div>
+                    <label>विषय</label>
+                    <input type="text" id="f-subject" value="संस्कृत">
+                </div>
+                <div>
+                    <label>2. जन्म तिथि (DD/MM/YYYY)</label>
+                    <input type="text" id="f-dob" value="15/08/1988">
+                </div>
+                <div>
+                    <label>गृह जिला</label>
+                    <input type="text" id="f-dist" value="जोधपुर">
+                </div>
+                <div>
+                    <label>प्रतिवेदक अधिकारी को प्रस्तुत दिनांक</label>
+                    <input type="text" id="f-submit-date" value="10/07/2026">
+                </div>
+                <div class="full">
+                    <label>जन्म तिथि (हिंदी शब्दों में — स्वतः बनता है)</label>
+                    <div id="f-dob-words" class="readonly-box">—</div>
+                </div>
+                <div class="full">
+                    <label>3. समीक्षाधीन अवधि के दौरान पद तथा स्थान</label>
+                    <input type="text" id="f-place" value="अध्यापक लेवल-द्वितीय (तृतीय श्रेणी), राजकीय उच्च प्राथमिक विद्यालय, पीपाड़ शहर, जोधपुर">
+                </div>
+                <div>
+                    <label>5. अवकाश / प्रशिक्षण अनुपस्थिति (से)</label>
+                    <input type="text" id="f-leave-from" value="NIL">
+                </div>
+                <div>
+                    <label>अवकाश / प्रशिक्षण अनुपस्थिति (तक)</label>
+                    <input type="text" id="f-leave-to" value="NIL">
+                </div>
+                <div>
+                    <label>कार्यालय स्तर टिप्पणी (भाग 6 के नीचे)</label>
+                    <input type="text" id="f-office-note" value="सेवाभिलेख के आधार पर कार्यालय स्तर पर संतोषप्रद भरी गई।">
+                </div>
+            </div>
+
+            <div id="office-blank-note" style="margin-top:14px;padding:8px 12px;background:#fff7ed;border:1px solid #fdba74;border-radius:9px;font-size:12.5px;font-weight:700;color:#9a3412;">ℹ️ कार्यालय स्तर पर संधारित होने की स्थिति में बिंदु 6 (मुख्य पारिणामिक कार्य) के लक्ष्य, उपलब्धियाँ एवं कमी के कारण कॉलम स्वतः खाली रहेंगे।</div>
+
+            <div id="sec-6-wrap">
+                <h4 style="margin:16px 0 6px;color:var(--primary);">6. मुख्य पारिणामिक कार्य</h4>
+                <div class="tbl-wrap">
+                    <table class="edit-tbl">
+                        <thead><tr><th style="width:42px;">क्र.सं.</th><th>मुख्य पारिणामिक कार्य</th><th>निर्धारित लक्ष्य</th><th>वास्तविक उपलब्धियाँ</th><th>कमी का कारण / विशेष योगदान</th><th style="width:54px;">हटाएं</th></tr></thead>
+                        <tbody id="kra-tbody"></tbody>
+                    </table>
+                </div>
+                <div style="margin-top:8px;"><button type="button" id="btn-add-kra" class="btn btn-blue btn-sm">➕ नई पंक्ति जोड़ें</button></div>
+            </div>
+
+            <h4 style="margin:16px 0 6px;color:var(--primary);">7. परीक्षा परिणाम (कक्षावार जोड़ें)</h4>
+            <div class="grid-4" style="background:#f8fafc;padding:10px;border-radius:10px;border:1px solid #e2e8f0;">
+                <div><label>कक्षा</label><input type="text" id="res-cls" placeholder="कक्षा 5 / कक्षा 8"></div>
+                <div><label>विषय</label><input type="text" id="res-sub" placeholder="संस्कृत / हिंदी"></div>
+                <div><label>प्रविष्ट / उत्तीर्ण</label>
+                    <div style="display:flex;gap:5px;">
+                        <input type="number" id="res-app" placeholder="प्रविष्ट" min="0">
+                        <input type="number" id="res-pass" placeholder="उत्तीर्ण" min="0">
+                    </div>
+                </div>
+                <div><label>60%+ संख्या</label>
+                    <div style="display:flex;gap:5px;">
+                        <input type="number" id="res-60" placeholder="60%+" min="0">
+                        <button type="button" id="btn-add-res" class="btn btn-green btn-sm">➕ जोड़ें</button>
+                    </div>
+                </div>
+            </div>
+            <div class="tbl-wrap">
+                <table class="edit-tbl">
+                    <thead><tr><th>कक्षा</th><th>विषय</th><th>प्रविष्ट</th><th>उत्तीर्ण</th><th>60%+</th><th>उत्तीर्ण % / ग्रेड</th><th>हटाएं</th></tr></thead>
+                    <tbody id="res-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="grid-2" style="margin-top:14px;">
+                <div class="full">
+                    <label>8. अन्य शैक्षणिक उपलब्धियों का उल्लेख (लेख / शोध पत्र / पत्रवाचन / अध्यापन प्रतियोगिता / अन्य स्तरीय पुरस्कार आदि)</label>
+                    <input type="text" id="f-awards" value="">
+                </div>
+            </div>
+
+            <h4 style="margin:14px 0 6px;color:var(--primary);">9. वर्ष के दौरान प्राप्त प्रशिक्षण का विवरण</h4>
+            <div class="tbl-wrap">
+                <table class="edit-tbl">
+                    <thead><tr><th style="width:42px;">क्र.सं.</th><th>प्रशिक्षण का प्रकार</th><th>अवधि</th><th>प्रशिक्षण से प्राप्त उपलब्धि का उल्लेख</th><th style="width:54px;">हटाएं</th></tr></thead>
+                    <tbody id="trn-tbody"></tbody>
+                </table>
+            </div>
+            <div style="margin-top:8px;"><button type="button" id="btn-add-trn" class="btn btn-blue btn-sm">➕ नई प्रशिक्षण पंक्ति जोड़ें</button></div>
+
+            <div class="grid-2" style="margin-top:14px;">
+                <div class="full">
+                    <label>10. प्रतिवेदित अधिकारी द्वारा किए गए विशेष उल्लेखनीय कार्यों का संक्षिप्त विवरण (अधिकतम 150 शब्द) — <span id="wc-badge" style="color:#16a34a;">0 / 150 शब्द</span></label>
+                    <textarea id="f-special" rows="3">सेवाभिलेख के आधार पर कार्यालय स्तर पर संतोषप्रद भरी गई।</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: PART-II -->
+        <div id="t-part2" class="form-pane" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin:0 0 6px;flex-wrap:wrap;gap:8px;">
+                <strong style="color:var(--primary);font-size:13.5px;">1. प्रतिवेदक अधिकारी की अभ्युक्तियाँ (किसी भी कॉलम पर क्लिक करके ✓ लगाएं)</strong>
+                <button type="button" id="btn-clear-ticks" class="btn btn-outline btn-sm">✖ सभी टिक हटाएं</button>
+            </div>
+            <div class="tbl-wrap">
+                <table class="edit-tbl">
+                    <thead>
+                        <tr>
+                            <th>क्र.सं.</th><th>मूल्यांकन का आधार</th>
+                            <th>उत्कृष्ट</th><th>बहुत अच्छा</th><th>अच्छा</th><th>संतोषप्रद</th><th>असंतोषप्रद</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrix-tbody"></tbody>
+                </table>
+            </div>
+
+            <div class="grid-2" style="margin-top:14px;">
+                <div class="full"><label>2. (क) सामान्य मूल्यांकन</label><input type="text" id="r-2a" value="संतोषप्रद (सेवाभिलेख के आधार पर)"></div>
+                <div><label>2. (ख) लिखित सलाह / भर्त्सना (यदि कोई हो)</label><input type="text" id="r-2b" value="नहीं (सेवाभिलेख के आधार पर)"></div>
+                <div><label>2. (ग) क्या आप किसी अभ्युक्ति को प्रतिकूल मानते हैं?</label><input type="text" id="r-2c" value="नहीं (सेवाभिलेख के आधार पर)"></div>
+                <div>
+                    <label>3. कमजोर वर्ग / निःशक्तजन के प्रति संवेदनशीलता</label>
+                    <select id="r-sens">
+                        <option value="हाँ" selected>हाँ</option>
+                        <option value="नहीं">नहीं</option>
+                    </select>
+                </div>
+                <div>
+                    <label>4. सत्यनिष्ठा पर प्रतिकूल प्रभाव (हाँ / नहीं)</label>
+                    <select id="r-intg">
+                        <option value="नहीं" selected>नहीं</option>
+                        <option value="हाँ">हाँ</option>
+                    </select>
+                </div>
+                <div class="full"><label>यदि हाँ तो उसके बारे में विवरण</label><input type="text" id="r-intg-det" value="संतोषप्रद (सेवाभिलेख के आधार पर)"></div>
+                <div>
+                    <label>5. समग्र मूल्यांकन (भाग-II)</label>
+                    <select id="r-grade">
+                        <option value="उत्कृष्ट">उत्कृष्ट</option>
+                        <option value="बहुत अच्छा">बहुत अच्छा</option>
+                        <option value="अच्छा">अच्छा</option>
+                        <option value="संतोषप्रद" selected>संतोषप्रद</option>
+                        <option value="असंतोषप्रद">असंतोषप्रद</option>
+                    </select>
+                </div>
+                <div><label>समीक्षक अधिकारी को प्रस्तुत दिनांक</label><input type="text" id="r-date" value="16/11/2026"></div>
+                <div><label>प्रतिवेदक अधिकारी का नाम</label><input type="text" id="r-name" value="श्री राजेश कुमार वर्मा"></div>
+                <div><label>प्रतिवेदक अधिकारी का पदनाम</label><input type="text" id="r-post" value="प्रधानाचार्य / PEEO, रा.उ.मा.वि. पीपाड़ शहर"></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: PART-III & IV -->
+        <div id="t-part34" class="form-pane" style="display:none;">
+            <div class="part3-box">
+            <h4 style="margin:0 0 8px;color:#b45309;">भाग-III (समीक्षक / REVIEWING अधिकारी के लिए)</h4>
+            <div class="grid-3">
+                <div class="full"><label>1. सामान्य टिप्पणी व अभ्युक्तियाँ</label><input type="text" id="rv-remark" value="प्रतिवेदक अधिकारी से सहमत।"></div>
+                <div>
+                    <label>2. समग्र मूल्यांकन (भाग-III)</label>
+                    <select id="rv-grade">
+                        <option value="उत्कृष्ट">उत्कृष्ट</option>
+                        <option value="बहुत अच्छा">बहुत अच्छा</option>
+                        <option value="अच्छा">अच्छा</option>
+                        <option value="संतोषप्रद" selected>संतोषप्रद</option>
+                        <option value="असंतोषप्रद">असंतोषप्रद</option>
+                    </select>
+                </div>
+                <div><label>समीक्षक अधिकारी का नाम</label><input type="text" id="rv-name" value="श्री सुरेश चंद्र मीणा"></div>
+                <div><label>पदनाम</label><input type="text" id="rv-post" value="मुख्य ब्लॉक शिक्षा अधिकारी (CBEO), पीपाड़ शहर"></div>
+                <div><label>दिनांक</label><input type="text" id="rv-date" value="16/12/2026"></div>
+            </div>
+
+            </div>
+            <div class="part4-box">
+            <h4 style="margin:0 0 8px;color:#6d28d9;">भाग-IV (स्वीकार करने वाले / ACCEPTING अधिकारी के लिए)</h4>
+            <div class="grid-3">
+                <div class="full"><label>1. स्वीकार करने वाले अधिकारी की अभ्युक्तियाँ</label><input type="text" id="ac-remark" value="स्वीकृत ।"></div>
+                <div><label>स्वीकारकर्ता अधिकारी का नाम</label><input type="text" id="ac-name" value="जिला शिक्षा अधिकारी (मुख्यालय)"></div>
+                <div><label>पदनाम</label><input type="text" id="ac-post" value="जोधपुर"></div>
+                <div><label>दिनांक</label><input type="text" id="ac-date" value=""></div>
+            </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: IPR -->
+        <div id="t-ipr" class="form-pane" style="display:none;">
+            <div class="grid-3">
+                <div><label>1 जनवरी वर्ष (IPR Year)</label><input type="text" id="ipr-year" value="2026"></div>
+                <div><label>3. किस केडर (संवर्ग) से है</label><input type="text" id="ipr-cadre" value="राजस्थान अधीनस्थ शिक्षा सेवा (तृतीय श्रेणी अध्यापक लेवल-द्वितीय)"></div>
+                <div><label>4. वर्तमान वेतन</label><input type="text" id="ipr-pay" value="₹56,100/- (पे मैट्रिक्स लेवल-12)"></div>
+            </div>
+            <div class="btn-row" style="margin:12px 0;">
+                <button type="button" id="btn-ipr-nil" class="btn btn-amber btn-sm">NIL (कोई स्थावर सम्पत्ति नहीं)</button>
+                <button type="button" id="btn-ipr-add" class="btn btn-green btn-sm">➕ नई सम्पत्ति पंक्ति जोड़ें</button>
+            </div>
+            <div id="ipr-cards" class="ipr-cards-wrap"></div>
+        </div>
+    </div>
+
+    </div><!-- /.apar-left-col -->
+
+    <div class="apar-right-col">
+    <!-- A4 प्रीव्यू -->
+    <div class="card" style="padding:12px;margin-bottom:0;">
+        <div class="card-title no-print">
+            <span>👁️ A4 प्रीव्यू (पृष्ठ 1 से 4)</span>
+            <div class="btn-row">
+                <button type="button" class="btn btn-blue btn-sm" onclick="window.print()">🖨️ प्रिंट / PDF सेव करें</button>
+            </div>
+        </div>
+        <div class="preview-stage" id="preview-root"></div>
+    </div>
+    </div><!-- /.apar-right-col -->
+    </div><!-- /.apar-workspace -->
+
+</main>
+<div id="batch-print-root"></div>
+
+<!-- निर्देश व नियम मॉडल -->
+<div class="modal no-print" id="modal-rules">
+    <div class="modal-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;">
+            <h3 style="margin:0;color:var(--primary);">📖 APAR (वार्षिक कार्य मूल्यांकन प्रतिवेदन) के नियम एवं निर्देश</h3>
+            <button type="button" id="btn-close-rules" class="btn btn-outline btn-sm">✖ बंद करें</button>
+        </div>
+        <ul style="padding-left:18px;font-size:13.5px;line-height:1.7;">
+            <li><strong>विद्यालय में कार्यरत कार्मिक (अध्यापक / वरिष्ठ अध्यापक / व्याख्याता):</strong> शैक्षणिक सत्र <strong>01 जुलाई से 30 जून</strong> तक।</li>
+            <li><strong>कार्यालय में कार्यरत मंत्रालयिक / अधिकारी कार्मिक:</strong> वित्तीय वर्ष <strong>01 अप्रैल से 31 मार्च</strong> तक।</li>
+            <li><strong>स्थावर सम्पत्ति विवरण (IPR):</strong> प्रतिवर्ष <strong>1 जनवरी की स्थिति</strong> के अनुसार अनिवार्यतः भरा जाना होता है (A4 Landscape प्रारूप)।</li>
+            <li><strong>कार्यालय स्तर ऑफलाइन APAR:</strong> सेवाभिलेख के आधार पर कार्यालय स्तर पर संधारित होने की स्थिति में भाग-I का बिंदु 6 (मुख्य पारिणामिक कार्य) खाली रहेगा।</li>
+        </ul>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+    var LS_KEY = 'gups_tkd_apar_acr_v2';
+    function $(id) { return document.getElementById(id); }
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    var tTimer = null;
+    function toast(msg) {
+        var el = $('toast'); el.textContent = msg; el.classList.add('show');
+        clearTimeout(tTimer); tTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+    }
+
+    var HI_DAYS = ['','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस','इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस','इकतीस'];
+    var HI_MONTHS = ['','जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
+    var HI_NUMS = {
+        0:'शून्य',1:'एक',2:'दो',3:'तीन',4:'चार',5:'पाँच',6:'छह',7:'सात',8:'आठ',9:'नौ',10:'दस',
+        11:'ग्यारह',12:'बारह',13:'तेरह',14:'चौदह',15:'पंद्रह',16:'सोलह',17:'सत्रह',18:'अठारह',19:'उन्नीस',20:'बीस',
+        21:'इक्कीस',22:'बाईस',23:'तेईस',24:'चौबीस',25:'पच्चीस',26:'छब्बीस',27:'सत्ताईस',28:'अट्ठाईस',29:'उनतीस',30:'तीस',
+        31:'इकतीस',32:'बत्तीस',33:'तैंतीस',34:'चौंतीस',35:'पैंतीस',36:'छत्तीस',37:'सैंतीस',38:'अड़तीस',39:'उनतालीस',40:'चालीस',
+        41:'इकतालीस',42:'बयालीस',43:'तैंतालीस',44:'चवालीस',45:'पैंतालीस',46:'छियालीस',47:'सैंतालीस',48:'अड़तालीस',49:'उनचास',50:'पचास',
+        51:'इक्यावन',52:'बावन',53:'तिरपन',54:'चौवन',55:'पचपन',56:'छप्पन',57:'सत्तावन',58:'अट्ठावन',59:'उनसठ',60:'साठ',
+        61:'इकसठ',62:'बासठ',63:'तिरसठ',64:'चौंसठ',65:'पैंसठ',66:'छियासठ',67:'सड़सठ',68:'अड़सठ',69:'उनहत्तर',70:'सत्तर',
+        71:'इकहत्तर',72:'बहत्तर',73:'तिहत्तर',74:'चौहत्तर',75:'पचहत्तर',76:'छियत्तर',77:'सतहत्तर',78:'अठहत्तर',79:'उनासी',80:'अस्सी',
+        81:'इक्यासी',82:'बयासी',83:'तिरासी',84:'चौरासी',85:'पचासी',86:'छियासी',87:'सत्तासी',88:'अट्ठासी',89:'नवासी',90:'नब्बे',
+        91:'इक्यानवे',92:'बानवे',93:'तिरानवे',94:'चौरानवे',95:'पचानवे',96:'छियानवे',97:'सत्तानवे',98:'अट्ठानवे',99:'निन्यानवे'
+    };
+    function dobToHindiWords(dob) {
+        var m = String(dob || '').trim().match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})$/);
+        if (!m) return '—';
+        var d = parseInt(m[1], 10), mo = parseInt(m[2], 10), y = parseInt(m[3], 10);
+        if (d < 1 || d > 31 || mo < 1 || mo > 12) return '—';
+        var yWords = '';
+        if (y >= 1900 && y < 2000) yWords = 'उन्नीस सौ ' + (HI_NUMS[y - 1900] || '');
+        else if (y >= 2000 && y < 2100) yWords = 'दो हजार ' + (y === 2000 ? '' : (HI_NUMS[y - 2000] || ''));
+        else yWords = String(y);
+        return (HI_DAYS[d] + ' ' + HI_MONTHS[mo] + ' ' + yWords).trim();
+    }
+
+    var DEFAULT_KRA = [
+        { k: 'नामांकन', t: '', a: '', r: '' },
+        { k: 'ठहराव', t: '', a: '', r: '' },
+        { k: 'चाइल्ड ट्रेकिंग प्रगति', t: '', a: '', r: '' },
+        { k: 'जनसहभागिता', t: '', a: '', r: '' },
+        { k: 'विद्यालय विकास में योगदान', t: '', a: '', r: '' },
+        { k: 'राज्य सरकार की योजनाओं में योगदान', t: '', a: '', r: '' }
+    ];
+    var MATRIX_ITEMS = [
+        'कार्य परिणाम (Work Performance)',
+        'बुद्धिमता (Intelligence)',
+        'कार्य निष्पादन में तत्परता (Promptness in Work)',
+        'पहल करने की योग्यता (Ability to take Initiative)',
+        'नियमितता, समय पाबन्दी एवं अनुशासन (Regularity, Punctuality & Discipline)',
+        'कर्तव्य परायणता (Devotion to Duty)',
+        'बच्चों / सहकर्मी / समुदाय / अभिभावकों के साथ सह सम्बन्ध (Relationship with Students/Colleagues/Community/Guardians)',
+        'विद्यालय विकास में योगदान (Contribution towards School Development)'
+    ];
+
+    var state = {
+        fmt: 'office',
+        kra: JSON.parse(JSON.stringify(DEFAULT_KRA)),
+        results: [],
+        trainings: [{ type: '', period: '', ach: '' }],
+        matrix: [3, 3, 3, 3, 3, 3, 3, 3],
+        ipr: [{ loc: 'NIL (निरंक)', bldg: 'कोई स्थावर सम्पत्ति नहीं', land: 'निरंक', val: 'शून्य', owner: 'लागू नहीं', acq: 'लागू नहीं', inc: 'शून्य', rem: 'NIL' }]
+    };
+
+    function renderKRA() {
+        $('kra-tbody').innerHTML = state.kra.map(function (row, i) {
+            return '<tr>' +
+                '<td style="text-align:center;">' + (i + 1) + '</td>' +
+                '<td><input type="text" value="' + esc(row.k) + '" data-kra-f="k" data-kra-i="' + i + '"></td>' +
+                '<td><input type="text" value="' + esc(row.t) + '" data-kra-f="t" data-kra-i="' + i + '"></td>' +
+                '<td><input type="text" value="' + esc(row.a) + '" data-kra-f="a" data-kra-i="' + i + '"></td>' +
+                '<td><input type="text" value="' + esc(row.r || '') + '" data-kra-f="r" data-kra-i="' + i + '"></td>' +
+                '<td style="text-align:center;"><button type="button" class="btn btn-red btn-sm" data-kra-del="' + i + '">🗑️</button></td>' +
+            '</tr>';
+        }).join('');
+    }
+
+    function renderResults() {
+        if (!state.results.length) {
+            $('res-tbody').innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">कोई परीक्षा परिणाम नहीं जोड़ा गया है।</td></tr>';
+            return;
+        }
+        $('res-tbody').innerHTML = state.results.map(function (r, i) {
+            var pct = r.app > 0 ? ((r.pass * 100) / r.app).toFixed(1) + '%' : '-';
+            return '<tr>' +
+                '<td>' + esc(r.cls) + '</td><td>' + esc(r.sub) + '</td>' +
+                '<td style="text-align:center;">' + r.app + '</td><td style="text-align:center;">' + r.pass + '</td>' +
+                '<td style="text-align:center;">' + r.s60 + '</td><td style="text-align:center;"><strong>' + pct + '</strong></td>' +
+                '<td style="text-align:center;"><button type="button" class="btn btn-red btn-sm" data-res-del="' + i + '">🗑️</button></td>' +
+            '</tr>';
+        }).join('');
+    }
+
+    function renderTrainings() {
+        $('trn-tbody').innerHTML = state.trainings.map(function (row, i) {
+            return '<tr>' +
+                '<td style="text-align:center;">' + (i + 1) + '</td>' +
+                '<td><input type="text" value="' + esc(row.type) + '" data-trn-f="type" data-trn-i="' + i + '"></td>' +
+                '<td><input type="text" value="' + esc(row.period) + '" data-trn-f="period" data-trn-i="' + i + '"></td>' +
+                '<td><input type="text" value="' + esc(row.ach) + '" data-trn-f="ach" data-trn-i="' + i + '"></td>' +
+                '<td style="text-align:center;"><button type="button" class="btn btn-red btn-sm" data-trn-del="' + i + '">🗑️</button></td>' +
+            '</tr>';
+        }).join('');
+    }
+
+    function renderMatrix() {
+        $('matrix-tbody').innerHTML = MATRIX_ITEMS.map(function (lbl, rIdx) {
+            var sel = state.matrix[rIdx];
+            var cols = [0, 1, 2, 3, 4].map(function (cIdx) {
+                return '<td class="tick-cell" data-mr="' + rIdx + '" data-mc="' + cIdx + '">' + (sel === cIdx ? '☑ ✓' : '☐') + '</td>';
+            }).join('');
+            return '<tr><td style="text-align:center;">' + (rIdx + 1) + '</td><td>' + esc(lbl) + '</td>' + cols + '</tr>';
+        }).join('');
+    }
+
+    function buildIprCardsHtml() {
+        return state.ipr.map(function (r, i) {
+            return '<div class="ipr-entry-card">' +
+                '<div class="ipr-entry-hd">' +
+                    '<span>🏠 स्थावर सम्पत्ति विवरण #' + (i + 1) + '</span>' +
+                    '<button type="button" class="btn btn-red btn-sm" data-ipr-del="' + i + '">🗑️ हटाएं</button>' +
+                '</div>' +
+                '<div class="ipr-entry-grid">' +
+                    '<div><label>जिला / उप-खण्ड / तहसील / गांव का नाम</label><textarea rows="2" data-ipr-f="loc" data-ipr-i="' + i + '" placeholder="जिला, उप-खण्ड, तहसील व गांव लिखें">' + esc(r.loc) + '</textarea></div>' +
+                    '<div class="ipr-row-2">' +
+                        '<div><label>आवासीय तथा अन्य भवन</label><textarea rows="2" data-ipr-f="bldg" data-ipr-i="' + i + '" placeholder="मकान / भूखण्ड विवरण">' + esc(r.bldg) + '</textarea></div>' +
+                        '<div><label>भूमि</label><textarea rows="2" data-ipr-f="land" data-ipr-i="' + i + '" placeholder="कृषि / अन्य भूमि">' + esc(r.land) + '</textarea></div>' +
+                    '</div>' +
+                    '<div class="ipr-row-2">' +
+                        '<div><label>वर्तमान मूल्य (₹)</label><input type="text" value="' + esc(r.val) + '" data-ipr-f="val" data-ipr-i="' + i + '" placeholder="अनुमानित मूल्य (₹)"></div>' +
+                        '<div><label>वार्षिक आय (₹)</label><input type="text" value="' + esc(r.inc) + '" data-ipr-f="inc" data-ipr-i="' + i + '" placeholder="वार्षिक आय (₹)"></div>' +
+                    '</div>' +
+                    '<div><label>किसके नाम व संबंध (स्वयं / पत्नी / अन्य)</label><textarea rows="2" data-ipr-f="owner" data-ipr-i="' + i + '" placeholder="किसके नाम धारित है व संबंध">' + esc(r.owner) + '</textarea></div>' +
+                    '<div><label>कैसे अर्जित की व तारीख (क्रय / पट्टा / उत्तराधिकार आदि)</label><textarea rows="2" data-ipr-f="acq" data-ipr-i="' + i + '" placeholder="अर्जन का तरीका, दिनांक व व्यक्ति का विवरण">' + esc(r.acq) + '</textarea></div>' +
+                    '<div><label>अभ्युक्तियाँ</label><input type="text" value="' + esc(r.rem) + '" data-ipr-f="rem" data-ipr-i="' + i + '" placeholder="विशेष टिप्पणी / NIL"></div>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+    function renderIPR() {
+        var cardsHtml = buildIprCardsHtml();
+        if ($('ipr-cards')) $('ipr-cards').innerHTML = cardsHtml;
+        if ($('master-ipr-cards')) $('master-ipr-cards').innerHTML = cardsHtml;
+    }
+
+    function updateWordCount() {
+        var words = ($('f-special').value || '').trim().split(/\s+/).filter(Boolean).length;
+        $('wc-badge').textContent = words + ' / 150 शब्द';
+        $('wc-badge').style.color = words > 150 ? '#e11d48' : '#16a34a';
+    }
+
+    function renderPreview() {
+        if (typeof syncMasterFromFields === 'function') syncMasterFromFields();
+        var isOffice = (state.fmt === 'office');
+        if ($('office-blank-note')) $('office-blank-note').style.display = isOffice ? 'block' : 'none';
+        if ($('sec-6-wrap')) $('sec-6-wrap').style.display = isOffice ? 'none' : 'block';
+
+        var dobW = dobToHindiWords($('f-dob').value);
+        $('f-dob-words').textContent = dobW;
+        updateWordCount();
+
+        var yr = $('f-year').value;
+        var name = $('f-name').value || '________________';
+        var post = $('f-post').value || '________________';
+        var empid = $('f-empid').value || '________________';
+        var dob = $('f-dob').value || '____/____/______';
+        var mob = $('f-mobile').value || '____________';
+        var sub = $('f-subject').value || 'सामान्य';
+        var listNo = $('f-listno').value || '-';
+        var senNo = $('f-senno').value || '-';
+
+        var p1TopMeta = '<div class="a4-top-grid">' +
+            '<div>नामः ' + esc(name) + '</div>' +
+            '<div>कार्मिक ID: ' + esc(empid) + '</div>' +
+            '<div>सूची क्र. (निदेशालय): ' + esc(listNo) + '</div>' +
+            '<div>पदः ' + esc(post) + '</div>' +
+            '<div>मोबाइल नं.: ' + esc(mob) + '</div>' +
+            '<div>वरिष्ठता क्र.: ' + esc(senNo) + '</div>' +
+            '<div>जन्म तिथि: ' + esc(dob) + '</div>' +
+            '<div>सत्र / वर्ष: ' + esc(yr) + '</div>' +
+            '<div>विषयः ' + esc(sub) + '</div>' +
+        '</div>';
+
+        var p23TopMeta = '<div class="a4-top-grid">' +
+            '<div>नामः ' + esc(name) + '</div>' +
+            '<div>पदः ' + esc(post) + '</div>' +
+            '<div>जन्म तिथि: ' + esc(dob) + '</div>' +
+            '<div>कार्मिक ID: ' + esc(empid) + '</div>' +
+            '<div>सत्र / वर्ष: ' + esc(yr) + '</div>' +
+            '<div>विषय / संवर्गः ' + esc(sub) + '</div>' +
+        '</div>';
+
+        var html = '';
+
+        /* PAGE 1: PART-I (Exact PDF Format) */
+        if ($('chk-p1').checked) {
+            var kraRows = state.kra.map(function (r, i) {
+                return '<tr>' +
+                    '<td style="text-align:center;">' + (i + 1) + '</td>' +
+                    '<td>' + esc(r.k) + '</td>' +
+                    '<td>' + (isOffice ? '&nbsp;' : esc(r.t)) + '</td>' +
+                    '<td>' + (isOffice ? '&nbsp;' : esc(r.a)) + '</td>' +
+                    '<td>' + (isOffice ? '&nbsp;' : esc(r.r || '')) + '</td>' +
+                '</tr>';
+            }).join('');
+
+            var resRows = state.results.length ? state.results.map(function (r) {
+                var pct = r.app > 0 ? ((r.pass * 100) / r.app).toFixed(1) + '%' : '-';
+                return '<tr><td>' + esc(r.cls) + '</td><td>' + esc(r.sub) + '</td><td style="text-align:center;">' + r.app + '</td><td style="text-align:center;">' + r.pass + '</td><td style="text-align:center;">' + r.s60 + '</td><td style="text-align:center;">' + pct + '</td></tr>';
+            }).join('') : '<tr><td style="height:22px;">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>';
+
+            var trnRows = state.trainings.map(function (r, i) {
+                return '<tr><td style="text-align:center;height:20px;">' + (i + 1) + '</td><td>' + esc(r.type) + '</td><td>' + esc(r.period) + '</td><td>' + esc(r.ach) + '</td></tr>';
+            }).join('');
+
+            var officeNoteHtml = isOffice && $('f-office-note').value.trim()
+                ? '<div style="font-weight:700;margin:3px 0 5px;">' + esc($('f-office-note').value) + '</div>'
+                : '';
+
+            html += '<div class="a4-page pg-part1"><div>' +
+                p1TopMeta +
+                '<div style="text-align:center;font-size:12px;font-weight:700;">राजस्थान अधीनस्थ शिक्षा सेवा कर्मचारियों के लिये (तृतीय श्रेणी अध्यापक लेवल-प्रथम / लेवल-द्वितीय / वरिष्ठ अध्यापक हेतु)</div>' +
+                '<h2 style="font-size:15px;text-decoration:underline;">वार्षिक कार्य मूल्यांकन प्रतिवेदन (वर्ष ' + esc(yr) + ')</h2>' +
+                '<div class="a4-part-bar bar-p1">भाग-1 (प्रतिवेदित / REPORTER अधिकारी के लिए)</div>' +
+                '<div class="a4-line-row" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+                    '<span><strong>1. नामः</strong> ' + esc(name) + ' ' + esc($('f-rel').value) + ' ' + esc($('f-father').value) + '</span>' +
+                    '<span><strong>पद का नामः</strong> ' + esc(post) + '</span>' +
+                '</div>' +
+                '<div class="a4-line-row" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+                    '<span><strong>2. जन्म तिथि:</strong> ' + esc(dob) + ' (' + esc(dobW) + ')</span>' +
+                    '<span><strong>गृह जिलाः</strong> ' + esc($('f-dist').value) + '</span>' +
+                    '<span><strong>विषयः</strong> ' + esc(sub) + '</span>' +
+                '</div>' +
+                '<div class="a4-line-row"><strong>3. समीक्षाधीन अवधि के दौरान पद तथा स्थानः</strong> ' + esc($('f-place').value) + '</div>' +
+                '<div class="a4-line-row"><strong>4. प्रतिवेदक अधिकारी के अधीन की गई सेवा अवधि दिनांक:</strong> ' + esc($('f-from').value) + ' <strong>से दिनांक</strong> ' + esc($('f-to').value) + ' <strong>तक</strong></div>' +
+                '<div class="a4-line-row"><strong>5. अवकाश / प्रशिक्षण के दौरान अनुपस्थिति की कालावधि दिनांकः</strong> ' + esc($('f-leave-from').value) + ' <strong>से दिनांक</strong> ' + esc($('f-leave-to').value) + ' <strong>तक</strong></div>' +
+                '<div class="a4-line-row" style="margin-top:6px;"><strong>6. मुख्य पारिणामिक कार्यों के लिए निर्धारित लक्ष्यों (कृपया विनिर्दिष्ट करें) के अनुसार स्वयं द्वारा किया गया मूल्यांकनः</strong></div>' +
+                '<table><thead><tr><th style="width:36px;">क्र.सं.</th><th style="width:28%;">मुख्य पारिणामिक कार्य</th><th>निर्धारित लक्ष्य</th><th>वास्तविक उपलब्धियाँ</th><th>उपलब्धियों में कमी का कारण (यदि कोई हो तो) एवं विशेष योगदान</th></tr></thead><tbody>' + kraRows + '</tbody></table>' +
+                officeNoteHtml +
+                '<div class="a4-line-row"><strong>7. परीक्षा परिणामः</strong></div>' +
+                '<table><thead><tr><th rowspan="2">कक्षा</th><th rowspan="2">विषय</th><th colspan="2">विद्यार्थियों की संख्या</th><th rowspan="2">60% एवं इससे अधिक अंक प्राप्त करने वालों की संख्या</th><th rowspan="2">उत्तीर्ण % / ग्रेड</th></tr><tr><th>परीक्षा में प्रविष्ट</th><th>उत्तीर्ण</th></tr></thead><tbody>' + resRows + '</tbody></table>' +
+                '<div style="text-align:right;font-size:11px;font-weight:700;margin-top:10px;">(प्रतिवेदक अधिकारी के हस्ताक्षर मय मोहर)</div>' +
+                '<div class="a4-line-row"><strong>8. अन्य शैक्षणिक उपलब्धियों का उल्लेख (लेख / शोध पत्र / पत्रवाचन / अध्यापन प्रतियोगिता / अन्य स्तरीय पुरस्कार आदि के संदर्भ में):</strong> ' + esc($('f-awards').value) + '</div>' +
+                '<div class="a4-line-row"><strong>9. वर्ष के दौरान प्राप्त प्रशिक्षण का विवरण:</strong></div>' +
+                '<table><thead><tr><th style="width:36px;">क्र.सं.</th><th>प्रशिक्षण का प्रकार</th><th>अवधि</th><th>प्रशिक्षण से प्राप्त उपलब्धि का उल्लेख</th></tr></thead><tbody>' + trnRows + '</tbody></table>' +
+                '<div class="a4-line-row"><strong>10. प्रतिवेदित अधिकारी द्वारा किए गए विशेष उल्लेखनीय कार्यों का संक्षिप्त विवरण (150 शब्दों से अधिक न हो कोई उपाबन्ध संलग्न नहीं किया जाए):</strong></div>' +
+                '<div class="a4-box">' + esc($('f-special').value) + '</div>' +
+                '<div class="a4-sign">' +
+                    '<span>प्रतिवेदक अधिकारी को प्रस्तुत किए जाने का दिनांकः ' + esc($('f-submit-date').value) + '</span>' +
+                    '<span style="text-align:center;">प्रतिवेदित अधिकारी के हस्ताक्षर<br>नामः ' + esc(name) + '<br>पदनामः ' + esc(post) + '</span>' +
+                '</div>' +
+            '</div><div class="a4-foot"><span>APAR भाग-I (प्रतिवेदित अधिकारी)</span><span>पृष्ठ 1/4</span></div></div>';
+        }
+
+        /* PAGE 2: PART-II (Exact PDF Format) */
+        if ($('chk-p2').checked) {
+            var mRows = MATRIX_ITEMS.map(function (lbl, rIdx) {
+                var sel = state.matrix[rIdx];
+                return '<tr><td style="text-align:center;">' + (rIdx + 1) + '</td><td>' + esc(lbl) + '</td>' +
+                    [0,1,2,3,4].map(function (c) {
+                        var cellTxt = (sel === c) ? '☑ ✓' : (c === 4 ? '☐' : '');
+                        return '<td style="text-align:center;font-weight:800;">' + cellTxt + '</td>';
+                    }).join('') +
+                '</tr>';
+            }).join('');
+
+            var rGrade = $('r-grade').value;
+            var gList = ['उत्कृष्ट', 'बहुत अच्छा', 'अच्छा', 'संतोषप्रद', 'असंतोषप्रद'];
+            var intgVal = $('r-intg').value;
+            var sensVal = $('r-sens').value;
+
+            html += '<div class="a4-page pg-part2"><div>' +
+                p23TopMeta +
+                '<div class="a4-part-bar bar-p2">भाग-II (प्रतिवेदक / REPORTING अधिकारी के लिए)</div>' +
+                '<div class="a4-line-row"><strong>1. प्रतिवेदक अधिकारी की अभ्युक्तियाँ :</strong></div>' +
+                '<table><thead><tr><th style="width:36px;">क्र.सं.</th><th>मूल्यांकन का आधार</th><th style="width:62px;">उत्कृष्ट</th><th style="width:66px;">बहुत अच्छा</th><th style="width:58px;">अच्छा</th><th style="width:68px;">संतोषप्रद</th><th style="width:72px;">असंतोषप्रद</th></tr></thead><tbody>' + mRows + '</tbody></table>' +
+                '<div class="a4-line-row"><strong>2. (क) सामान्य मूल्यांकन:</strong> अधिकारी के व्यक्तित्व, गुणों तथा दोषों, मानसिक गुणवत्ता, परिश्रम और निष्ठा आदि का मूल्यांकन व समीक्षाधीन अवधि के दौरान अधिकारी के कार्यों का समग्र मूल्यांकनः</div>' +
+                '<div class="a4-box">' + esc($('r-2a').value) + '</div>' +
+                '<div class="a4-line-row"><strong>2. (ख) वर्ष के दौरान किए गए कार्यों के लिए लिखित सलाह / भर्त्सना (यदि कोई हो) का संक्षिप्त उल्लेखः</strong></div>' +
+                '<div class="a4-box">' + esc($('r-2b').value) + '</div>' +
+                '<div class="a4-line-row"><strong>2. (ग) क्या आप किसी अभ्युक्ति को प्रतिकूल मानते हैं? यदि हाँ तो उसके लिए संक्षिप्त, किन्तु ठोस कारण भी देवेंः</strong></div>' +
+                '<div class="a4-box">' + esc($('r-2c').value) + '</div>' +
+                '<div class="a4-line-row"><strong>3. क्या प्रतिवेदित अधिकारी अनुसूचित जाति / अनुसूचित जनजाति / समाज के कमजोर वर्ग के लोगों / निःशक्तजन के प्रति संवेदनशील है?</strong> &nbsp; ' + (sensVal === 'हाँ' ? '☑ हाँ &nbsp; ☐ नहीं' : '☐ हाँ &nbsp; ☑ नहीं') + '</div>' +
+                '<div class="a4-line-row"><strong>4. क्या आपकी जानकारी में ऐसी कोई बात आई है जो अधिकारी की सत्यनिष्ठा अथवा उसके द्वारा कर्तव्य का ईमानदारी से पालन करने की योग्यता पर प्रतिकूल प्रभाव डालती है?</strong> &nbsp; ' + (intgVal === 'हाँ' ? '☑ हाँ &nbsp; ☐ नहीं' : '☐ हाँ &nbsp; ☑ नहीं') + '</div>' +
+                '<div class="a4-line-row">यदि हाँ तो उसके बारे में विवरणः <strong>' + esc($('r-intg-det').value) + '</strong></div>' +
+                '<div class="a4-line-row" style="margin-top:6px;"><strong>5. कॉलम संख्या 1 व 2 में दी गई टिप्पणी के आधार पर प्रतिवेदित अधिकारी का समग्र मूल्यांकन (कृपया सम्बन्धित कॉलम में लघु हस्ताक्षर करें):</strong></div>' +
+                '<table><thead><tr>' + gList.map(function (g) { return '<th>' + g + '</th>'; }).join('') + '</tr></thead><tbody><tr>' +
+                    gList.map(function (g) { return '<td style="text-align:center;font-weight:800;height:28px;">' + (rGrade === g ? '✓ ' + g : '') + '</td>'; }).join('') +
+                '</tr></tbody></table>' +
+                '<div style="font-size:11px;margin-top:4px;"><strong>टिप्पणीः</strong> कृपया सुनिश्चित करें कि बिन्दु संख्या 1 व 2 में की गई अभ्युक्तियों एवं बिन्दु संख्या 5 में किए गए समग्र मूल्यांकन में एकरूपता हो।</div>' +
+                '<div class="a4-sign">' +
+                    '<span>समीक्षक अधिकारी को प्रस्तुत किए जाने का दिनांकः ' + esc($('r-date').value) + '</span>' +
+                    '<span style="text-align:center;">प्रतिवेदक (REPORTING) अधिकारी के हस्ताक्षर मय मोहर<br>नामः ' + esc($('r-name').value) + '<br>पदनामः ' + esc($('r-post').value) + '</span>' +
+                '</div>' +
+            '</div><div class="a4-foot"><span>APAR भाग-II (प्रतिवेदक अधिकारी)</span><span>पृष्ठ 2/4</span></div></div>';
+        }
+
+        /* PAGE 3: PART-III & IV (Exact PDF Format) */
+        if ($('chk-p3').checked) {
+            var rvG = $('rv-grade').value;
+            var grades = ['उत्कृष्ट', 'बहुत अच्छा', 'अच्छा', 'संतोषप्रद', 'असंतोषप्रद'];
+            html += '<div class="a4-page pg-part34"><div>' +
+                p23TopMeta +
+                '<div class="a4-part-bar bar-p3">भाग-III (समीक्षक / REVIEWING अधिकारी के लिए)</div>' +
+                '<div class="a4-line-row"><strong>1. प्रतिवेदक अधिकारी द्वारा की गई अभ्युक्तियों के बारे में सामान्य टिप्पणी व समीक्षक अधिकारी द्वारा समग्र मूल्यांकन करते हुए अभ्युक्तियाँ अंकित की जाएं:</strong></div>' +
+                '<div class="a4-box" style="min-height:80px;">' + esc($('rv-remark').value) + '</div>' +
+                '<div class="a4-line-row"><strong>2. प्रतिवेदित अधिकारी का समग्र मूल्यांकन (कृपया सम्बन्धित कॉलम में लघु हस्ताक्षर करें):</strong></div>' +
+                '<table><thead><tr>' + grades.map(function (g) { return '<th>' + g + '</th>'; }).join('') + '</tr></thead><tbody><tr>' +
+                    grades.map(function (g) { return '<td style="text-align:center;font-weight:800;height:32px;">' + (rvG === g ? '✓ ' + g : '') + '</td>'; }).join('') +
+                '</tr></tbody></table>' +
+                '<div class="a4-sign">' +
+                    '<span>दिनांक: ' + esc($('rv-date').value) + '</span>' +
+                    '<span style="text-align:center;">समीक्षक (REVIEWING) अधिकारी के हस्ताक्षर मय मोहर<br>नामः ' + esc($('rv-name').value) + '<br>पदनामः ' + esc($('rv-post').value) + '</span>' +
+                '</div>' +
+                '<hr style="margin:26px 0 14px;border:none;border-top:2px solid #000;">' +
+                '<div class="a4-part-bar bar-p4">भाग-IV (स्वीकार करने वाले / ACCEPTING अधिकारी के लिए)</div>' +
+                '<div class="a4-line-row"><strong>1. स्वीकार करने वाले अधिकारी की अभ्युक्तियाँ:</strong></div>' +
+                '<div class="a4-box" style="min-height:80px;">' + esc($('ac-remark').value) + '</div>' +
+                '<div class="a4-sign">' +
+                    '<span>दिनांकः ' + esc($('ac-date').value) + '</span>' +
+                    '<span style="text-align:center;">स्वीकार कर्त्ता (ACCEPTING) अधिकारी के हस्ताक्षर मय मोहर<br>नामः ' + esc($('ac-name').value) + '<br>पदनामः ' + esc($('ac-post').value) + '</span>' +
+                '</div>' +
+            '</div><div class="a4-foot"><span>APAR भाग-III (समीक्षक) एवं भाग-IV (स्वीकारकर्ता)</span><span>पृष्ठ 3/4</span></div></div>';
+        }
+
+        /* PAGE 4: IPR LANDSCAPE (Exact PDF 8-Column Format) */
+        if ($('chk-p4').checked) {
+            var iprRows = state.ipr.map(function (r) {
+                return '<tr>' +
+                    '<td>' + esc(r.loc) + '</td>' +
+                    '<td>' + esc(r.bldg) + '</td>' +
+                    '<td>' + esc(r.land) + '</td>' +
+                    '<td style="text-align:center;">' + esc(r.val) + '</td>' +
+                    '<td>' + esc(r.owner) + '</td>' +
+                    '<td>' + esc(r.acq) + '</td>' +
+                    '<td style="text-align:center;">' + esc(r.inc) + '</td>' +
+                    '<td style="text-align:center;">' + esc(r.rem) + '</td>' +
+                '</tr>';
+            }).join('');
+            html += '<div class="a4-page landscape pg-ipr"><div>' +
+                '<div class="a4-ipr-banner">वर्ष ' + esc(yr) + ' (1 जनवरी ' + esc($('ipr-year').value) + ' को) के लिए / प्रथम नियुक्ति के समय की स्थावर (स्थाई) सम्पत्ति का विवरण</div>' +
+                '<div class="grid-2 ipr-meta-box" style="border:1.5px solid #000;padding:8px 12px;margin-bottom:10px;font-size:12px;">' +
+                    '<div><strong>1. अधिकारी का पूरा नाम तथा सेवा जिससे वह संबंधित है:</strong> ' + esc(name) + ' (' + esc($('f-service').value) + ')</div>' +
+                    '<div><strong>2. वर्तमान धारित पदः</strong> ' + esc(post) + '</div>' +
+                    '<div><strong>3. किस केडर (संवर्ग) से है:</strong> ' + esc($('ipr-cadre').value) + '</div>' +
+                    '<div><strong>4. वर्तमान वेतन:</strong> ' + esc($('ipr-pay').value) + '</div>' +
+                '</div>' +
+                '<table><thead>' +
+                    '<tr>' +
+                        '<th rowspan="2">उस जिले, उप-खण्ड, तहसील तथा गांव का नाम जिसमें सम्पत्ति स्थित है</th>' +
+                        '<th colspan="2">सम्पत्तियों का नाम तथा विवरण</th>' +
+                        '<th rowspan="2">वर्तमान मूल्य (₹)</th>' +
+                        '<th rowspan="2">यदि स्वयं के नाम में नहीं है, तो बताएं कि यह किसके नाम में धारित है तथा उस सदस्य के साथ संबंध क्या है?</th>' +
+                        '<th rowspan="2">कैसे अर्जित की (क्रय-पट्टे, बंधक, उत्तराधिकार, दान या अन्यथा) व अर्जन की तारीख, नाम तथा व्यक्ति का विवरण</th>' +
+                        '<th rowspan="2">सम्पत्ति से वार्षिक आय (₹)</th>' +
+                        '<th rowspan="2">अभ्युक्तियाँ</th>' +
+                    '</tr>' +
+                    '<tr><th>आवासीय तथा अन्य भवन</th><th>भूमि</th></tr>' +
+                '</thead><tbody>' + iprRows + '</tbody></table>' +
+                '<div style="font-size:11.5px;margin-top:8px;"><strong>नोटः</strong> अनिवार्य रूप से सभी द्वारा भरा जावे।</div>' +
+                '<div class="a4-sign">' +
+                    '<span>दिनांक: ' + esc($('f-submit-date').value) + '</span>' +
+                    '<span style="text-align:center;">अधिकारी / कार्मिक के हस्ताक्षर<br>नाम व पदनामः ' + esc(name) + ' (' + esc(post) + ')</span>' +
+                '</div>' +
+            '</div><div class="a4-foot"><span>स्थावर (स्थाई) सम्पत्ति का विवरण (IPR)</span><span>पृष्ठ 4/4 (Landscape)</span></div></div>';
+        }
+
+        $('preview-root').innerHTML = html || '<div style="text-align:center;padding:24px;font-weight:700;">कृपया कम से कम एक पृष्ठ चुनें।</div>';
+    }
+
+    function saveDraft(silent) {
+        var fields = ['f-year','f-from','f-to','f-empid','f-listno','f-senno','f-name','f-rel','f-father','f-mobile','f-service','f-post','f-subject','f-dob','f-dist','f-submit-date','f-place','f-leave-from','f-leave-to','f-office-note','f-awards','f-special','r-2a','r-2b','r-2c','r-sens','r-intg','r-intg-det','r-grade','r-date','r-name','r-post','rv-remark','rv-grade','rv-name','rv-post','rv-date','ac-remark','ac-name','ac-post','ac-date','ipr-year','ipr-cadre','ipr-pay'];
+        var vals = {};
+        fields.forEach(function (id) { if ($(id)) vals[id] = $(id).value; });
+        try { localStorage.setItem(LS_KEY, JSON.stringify({ vals: vals, state: state })); } catch (e) {}
+        if (!silent) toast('💾 APAR / ACR डेटा सुरक्षित हो गया!');
+    }
+
+    function loadDraft() {
+        try {
+            var raw = localStorage.getItem(LS_KEY);
+            if (!raw) return;
+            var d = JSON.parse(raw);
+            if (d.vals) Object.keys(d.vals).forEach(function (id) { if ($(id)) $(id).value = d.vals[id]; });
+            if (d.state) state = Object.assign(state, d.state);
+        } catch (e) {}
+    }
+
+    function applySample(type) {
+        if (type === 'blank') {
+            ['f-empid','f-name','f-father','f-mobile','f-dob','f-special','f-awards','f-office-note'].forEach(function (id) { $(id).value = ''; });
+            state.kra = DEFAULT_KRA.map(function (x) { return { k: x.k, t: '', a: '', r: '' }; });
+            state.results = [];
+            state.trainings = [{ type: '', period: '', ach: '' }];
+            state.matrix = [-1,-1,-1,-1,-1,-1,-1,-1];
+            state.ipr = [{ loc: '', bldg: '', land: '', val: '', owner: '', acq: '', inc: '', rem: '' }];
+        } else if (type === 'l1') {
+            $('f-empid').value = 'RJJP201900002345'; $('f-name').value = 'श्रीमती सुनीता देवी'; $('f-post').value = 'अध्यापक लेवल-प्रथम (तृतीय श्रेणी)'; $('f-subject').value = 'सामान्य'; $('f-dob').value = '10/05/1990';
+            state.matrix = [3,3,3,3,3,3,3,3];
+        } else if (type === 'l2') {
+            $('f-empid').value = 'RJJO200800001234'; $('f-name').value = 'श्री फकरूदीन'; $('f-father').value = 'श्री अब्दुल रहीम'; $('f-post').value = 'अध्यापक लेवल-द्वितीय (तृतीय श्रेणी)'; $('f-subject').value = 'संस्कृत'; $('f-dob').value = '15/08/1988'; $('f-mobile').value = '9876543210';
+            state.matrix = [3,3,3,3,3,3,3,3];
+        } else if (type === 'sr') {
+            $('f-empid').value = 'RJJP201200005678'; $('f-name').value = 'श्री दिनेश कुमार गुप्ता'; $('f-post').value = 'वरिष्ठ अध्यापक (Senior Teacher)'; $('f-subject').value = 'हिंदी'; $('f-dob').value = '05/03/1982';
+            state.matrix = [0,0,0,0,0,0,0,0];
+        } else if (type === 'min') {
+            $('f-service').value = 'राजस्थान अधीनस्थ कार्यालय मंत्रालयिक सेवा'; $('f-post').value = 'वरिष्ठ सहायक'; $('f-subject').value = 'कार्यालय कार्य'; $('f-from').value = '01/04/2025'; $('f-to').value = '31/03/2026';
+        }
+        renderKRA(); renderResults(); renderTrainings(); renderMatrix(); renderIPR(); renderPreview(); saveDraft(true);
+        toast('✅ सैंपल लोड हो गया!');
+    }
+
+    document.querySelectorAll('#form-tabs .tab-btn').forEach(function (btn) {
+        btn.onclick = function () {
+            document.querySelectorAll('#form-tabs .tab-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var t = btn.getAttribute('data-tab');
+            document.querySelectorAll('.form-pane').forEach(function (p) { p.style.display = p.id === t ? 'block' : 'none'; });
+        };
+    });
+    document.querySelectorAll('#format-grid .format-btn').forEach(function (btn) {
+        btn.onclick = function () {
+            document.querySelectorAll('#format-grid .format-btn').forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            state.fmt = btn.getAttribute('data-fmt');
+            var y = $('f-year').value;
+            var y1 = y.slice(0,4), y2 = '20' + y.slice(5);
+            if (state.fmt === 'min') { $('f-from').value = '01/04/' + y1; $('f-to').value = '31/03/' + y2; }
+            else { $('f-from').value = '01/07/' + y1; $('f-to').value = '30/06/' + y2; }
+            renderPreview(); saveDraft(true);
+        };
+    });
+    document.querySelectorAll('[data-sample]').forEach(function (btn) {
+        btn.onclick = function () { applySample(btn.getAttribute('data-sample')); };
+    });
+
+    $('f-year').onchange = function () {
+        var y = $('f-year').value;
+        var y1 = y.slice(0,4), y2 = '20' + y.slice(5);
+        if (state.fmt === 'min') { $('f-from').value = '01/04/' + y1; $('f-to').value = '31/03/' + y2; }
+        else { $('f-from').value = '01/07/' + y1; $('f-to').value = '30/06/' + y2; }
+        $('ipr-year').value = y2;
+        renderPreview(); saveDraft(true);
+    };
+
+    document.addEventListener('input', function (e) {
+        if (e.target.hasAttribute('data-kra-f')) state.kra[e.target.getAttribute('data-kra-i')][e.target.getAttribute('data-kra-f')] = e.target.value;
+        else if (e.target.hasAttribute('data-trn-f')) state.trainings[e.target.getAttribute('data-trn-i')][e.target.getAttribute('data-trn-f')] = e.target.value;
+        else if (e.target.hasAttribute('data-ipr-f')) {
+            var ii = e.target.getAttribute('data-ipr-i'), ff = e.target.getAttribute('data-ipr-f');
+            state.ipr[ii][ff] = e.target.value;
+            document.querySelectorAll('[data-ipr-i="' + ii + '"][data-ipr-f="' + ff + '"]').forEach(function (other) {
+                if (other !== e.target) other.value = e.target.value;
+            });
+        }
+        renderPreview(); saveDraft(true);
+    });
+    document.addEventListener('change', function (e) {
+        if (e.target.type === 'checkbox' || e.target.tagName === 'SELECT') { renderPreview(); saveDraft(true); }
+    });
+    document.addEventListener('click', function (e) {
+        if (e.target.hasAttribute('data-kra-del')) {
+            state.kra.splice(Number(e.target.getAttribute('data-kra-del')), 1);
+            renderKRA(); renderPreview(); saveDraft(true);
+        } else if (e.target.hasAttribute('data-res-del')) {
+            state.results.splice(Number(e.target.getAttribute('data-res-del')), 1);
+            renderResults(); renderPreview(); saveDraft(true);
+        } else if (e.target.hasAttribute('data-trn-del')) {
+            state.trainings.splice(Number(e.target.getAttribute('data-trn-del')), 1);
+            renderTrainings(); renderPreview(); saveDraft(true);
+        } else if (e.target.hasAttribute('data-mr')) {
+            var r = Number(e.target.getAttribute('data-mr')), c = Number(e.target.getAttribute('data-mc'));
+            state.matrix[r] = (state.matrix[r] === c) ? -1 : c;
+            renderMatrix(); renderPreview(); saveDraft(true);
+        } else if (e.target.hasAttribute('data-ipr-del')) {
+            state.ipr.splice(Number(e.target.getAttribute('data-ipr-del')), 1);
+            renderIPR(); renderPreview(); saveDraft(true);
+        } else if (e.target.getAttribute('data-ipr-action') === 'nil') {
+            state.ipr = [{ loc: 'NIL (निरंक)', bldg: 'कोई स्थावर सम्पत्ति नहीं', land: 'निरंक', val: 'शून्य', owner: 'लागू नहीं', acq: 'लागू नहीं', inc: 'शून्य', rem: 'NIL' }];
+            renderIPR(); renderPreview(); saveDraft(true);
+        } else if (e.target.getAttribute('data-ipr-action') === 'add') {
+            state.ipr.push({ loc: '', bldg: '', land: '', val: '', owner: 'स्वयं', acq: '', inc: '', rem: '' });
+            renderIPR(); renderPreview(); saveDraft(true);
+        }
+    });
+
+    $('btn-add-kra').onclick = function () { state.kra.push({ k: '', t: '', a: '', r: '' }); renderKRA(); renderPreview(); };
+    $('btn-add-trn').onclick = function () { state.trainings.push({ type: '', period: '', ach: '' }); renderTrainings(); renderPreview(); };
+    $('btn-add-res').onclick = function () {
+        var cls = $('res-cls').value.trim(), sub = $('res-sub').value.trim();
+        var app = Number($('res-app').value) || 0, pass = Number($('res-pass').value) || 0, s60 = Number($('res-60').value) || 0;
+        if (!cls || !sub) { toast('⚠️ कक्षा व विषय लिखें'); return; }
+        state.results.push({ cls: cls, sub: sub, app: app, pass: pass, s60: s60 });
+        $('res-cls').value = ''; $('res-sub').value = ''; $('res-app').value = ''; $('res-pass').value = ''; $('res-60').value = '';
+        renderResults(); renderPreview(); saveDraft(true);
+    };
+    $('btn-clear-ticks').onclick = function () { state.matrix = [-1,-1,-1,-1,-1,-1,-1,-1]; renderMatrix(); renderPreview(); saveDraft(true); };
+    $('btn-ipr-nil').onclick = function () {
+        state.ipr = [{ loc: 'NIL (निरंक)', bldg: 'कोई स्थावर सम्पत्ति नहीं', land: 'निरंक', val: 'शून्य', owner: 'लागू नहीं', acq: 'लागू नहीं', inc: 'शून्य', rem: 'NIL' }];
+        renderIPR(); renderPreview(); saveDraft(true);
+    };
+    $('btn-ipr-add').onclick = function () {
+        state.ipr.push({ loc: '', bldg: '', land: '', val: '', owner: 'स्वयं', acq: '', inc: '', rem: '' });
+        renderIPR(); renderPreview(); saveDraft(true);
+    };
+
+    $('btn-save-draft').onclick = function () { saveDraft(false); };
+    $('btn-reset').onclick = function () {
+        if (!confirm('क्या आप पूरा APAR फॉर्म रीसेट करना चाहते हैं?')) return;
+        localStorage.removeItem(LS_KEY);
+        location.reload();
+    };
+    $('btn-rules').onclick = function () { $('modal-rules').classList.add('open'); };
+    $('btn-close-rules').onclick = function () { $('modal-rules').classList.remove('open'); };
+    $('btn-print-all').onclick = function () { window.print(); };
+    $('btn-print-all-4').onclick = function () {
+        ['chk-p1', 'chk-p2', 'chk-p3', 'chk-p4'].forEach(function (id) { if ($(id)) $(id).checked = true; });
+        renderPreview();
+        setTimeout(function () { window.print(); }, 80);
+    };
+
+    /* ===== मास्टर फॉर्म द्वि-दिशात्मक (Two-way) सिंक ===== */
+    function syncMasterFromFields() {
+        document.querySelectorAll('[data-sync]').forEach(function (el) {
+            var tid = el.getAttribute('data-sync');
+            if ($(tid) && el !== document.activeElement) {
+                el.value = $(tid).value;
+            }
+        });
+    }
+    document.querySelectorAll('[data-sync]').forEach(function (el) {
+        var evName = (el.tagName === 'SELECT') ? 'change' : 'input';
+        el.addEventListener(evName, function () {
+            var tid = el.getAttribute('data-sync');
+            if ($(tid)) {
+                $(tid).value = el.value;
+                if (tid === 'f-year' && $(tid).onchange) $(tid).onchange();
+                else { renderPreview(); saveDraft(true); }
+            }
+        });
+    });
+
+    /* ===== लिंक्ड MS Word (.doc) जनरेटर — Exact Preview Match + Master Form + Print All 4 Pages ===== */
+    function wRef(bmName, fallbackVal, useRef) {
+        if (!useRef) return esc(fallbackVal);
+        return '<!--[if supportFields]><span style="mso-element:field-begin"></span> REF ' + bmName + ' \\* MERGEFORMAT <span style="mso-element:field-separator"></span><![endif]-->' + esc(fallbackVal) + '<!--[if supportFields]><span style="mso-element:field-end"></span><![endif]-->';
+    }
+    function wBm(bmName, val) {
+        return '<a name="' + bmName + '">' + esc(val) + '</a>';
+    }
+
+    function buildWordDoc(includeMaster, forceAll4) {
+        var useRef = !!includeMaster;
+        var yr = $('f-year').value || '2025-26';
+        var name = $('f-name').value || '';
+        var rel = $('f-rel').value || '';
+        var father = $('f-father').value || '';
+        var post = $('f-post').value || '';
+        var empid = $('f-empid').value || '';
+        var listNo = $('f-listno').value || '-';
+        var senNo = $('f-senno').value || '-';
+        var mob = $('f-mobile').value || '';
+        var sub = $('f-subject').value || '';
+        var dob = $('f-dob').value || '';
+        var dobW = dobToHindiWords(dob);
+        var dist = $('f-dist').value || '';
+        var service = $('f-service').value || '';
+        var place = $('f-place').value || '';
+        var fromDt = $('f-from').value || '';
+        var toDt = $('f-to').value || '';
+        var lFrom = $('f-leave-from').value || 'NIL';
+        var lTo = $('f-leave-to').value || 'NIL';
+        var offNote = $('f-office-note').value || '';
+        var awards = $('f-awards').value || '';
+        var special = $('f-special').value || '';
+        var subDt = $('f-submit-date').value || '';
+
+        var r2a = $('r-2a').value || '', r2b = $('r-2b').value || '', r2c = $('r-2c').value || '';
+        var rSens = $('r-sens').value || 'हाँ', rIntg = $('r-intg').value || 'नहीं', rIntgDet = $('r-intg-det').value || '';
+        var rGrade = $('r-grade').value || 'संतोषप्रद', rDate = $('r-date').value || '', rName = $('r-name').value || '', rPost = $('r-post').value || '';
+
+        var rvRem = $('rv-remark').value || '', rvGrade = $('rv-grade').value || 'संतोषप्रद', rvName = $('rv-name').value || '', rvPost = $('rv-post').value || '', rvDate = $('rv-date').value || '';
+        var acRem = $('ac-remark').value || '', acName = $('ac-name').value || '', acPost = $('ac-post').value || '', acDate = $('ac-date').value || '';
+        var iprYr = $('ipr-year').value || '', iprCadre = $('ipr-cadre').value || '', iprPay = $('ipr-pay').value || '';
+
+        var isOffice = (state.fmt === 'office');
+        var gList = ['उत्कृष्ट', 'बहुत अच्छा', 'अच्छा', 'संतोषप्रद', 'असंतोषप्रद'];
+
+        var masterPage = includeMaster ? ('<div class="pg" style="border-top:4pt solid #0891b2;padding-top:4pt;font-size:8.8pt;">' +
+            '<h2 style="text-align:center;color:#0e7490;margin:0 0 6pt;">🗂️ मास्टर फॉर्म / मास्टर शीट (APAR / ACR + IPR — लिंक्ड डेटा)</h2>' +
+            '<div style="background:#ecfeff;border:1pt solid #0891b2;padding:5pt 8pt;margin-bottom:8pt;font-size:9.5pt;"><strong>💡 ऑटो-अपडेट एवं प्रिंट निर्देश:</strong> नीचे किसी भी कॉलम में विवरण बदलें, फिर <strong>Ctrl + A</strong> दबाकर <strong>F9</strong> दबाएं — अगले 4 पृष्ठ (Print All 4 Pages: भाग-1, भाग-2, भाग-3 व 4, और IPR) अपने आप अपडेट हो जाएंगे। केवल 4 पृष्ठ प्रिंट करने के लिए Print में Pages: <strong>2-5</strong> चुनें।</div>' +
+            '<table>' +
+                '<tr><th colspan="4" style="background:#dbeafe;color:#1e3a8a;">भाग-I : कार्मिक व सेवा विवरण</th></tr>' +
+                '<tr><td><strong>सत्र / वर्ष</strong></td><td>' + wBm('BM_YEAR', yr) + '</td><td><strong>कार्मिक ID</strong></td><td>' + wBm('BM_EMPID', empid) + '</td></tr>' +
+                '<tr><td><strong>कार्मिक का नाम</strong></td><td>' + wBm('BM_NAME', name) + '</td><td><strong>पिता / पति का नाम</strong></td><td>' + wBm('BM_FATHER', father) + '</td></tr>' +
+                '<tr><td><strong>पद का नाम</strong></td><td>' + wBm('BM_POST', post) + '</td><td><strong>विषय / संवर्ग</strong></td><td>' + wBm('BM_SUB', sub) + '</td></tr>' +
+                '<tr><td><strong>जन्म तिथि</strong></td><td>' + wBm('BM_DOB', dob) + '</td><td><strong>जन्म तिथि (शब्दों में)</strong></td><td>' + wBm('BM_DOBW', dobW) + '</td></tr>' +
+                '<tr><td><strong>मोबाइल नं.</strong></td><td>' + wBm('BM_MOB', mob) + '</td><td><strong>गृह जिला</strong></td><td>' + wBm('BM_DIST', dist) + '</td></tr>' +
+                '<tr><td><strong>सूची क्र.</strong></td><td>' + wBm('BM_LISTNO', listNo) + '</td><td><strong>वरिष्ठता क्र.</strong></td><td>' + wBm('BM_SENNO', senNo) + '</td></tr>' +
+                '<tr><td><strong>अवधि से</strong></td><td>' + wBm('BM_FROM', fromDt) + '</td><td><strong>अवधि तक</strong></td><td>' + wBm('BM_TO', toDt) + '</td></tr>' +
+                '<tr><td><strong>अवकाश (से)</strong></td><td>' + wBm('BM_LFROM', lFrom) + '</td><td><strong>अवकाश (तक)</strong></td><td>' + wBm('BM_LTO', lTo) + '</td></tr>' +
+                '<tr><td><strong>सेवा का नाम</strong></td><td colspan="3">' + wBm('BM_SERVICE', service) + '</td></tr>' +
+                '<tr><td><strong>पद तथा स्थान</strong></td><td colspan="3">' + wBm('BM_PLACE', place) + '</td></tr>' +
+                '<tr><td><strong>विशेष कार्य</strong></td><td colspan="3">' + wBm('BM_SPECIAL', special) + '</td></tr>' +
+                '<tr><td><strong>प्रस्तुत दिनांक</strong></td><td>' + wBm('BM_SUBDT', subDt) + '</td><td><strong>अन्य उपलब्धियाँ</strong></td><td>' + wBm('BM_AWARDS', awards) + '</td></tr>' +
+                '<tr><th colspan="4" style="background:#dcfce7;color:#14532d;">भाग-II : प्रतिवेदक अधिकारी</th></tr>' +
+                '<tr><td><strong>प्रतिवेदक नाम</strong></td><td>' + wBm('BM_RNAME', rName) + '</td><td><strong>पदनाम</strong></td><td>' + wBm('BM_RPOST', rPost) + '</td></tr>' +
+                '<tr><td><strong>समग्र ग्रेड</strong></td><td>' + wBm('BM_RGRADE', rGrade) + '</td><td><strong>दिनांक</strong></td><td>' + wBm('BM_RDATE', rDate) + '</td></tr>' +
+                '<tr><td><strong>सामान्य मूल्यांकन</strong></td><td colspan="3">' + wBm('BM_R2A', r2a) + '</td></tr>' +
+                '<tr><th colspan="4" style="background:#fef3c7;color:#78350f;">भाग-III : समीक्षक एवं भाग-IV : स्वीकारकर्ता</th></tr>' +
+                '<tr><td><strong>समीक्षक नाम</strong></td><td>' + wBm('BM_RVNAME', rvName) + '</td><td><strong>समीक्षक पदनाम</strong></td><td>' + wBm('BM_RVPOST', rvPost) + '</td></tr>' +
+                '<tr><td><strong>समीक्षक ग्रेड</strong></td><td>' + wBm('BM_RVGRADE', rvGrade) + '</td><td><strong>समीक्षक दिनांक</strong></td><td>' + wBm('BM_RVDATE', rvDate) + '</td></tr>' +
+                '<tr><td><strong>स्वीकारकर्ता नाम</strong></td><td>' + wBm('BM_ACNAME', acName) + '</td><td><strong>स्वीकारकर्ता पदनाम</strong></td><td>' + wBm('BM_ACPOST', acPost) + '</td></tr>' +
+                '<tr><th colspan="4" style="background:#fce7f3;color:#831843;">पृष्ठ-4 : स्थावर सम्पत्ति (IPR)</th></tr>' +
+                '<tr><td><strong>1 जनवरी वर्ष</strong></td><td>' + wBm('BM_IPRYR', iprYr) + '</td><td><strong>वर्तमान वेतन</strong></td><td>' + wBm('BM_IPRPAY', iprPay) + '</td></tr>' +
+                '<tr><td><strong>संवर्ग (Cadre)</strong></td><td colspan="3">' + wBm('BM_IPRCADRE', iprCadre) + '</td></tr>' +
+            '</table>' +
+        '</div>') : '';
+
+        var topMeta1 = '<table class="red-top" style="background:#f8fbff;"><tr>' +
+            '<td>नामः ' + wRef('BM_NAME', name, useRef) + '</td><td>कार्मिक ID: ' + wRef('BM_EMPID', empid, useRef) + '</td><td>सूची क्र. (निदेशालय): ' + wRef('BM_LISTNO', listNo, useRef) + '</td></tr><tr>' +
+            '<td>पदः ' + wRef('BM_POST', post, useRef) + '</td><td>मोबाइल नं.: ' + wRef('BM_MOB', mob, useRef) + '</td><td>वरिष्ठता क्र.: ' + wRef('BM_SENNO', senNo, useRef) + '</td></tr><tr>' +
+            '<td>जन्म तिथि: ' + wRef('BM_DOB', dob, useRef) + '</td><td>सत्र / वर्ष: ' + wRef('BM_YEAR', yr, useRef) + '</td><td>विषयः ' + wRef('BM_SUB', sub, useRef) + '</td>' +
+        '</tr></table>';
+
+        var topMeta2 = '<table class="red-top" style="background:#f7fef9;"><tr>' +
+            '<td>नामः ' + wRef('BM_NAME', name, useRef) + '</td><td>पदः ' + wRef('BM_POST', post, useRef) + '</td><td>जन्म तिथि: ' + wRef('BM_DOB', dob, useRef) + '</td></tr><tr>' +
+            '<td>कार्मिक ID: ' + wRef('BM_EMPID', empid, useRef) + '</td><td>सत्र / वर्ष: ' + wRef('BM_YEAR', yr, useRef) + '</td><td>विषय / संवर्गः ' + wRef('BM_SUB', sub, useRef) + '</td>' +
+        '</tr></table>';
+
+        var topMeta3 = '<table class="red-top" style="background:#fffdf5;"><tr>' +
+            '<td>नामः ' + wRef('BM_NAME', name, useRef) + '</td><td>पदः ' + wRef('BM_POST', post, useRef) + '</td><td>जन्म तिथि: ' + wRef('BM_DOB', dob, useRef) + '</td></tr><tr>' +
+            '<td>कार्मिक ID: ' + wRef('BM_EMPID', empid, useRef) + '</td><td>सत्र / वर्ष: ' + wRef('BM_YEAR', yr, useRef) + '</td><td>विषय / संवर्गः ' + wRef('BM_SUB', sub, useRef) + '</td>' +
+        '</tr></table>';
+
+        var kraRowsW = state.kra.map(function (r, i) {
+            return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + esc(r.k) + '</td><td>' + (isOffice ? '&nbsp;' : esc(r.t)) + '</td><td>' + (isOffice ? '&nbsp;' : esc(r.a)) + '</td><td>' + (isOffice ? '&nbsp;' : esc(r.r || '')) + '</td></tr>';
+        }).join('');
+        var resRowsW = state.results.length ? state.results.map(function (r) {
+            var pct = r.app > 0 ? ((r.pass * 100) / r.app).toFixed(1) + '%' : '-';
+            return '<tr><td>' + esc(r.cls) + '</td><td>' + esc(r.sub) + '</td><td style="text-align:center;">' + r.app + '</td><td style="text-align:center;">' + r.pass + '</td><td style="text-align:center;">' + r.s60 + '</td><td style="text-align:center;">' + pct + '</td></tr>';
+        }).join('') : '<tr><td style="height:18pt;">&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>';
+        var trnRowsW = state.trainings.map(function (r, i) {
+            return '<tr><td style="text-align:center;">' + (i + 1) + '</td><td>' + esc(r.type) + '</td><td>' + esc(r.period) + '</td><td>' + esc(r.ach) + '</td></tr>';
+        }).join('');
+
+        var p1Html = (forceAll4 || $('chk-p1').checked) ? ('<div class="pg" style="border-top:4pt solid #60a5fa;padding-top:5pt;">' + topMeta1 +
+            '<p style="text-align:center;font-weight:bold;margin:3pt 0;">राजस्थान अधीनस्थ शिक्षा सेवा कर्मचारियों के लिये (तृतीय श्रेणी अध्यापक लेवल-प्रथम / लेवल-द्वितीय / वरिष्ठ अध्यापक हेतु)<br><span style="font-size:12pt;text-decoration:underline;">वार्षिक कार्य मूल्यांकन प्रतिवेदन (वर्ष ' + wRef('BM_YEAR', yr, useRef) + ')</span></p>' +
+            '<div class="pbar" style="background:#dbeafe;color:#1e3a8a;">भाग-1 (प्रतिवेदित / REPORTER अधिकारी के लिए)</div>' +
+            '<p><strong>1. नामः</strong> ' + wRef('BM_NAME', name, useRef) + ' ' + esc(rel) + ' ' + wRef('BM_FATHER', father, useRef) + ' &nbsp;&nbsp;&nbsp;&nbsp; <strong>पद का नामः</strong> ' + wRef('BM_POST', post, useRef) + '</p>' +
+            '<p><strong>2. जन्म तिथि:</strong> ' + wRef('BM_DOB', dob, useRef) + ' (' + wRef('BM_DOBW', dobW, useRef) + ') &nbsp;&nbsp; <strong>गृह जिलाः</strong> ' + wRef('BM_DIST', dist, useRef) + ' &nbsp;&nbsp; <strong>विषयः</strong> ' + wRef('BM_SUB', sub, useRef) + '</p>' +
+            '<p><strong>3. समीक्षाधीन अवधि के दौरान पद तथा स्थानः</strong> ' + wRef('BM_PLACE', place, useRef) + '</p>' +
+            '<p><strong>4. प्रतिवेदक अधिकारी के अधीन की गई सेवा अवधि दिनांक:</strong> ' + wRef('BM_FROM', fromDt, useRef) + ' <strong>से दिनांक</strong> ' + wRef('BM_TO', toDt, useRef) + ' <strong>तक</strong></p>' +
+            '<p><strong>5. अवकाश / प्रशिक्षण के दौरान अनुपस्थिति की कालावधि दिनांकः</strong> ' + wRef('BM_LFROM', lFrom, useRef) + ' <strong>से दिनांक</strong> ' + wRef('BM_LTO', lTo, useRef) + ' <strong>तक</strong></p>' +
+            '<p><strong>6. मुख्य पारिणामिक कार्यों के लिए निर्धारित लक्ष्यों (कृपया विनिर्दिष्ट करें) के अनुसार स्वयं द्वारा किया गया मूल्यांकनः</strong></p>' +
+            '<table><tr><th style="width:28pt;">क्र.सं.</th><th style="width:28%;">मुख्य पारिणामिक कार्य</th><th>निर्धारित लक्ष्य</th><th>वास्तविक उपलब्धियाँ</th><th>उपलब्धियों में कमी का कारण (यदि कोई हो तो) एवं विशेष योगदान</th></tr>' + kraRowsW + '</table>' +
+            (isOffice && offNote ? '<p><strong>' + esc(offNote) + '</strong></p>' : '') +
+            '<p><strong>7. परीक्षा परिणामः</strong></p>' +
+            '<table><tr><th rowspan="2">कक्षा</th><th rowspan="2">विषय</th><th colspan="2">विद्यार्थियों की संख्या</th><th rowspan="2">60% एवं इससे अधिक अंक प्राप्त करने वालों की संख्या</th><th rowspan="2">उत्तीर्ण % / ग्रेड</th></tr><tr><th>परीक्षा में प्रविष्ट</th><th>उत्तीर्ण</th></tr>' + resRowsW + '</table>' +
+            '<p style="text-align:right;font-size:9pt;font-weight:bold;margin:6pt 0 2pt;">(प्रतिवेदक अधिकारी के हस्ताक्षर मय मोहर)</p>' +
+            '<p><strong>8. अन्य शैक्षणिक उपलब्धियों का उल्लेख (लेख / शोध पत्र / पत्रवाचन / अध्यापन प्रतियोगिता / अन्य स्तरीय पुरस्कार आदि के संदर्भ में):</strong> ' + wRef('BM_AWARDS', awards, useRef) + '</p>' +
+            '<p><strong>9. वर्ष के दौरान प्राप्त प्रशिक्षण का विवरण:</strong></p>' +
+            '<table><tr><th style="width:28pt;">क्र.सं.</th><th>प्रशिक्षण का प्रकार</th><th>अवधि</th><th>प्रशिक्षण से प्राप्त उपलब्धि का उल्लेख</th></tr>' + trnRowsW + '</table>' +
+            '<p><strong>10. प्रतिवेदित अधिकारी द्वारा किए गए विशेष उल्लेखनीय कार्यों का संक्षिप्त विवरण (150 शब्दों से अधिक न हो कोई उपाबन्ध संलग्न नहीं किया जाए):</strong></p>' +
+            '<div class="wbox">' + wRef('BM_SPECIAL', special, useRef) + '</div>' +
+            '<table class="noborder"><tr><td>प्रतिवेदक अधिकारी को प्रस्तुत किए जाने का दिनांकः ' + wRef('BM_SUBDT', subDt, useRef) + '</td><td style="text-align:right;">प्रतिवेदित अधिकारी के हस्ताक्षर<br>नामः ' + wRef('BM_NAME', name, useRef) + '<br>पदनामः ' + wRef('BM_POST', post, useRef) + '</td></tr></table>' +
+            '<div class="wfoot"><span>APAR भाग-I (प्रतिवेदित अधिकारी)</span><span style="float:right;">पृष्ठ 1/4</span></div>' +
+        '</div>') : '';
+
+        var mRowsW = MATRIX_ITEMS.map(function (lbl, rIdx) {
+            var sel = state.matrix[rIdx];
+            return '<tr><td style="text-align:center;">' + (rIdx + 1) + '</td><td>' + esc(lbl) + '</td>' + [0,1,2,3,4].map(function (c) {
+                var cellTxt = (sel === c) ? '☑ ✓' : (c === 4 ? '☐' : '');
+                return '<td style="text-align:center;font-weight:bold;">' + cellTxt + '</td>';
+            }).join('') + '</tr>';
+        }).join('');
+        var p2Html = (forceAll4 || $('chk-p2').checked) ? ('<div class="pg" style="border-top:4pt solid #4ade80;padding-top:5pt;">' + topMeta2 +
+            '<div class="pbar" style="background:#dcfce7;color:#14532d;">भाग-II (प्रतिवेदक / REPORTING अधिकारी के लिए)</div>' +
+            '<p><strong>1. प्रतिवेदक अधिकारी की अभ्युक्तियाँ :</strong></p>' +
+            '<table><tr><th style="width:28pt;">क्र.सं.</th><th>मूल्यांकन का आधार</th><th>उत्कृष्ट</th><th>बहुत अच्छा</th><th>अच्छा</th><th>संतोषप्रद</th><th>असंतोषप्रद</th></tr>' + mRowsW + '</table>' +
+            '<p><strong>2. (क) सामान्य मूल्यांकन:</strong> अधिकारी के व्यक्तित्व, गुणों तथा दोषों, मानसिक गुणवत्ता, परिश्रम और निष्ठा आदि का मूल्यांकन व समीक्षाधीन अवधि के दौरान अधिकारी के कार्यों का समग्र मूल्यांकनः</p>' +
+            '<div class="wbox">' + wRef('BM_R2A', r2a, useRef) + '</div>' +
+            '<p><strong>2. (ख) वर्ष के दौरान किए गए कार्यों के लिए लिखित सलाह / भर्त्सना (यदि कोई हो) का संक्षिप्त उल्लेखः</strong></p>' +
+            '<div class="wbox">' + esc(r2b) + '</div>' +
+            '<p><strong>2. (ग) क्या आप किसी अभ्युक्ति को प्रतिकूल मानते हैं? यदि हाँ तो उसके लिए संक्षिप्त, किन्तु ठोस कारण भी देवेंः</strong></p>' +
+            '<div class="wbox">' + esc(r2c) + '</div>' +
+            '<p><strong>3. क्या प्रतिवेदित अधिकारी अनुसूचित जाति / अनुसूचित जनजाति / समाज के कमजोर वर्ग के लोगों / निःशक्तजन के प्रति संवेदनशील है?</strong> &nbsp; ' + (rSens === 'हाँ' ? '☑ हाँ &nbsp; ☐ नहीं' : '☐ हाँ &nbsp; ☑ नहीं') + '</p>' +
+            '<p><strong>4. क्या आपकी जानकारी में ऐसी कोई बात आई है जो अधिकारी की सत्यनिष्ठा अथवा उसके द्वारा कर्तव्य का ईमानदारी से पालन करने की योग्यता पर प्रतिकूल प्रभाव डालती है?</strong> &nbsp; ' + (rIntg === 'हाँ' ? '☑ हाँ &nbsp; ☐ नहीं' : '☐ हाँ &nbsp; ☑ नहीं') + '<br>यदि हाँ तो उसके बारे में विवरणः <strong>' + esc(rIntgDet) + '</strong></p>' +
+            '<p><strong>5. कॉलम संख्या 1 व 2 में दी गई टिप्पणी के आधार पर प्रतिवेदित अधिकारी का समग्र मूल्यांकन (कृपया सम्बन्धित कॉलम में लघु हस्ताक्षर करें):</strong></p>' +
+            '<table><tr>' + gList.map(function (g) { return '<th>' + g + '</th>'; }).join('') + '</tr><tr>' + gList.map(function (g) { return '<td style="text-align:center;font-weight:bold;height:22pt;">' + (rGrade === g ? '✓ ' + wRef('BM_RGRADE', rGrade, useRef) : '') + '</td>'; }).join('') + '</tr></table>' +
+            '<p style="font-size:9pt;"><strong>टिप्पणीः</strong> कृपया सुनिश्चित करें कि बिन्दु संख्या 1 व 2 में की गई अभ्युक्तियों एवं बिन्दु संख्या 5 में किए गए समग्र मूल्यांकन में एकरूपता हो।</p>' +
+            '<table class="noborder"><tr><td>समीक्षक अधिकारी को प्रस्तुत किए जाने का दिनांकः ' + wRef('BM_RDATE', rDate, useRef) + '</td><td style="text-align:right;">प्रतिवेदक (REPORTING) अधिकारी के हस्ताक्षर मय मोहर<br>नामः ' + wRef('BM_RNAME', rName, useRef) + '<br>पदनामः ' + wRef('BM_RPOST', rPost, useRef) + '</td></tr></table>' +
+            '<div class="wfoot"><span>APAR भाग-II (प्रतिवेदक अधिकारी)</span><span style="float:right;">पृष्ठ 2/4</span></div>' +
+        '</div>') : '';
+
+        var p3Html = (forceAll4 || $('chk-p3').checked) ? ('<div class="pg" style="border-top:4pt solid #fbbf24;padding-top:5pt;">' + topMeta3 +
+            '<div class="pbar" style="background:#fef3c7;color:#78350f;">भाग-III (समीक्षक / REVIEWING अधिकारी के लिए)</div>' +
+            '<p><strong>1. प्रतिवेदक अधिकारी द्वारा की गई अभ्युक्तियों के बारे में सामान्य टिप्पणी व समीक्षक अधिकारी द्वारा समग्र मूल्यांकन करते हुए अभ्युक्तियाँ अंकित की जाएं:</strong></p>' +
+            '<div class="wbox" style="min-height:56pt;">' + esc(rvRem) + '</div>' +
+            '<p><strong>2. प्रतिवेदित अधिकारी का समग्र मूल्यांकन (कृपया सम्बन्धित कॉलम में लघु हस्ताक्षर करें):</strong></p>' +
+            '<table><tr>' + gList.map(function (g) { return '<th>' + g + '</th>'; }).join('') + '</tr><tr>' + gList.map(function (g) { return '<td style="text-align:center;font-weight:bold;height:24pt;">' + (rvGrade === g ? '✓ ' + wRef('BM_RVGRADE', rvGrade, useRef) : '') + '</td>'; }).join('') + '</tr></table>' +
+            '<table class="noborder"><tr><td>दिनांक: ' + wRef('BM_RVDATE', rvDate, useRef) + '</td><td style="text-align:right;">समीक्षक (REVIEWING) अधिकारी के हस्ताक्षर मय मोहर<br>नामः ' + wRef('BM_RVNAME', rvName, useRef) + '<br>पदनामः ' + wRef('BM_RVPOST', rvPost, useRef) + '</td></tr></table>' +
+            '<hr style="border:none;border-top:1.5pt solid #000;margin:18pt 0 10pt;">' +
+            '<div class="pbar" style="background:#ede9fe;color:#4c1d95;">भाग-IV (स्वीकार करने वाले / ACCEPTING अधिकारी के लिए)</div>' +
+            '<p><strong>1. स्वीकार करने वाले अधिकारी की अभ्युक्तियाँ:</strong></p>' +
+            '<div class="wbox" style="min-height:56pt;">' + esc(acRem) + '</div>' +
+            '<table class="noborder"><tr><td>दिनांकः ' + esc(acDate) + '</td><td style="text-align:right;">स्वीकार कर्त्ता (ACCEPTING) अधिकारी के हस्ताक्षर मय मोहर<br>नामः ' + wRef('BM_ACNAME', acName, useRef) + '<br>पदनामः ' + wRef('BM_ACPOST', acPost, useRef) + '</td></tr></table>' +
+            '<div class="wfoot"><span>APAR भाग-III (समीक्षक) एवं भाग-IV (स्वीकारकर्ता)</span><span style="float:right;">पृष्ठ 3/4</span></div>' +
+        '</div>') : '';
+
+        var iprRowsW = state.ipr.map(function (r) {
+            return '<tr><td>' + esc(r.loc) + '</td><td>' + esc(r.bldg) + '</td><td>' + esc(r.land) + '</td><td style="text-align:center;">' + esc(r.val) + '</td><td>' + esc(r.owner) + '</td><td>' + esc(r.acq) + '</td><td style="text-align:center;">' + esc(r.inc) + '</td><td style="text-align:center;">' + esc(r.rem) + '</td></tr>';
+        }).join('');
+        var p4Html = (forceAll4 || $('chk-p4').checked) ? ('<div class="SectionLandscape" style="border-top:4pt solid #f472b6;padding-top:5pt;">' +
+            '<div class="pbar" style="background:#fce7f3;color:#831843;">वर्ष ' + wRef('BM_YEAR', yr, useRef) + ' (1 जनवरी ' + wRef('BM_IPRYR', iprYr, useRef) + ' को) के लिए / प्रथम नियुक्ति के समय की स्थावर (स्थाई) सम्पत्ति का विवरण</div>' +
+            '<table style="background:#fff7fb;"><tr><td><strong>1. अधिकारी का पूरा नाम तथा सेवा जिससे वह संबंधित है:</strong> ' + wRef('BM_NAME', name, useRef) + ' (' + wRef('BM_SERVICE', service, useRef) + ')</td><td><strong>2. वर्तमान धारित पदः</strong> ' + wRef('BM_POST', post, useRef) + '</td></tr>' +
+            '<tr><td><strong>3. किस केडर (संवर्ग) से है:</strong> ' + wRef('BM_IPRCADRE', iprCadre, useRef) + '</td><td><strong>4. वर्तमान वेतन:</strong> ' + wRef('BM_IPRPAY', iprPay, useRef) + '</td></tr></table>' +
+            '<table><tr><th rowspan="2">उस जिले, उप-खण्ड, तहसील तथा गांव का नाम जिसमें सम्पत्ति स्थित है</th><th colspan="2">सम्पत्तियों का नाम तथा विवरण</th><th rowspan="2">वर्तमान मूल्य (₹)</th><th rowspan="2">यदि स्वयं के नाम में नहीं है, तो बताएं कि यह किसके नाम में धारित है तथा उस सदस्य के साथ संबंध क्या है?</th><th rowspan="2">कैसे अर्जित की (क्रय-पट्टे, बंधक, उत्तराधिकार, दान या अन्यथा) व अर्जन की तारीख, नाम तथा व्यक्ति का विवरण</th><th rowspan="2">सम्पत्ति से वार्षिक आय (₹)</th><th rowspan="2">अभ्युक्तियाँ</th></tr><tr><th>आवासीय तथा अन्य भवन</th><th>भूमि</th></tr>' + iprRowsW + '</table>' +
+            '<p style="font-size:9.5pt;"><strong>नोटः</strong> अनिवार्य रूप से सभी द्वारा भरा जावे।</p>' +
+            '<table class="noborder"><tr><td>दिनांक: ' + wRef('BM_SUBDT', subDt, useRef) + '</td><td style="text-align:right;">अधिकारी / कार्मिक के हस्ताक्षर<br>नाम व पदनामः ' + wRef('BM_NAME', name, useRef) + ' (' + wRef('BM_POST', post, useRef) + ')</td></tr></table>' +
+            '<div class="wfoot"><span>स्थावर (स्थाई) सम्पत्ति का विवरण (IPR)</span><span style="float:right;">पृष्ठ 4/4 (Landscape)</span></div>' +
+        '</div>') : '';
+
+        return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><style>' +
+            '@page Section1 { size: 21cm 29.7cm; margin: 0.9cm 1.0cm; }' +
+            '@page SectionLandscape { size: 29.7cm 21cm; mso-page-orientation: landscape; margin: 0.9cm 1.0cm; }' +
+            'div.Section1 { page: Section1; } div.SectionLandscape { page: SectionLandscape; }' +
+            'body { font-family: "Noto Sans Devanagari", Arial, sans-serif; font-size: 9.8pt; color: #000; }' +
+            'table { width: 100%; border-collapse: collapse; margin: 4pt 0; font-size: 9.4pt; }' +
+            'th, td { border: 1pt solid #000; padding: 3pt 5pt; vertical-align: middle; }' +
+            'th { background: #f1f5f9; font-weight: bold; text-align: center; }' +
+            'table.red-top { border: 1.5pt solid #dc2626; margin-bottom: 5pt; }' +
+            'table.red-top td { border: 0.5pt solid #dc2626; color: #dc2626; font-weight: bold; font-size: 9.3pt; }' +
+            'table.noborder td { border: none; padding-top: 14pt; font-weight: bold; font-size: 9.6pt; }' +
+            '.pg { page-break-after: always; } .pbar { text-align: center; font-weight: bold; border: 1pt solid #000; padding: 3.5pt; margin: 5pt 0; font-size: 10.5pt; }' +
+            '.wbox { border: 1pt solid #000; padding: 4pt 6pt; min-height: 24pt; margin: 3pt 0 5pt; }' +
+            '.wfoot { margin-top: 8pt; border-top: 1pt solid #475569; padding-top: 3pt; font-size: 8.5pt; font-weight: bold; color: #1e293b; }' +
+            'p { margin: 3pt 0; }' +
+            '</style></head><body><div class="Section1">' + masterPage + p1Html + p2Html + p3Html + '</div>' + (p4Html ? '<br clear="all" style="page-break-before:always;mso-break-type:section-break">' + p4Html : '') + '</body></html>';
+    }
+
+    $('btn-word').onclick = function () {
+        var yr = $('f-year').value || '2025-26';
+        var docHtml = buildWordDoc(true, true);
+        var blob = new Blob(['\ufeff' + docHtml], { type: 'application/msword;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'APAR_ACR_Linked_Master_All4Pages_' + yr + '.doc';
+        a.click();
+        toast('📄 लिंक्ड MS Word (Master + Print All 4 Pages) डाउनलोड हो गया!');
+    };
+
+    $('btn-word-4p').onclick = function () {
+        var yr = $('f-year').value || '2025-26';
+        var docHtml = buildWordDoc(false, true);
+        var blob = new Blob(['\ufeff' + docHtml], { type: 'application/msword;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'APAR_ACR_Print_All_4_Pages_' + yr + '.doc';
+        a.click();
+        toast('📄 Word (Print All 4 Pages — सेम प्रीव्यू) डाउनलोड हो गया!');
+    };
+
+    /* ===== लिंक्ड मल्टी-शीट Excel (.xls — Master_Sheet + Print_All_4_Pages + 4 अलग-अलग शीट) ===== */
+    function xEsc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function xCell(val, style, mergeAcross, formula) {
+        var attrs = '';
+        if (style) attrs += ' ss:StyleID="' + style + '"';
+        if (mergeAcross) attrs += ' ss:MergeAcross="' + mergeAcross + '"';
+        if (formula) attrs += ' ss:Formula="' + xEsc(formula) + '"';
+        return '<Cell' + attrs + '><Data ss:Type="String">' + xEsc(val) + '</Data></Cell>';
+    }
+    function xRow(cellsHtml, height) {
+        return '<Row' + (height ? ' ss:Height="' + height + '"' : '') + '>' + cellsHtml + '</Row>';
+    }
+
+    $('btn-excel').onclick = function () {
+        var yr = $('f-year').value || '2025-26';
+        var dobW = dobToHindiWords($('f-dob').value);
+        var isOffice = (state.fmt === 'office');
+        var gList = ['उत्कृष्ट', 'बहुत अच्छा', 'अच्छा', 'संतोषप्रद', 'असंतोषप्रद'];
+
+        /* Sheet 1: Master_Sheet */
+        var mRows = [
+            xRow(xCell('🗂️ APAR / ACR + IPR मास्टर शीट (यहाँ डेटा बदलें — Print_All_4_Pages व बाकी सभी शीट स्वतः अपडेट होंगी)', 'sTitle', 3), 26),
+            xRow(xCell('क्र.सं.', 'sHead') + xCell('विवरण (Field)', 'sHead') + xCell('मान (यहाँ भरें / बदलें)', 'sHead', 1), 22),
+            xRow(xCell('---', 'sSub1') + xCell('भाग-I : कार्मिक व सेवा विवरण', 'sSub1', 2), 20),
+            xRow(xCell('1', 'sC') + xCell('सत्र / मूल्यांकन वर्ष', 'sLbl') + xCell(yr, 'sIn', 1)),                       // R4C3
+            xRow(xCell('2', 'sC') + xCell('सेवा अवधि (से)', 'sLbl') + xCell($('f-from').value, 'sIn', 1)),              // R5C3
+            xRow(xCell('3', 'sC') + xCell('सेवा अवधि (तक)', 'sLbl') + xCell($('f-to').value, 'sIn', 1)),                // R6C3
+            xRow(xCell('4', 'sC') + xCell('कार्मिक का नाम', 'sLbl') + xCell($('f-name').value, 'sIn', 1)),              // R7C3
+            xRow(xCell('5', 'sC') + xCell('संबंध', 'sLbl') + xCell($('f-rel').value, 'sIn', 1)),                        // R8C3
+            xRow(xCell('6', 'sC') + xCell('पिता / पति का नाम', 'sLbl') + xCell($('f-father').value, 'sIn', 1)),         // R9C3
+            xRow(xCell('7', 'sC') + xCell('कार्मिक ID', 'sLbl') + xCell($('f-empid').value, 'sIn', 1)),                 // R10C3
+            xRow(xCell('8', 'sC') + xCell('सूची क्र. (निदेशालय)', 'sLbl') + xCell($('f-listno').value, 'sIn', 1)),      // R11C3
+            xRow(xCell('9', 'sC') + xCell('वरिष्ठता क्र.', 'sLbl') + xCell($('f-senno').value, 'sIn', 1)),              // R12C3
+            xRow(xCell('10', 'sC') + xCell('मोबाइल नं.', 'sLbl') + xCell($('f-mobile').value, 'sIn', 1)),               // R13C3
+            xRow(xCell('11', 'sC') + xCell('सेवा / संवर्ग का नाम', 'sLbl') + xCell($('f-service').value, 'sIn', 1)),    // R14C3
+            xRow(xCell('12', 'sC') + xCell('पद का नाम', 'sLbl') + xCell($('f-post').value, 'sIn', 1)),                  // R15C3
+            xRow(xCell('13', 'sC') + xCell('विषय', 'sLbl') + xCell($('f-subject').value, 'sIn', 1)),                    // R16C3
+            xRow(xCell('14', 'sC') + xCell('जन्म तिथि', 'sLbl') + xCell($('f-dob').value, 'sIn', 1)),                   // R17C3
+            xRow(xCell('15', 'sC') + xCell('जन्म तिथि (शब्दों में)', 'sLbl') + xCell(dobW, 'sIn', 1)),                   // R18C3
+            xRow(xCell('16', 'sC') + xCell('गृह जिला', 'sLbl') + xCell($('f-dist').value, 'sIn', 1)),                   // R19C3
+            xRow(xCell('17', 'sC') + xCell('पदस्थापन स्थान', 'sLbl') + xCell($('f-place').value, 'sIn', 1)),            // R20C3
+            xRow(xCell('18', 'sC') + xCell('अवकाश / प्रशिक्षण (से)', 'sLbl') + xCell($('f-leave-from').value, 'sIn', 1)),// R21C3
+            xRow(xCell('19', 'sC') + xCell('अवकाश / प्रशिक्षण (तक)', 'sLbl') + xCell($('f-leave-to').value, 'sIn', 1)),  // R22C3
+            xRow(xCell('20', 'sC') + xCell('कार्यालय स्तर टिप्पणी', 'sLbl') + xCell($('f-office-note').value, 'sIn', 1)), // R23C3
+            xRow(xCell('21', 'sC') + xCell('अन्य शैक्षणिक उपलब्धियाँ', 'sLbl') + xCell($('f-awards').value, 'sIn', 1)),  // R24C3
+            xRow(xCell('22', 'sC') + xCell('विशेष उल्लेखनीय कार्य', 'sLbl') + xCell($('f-special').value, 'sIn', 1)),    // R25C3
+            xRow(xCell('23', 'sC') + xCell('प्रस्तुत दिनांक', 'sLbl') + xCell($('f-submit-date').value, 'sIn', 1)),      // R26C3
+            xRow(xCell('---', 'sSub2') + xCell('भाग-II : प्रतिवेदक अधिकारी विवरण', 'sSub2', 2), 20),                     // R27
+            xRow(xCell('24', 'sC') + xCell('प्रतिवेदक का नाम', 'sLbl') + xCell($('r-name').value, 'sIn', 1)),            // R28C3
+            xRow(xCell('25', 'sC') + xCell('प्रतिवेदक का पदनाम', 'sLbl') + xCell($('r-post').value, 'sIn', 1)),          // R29C3
+            xRow(xCell('26', 'sC') + xCell('प्रतिवेदक दिनांक', 'sLbl') + xCell($('r-date').value, 'sIn', 1)),            // R30C3
+            xRow(xCell('27', 'sC') + xCell('समग्र मूल्यांकन (भाग-II)', 'sLbl') + xCell($('r-grade').value, 'sIn', 1)),   // R31C3
+            xRow(xCell('28', 'sC') + xCell('सामान्य मूल्यांकन 2(क)', 'sLbl') + xCell($('r-2a').value, 'sIn', 1)),        // R32C3
+            xRow(xCell('29', 'sC') + xCell('लिखित सलाह / भर्त्सना 2(ख)', 'sLbl') + xCell($('r-2b').value, 'sIn', 1)),    // R33C3
+            xRow(xCell('30', 'sC') + xCell('प्रतिकूल अभ्युक्ति 2(ग)', 'sLbl') + xCell($('r-2c').value, 'sIn', 1)),       // R34C3
+            xRow(xCell('31', 'sC') + xCell('संवेदनशीलता (हाँ/नहीं)', 'sLbl') + xCell($('r-sens').value, 'sIn', 1)),      // R35C3
+            xRow(xCell('32', 'sC') + xCell('सत्यनिष्ठा प्रतिकूल प्रभाव', 'sLbl') + xCell($('r-intg').value, 'sIn', 1)),   // R36C3
+            xRow(xCell('33', 'sC') + xCell('सत्यनिष्ठा विवरण', 'sLbl') + xCell($('r-intg-det').value, 'sIn', 1)),        // R37C3
+            xRow(xCell('---', 'sSub3') + xCell('भाग-III : समीक्षक एवं भाग-IV : स्वीकारकर्ता', 'sSub3', 2), 20),           // R38
+            xRow(xCell('34', 'sC') + xCell('समीक्षक का नाम', 'sLbl') + xCell($('rv-name').value, 'sIn', 1)),             // R39C3
+            xRow(xCell('35', 'sC') + xCell('समीक्षक का पदनाम', 'sLbl') + xCell($('rv-post').value, 'sIn', 1)),           // R40C3
+            xRow(xCell('36', 'sC') + xCell('समीक्षक ग्रेड', 'sLbl') + xCell($('rv-grade').value, 'sIn', 1)),             // R41C3
+            xRow(xCell('37', 'sC') + xCell('समीक्षक टिप्पणी', 'sLbl') + xCell($('rv-remark').value, 'sIn', 1)),          // R42C3
+            xRow(xCell('38', 'sC') + xCell('समीक्षक दिनांक', 'sLbl') + xCell($('rv-date').value, 'sIn', 1)),             // R43C3
+            xRow(xCell('39', 'sC') + xCell('स्वीकारकर्ता का नाम', 'sLbl') + xCell($('ac-name').value, 'sIn', 1)),        // R44C3
+            xRow(xCell('40', 'sC') + xCell('स्वीकारकर्ता का पदनाम', 'sLbl') + xCell($('ac-post').value, 'sIn', 1)),      // R45C3
+            xRow(xCell('41', 'sC') + xCell('स्वीकारकर्ता टिप्पणी', 'sLbl') + xCell($('ac-remark').value, 'sIn', 1)),     // R46C3
+            xRow(xCell('42', 'sC') + xCell('स्वीकारकर्ता दिनांक', 'sLbl') + xCell($('ac-date').value, 'sIn', 1)),        // R47C3
+            xRow(xCell('---', 'sSubIPR') + xCell('पृष्ठ-4 : स्थावर सम्पत्ति विवरण (IPR)', 'sSubIPR', 2), 20),            // R48
+            xRow(xCell('43', 'sC') + xCell('1 जनवरी वर्ष (IPR)', 'sLbl') + xCell($('ipr-year').value, 'sIn', 1)),        // R49C3
+            xRow(xCell('44', 'sC') + xCell('संवर्ग (Cadre)', 'sLbl') + xCell($('ipr-cadre').value, 'sIn', 1)),           // R50C3
+            xRow(xCell('45', 'sC') + xCell('वर्तमान वेतन', 'sLbl') + xCell($('ipr-pay').value, 'sIn', 1))                // R51C3
+        ];
+
+        /* Helper builders (7-column unified grid for Print_All_4_Pages AND individual sheets) */
+        function buildP1Rows() {
+            var rows = [
+                xRow(xCell('', 'sRedTop', 1, '="नामः "&Master_Sheet!R7C3') + xCell('', 'sRedTop', 2, '="कार्मिक ID: "&Master_Sheet!R10C3') + xCell('', 'sRedTop', 1, '="सूची क्र.: "&Master_Sheet!R11C3'), 18),
+                xRow(xCell('', 'sRedTop', 1, '="पदः "&Master_Sheet!R15C3') + xCell('', 'sRedTop', 2, '="मोबाइल नं.: "&Master_Sheet!R13C3') + xCell('', 'sRedTop', 1, '="वरिष्ठता क्र.: "&Master_Sheet!R12C3'), 18),
+                xRow(xCell('', 'sRedTop', 1, '="जन्म तिथि: "&Master_Sheet!R17C3') + xCell('', 'sRedTop', 2, '="सत्र / वर्ष: "&Master_Sheet!R4C3') + xCell('', 'sRedTop', 1, '="विषयः "&Master_Sheet!R16C3'), 18),
+                xRow(xCell('वार्षिक कार्य मूल्यांकन प्रतिवेदन — भाग-1 (प्रतिवेदित / REPORTER अधिकारी के लिए)', 'sSub1', 6), 24),
+                xRow(xCell('1. नाम व पिता/पति', 'sLbl', 1) + xCell('', 'sVal', 2, '=Master_Sheet!R7C3&" "&Master_Sheet!R8C3&" "&Master_Sheet!R9C3') + xCell('पद', 'sLbl') + xCell('', 'sVal', 0, '=Master_Sheet!R15C3')),
+                xRow(xCell('2. जन्म तिथि (शब्दों में)', 'sLbl', 1) + xCell('', 'sVal', 2, '=Master_Sheet!R17C3&" ("&Master_Sheet!R18C3&")"') + xCell('गृह जिला', 'sLbl') + xCell('', 'sVal', 0, '=Master_Sheet!R19C3')),
+                xRow(xCell('3. पद तथा स्थान', 'sLbl', 1) + xCell('', 'sVal', 4, '=Master_Sheet!R20C3')),
+                xRow(xCell('4. सेवा अवधि', 'sLbl', 1) + xCell('', 'sVal', 1, '=Master_Sheet!R5C3&" से "&Master_Sheet!R6C3') + xCell('5. अवकाश अवधि', 'sLbl') + xCell('', 'sVal', 1, '=Master_Sheet!R21C3&" से "&Master_Sheet!R22C3')),
+                xRow(xCell('6. मुख्य पारिणामिक कार्य', 'sHead', 6), 19),
+                xRow(xCell('क्र.सं.', 'sHead') + xCell('मुख्य पारिणामिक कार्य', 'sHead', 1) + xCell('निर्धारित लक्ष्य', 'sHead') + xCell('वास्तविक उपलब्धियाँ', 'sHead') + xCell('कमी का कारण / योगदान', 'sHead', 1))
+            ];
+            state.kra.forEach(function (r, i) {
+                rows.push(xRow(xCell(i + 1, 'sC') + xCell(r.k, 'sVal', 1) + xCell(isOffice ? '' : r.t, 'sVal') + xCell(isOffice ? '' : r.a, 'sVal') + xCell(isOffice ? '' : (r.r || ''), 'sVal', 1)));
+            });
+            if (isOffice) rows.push(xRow(xCell('', 'sVal', 6, '=Master_Sheet!R23C3')));
+            rows.push(xRow(xCell('7. परीक्षा परिणाम', 'sHead', 6), 19));
+            rows.push(xRow(xCell('कक्षा', 'sHead') + xCell('विषय', 'sHead', 1) + xCell('प्रविष्ट', 'sHead') + xCell('उत्तीर्ण', 'sHead') + xCell('60%+', 'sHead') + xCell('उत्तीर्ण %', 'sHead')));
+            if (state.results.length) {
+                state.results.forEach(function (r) {
+                    var pct = r.app > 0 ? ((r.pass * 100) / r.app).toFixed(1) + '%' : '-';
+                    rows.push(xRow(xCell(r.cls, 'sVal') + xCell(r.sub, 'sVal', 1) + xCell(r.app, 'sC') + xCell(r.pass, 'sC') + xCell(r.s60, 'sC') + xCell(pct, 'sC')));
+                });
+            } else {
+                rows.push(xRow(xCell('', 'sVal') + xCell('', 'sVal', 1) + xCell('', 'sVal') + xCell('', 'sVal') + xCell('', 'sVal') + xCell('', 'sVal')));
+            }
+            rows.push(xRow(xCell('8. अन्य शैक्षणिक उपलब्धियाँ', 'sLbl', 1) + xCell('', 'sVal', 4, '=Master_Sheet!R24C3')));
+            rows.push(xRow(xCell('10. विशेष उल्लेखनीय कार्य', 'sLbl', 1) + xCell('', 'sVal', 4, '=Master_Sheet!R25C3')));
+            rows.push(xRow(xCell('प्रस्तुत दिनांक', 'sLbl', 1) + xCell('', 'sVal', 1, '=Master_Sheet!R26C3') + xCell('प्रतिवेदित अधिकारी हस्ताक्षर', 'sLbl') + xCell('', 'sVal', 1, '=Master_Sheet!R7C3&" ("&Master_Sheet!R15C3&")"'), 22));
+            return rows;
+        }
+
+        function buildP2Rows() {
+            var rows = [
+                xRow(xCell('', 'sRedTop', 1, '="नामः "&Master_Sheet!R7C3') + xCell('', 'sRedTop', 2, '="पदः "&Master_Sheet!R15C3') + xCell('', 'sRedTop', 1, '="जन्म तिथि: "&Master_Sheet!R17C3'), 18),
+                xRow(xCell('', 'sRedTop', 1, '="कार्मिक ID: "&Master_Sheet!R10C3') + xCell('', 'sRedTop', 2, '="सत्र / वर्ष: "&Master_Sheet!R4C3') + xCell('', 'sRedTop', 1, '="विषयः "&Master_Sheet!R16C3'), 18),
+                xRow(xCell('भाग-II (प्रतिवेदक / REPORTING अधिकारी के लिए)', 'sSub2', 6), 24),
+                xRow(xCell('क्र.सं.', 'sHead') + xCell('मूल्यांकन का आधार', 'sHead') + xCell('उत्कृष्ट', 'sHead') + xCell('बहुत अच्छा', 'sHead') + xCell('अच्छा', 'sHead') + xCell('संतोषप्रद', 'sHead') + xCell('असंतोषप्रद', 'sHead'))
+            ];
+            MATRIX_ITEMS.forEach(function (lbl, rIdx) {
+                var sel = state.matrix[rIdx];
+                var cs = xCell(rIdx + 1, 'sC') + xCell(lbl, 'sVal');
+                for (var c = 0; c < 5; c++) cs += xCell(sel === c ? '☑ ✓' : (c === 4 ? '☐' : ''), 'sC');
+                rows.push(xRow(cs));
+            });
+            rows.push(xRow(xCell('2(क) सामान्य मूल्यांकन', 'sLbl', 1) + xCell('', 'sVal', 4, '=Master_Sheet!R32C3')));
+            rows.push(xRow(xCell('2(ख) लिखित सलाह / भर्त्सना', 'sLbl', 1) + xCell('', 'sVal', 4, '=Master_Sheet!R33C3')));
+            rows.push(xRow(xCell('2(ग) प्रतिकूल अभ्युक्ति', 'sLbl', 1) + xCell('', 'sVal', 4, '=Master_Sheet!R34C3')));
+            rows.push(xRow(xCell('3. संवेदनशीलता', 'sLbl', 1) + xCell('', 'sVal', 1, '=Master_Sheet!R35C3') + xCell('4. सत्यनिष्ठा प्रतिकूल प्रभाव', 'sLbl') + xCell('', 'sVal', 1, '=Master_Sheet!R36C3&" ("&Master_Sheet!R37C3&")"')));
+            rows.push(xRow(xCell('5. समग्र मूल्यांकन (भाग-II)', 'sLbl', 1) + xCell('', 'sC', 4, '=Master_Sheet!R31C3'), 22));
+            rows.push(xRow(xCell('प्रस्तुत दिनांक', 'sLbl', 1) + xCell('', 'sVal', 1, '=Master_Sheet!R30C3') + xCell('प्रतिवेदक अधिकारी हस्ताक्षर', 'sLbl') + xCell('', 'sVal', 1, '=Master_Sheet!R28C3&" ("&Master_Sheet!R29C3&")"'), 22));
+            return rows;
+        }
+
+        function buildP34Rows() {
+            return [
+                xRow(xCell('', 'sRedTop', 1, '="नामः "&Master_Sheet!R7C3') + xCell('', 'sRedTop', 2, '="पदः "&Master_Sheet!R15C3') + xCell('', 'sRedTop', 1, '="जन्म तिथि: "&Master_Sheet!R17C3'), 18),
+                xRow(xCell('', 'sRedTop', 1, '="कार्मिक ID: "&Master_Sheet!R10C3') + xCell('', 'sRedTop', 2, '="सत्र / वर्ष: "&Master_Sheet!R4C3') + xCell('', 'sRedTop', 1, '="विषयः "&Master_Sheet!R16C3'), 18),
+                xRow(xCell('भाग-III (समीक्षक / REVIEWING अधिकारी के लिए)', 'sSub3', 6), 24),
+                xRow(xCell('1. सामान्य टिप्पणी व अभ्युक्तियाँ', 'sLbl', 1) + xCell('', 'sVal', 4, '=Master_Sheet!R42C3'), 34),
+                xRow(xCell('2. समग्र मूल्यांकन (भाग-III)', 'sLbl', 1) + xCell('', 'sC', 4, '=Master_Sheet!R41C3'), 22),
+                xRow(xCell('दिनांक', 'sLbl', 1) + xCell('', 'sVal', 1, '=Master_Sheet!R43C3') + xCell('समीक्षक अधिकारी हस्ताक्षर', 'sLbl') + xCell('', 'sVal', 1, '=Master_Sheet!R39C3&" ("&Master_Sheet!R40C3&")"'), 24),
+                xRow(xCell('भाग-IV (स्वीकार करने वाले / ACCEPTING अधिकारी के लिए)', 'sSub4', 6), 24),
+                xRow(xCell('1. स्वीकारकर्ता अधिकारी की अभ्युक्तियाँ', 'sLbl', 1) + xCell('', 'sVal', 4, '=Master_Sheet!R46C3'), 34),
+                xRow(xCell('दिनांक', 'sLbl', 1) + xCell('', 'sVal', 1, '=Master_Sheet!R47C3') + xCell('स्वीकारकर्ता अधिकारी हस्ताक्षर', 'sLbl') + xCell('', 'sVal', 1, '=Master_Sheet!R44C3&" ("&Master_Sheet!R45C3&")"'), 24)
+            ];
+        }
+
+        function buildP4Rows() {
+            var rows = [
+                xRow(xCell('स्थावर (स्थाई) सम्पत्ति का विवरण (IPR — पृष्ठ 4/4)', 'sSubIPR', 6), 24),
+                xRow(xCell('1. नाम व सेवा', 'sLbl', 1) + xCell('', 'sVal', 2, '=Master_Sheet!R7C3&" ("&Master_Sheet!R14C3&")"') + xCell('2. पद', 'sLbl') + xCell('', 'sVal', 0, '=Master_Sheet!R15C3')),
+                xRow(xCell('3. संवर्ग (Cadre)', 'sLbl', 1) + xCell('', 'sVal', 2, '=Master_Sheet!R50C3') + xCell('4. वर्तमान वेतन', 'sLbl') + xCell('', 'sVal', 0, '=Master_Sheet!R51C3')),
+                xRow(xCell('1 जनवरी वर्ष', 'sLbl', 1) + xCell('', 'sVal', 2, '=Master_Sheet!R49C3') + xCell('दिनांक', 'sLbl') + xCell('', 'sVal', 0, '=Master_Sheet!R26C3')),
+                xRow(xCell('जिला / उप-खण्ड / ग्राम', 'sHead') + xCell('आवासीय भवन / भूमि', 'sHead') + xCell('वर्तमान मूल्य (₹)', 'sHead') + xCell('किसके नाम व संबंध', 'sHead') + xCell('अर्जन तरीका व तारीख', 'sHead') + xCell('वार्षिक आय (₹)', 'sHead') + xCell('अभ्युक्तियाँ', 'sHead'))
+            ];
+            state.ipr.forEach(function (r) {
+                rows.push(xRow(xCell(r.loc, 'sVal') + xCell(r.bldg + ' / ' + r.land, 'sVal') + xCell(r.val, 'sC') + xCell(r.owner, 'sVal') + xCell(r.acq, 'sVal') + xCell(r.inc, 'sC') + xCell(r.rem, 'sC')));
+            });
+            rows.push(xRow(xCell('दिनांक', 'sLbl', 1) + xCell('', 'sVal', 1, '=Master_Sheet!R26C3') + xCell('अधिकारी / कार्मिक हस्ताक्षर', 'sLbl') + xCell('', 'sVal', 1, '=Master_Sheet!R7C3&" ("&Master_Sheet!R15C3&")"'), 22));
+            return rows;
+        }
+
+        var p1Rows = buildP1Rows();
+        var p2Rows = buildP2Rows();
+        var p34Rows = buildP34Rows();
+        var p4Rows = buildP4Rows();
+
+        /* Combined Print_All_4_Pages sheet with exact horizontal RowBreaks after P1, P2, P3 */
+        var brk1 = p1Rows.length;
+        var brk2 = brk1 + p2Rows.length;
+        var brk3 = brk2 + p34Rows.length;
+        var all4Rows = p1Rows.concat(p2Rows, p34Rows, p4Rows);
+
+        var xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+            '<?mso-application progid="Excel.Sheet"?>\n' +
+            '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n' +
+            '<Styles>' +
+                '<Style ss:ID="Default" ss:Name="Normal"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Font ss:FontName="Arial" ss:Size="10"/></Style>' +
+                '<Style ss:ID="sTitle"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:Bold="1" ss:Size="12" ss:Color="#FFFFFF"/><Interior ss:Color="#0E7490" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sHead"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:Bold="1" ss:Size="10" ss:Color="#FFFFFF"/><Interior ss:Color="#1E3A8A" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sRedTop"><Alignment ss:Vertical="Center" ss:WrapText="1"/><Font ss:Bold="1" ss:Size="10" ss:Color="#DC2626"/><Interior ss:Color="#FEF2F2" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#DC2626"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#DC2626"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#DC2626"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#DC2626"/></Borders></Style>' +
+                '<Style ss:ID="sSub1"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:Bold="1" ss:Size="11" ss:Color="#1E3A8A"/><Interior ss:Color="#DBEAFE" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sSub2"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:Bold="1" ss:Size="11" ss:Color="#14532D"/><Interior ss:Color="#DCFCE7" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sSub3"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:Bold="1" ss:Size="11" ss:Color="#78350F"/><Interior ss:Color="#FEF3C7" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sSub4"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:Bold="1" ss:Size="11" ss:Color="#4C1D95"/><Interior ss:Color="#EDE9FE" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sSubIPR"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:Bold="1" ss:Size="11" ss:Color="#831843"/><Interior ss:Color="#FCE7F3" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sLbl"><Font ss:Bold="1" ss:Size="10"/><Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sIn"><Font ss:Size="10"/><Interior ss:Color="#FFFBEB" ss:Pattern="Solid"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sVal"><Font ss:Size="10"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+                '<Style ss:ID="sC"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Font ss:Bold="1" ss:Size="10"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>' +
+            '</Styles>' +
+            '<Worksheet ss:Name="Master_Sheet"><Table><Column ss:Width="45"/><Column ss:Width="175"/><Column ss:Width="260"/><Column ss:Width="140"/>' + mRows.join('') + '</Table><DataValidation xmlns="urn:schemas-microsoft-com:office:excel"><Range>R4C3</Range><Type>List</Type><Value>&quot;2015-16,2016-17,2017-18,2018-19,2019-20,2020-21,2021-22,2022-23,2023-24,2024-25,2025-26,2026-27&quot;</Value></DataValidation></Worksheet>' +
+            '<Worksheet ss:Name="Print_All_4_Pages"><Table><Column ss:Width="75"/><Column ss:Width="165"/><Column ss:Width="85"/><Column ss:Width="90"/><Column ss:Width="85"/><Column ss:Width="90"/><Column ss:Width="90"/>' + all4Rows.join('') + '</Table>' +
+                '<WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout x:Orientation="Portrait"/><PageMargins x:Bottom="0.4" x:Left="0.4" x:Right="0.4" x:Top="0.4"/></PageSetup><FitToPage/><Print><FitWidth>1</FitWidth><FitHeight>4</FitHeight></Print></WorksheetOptions>' +
+                '<PageBreaks xmlns="urn:schemas-microsoft-com:office:excel"><RowBreaks><RowBreak><Row>' + brk1 + '</Row></RowBreak><RowBreak><Row>' + brk2 + '</Row></RowBreak><RowBreak><Row>' + brk3 + '</Row></RowBreak></RowBreaks></PageBreaks>' +
+            '</Worksheet>' +
+            '<Worksheet ss:Name="Part_1_Bhag1"><Table><Column ss:Width="75"/><Column ss:Width="165"/><Column ss:Width="85"/><Column ss:Width="90"/><Column ss:Width="85"/><Column ss:Width="90"/><Column ss:Width="90"/>' + p1Rows.join('') + '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FitToPage/><Print><FitWidth>1</FitWidth><FitHeight>1</FitHeight></Print></WorksheetOptions></Worksheet>' +
+            '<Worksheet ss:Name="Part_2_Bhag2"><Table><Column ss:Width="45"/><Column ss:Width="210"/><Column ss:Width="65"/><Column ss:Width="75"/><Column ss:Width="65"/><Column ss:Width="75"/><Column ss:Width="75"/>' + p2Rows.join('') + '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FitToPage/><Print><FitWidth>1</FitWidth><FitHeight>1</FitHeight></Print></WorksheetOptions></Worksheet>' +
+            '<Worksheet ss:Name="Part_3_4_Bhag34"><Table><Column ss:Width="90"/><Column ss:Width="120"/><Column ss:Width="90"/><Column ss:Width="90"/><Column ss:Width="90"/><Column ss:Width="90"/><Column ss:Width="90"/>' + p34Rows.join('') + '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FitToPage/><Print><FitWidth>1</FitWidth><FitHeight>1</FitHeight></Print></WorksheetOptions></Worksheet>' +
+            '<Worksheet ss:Name="Part_4_IPR"><Table><Column ss:Width="125"/><Column ss:Width="140"/><Column ss:Width="90"/><Column ss:Width="120"/><Column ss:Width="130"/><Column ss:Width="85"/><Column ss:Width="85"/>' + p4Rows.join('') + '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><PageSetup><Layout x:Orientation="Landscape"/></PageSetup><FitToPage/><Print><FitWidth>1</FitWidth><FitHeight>1</FitHeight></Print></WorksheetOptions></Worksheet>' +
+            '</Workbook>';
+
+        var blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'APAR_ACR_Linked_Master_All4Pages_' + yr + '.xls';
+        a.click();
+        toast('📊 लिंक्ड Excel (Master_Sheet + Print_All_4_Pages + 4 शीट) डाउनलोड हो गई!');
+    };
+    $('btn-wa').onclick = function () {
+        var txt = '📋 *ACR / APAR फॉर्म (' + $('f-year').value + ')*\nकार्मिक: ' + ($('f-name').value || '-') + '\nपद: ' + ($('f-post').value || '-') + '\nID: ' + ($('f-empid').value || '-') + '\nसमग्र ग्रेड: ' + $('r-grade').value;
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+    };
+
+    loadDraft();
+    renderKRA();
+    renderResults();
+    renderTrainings();
+    renderMatrix();
+    renderIPR();
+    syncMasterFromFields();
+    renderPreview();
+
+    /* ===== 10. सत्रवार सेव्ड ACR वॉल्ट (2015-16 से 2026-27) एवं एक साथ प्रिंट (Batch Print) ===== */
+    var VAULT_KEY = 'gups_tkd_apar_sessions_vault_v1';
+    var ALL_FIELD_IDS = ['f-year','f-from','f-to','f-empid','f-listno','f-senno','f-name','f-rel','f-father','f-mobile','f-service','f-post','f-subject','f-dob','f-dist','f-submit-date','f-place','f-leave-from','f-leave-to','f-office-note','f-awards','f-special','r-2a','r-2b','r-2c','r-sens','r-intg','r-intg-det','r-grade','r-date','r-name','r-post','rv-remark','rv-grade','rv-name','rv-post','rv-date','ac-remark','ac-name','ac-post','ac-date','ipr-year','ipr-cadre','ipr-pay'];
+
+    function getVault() {
+        try {
+            var raw = localStorage.getItem(VAULT_KEY);
+            return raw ? (JSON.parse(raw) || {}) : {};
+        } catch (e) { return {}; }
+    }
+    function setVault(v) {
+        try { localStorage.setItem(VAULT_KEY, JSON.stringify(v)); } catch (e) {}
+    }
+    function captureCurrentSnapshot() {
+        var vals = {};
+        ALL_FIELD_IDS.forEach(function (id) { if ($(id)) vals[id] = $(id).value; });
+        return {
+            vals: vals,
+            state: JSON.parse(JSON.stringify(state)),
+            savedAt: new Date().toLocaleDateString('hi-IN')
+        };
+    }
+    function applySnapshot(snap) {
+        if (!snap) return;
+        if (snap.vals) {
+            Object.keys(snap.vals).forEach(function (id) {
+                if ($(id)) $(id).value = snap.vals[id];
+            });
+        }
+        if (snap.state) {
+            state = Object.assign(state, JSON.parse(JSON.stringify(snap.state)));
+            document.querySelectorAll('#format-grid .format-btn').forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-fmt') === state.fmt);
+            });
+        }
+        renderKRA(); renderResults(); renderTrainings(); renderMatrix(); renderIPR();
+        syncMasterFromFields();
+        renderPreview();
+    }
+
+    function renderVaultUI() {
+        var v = getVault();
+        var keys = Object.keys(v).sort();
+        var curYr = $('f-year') ? $('f-year').value : '2025-26';
+        if ($('lbl-cur-sess')) $('lbl-cur-sess').textContent = curYr;
+        if ($('vault-count-badge')) $('vault-count-badge').textContent = 'सेव्ड सत्र: ' + keys.length;
+        var box = $('vault-list');
+        if (!box) return;
+        if (!keys.length) {
+            box.innerHTML = '<span style="font-size:12.5px;color:#475569;">अभी कोई सत्र सेव नहीं है। सत्र चुनें, विवरण भरें और <strong>"वर्तमान सत्र पोर्टल पर सेव करें"</strong> दबाएं।</span>';
+            return;
+        }
+        box.innerHTML = keys.map(function (yr) {
+            var isCur = (yr === curYr);
+            return '<span class="vault-chip ' + (isCur ? 'active-sess' : '') + '">' +
+                '<input type="checkbox" class="vault-chk" value="' + esc(yr) + '" checked title="एक साथ प्रिंट में शामिल करें">' +
+                '<button type="button" data-vload="' + esc(yr) + '" title="इस सत्र का डेटा खोलें">' + esc(yr) + '</button>' +
+                '<button type="button" data-vdel="' + esc(yr) + '" style="color:#e11d48;" title="इस सत्र को हटाएं">×</button>' +
+            '</span>';
+        }).join('');
+    }
+
+    if ($('btn-save-session')) {
+        $('btn-save-session').onclick = function () {
+            var yr = $('f-year').value || '2025-26';
+            var v = getVault();
+            v[yr] = captureCurrentSnapshot();
+            setVault(v);
+            saveDraft(true);
+            renderVaultUI();
+            toast('✅ सत्र ' + yr + ' की ACR पोर्टल पर सुरक्षित सेव हो गई!');
+        };
+    }
+
+    if ($('vault-list')) {
+        $('vault-list').addEventListener('click', function (e) {
+            var loadYr = e.target.getAttribute('data-vload');
+            var delYr = e.target.getAttribute('data-vdel');
+            if (loadYr) {
+                var v = getVault();
+                if (v[loadYr]) {
+                    applySnapshot(v[loadYr]);
+                    renderVaultUI();
+                    toast('📂 सत्र ' + loadYr + ' लोड हो गया!');
+                }
+            } else if (delYr) {
+                if (!confirm('क्या आप सेव्ड सत्र ' + delYr + ' को हटाना चाहते हैं?')) return;
+                var v2 = getVault();
+                delete v2[delYr];
+                setVault(v2);
+                renderVaultUI();
+                toast('🗑️ सत्र ' + delYr + ' हटाया गया।');
+            }
+        });
+    }
+
+    if ($('btn-select-all-sess')) {
+        $('btn-select-all-sess').onclick = function () {
+            var chks = document.querySelectorAll('.vault-chk');
+            var allChecked = Array.prototype.every.call(chks, function (c) { return c.checked; });
+            chks.forEach(function (c) { c.checked = !allChecked; });
+        };
+    }
+
+    if ($('btn-batch-print')) {
+        $('btn-batch-print').onclick = function () {
+            var v = getVault();
+            var selected = [];
+            document.querySelectorAll('.vault-chk:checked').forEach(function (c) {
+                if (v[c.value]) selected.push(c.value);
+            });
+            if (!selected.length) {
+                toast('⚠️ कृपया कम से कम एक सेव्ड सत्र चुनें (या पहले वर्तमान सत्र सेव करें)।');
+                return;
+            }
+            selected.sort();
+            var backupCur = captureCurrentSnapshot();
+            var prevChks = { p1: $('chk-p1').checked, p2: $('chk-p2').checked, p3: $('chk-p3').checked, p4: $('chk-p4').checked };
+            ['chk-p1', 'chk-p2', 'chk-p3', 'chk-p4'].forEach(function (id) { $(id).checked = true; });
+
+            var combinedHtml = '';
+            selected.forEach(function (yr) {
+                applySnapshot(v[yr]);
+                combinedHtml += $('preview-root').innerHTML;
+            });
+
+            /* Restore user's current working state */
+            $('chk-p1').checked = prevChks.p1;
+            $('chk-p2').checked = prevChks.p2;
+            $('chk-p3').checked = prevChks.p3;
+            $('chk-p4').checked = prevChks.p4;
+            applySnapshot(backupCur);
+
+            $('batch-print-root').innerHTML = combinedHtml;
+            document.body.classList.add('batch-printing');
+            var cleanup = function () {
+                document.body.classList.remove('batch-printing');
+                $('batch-print-root').innerHTML = '';
+                window.removeEventListener('afterprint', cleanup);
+            };
+            window.addEventListener('afterprint', cleanup);
+            setTimeout(function () { window.print(); }, 100);
+        };
+    }
+
+    if ($('btn-export-vault')) {
+        $('btn-export-vault').onclick = function () {
+            var v = getVault();
+            var blob = new Blob([JSON.stringify(v, null, 2)], { type: 'application/json;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'APAR_ACR_All_Sessions_Backup.json';
+            a.click();
+            toast('⬇️ सभी सेव्ड सत्रों का बैकअप डाउनलोड हो गया!');
+        };
+    }
+
+    if ($('in-import-vault')) {
+        $('in-import-vault').onchange = function (e) {
+            var f = e.target.files && e.target.files[0];
+            if (!f) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+                try {
+                    var imp = JSON.parse(ev.target.result);
+                    if (imp && typeof imp === 'object') {
+                        var cur = getVault();
+                        setVault(Object.assign(cur, imp));
+                        renderVaultUI();
+                        toast('✅ सभी सत्र रीस्टोर हो गए!');
+                    }
+                } catch (err) { toast('⚠️ अमान्य JSON बैकअप फ़ाइल'); }
+            };
+            reader.readAsText(f);
+            e.target.value = '';
+        };
+    }
+
+    /* सत्र ड्रॉपडाउन बदलने पर यदि वह सत्र सेव है तो स्वतः लोड करें */
+    var origYearChange = $('f-year').onchange;
+    $('f-year').onchange = function () {
+        var yr = $('f-year').value;
+        var v = getVault();
+        if (v[yr]) {
+            applySnapshot(v[yr]);
+            renderVaultUI();
+            toast('📂 सेव्ड सत्र ' + yr + ' स्वतः लोड हो गया!');
+        } else {
+            if (origYearChange) origYearChange();
+            renderVaultUI();
+        }
+    };
+
+    renderVaultUI();
+
+})();
+</script>
+
+<script>
+// PWA Service Worker & Offline Install Support
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (err) {
+            console.log('SW registration failed:', err);
+        });
+    });
+}
+var deferredPrompt = null;
+var installBtn = document.getElementById('btn-install-pwa');
+window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = 'inline-flex';
+});
+if (installBtn) {
+    installBtn.addEventListener('click', function () {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            installBtn.style.display = 'none';
+        });
+    });
+}
+window.addEventListener('appinstalled', function () {
+    if (installBtn) installBtn.style.display = 'none';
+});
+</script>
+</body>
+</html>
