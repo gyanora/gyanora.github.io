@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State Insurance (SI) Loan Interest एवं EMI कैलकुलेटर — रा.उ.प्रा.वि. ठींगलों की ढाणी, रावनियाना</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --navy: #0f2b5b;
+    --navy-mid: #163a70;
+    --navy-dark: #091a3a;
+    --saffron: #ff6b00;
+    --saffron-dark: #ea580c;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+    --border-soft: #dce4f2;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --amber-bg: #fff7ed;
+    --teal: #0f766e;
+    --shadow: 0 4px 18px rgba(15, 43, 91, 0.09);
+    --radius: 14px;
+}
+body.dark {
+    --bg: #0b1220;
+    --card: #131c31;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #2c3a57;
+    --border-soft: #1e293b;
+    --shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+    --success-bg: #0f291e;
+    --danger-bg: #3b1219;
+    --amber-bg: #271a0e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ===== शीर्ष पट्टी ===== */
+.top-bar {
+    background: var(--navy-dark);
+    color: #e2e8f0;
+    font-size: 11.8px;
+    border-bottom: 2px solid var(--saffron);
+}
+.top-bar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 7px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.top-codes { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-weight: 600; }
+.top-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* ===== नेविगेशन बार (कॉम्पैक्ट टेक्स्ट टैब्स) ===== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(90deg, #091a3a 0%, #0f2b5b 55%, #163a70 100%);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(9, 26, 58, 0.25);
+}
+.nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+}
+.brand-logo {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--saffron), #163a70);
+    color: #fff; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.menu-toggle {
+    display: none;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; border-radius: 8px; padding: 5px 10px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    font-family: inherit;
+}
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    width: 100%;
+}
+.nav-links a {
+    padding: 3px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f1f5f9;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: 0.16s;
+}
+.nav-links a:hover, .nav-links a.active {
+    color: #fde047;
+    border-bottom-color: var(--saffron);
+}
+
+/* ===== कंटेनर व बटन ===== */
+.container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 14px 36px;
+    flex: 1;
+}
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 7px 12px; border-radius: 9px; font-size: 12.2px; font-weight: 700;
+    border: none; cursor: pointer; font-family: inherit; transition: 0.15s;
+    min-height: 33px; color: #fff; white-space: nowrap;
+}
+.btn:hover { opacity: 0.92; transform: translateY(-1px); }
+.btn-sm { padding: 4px 10px; font-size: 11.4px; min-height: 28px; border-radius: 7px; }
+.btn-navy { background: var(--navy); }
+.btn-saffron { background: var(--saffron); }
+.btn-saffron:hover { background: var(--saffron-dark); }
+.btn-success { background: var(--success); }
+.btn-danger { background: var(--danger); }
+.btn-teal { background: var(--teal); }
+.btn-ghost { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); color: #fff; }
+.btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+.btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* ===== हीरो बैनर ===== */
+.hero {
+    background: linear-gradient(135deg, #091a3a 0%, #0f2b5b 58%, #1e3a8a 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border-bottom: 4px solid var(--saffron);
+    box-shadow: 0 8px 22px rgba(9, 26, 58, 0.22);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.hero-tag {
+    display: inline-block;
+    background: rgba(255,107,0,0.24);
+    border: 1px solid rgba(255,107,0,0.65);
+    color: #fed7aa;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.hero h1 { margin: 0; font-size: clamp(18px, 2.5vw, 24px); font-weight: 800; line-height: 1.25; }
+.hero p { margin: 3px 0 0; font-size: 12.2px; color: #dbeafe; }
+
+/* ===== मुख्य 3 टैब्स ===== */
+.mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.mode-tab {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    padding: 11px 14px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    color: var(--text);
+    transition: 0.16s;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.mode-tab:hover { border-color: var(--saffron); transform: translateY(-1px); }
+.mode-tab.active {
+    background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+    border-color: var(--saffron);
+    box-shadow: 0 6px 18px rgba(255, 107, 0, 0.22);
+}
+body.dark .mode-tab.active {
+    background: linear-gradient(135deg, #2b1a0a 0%, #1e293b 100%);
+    border-color: var(--saffron);
+}
+.mode-tab-title { font-size: 14px; font-weight: 800; color: var(--navy); }
+body.dark .mode-tab-title { color: #fde68a; }
+.mode-tab-sub { font-size: 11.2px; color: var(--text-muted); }
+
+/* ===== KPI कार्ड्स ===== */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.kpi-card {
+    border-radius: 13px;
+    padding: 12px 14px;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(15, 43, 91, 0.15);
+}
+.kpi-card small { font-size: 11.2px; opacity: 0.92; font-weight: 600; display: block; }
+.kpi-card strong { font-size: clamp(18px, 2.2vw, 23px); font-weight: 800; display: block; margin: 2px 0; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.kpi-card span { font-size: 11px; opacity: 0.92; }
+.kpi-saffron { background: linear-gradient(135deg, #ea580c, #ff6b00); }
+.kpi-navy { background: linear-gradient(135deg, #1e3a8a, #0f2b5b); }
+.kpi-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
+.kpi-green { background: linear-gradient(135deg, #16a34a, #15803d); }
+.kpi-red { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+
+/* ===== कार्ड व कार्यक्षेत्र ===== */
+.card {
+    background: var(--card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+}
+.card-hd {
+    background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-mid) 100%);
+    color: #fff;
+    padding: 9px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+.card-hd.orange { background: linear-gradient(90deg, #c2410c 0%, #ea580c 100%); }
+.card-hd.teal { background: linear-gradient(90deg, #0f766e 0%, #0d9488 100%); }
+.card-bd { padding: 13px 14px; }
+
+.si-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+    gap: 14px;
+    align-items: stretch;
+}
+.emi-workspace {
+    display: grid;
+    grid-template-columns: minmax(310px, 410px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+/* ===== फ़ॉर्म ===== */
+.field { margin-bottom: 9px; }
+.field-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+}
+.field label {
+    display: block;
+    font-size: 11.8px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 3px;
+}
+body.dark .field label { color: #fde68a; }
+.field-top label { margin-bottom: 0; }
+.field-val-pill {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--saffron-dark);
+    background: rgba(255, 107, 0, 0.12);
+    padding: 1px 8px;
+    border-radius: 999px;
+}
+body.dark .field-val-pill { color: #fdba74; }
+.input, .select, .textarea {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    outline: none;
+}
+.input:focus, .select:focus, .textarea:focus { border-color: var(--saffron); background: var(--card); }
+input[type="range"] { width: 100%; margin-top: 5px; accent-color: var(--saffron); cursor: pointer; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+
+/* ===== स्लैब टेबल ===== */
+.slab-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+.slab-tbl th, .slab-tbl td {
+    border: 1px solid var(--border);
+    padding: 5px 8px;
+    text-align: center;
+}
+.slab-tbl th { background: var(--navy); color: #fff; font-weight: 800; }
+.slab-tbl tr { cursor: pointer; transition: 0.14s; }
+.slab-tbl tbody tr:hover td { background: rgba(255, 107, 0, 0.1); }
+.slab-tbl tbody tr.active-slab td {
+    background: var(--success-bg) !important;
+    color: var(--success) !important;
+    font-weight: 800;
+    border-color: var(--success);
+}
+body.dark .slab-tbl tbody tr.active-slab td { color: #86efac !important; }
+.slab-badge {
+    display: inline-block;
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid var(--success);
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+}
+body.dark .slab-badge { color: #86efac; }
+
+/* ===== क्विक टूलबार व अलर्ट ===== */
+.tool-strip {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px;
+}
+.tool-group { display: flex; flex-direction: column; gap: 3px; min-width: 120px; }
+.tool-group label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+.alert-bar {
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12.2px;
+    font-weight: 700;
+    margin-bottom: 11px;
+    display: none;
+}
+.alert-bar.show { display: block; }
+.alert-danger { background: var(--danger-bg); border: 1.5px solid var(--danger); color: var(--danger); }
+body.dark .alert-danger { color: #fca5a5; }
+.alert-success { background: var(--success-bg); border: 1.5px solid var(--success); color: var(--success); }
+body.dark .alert-success { color: #86efac; }
+.note-box {
+    background: var(--amber-bg);
+    border: 1.5px solid rgba(255, 107, 0, 0.45);
+    border-left: 5px solid var(--saffron);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 12.2px;
+    line-height: 1.6;
+}
+.note-box h3 { margin: 0 0 6px; font-size: 13.5px; color: #9a3412; }
+body.dark .note-box h3 { color: #fdba74; }
+.note-box ol { margin: 0; padding-left: 18px; }
+.note-box li { margin-bottom: 4px; }
+
+/* ===== तालिका (Exact Excel 5 Columns + EMI table) ===== */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    max-height: 580px;
+    overflow-y: auto;
+}
+table.data-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+    background: var(--card);
+}
+table.data-tbl thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 8px;
+    text-align: center;
+    font-weight: 800;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.16);
+}
+table.data-tbl tbody td {
+    padding: 4px 7px;
+    border-bottom: 1px solid var(--border-soft);
+    border-right: 1px solid var(--border-soft);
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+table.data-tbl tbody td.c { text-align: center; }
+table.data-tbl tbody td.l { text-align: left; font-weight: 700; }
+table.data-tbl tbody tr:nth-child(even) { background: rgba(15, 43, 91, 0.025); }
+body.dark table.data-tbl tbody tr:nth-child(even) { background: rgba(255,255,255,0.03); }
+table.data-tbl tbody tr.row-zero td { opacity: 0.55; }
+table.data-tbl tbody tr.row-neg td { background: var(--danger-bg) !important; color: var(--danger) !important; font-weight: 800; }
+table.data-tbl tbody tr.row-paid td.out-cell { color: var(--success); font-weight: 800; }
+table.data-tbl tfoot td {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    padding: 8px 8px;
+    text-align: right;
+    border-top: 2px solid var(--navy);
+    position: sticky;
+    bottom: 0;
+    white-space: nowrap;
+}
+body.dark table.data-tbl tfoot td { background: #1e293b; color: #f8fafc; }
+
+.cell-in {
+    width: 112px;
+    padding: 4px 7px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: #fffbe6;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 12.2px;
+    font-weight: 700;
+    text-align: right;
+    outline: none;
+}
+.cell-in.mon-in { width: 96px; text-align: center; background: var(--card); color: var(--text); }
+.cell-in:focus { border-color: var(--saffron); background: #fff; color: #0f172a; }
+.formula-pill {
+    display: inline-block;
+    background: rgba(15, 43, 91, 0.08);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: monospace;
+}
+body.dark .formula-pill { background: rgba(255,255,255,0.08); color: #fde68a; }
+
+/* ===== चार्ट ===== */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+}
+.donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.legend-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 11.4px; font-weight: 700; }
+.leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
+/* ===== स्विचर व चिप्स ===== */
+.unit-toggle {
+    display: inline-flex;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+}
+.unit-btn {
+    border: none; background: transparent; color: var(--text-muted);
+    font-family: inherit; font-size: 11.5px; font-weight: 800;
+    padding: 3px 10px; border-radius: 6px; cursor: pointer;
+}
+.unit-btn.active { background: var(--navy); color: #fff; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.preset-chip {
+    padding: 4px 10px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--bg); color: var(--text); font-family: inherit;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+.preset-chip:hover, .preset-chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.prog-mini {
+    width: 54px; height: 7px; background: var(--border-soft);
+    border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 4px;
+}
+.prog-mini > span { display: block; height: 100%; background: var(--success); }
+
+/* ===== तुलना कार्ड्स ===== */
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.cmp-card {
+    background: var(--bg); border: 2px solid var(--border); border-radius: 13px; padding: 14px;
+}
+.cmp-card.best { border-color: var(--success); background: var(--success-bg); }
+.cmp-card h3 { margin: 0 0 8px; font-size: 14px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+body.dark .cmp-card h3 { color: #fde68a; }
+.cmp-row { display: flex; justify-content: space-between; font-size: 12.4px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+.cmp-row:last-child { border-bottom: none; }
+.badge-kind { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: #dcfce7; color: #166534; }
+
+/* ===== मॉडल (Bulk Paste) ===== */
+.modal {
+    display: none; position: fixed; inset: 0; z-index: 300;
+    background: rgba(9, 26, 58, 0.72); padding: 14px;
+    align-items: center; justify-content: center;
+}
+.modal.open { display: flex; }
+.modal-box {
+    background: var(--card); color: var(--text); width: 100%; max-width: 520px;
+    border-radius: 14px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.modal-hd {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1.5px solid var(--border-soft); padding-bottom: 8px; margin-bottom: 12px;
+}
+.modal-hd h3 { margin: 0; font-size: 16px; color: var(--navy); }
+body.dark .modal-hd h3 { color: #fde68a; }
+.modal-close {
+    background: var(--bg); border: none; width: 30px; height: 30px; border-radius: 50%;
+    font-size: 18px; cursor: pointer; color: var(--text); font-weight: 800;
+}
+
+/* ===== फ़ुटर व टोस्ट ===== */
+footer {
+    background: var(--navy-dark); color: #cbd5e1; text-align: center;
+    padding: 16px 14px; border-top: 3px solid var(--saffron); font-size: 12px;
+}
+.toast {
+    position: fixed; bottom: 18px; right: 18px; z-index: 400;
+    background: var(--navy-dark); color: #fff; padding: 10px 14px;
+    border-radius: 10px; border-left: 4px solid var(--saffron);
+    font-size: 12.4px; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    display: none; max-width: 360px;
+}
+.toast.show { display: block; }
+
+/* ===== प्रिंट रिपोर्ट इंजन (A4 Portrait) ===== */
+#print-root { display: none; }
+.pr-header { text-align: center; border-bottom: 2.5px solid #0f2b5b; padding-bottom: 7px; margin-bottom: 9px; }
+.pr-header h2 { margin: 2px 0; font-size: 16.5px; color: #0f2b5b; }
+.pr-meta {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 10px;
+    font-size: 10.8px; background: #f8fafc; border: 1px solid #64748b;
+    border-radius: 6px; padding: 6px 10px; margin-bottom: 9px;
+}
+.pr-kpis {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 9px;
+}
+.pr-kpi { border: 1.5px solid #0f2b5b; border-radius: 6px; padding: 5px 7px; text-align: center; }
+.pr-kpi small { display: block; font-size: 9.8px; color: #475569; font-weight: 700; }
+.pr-kpi strong { font-size: 13px; color: #0f2b5b; }
+.pr-table { width: 100%; border-collapse: collapse; font-size: 10px; color: #000; }
+.pr-table th, .pr-table td { border: 1px solid #334155; padding: 3px 5px; }
+.pr-table th { background: #0f2b5b !important; color: #fff !important; text-align: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pr-table td { text-align: right; }
+.pr-table td.c { text-align: center; }
+.pr-table td.l { text-align: left; }
+.pr-table tfoot td { background: #e2e8f0 !important; font-weight: 800; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pr-notes {
+    margin-top: 9px; padding: 6px 9px; border: 1px solid #64748b;
+    border-radius: 5px; font-size: 9.5px; line-height: 1.42; background: #fff7ed;
+}
+.pr-notes ol { margin: 3px 0 0; padding-left: 16px; }
+.pr-sign { display: flex; justify-content: space-between; margin-top: 26px; font-size: 11px; font-weight: 700; }
+
+@media print {
+    @page { size: A4 portrait; margin: 8mm 9mm; }
+    body > *:not(#print-root) { display: none !important; }
+    #print-root { display: block !important; background: #fff; color: #000; font-family: 'Noto Sans Devanagari', Arial, sans-serif; }
+}
+
+/* ===== रिस्पॉन्सिव ===== */
+@media (max-width: 1080px) {
+    .si-top-grid, .emi-workspace, .compare-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+    .menu-toggle { display: inline-flex; }
+    .nav-links {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--navy-dark); flex-direction: column; align-items: stretch;
+        padding: 10px 14px; gap: 6px; border-top: 1px solid rgba(255,255,255,0.16);
+    }
+    .nav-links.open { display: flex; }
+    .kpi-grid, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mode-tabs { grid-template-columns: 1fr; }
+    .charts-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .grid2, .grid3, .grid4 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .cell-in { width: 88px; }
+    .cell-in.mon-in { width: 82px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar no-print">
+    <div class="top-bar-inner">
+        <div class="top-codes">
+            <span>🏛️ राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</span>
+            <span>UDISE+: 08151408901</span>
+            <span>NIC-SD: 467416</span>
+        </div>
+        <div class="top-actions">
+            <a href="../index.html" class="btn btn-sm btn-saffron">🏠 Home Page</a>
+            <button type="button" id="btn-theme" class="btn btn-sm btn-ghost">🌙 डार्क मोड</button>
+        </div>
+    </div>
+</div>
+
+<header class="navbar no-print">
+    <div class="nav-inner">
+        <a href="../index.html" class="brand-logo" title="मुख्य पृष्ठ">🏫</a>
+        <button type="button" id="btn-menu-toggle" class="menu-toggle">☰ मेनू</button>
+        <nav class="nav-links" id="nav-links">
+            <a href="../index.html">🏠 मुख्य पृष्ठ</a>
+            <a href="incometax.html">🧾 आयकर गणना</a>
+            <a href="pl-order.html">📝 पी. एल. आदेश</a>
+            <a href="arrear.html">💰 वेतन अन्तर</a>
+            <a href="question-paper.html">📄 प्रश्न पत्र</a>
+            <a href="./mdm/">🍛 MDM कैलकुलेटर</a>
+            <a href="si-emi-calculator.html" class="active">🏦 SI / EMI कैलकुलेटर</a>
+            <a href="apar-acr.html">📋 ACR/APAR</a>
+            <a href="sessional-marks.html">📊 सत्रांक गणना</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <!-- हीरो बैनर -->
+    <div class="hero no-print">
+        <div>
+            <span class="hero-tag">ऑफ़लाइन • State Insurance (SI) Excel शीट फॉर्मूला आधारित + EMI कैलकुलेटर</span>
+            <h1>🏦 State Insurance (SI) Loan Interest एवं EMI कैलकुलेटर</h1>
+            <p>DoD अनुसार ऑटो ब्याज दर स्लैब (1985–2020+), 60+ माह की कटौती/EMI एन्ट्री, Bulk Paste, बकाया मूलधन व ब्याज गणना तथा A4 प्रिंट/PDF/Excel रिपोर्ट</p>
+        </div>
+        <div class="btn-group">
+            <button type="button" class="btn btn-sm btn-saffron" onclick="printActiveReport()">🖨️ A4 प्रिंट</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="downloadActivePDF()">⬇️ PDF</button>
+            <button type="button" class="btn btn-sm btn-success" onclick="exportActiveCSV()">📊 Excel (CSV)</button>
+            <button type="button" class="btn btn-sm btn-teal" onclick="shareActiveWhatsApp()">💬 WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- मुख्य 3 मोड टैब्स -->
+    <div class="mode-tabs no-print">
+        <button type="button" class="mode-tab active" data-tab="sipf" onclick="setTab('sipf')">
+            <span class="mode-tab-title">🏛️ State Insurance (SI) लोन ब्याज</span>
+            <span class="mode-tab-sub">DoD स्लैब दर (6%–12%), 60+ माह EMI, बकाया व ब्याज = (EMI+शेष)×दर÷1200</span>
+        </button>
+        <button type="button" class="mode-tab" data-tab="emi" onclick="setTab('emi')">
+            <span class="mode-tab-title">📊 बैंक EMI कैलकुलेटर (Reducing)</span>
+            <span class="mode-tab-sub">पर्सनल, होम, कार व शिक्षा लोन (स्लाइडर व प्री-पेमेंट बचत सहित)</span>
+        </button>
+        <button type="button" class="mode-tab" data-tab="compare" onclick="setTab('compare')">
+            <span class="mode-tab-title">⚖️ SI बनाम EMI तुलना</span>
+            <span class="mode-tab-sub">SI लोन शैली, बैंक EMI और Flat साधारण ब्याज का सीधा अंतर देखें</span>
+        </button>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: राज्य बीमा (State Insurance) लोन ब्याज कैलकुलेटर (Exact Excel) -->
+    <!-- ================================================================ -->
+    <section id="tab-sipf">
+        <!-- 4 लाइव KPI कार्ड्स -->
+        <div class="kpi-grid no-print">
+            <div class="kpi-card kpi-saffron">
+                <small>कुल अर्जित ब्याज (Total Interest)</small>
+                <strong id="si-kpi-int">₹ 0.00</strong>
+                <span id="si-kpi-rate-sub">ब्याज दर: 7.5% वार्षिक</span>
+            </div>
+            <div class="kpi-card kpi-navy">
+                <small>स्वीकृत ऋण (Sanctioned Loan)</small>
+                <strong id="si-kpi-san">₹ 0</strong>
+                <span id="si-kpi-paid-sub">कुल जमा EMI: ₹ 0</span>
+            </div>
+            <div class="kpi-card kpi-teal" id="si-kpi-out-card">
+                <small>अंतिम शेष ऋण (Outstanding Loan)</small>
+                <strong id="si-kpi-out">₹ 0</strong>
+                <span id="si-kpi-out-sub">चुकता स्थिति</span>
+            </div>
+            <div class="kpi-card kpi-green">
+                <small>शेष देय ब्याज (Net Payable Interest)</small>
+                <strong id="si-kpi-net-int">₹ 0.00</strong>
+                <span id="si-kpi-dep-sub">पूर्व जमा ब्याज: ₹ 0</span>
+            </div>
+        </div>
+
+        <!-- शीर्ष ग्रिड: बाएँ कार्मिक व लोन विवरण, दाएँ आधिकारिक ब्याज दर स्लैब -->
+        <div class="si-top-grid no-print">
+            <div class="card" style="margin-bottom:14px;">
+                <div class="card-hd orange">
+                    <span>👤 कार्मिक एवं स्वीकृत ऋण विवरण (SI Loan Details)</span>
+                    <span class="slab-badge" id="si-auto-rate-badge">ऑटो दर: 7.5%</span>
+                </div>
+                <div class="card-bd">
+                    <div class="field">
+                        <label for="si-office">कार्यालय / विद्यालय का नाम</label>
+                        <input type="text" id="si-office" class="input" value="राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना" oninput="saveSiState()">
+                    </div>
+                    <div class="grid3">
+                        <div class="field">
+                            <label for="si-name">कार्मिक का नाम (Name)</label>
+                            <input type="text" id="si-name" class="input" placeholder="नाम दर्ज करें" oninput="saveSiState()">
+                        </div>
+                        <div class="field">
+                            <label for="si-policy">पॉलिसी संख्या (Policy No.)</label>
+                            <input type="text" id="si-policy" class="input" placeholder="उदा. 123456" oninput="saveSiState()">
+                        </div>
+                        <div class="field">
+                            <label for="si-empid">Employee ID</label>
+                            <input type="text" id="si-empid" class="input" placeholder="उदा. RJJO..." oninput="saveSiState()">
+                        </div>
+                    </div>
+                    <div class="grid4">
+                        <div class="field">
+                            <label for="si-dod">ऋण प्राप्ति दिनांक (DoD)</label>
+                            <input type="date" id="si-dod" class="input" value="2024-04-01" onchange="onDodChange()">
+                        </div>
+                        <div class="field">
+                            <label for="si-sanctioned">स्वीकृत ऋण राशि (₹)*</label>
+                            <input type="number" id="si-sanctioned" class="input" min="0" step="100" value="100000" oninput="recalcSi()">
+                        </div>
+                        <div class="field">
+                            <label for="si-rate">ब्याज दर (Interest Rate %)</label>
+                            <input type="number" id="si-rate" class="input" min="0" max="40" step="0.1" value="7.5" oninput="onManualRateEdit()">
+                        </div>
+                        <div class="field">
+                            <label for="si-first-month">प्रथम कटौती माह</label>
+                            <input type="month" id="si-first-month" class="input" value="2024-05" onchange="regenDeductionMonths()">
+                        </div>
+                    </div>
+                    <div class="grid2">
+                        <div class="field" style="margin-bottom:0;">
+                            <label for="si-dep-int">पूर्व में जमा ऋण ब्याज (₹ — केवल 'ऋण ब्याज' कॉलम में जमा)</label>
+                            <input type="number" id="si-dep-int" class="input" min="0" step="1" value="0" oninput="recalcSi()">
+                        </div>
+                        <div class="field" style="margin-bottom:0;">
+                            <label for="si-remark">टिप्पणी / संदर्भ (वैकल्पिक)</label>
+                            <input type="text" id="si-remark" class="input" placeholder="उदा. प्रथम SI ऋण" oninput="saveSiState()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- दायाँ कार्ड: आधिकारिक ऐतिहासिक ब्याज दर स्लैब -->
+            <div class="card" style="margin-bottom:14px;">
+                <div class="card-hd teal">
+                    <span>📅 Rate of Interest स्लैब (DoD के अनुसार)</span>
+                    <span style="font-size:10.8px;opacity:0.9;">क्लिक कर दर लागू करें</span>
+                </div>
+                <div class="card-bd">
+                    <table class="slab-tbl" id="si-slab-tbl">
+                        <thead>
+                            <tr><th>ऋण प्राप्ति तिथि (DoD)</th><th>ब्याज दर (Rate)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr data-rate="6" data-min="1900-01-01" data-max="1985-09-19" onclick="applySlabRate(6)"><td>Upto 19.09.1985 (तक)</td><td><strong>6.0%</strong></td></tr>
+                            <tr data-rate="10" data-min="1985-09-20" data-max="1998-03-31" onclick="applySlabRate(10)"><td>From 20.09.1985 (से 31.03.1998)</td><td><strong>10.0%</strong></td></tr>
+                            <tr data-rate="12" data-min="1998-04-01" data-max="2002-03-31" onclick="applySlabRate(12)"><td>From 01.04.1998 (से 31.03.2002)</td><td><strong>12.0%</strong></td></tr>
+                            <tr data-rate="9.5" data-min="2002-04-01" data-max="2004-05-09" onclick="applySlabRate(9.5)"><td>From 01.04.2002 (से 09.05.2004)</td><td><strong>9.5%</strong></td></tr>
+                            <tr data-rate="8.5" data-min="2004-05-10" data-max="2020-04-16" onclick="applySlabRate(8.5)"><td>From 10.05.2004 (से 16.04.2020)</td><td><strong>8.5%</strong></td></tr>
+                            <tr data-rate="7.5" data-min="2020-04-17" data-max="2099-12-31" onclick="applySlabRate(7.5)"><td>From 17.04.2020 (से अब तक)</td><td><strong>7.5%</strong></td></tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top:9px;font-size:11.4px;color:var(--text-muted);line-height:1.45;">
+                        <strong>शीट गणना सूत्र:</strong><br>
+                        <span class="formula-pill">Outstanding = Prev Outstanding − EMI</span><br>
+                        <span class="formula-pill" style="margin-top:4px;">Interest = (EMI + Outstanding) × Rate ÷ 1200</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- क्विक EMI टूल्स एवं ग्राफ -->
+        <div class="card no-print">
+            <div class="card-hd">
+                <span>⚡ त्वरित EMI ऑटो-फिल, Excel पेस्ट व ग्राफिकल सारांश</span>
+                <span id="si-active-count-lbl" style="font-size:11.2px;color:#fde047;">60 माह तैयार</span>
+            </div>
+            <div class="card-bd">
+                <div class="tool-strip">
+                    <div class="tool-group">
+                        <label for="si-fill-amt">समान EMI राशि (₹)</label>
+                        <input type="number" id="si-fill-amt" class="input" style="width:130px;padding:5px 8px;" value="5000" min="0" step="100">
+                    </div>
+                    <div class="tool-group">
+                        <label for="si-fill-cnt">या किस्त संख्या (माह)</label>
+                        <input type="number" id="si-fill-cnt" class="input" style="width:115px;padding:5px 8px;" placeholder="उदा. 20" min="1" max="240">
+                    </div>
+                    <button type="button" class="btn btn-sm btn-saffron" onclick="autoFillSiByAmount()">⚡ राशि से ऑटो-भरें</button>
+                    <button type="button" class="btn btn-sm btn-navy" onclick="autoFillSiByCount()">🔢 माह संख्या से बराबर भरें</button>
+                    <button type="button" class="btn btn-sm btn-teal" onclick="openBulkModal()">📋 Excel से EMI पेस्ट</button>
+                    <button type="button" class="btn btn-sm btn-outline" onclick="addSiRows(12)">➕ 12 पंक्तियाँ जोड़ें</button>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="clearSiEmis()">🗑️ सभी EMI 0 करें</button>
+                    <button type="button" class="btn btn-sm btn-success" onclick="loadSiDemo()">✨ सैंपल उदाहरण</button>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="donut-wrap">
+                        <svg id="si-donut-svg" width="165" height="165" viewBox="0 0 180 180"></svg>
+                        <div class="legend-row">
+                            <span><span class="leg-dot" style="background:#0f2b5b;"></span>मूलधन: <strong id="si-leg-p">0%</strong></span>
+                            <span><span class="leg-dot" style="background:#ff6b00;"></span>ब्याज: <strong id="si-leg-i">0%</strong></span>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="font-size:11.6px;font-weight:700;color:var(--text-muted);text-align:center;margin-bottom:4px;">माहवार बकाया मूलधन (Outstanding Loan) और ब्याज प्रवृत्ति</div>
+                        <svg id="si-trend-svg" width="100%" height="155" viewBox="0 0 600 155" preserveAspectRatio="xMidYMid meet"></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- अलर्ट बॉक्स -->
+        <div id="si-neg-alert" class="alert-bar alert-danger no-print"></div>
+        <div id="si-paid-alert" class="alert-bar alert-success no-print"></div>
+
+        <!-- मुख्य 5-कॉलम Excel-समान SI लोन ब्याज तालिका -->
+        <div class="card">
+            <div class="card-hd">
+                <span>📋 मासिक कटौती एवं ब्याज गणना तालिका (S.No. 1 से <span id="si-row-total-lbl">60</span>)</span>
+                <div class="btn-group no-print">
+                    <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.4px;font-weight:700;cursor:pointer;color:#fde047;">
+                        <input type="checkbox" id="si-only-active" onchange="renderSiTable()"> केवल सक्रिय पंक्तियाँ दिखाएं
+                    </label>
+                    <button type="button" class="btn btn-sm btn-saffron" onclick="printActiveReport()">🖨️ प्रिंट</button>
+                    <button type="button" class="btn btn-sm btn-success" onclick="exportActiveCSV()">📊 CSV</button>
+                </div>
+            </div>
+            <div class="card-bd">
+                <div class="table-wrap">
+                    <table class="data-tbl" id="si-table">
+                        <thead>
+                            <tr>
+                                <th style="width:62px;">S.No.<br>(क्र.सं.)</th>
+                                <th>Deduction Month<br>(कटौती माह)</th>
+                                <th>EMI RS.<br>(ऋण वापसी ₹)</th>
+                                <th>Outstanding Loan<br>(बकाया ऋण ₹)</th>
+                                <th>Interest<br>(मासिक ब्याज ₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="si-tbody"></tbody>
+                        <tfoot id="si-tfoot"></tfoot>
+                    </table>
+                </div>
+                <div style="font-size:11.2px;color:var(--text-muted);margin-top:7px;">
+                    💡 पीले बॉक्स में किसी भी माह की <strong>EMI RS.</strong> (कटौती पत्र के 'ऋण वापसी' कॉलम की राशि) बदलें या छोड़ गए माह के लिए <strong>0</strong> रखें — बकाया ऋण व ब्याज अपने-आप अपडेट होंगे।
+                </div>
+            </div>
+        </div>
+
+        <!-- आधिकारिक 6 हिन्दी नियम / नोट -->
+        <div class="note-box">
+            <h3>📌 महत्वपूर्ण नोट (विभागीय नियम एवं गणना निर्देश)</h3>
+            <ol>
+                <li>बीमा ऋण बॉक्स में <strong>स्वीकृत ऋण (Sanctioned Loan Amount)</strong> की राशि अंकित करनी है, न कि प्राप्त भुगतान (Net Disbursed) की राशि।</li>
+                <li>ऋण ब्याज की गणना हेतु ऋण प्राप्ति के समय (<strong>DoD</strong>) लागू ब्याज दर बॉक्स में बताई गई ऋण ब्याज दर से ही ब्याज गणना की जावे।</li>
+                <li>बीमा ऋण की वापसी में बीमादार के विभाग द्वारा कटौती पत्र के <strong>ऋण वापसी कॉलम</strong> में दर्ज होने वाली राशि ही अंकित की जावे।</li>
+                <li>बीमादार ने यदि पूर्व में ऋण ब्याज राशि जमा करवाई है और उसे <strong>ऋण ब्याज के कॉलम</strong> में अंकित कर जमा करवाई है, तो ही जमा करवाना माना जाएगा; यदि ऋण कॉलम में ही ऋण ब्याज अंकित कर दिया है तो ऋण ब्याज जमा करवाना नहीं माना जावेगा।</li>
+                <li>उक्त ब्याज गणना में <strong>पैनल इंटरेस्ट (Penal Interest)</strong> की गणना शामिल नहीं है। इसके लिए विभाग के संबंधित जिला कार्यालय से संपर्क किया जावे।</li>
+                <li>उक्त ऋण ब्याज गणना की पद्धति के संबंध में अधिक जानकारी के लिए विभाग के स्थानीय कार्यालय से संपर्क किया जा सकता है।</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: बैंक EMI कैलकुलेटर (Reducing Balance) -->
+    <!-- ================================================================ -->
+    <section id="tab-emi" style="display:none;">
+        <div class="kpi-grid no-print">
+            <div class="kpi-card kpi-saffron">
+                <small>मासिक EMI (Reducing Balance)</small>
+                <strong id="emi-kpi1">₹ 0</strong>
+                <span id="emi-kpi1-sub">0 समान किस्तें</span>
+            </div>
+            <div class="kpi-card kpi-navy">
+                <small>मूलधन (Principal)</small>
+                <strong id="emi-kpi2">₹ 0</strong>
+                <span id="emi-kpi2-sub">कुल ऋण राशि</span>
+            </div>
+            <div class="kpi-card kpi-teal">
+                <small>कुल ब्याज (Total Interest)</small>
+                <strong id="emi-kpi3">₹ 0</strong>
+                <span id="emi-kpi3-sub">0% कुल भुगतान का</span>
+            </div>
+            <div class="kpi-card kpi-green">
+                <small>कुल रिपेमेंट (Total Payable)</small>
+                <strong id="emi-kpi4">₹ 0</strong>
+                <span id="emi-kpi4-sub">मूलधन + कुल ब्याज</span>
+            </div>
+        </div>
+
+        <div class="emi-workspace">
+            <div class="no-print">
+                <div class="card">
+                    <div class="card-hd orange"><span>📊 बैंक EMI लोन विवरण</span></div>
+                    <div class="card-bd">
+                        <div class="field">
+                            <label>लोन प्रीसेट (त्वरित चयन)</label>
+                            <div class="preset-row">
+                                <button type="button" class="preset-chip" onclick="applyEmiPreset(500000,10.5,5)">पर्सनल लोन</button>
+                                <button type="button" class="preset-chip" onclick="applyEmiPreset(2500000,8.75,20)">होम लोन</button>
+                                <button type="button" class="preset-chip" onclick="applyEmiPreset(800000,9.2,7)">कार लोन</button>
+                                <button type="button" class="preset-chip" onclick="applyEmiPreset(300000,9.5,3)">शिक्षा लोन</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <div class="field-top">
+                                <label for="emi-p">मूलधन / ऋण राशि (₹)</label>
+                                <span class="field-val-pill" id="emi-lbl-p">₹ 5,00,000</span>
+                            </div>
+                            <input type="number" id="emi-p" class="input" min="1000" step="1000" value="500000" oninput="syncEmiRng('p');calcEmi()">
+                            <input type="range" id="emi-rng-p" min="10000" max="5000000" step="5000" value="500000" oninput="syncEmiInp('p');calcEmi()">
+                        </div>
+                        <div class="field">
+                            <div class="field-top">
+                                <label for="emi-r">ब्याज दर (% वार्षिक)</label>
+                                <span class="field-val-pill" id="emi-lbl-r">9.50%</span>
+                            </div>
+                            <input type="number" id="emi-r" class="input" min="0" max="40" step="0.05" value="9.5" oninput="syncEmiRng('r');calcEmi()">
+                            <input type="range" id="emi-rng-r" min="0" max="24" step="0.1" value="9.5" oninput="syncEmiInp('r');calcEmi()">
+                        </div>
+                        <div class="field">
+                            <div class="field-top">
+                                <label for="emi-t">लोन अवधि (Term)</label>
+                                <div class="unit-toggle">
+                                    <button type="button" id="emi-u-yr" class="unit-btn active" onclick="setEmiUnit('yr')">वर्ष</button>
+                                    <button type="button" id="emi-u-mo" class="unit-btn" onclick="setEmiUnit('mo')">माह</button>
+                                </div>
+                            </div>
+                            <input type="number" id="emi-t" class="input" min="1" max="360" step="1" value="5" oninput="syncEmiRng('t');calcEmi()">
+                            <input type="range" id="emi-rng-t" min="1" max="30" step="1" value="5" oninput="syncEmiInp('t');calcEmi()">
+                            <div id="emi-t-help" style="font-size:11px;color:var(--text-muted);margin-top:3px;">कुल किस्तें: 60 माह</div>
+                        </div>
+                        <div class="grid2">
+                            <div class="field">
+                                <label for="emi-start">प्रथम EMI दिनांक</label>
+                                <input type="date" id="emi-start" class="input" onchange="calcEmi()">
+                            </div>
+                            <div class="field">
+                                <label for="emi-fee">प्रोसेसिंग शुल्क (₹)</label>
+                                <input type="number" id="emi-fee" class="input" min="0" step="100" value="0" oninput="calcEmi()">
+                            </div>
+                        </div>
+                        <div class="field" style="margin-bottom:0;">
+                            <label for="emi-prepay">अतिरिक्त मासिक पूर्व-भुगतान (Extra Prepayment ₹/माह)</label>
+                            <input type="number" id="emi-prepay" class="input" min="0" step="500" value="0" oninput="calcEmi()">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div id="emi-save-banner" class="alert-bar alert-success no-print"></div>
+                <div class="card no-print">
+                    <div class="card-hd">
+                        <span>📈 मूलधन बनाम ब्याज विश्लेषण</span>
+                        <span id="emi-payoff-lbl" style="font-size:11.2px;color:#fde047;">अंतिम किस्त: -</span>
+                    </div>
+                    <div class="card-bd">
+                        <div class="charts-grid">
+                            <div class="donut-wrap">
+                                <svg id="emi-donut-svg" width="165" height="165" viewBox="0 0 180 180"></svg>
+                                <div class="legend-row">
+                                    <span><span class="leg-dot" style="background:#0f2b5b;"></span>मूलधन: <strong id="emi-leg-p">0%</strong></span>
+                                    <span><span class="leg-dot" style="background:#ff6b00;"></span>ब्याज: <strong id="emi-leg-i">0%</strong></span>
+                                </div>
+                            </div>
+                            <div style="overflow-x:auto;">
+                                <div style="font-size:11.6px;font-weight:700;color:var(--text-muted);text-align:center;margin-bottom:4px;">वर्षवार मूलधन व ब्याज भुगतान</div>
+                                <svg id="emi-bar-svg" width="100%" height="165" viewBox="0 0 560 165" preserveAspectRatio="xMidYMid meet"></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-hd">
+                        <span>📋 बैंक EMI रिपेमेंट (Amortization) शेड्यूल</span>
+                        <div class="btn-group no-print">
+                            <div class="unit-toggle">
+                                <button type="button" id="emi-v-mo" class="unit-btn active" onclick="setEmiView('mo')">माहवार</button>
+                                <button type="button" id="emi-v-yr" class="unit-btn" onclick="setEmiView('yr')">वर्षवार</button>
+                            </div>
+                            <select id="emi-yr-filter" class="select" style="width:auto;min-width:110px;padding:4px 7px;font-size:11.5px;" onchange="renderEmiTable()">
+                                <option value="">सभी वर्ष</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-bd">
+                        <div class="table-wrap">
+                            <table class="data-tbl">
+                                <thead id="emi-thead"></thead>
+                                <tbody id="emi-tbody"></tbody>
+                                <tfoot id="emi-tfoot"></tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: तुलना (SI Excel सूत्र vs Bank EMI vs Flat SI) -->
+    <!-- ================================================================ -->
+    <section id="tab-compare" style="display:none;">
+        <div class="card no-print">
+            <div class="card-hd orange"><span>⚖️ तुलना इनपुट (एक ही ऋण राशि, दर व अवधि पर तीनों विधियों का अंतर)</span></div>
+            <div class="card-bd">
+                <div class="grid3">
+                    <div class="field" style="margin-bottom:0;">
+                        <label for="cmp-p">स्वीकृत ऋण / मूलधन राशि (₹)</label>
+                        <input type="number" id="cmp-p" class="input" value="100000" min="1000" step="1000" oninput="renderCompare()">
+                    </div>
+                    <div class="field" style="margin-bottom:0;">
+                        <label for="cmp-r">ब्याज दर (% वार्षिक)</label>
+                        <input type="number" id="cmp-r" class="input" value="7.5" min="0" max="40" step="0.1" oninput="renderCompare()">
+                    </div>
+                    <div class="field" style="margin-bottom:0;">
+                        <label for="cmp-m">अवधि / मूलधन किस्तें (माह में)</label>
+                        <input type="number" id="cmp-m" class="input" value="20" min="1" max="240" step="1" oninput="renderCompare()">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="compare-grid" id="cmp-cards"></div>
+        <div class="card">
+            <div class="card-hd"><span>📊 तुलनात्मक सारांश ग्राफ व तालिका</span></div>
+            <div class="card-bd">
+                <div id="cmp-svg-wrap" style="margin-bottom:12px;"></div>
+                <div class="table-wrap" style="max-height:none;">
+                    <table class="data-tbl" id="cmp-tbl"></table>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- बल्क EMI पेस्ट मॉडल -->
+<div class="modal no-print" id="modal-bulk">
+    <div class="modal-box">
+        <div class="modal-hd">
+            <h3>📋 Excel से EMI राशि कॉपी-पेस्ट करें</h3>
+            <button type="button" class="modal-close" onclick="closeBulkModal()">×</button>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
+            Excel के <strong>EMI RS.</strong> कॉलम की सभी संख्याएँ कॉपी करके नीचे पेस्ट करें (एक पंक्ति में एक राशि; खाली या <code>0</code> छोड़ गए माह हेतु)।
+        </div>
+        <textarea id="bulk-emi-text" class="textarea" rows="8" placeholder="5000&#10;5000&#10;0&#10;5000&#10;10000"></textarea>
+        <div class="btn-group" style="justify-content:flex-end;margin-top:10px;">
+            <button type="button" class="btn btn-outline" onclick="closeBulkModal()">रद्द करें</button>
+            <button type="button" class="btn btn-saffron" onclick="applyBulkEmis()">✅ तालिका में लागू करें</button>
+        </div>
+    </div>
+</div>
+
+<footer class="no-print">
+    <strong>राजकीय उच्च प्राथमिक विद्यालय ठींगलों की ढाणी, रावनियाना</strong><br>
+    UDISE+: 08151408901 • NIC-SD: 467416 • ब्लॉक पीपाड़ शहर, जिला जोधपुर (राजस्थान)<br>
+    <div style="margin-top:4px;opacity:0.85;">विद्यालय डिजिटल सूचना पोर्टल • सत्र 2026</div>
+    <div style="margin-top:4px;color:#fde047;font-weight:700;">Developed by FD Sir</div>
+    <div style="max-width:860px;margin:8px auto 0;padding:7px 12px;background:rgba(255,255,255,0.08);border-left:3px solid var(--saffron);border-radius:7px;font-size:11.3px;color:#e2e8f0;">
+        <strong>नोट:</strong> इसमें पैनल इंटरेस्ट (Penal Interest) की गणना शामिल नहीं है। आधिकारिक पुष्टि व विशेष मामलों के लिए राज्य बीमा एवं प्रावधायी निधि (SIPF) विभाग के संबंधित जिला/स्थानीय कार्यालय से संपर्क करें।
+    </div>
+</footer>
+
+<div id="print-root"></div>
+<div id="toast" class="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function () {
+    'use strict';
+    var THEME_KEY = 'gups_tkd_theme_v7';
+    var LS_SI_KEY = 'gups_tkd_sipf_si_v2';
+    var MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var MON_HI = ['जन','फर','मार्च','अप्रै','मई','जून','जुला','अग','सितं','अक्टू','नवं','दिसं'];
+
+    var SI_SLABS = [
+        { min: '1900-01-01', max: '1985-09-19', rate: 6.0, label: 'Upto 19.09.1985' },
+        { min: '1985-09-20', max: '1998-03-31', rate: 10.0, label: 'From 20.09.1985' },
+        { min: '1998-04-01', max: '2002-03-31', rate: 12.0, label: 'From 01.04.1998' },
+        { min: '2002-04-01', max: '2004-05-09', rate: 9.5, label: 'From 01.04.2002' },
+        { min: '2004-05-10', max: '2020-04-16', rate: 8.5, label: 'From 10.05.2004' },
+        { min: '2020-04-17', max: '2099-12-31', rate: 7.5, label: 'From 17.04.2020' }
+    ];
+
+    var OFFICIAL_NOTES_HTML =
+        '<ol>' +
+        '<li>बीमा ऋण बॉक्स में स्वीकृत ऋण (Sanctioned Loan Amount) की राशि अंकित करनी है, न कि प्राप्त भुगतान की राशि।</li>' +
+        '<li>ऋण ब्याज की गणना हेतु ऋण प्राप्ति के समय (DoD) लागू ब्याज दर से ही ब्याज गणना की जावे।</li>' +
+        '<li>बीमा ऋण की वापसी में बीमादार के विभाग द्वारा कटौती पत्र के ऋण वापसी कॉलम में दर्ज होने वाली राशि ही अंकित की जावे।</li>' +
+        '<li>बीमादार ने यदि पूर्व में ऋण ब्याज राशि जमा करवाई है और उसे ऋण ब्याज के कॉलम में अंकित कर जमा करवाई है तो ही जमा करवाना माना जाएगा; यदि ऋण कॉलम में ही ऋण ब्याज अंकित कर दिया है तो ऋण ब्याज जमा करवाना नहीं माना जावेगा।</li>' +
+        '<li>उक्त ब्याज गणना में पैनल इंटरेस्ट (Penal Interest) की गणना शामिल नहीं है। इसके लिए विभाग के संबंधित जिला कार्यालय से संपर्क किया जावे।</li>' +
+        '<li>उक्त ऋण ब्याज गणना की पद्धति के संबंध में अधिक जानकारी के लिए विभाग के स्थानीय कार्यालय से संपर्क किया जा सकता है।</li>' +
+        '</ol>';
+
+    var activeTab = 'sipf';
+    var siRows = []; // [{ month: 'May-24', emi: 5000 }, ...]
+    var siComputed = { rows: [], totalEmi: 0, totalInt: 0, lastOut: 0, netInt: 0, hasNeg: false };
+    var emiUnit = 'yr';
+    var emiView = 'mo';
+    var emiResult = null;
+
+    function $(id) { return document.getElementById(id); }
+    function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+    function fmt0(n) { return '₹ ' + Math.round(num(n)).toLocaleString('en-IN'); }
+    function fmt2(n) { return '₹ ' + num(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function fmtN0(n) { return Math.round(num(n)).toLocaleString('en-IN'); }
+    function fmtN2(n) { return num(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function esc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    var toastTmr = null;
+    function showToast(msg, ms) {
+        var el = $('toast'); if (!el) return;
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(toastTmr);
+        toastTmr = setTimeout(function () { el.classList.remove('show'); }, ms || 3000);
+    }
+
+    function initThemeAndNav() {
+        try { if (localStorage.getItem(THEME_KEY) === 'dark') document.body.classList.add('dark'); } catch (e) {}
+        var bt = $('btn-theme');
+        function upd() { if (bt) bt.textContent = document.body.classList.contains('dark') ? '☀️ लाइट मोड' : '🌙 डार्क मोड'; }
+        upd();
+        if (bt) {
+            bt.addEventListener('click', function () {
+                document.body.classList.toggle('dark');
+                try { localStorage.setItem(THEME_KEY, document.body.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+                upd();
+                renderSiCharts();
+                if (emiResult) renderEmiCharts(emiResult);
+                if (activeTab === 'compare') renderCompare();
+            });
+        }
+        if ($('btn-menu-toggle') && $('nav-links')) {
+            $('btn-menu-toggle').addEventListener('click', function () { $('nav-links').classList.toggle('open'); });
+        }
+    }
+
+    function getSlabForDod(dodIso) {
+        var d = String(dodIso || '').trim();
+        for (var i = 0; i < SI_SLABS.length; i++) {
+            if (d >= SI_SLABS[i].min && d <= SI_SLABS[i].max) return SI_SLABS[i];
+        }
+        return SI_SLABS[SI_SLABS.length - 1];
+    }
+
+    function highlightSlabs(dodIso, activeRate) {
+        var trs = document.querySelectorAll('#si-slab-tbl tbody tr');
+        var matchedDod = getSlabForDod(dodIso);
+        trs.forEach(function (tr) {
+            var r = num(tr.getAttribute('data-rate'));
+            tr.classList.toggle('active-slab', Math.abs(r - num(activeRate)) < 0.001 || (Math.abs(num(activeRate)) === 0 && tr.getAttribute('data-min') === matchedDod.min));
+        });
+    }
+
+    function formatMmmYy(ymStr, offset) {
+        var parts = String(ymStr || '2024-05').split('-').map(Number);
+        var y = parts[0] || 2024;
+        var m = (parts[1] || 1) - 1;
+        var dt = new Date(y, m + offset, 1);
+        return MON_EN[dt.getMonth()] + '-' + String(dt.getFullYear()).slice(-2);
+    }
+
+    function initDefaultSiRows(startYm, count) {
+        var arr = [];
+        for (var i = 0; i < count; i++) {
+            arr.push({ month: formatMmmYy(startYm, i), emi: 0 });
+        }
+        return arr;
+    }
+
+    window.setTab = function (tab) {
+        activeTab = tab;
+        document.querySelectorAll('.mode-tab').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+        });
+        $('tab-sipf').style.display = tab === 'sipf' ? 'block' : 'none';
+        $('tab-emi').style.display = tab === 'emi' ? 'block' : 'none';
+        $('tab-compare').style.display = tab === 'compare' ? 'block' : 'none';
+        if (tab === 'sipf') recalcSi();
+        if (tab === 'emi') calcEmi();
+        if (tab === 'compare') {
+            $('cmp-p').value = $('si-sanctioned').value || '100000';
+            $('cmp-r').value = $('si-rate').value || '7.5';
+            renderCompare();
+        }
+    };
+
+    window.onDodChange = function () {
+        var dod = $('si-dod').value;
+        var slab = getSlabForDod(dod);
+        $('si-rate').value = slab.rate;
+        $('si-auto-rate-badge').textContent = 'ऑटो दर: ' + slab.rate + '%';
+        if (dod && dod.length >= 7) {
+            var p = dod.split('-').map(Number);
+            var dt = new Date(p[0], p[1], 1); // अगले माह से प्रथम कटौती
+            var ym = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+            $('si-first-month').value = ym;
+            regenDeductionMonths();
+        }
+        recalcSi();
+        showToast('📅 DoD अनुसार ब्याज दर ' + slab.rate + '% (' + slab.label + ') लागू की गई।');
+    };
+
+    window.onManualRateEdit = function () {
+        var r = num($('si-rate').value);
+        $('si-auto-rate-badge').textContent = 'लागू दर: ' + r + '%';
+        recalcSi();
+    };
+
+    window.applySlabRate = function (rate) {
+        $('si-rate').value = rate;
+        $('si-auto-rate-badge').textContent = 'स्लैब दर: ' + rate + '%';
+        recalcSi();
+        showToast('✅ ब्याज दर ' + rate + '% लागू की गई।');
+    };
+
+    window.regenDeductionMonths = function () {
+        var ym = $('si-first-month').value || '2024-05';
+        for (var i = 0; i < siRows.length; i++) {
+            siRows[i].month = formatMmmYy(ym, i);
+        }
+        renderSiTable();
+        saveSiState();
+    };
+
+    window.autoFillSiByAmount = function () {
+        var san = Math.max(0, num($('si-sanctioned').value));
+        var amt = Math.max(0, num($('si-fill-amt').value));
+        if (san <= 0 || amt <= 0) { showToast('⚠️ कृपया स्वीकृत ऋण राशि व EMI राशि दर्ज करें।'); return; }
+        var needed = Math.ceil(san / amt);
+        if (needed > siRows.length) {
+            var startYm = $('si-first-month').value || '2024-05';
+            while (siRows.length < Math.min(240, needed)) {
+                siRows.push({ month: formatMmmYy(startYm, siRows.length), emi: 0 });
+            }
+        }
+        var rem = san;
+        for (var i = 0; i < siRows.length; i++) {
+            if (rem > 0) {
+                var pay = rem >= amt ? amt : Math.round(rem * 100) / 100;
+                siRows[i].emi = pay;
+                rem = Math.max(0, rem - pay);
+            } else {
+                siRows[i].emi = 0;
+            }
+        }
+        recalcSi();
+        renderSiTable();
+        showToast('✅ ' + needed + ' किस्तों में कुल ' + fmt0(san) + ' ऑटो-भर दिया गया।');
+    };
+
+    window.autoFillSiByCount = function () {
+        var san = Math.max(0, num($('si-sanctioned').value));
+        var cnt = Math.max(1, Math.min(240, Math.round(num($('si-fill-cnt').value) || 20)));
+        if (san <= 0) { showToast('⚠️ कृपया स्वीकृत ऋण राशि दर्ज करें।'); return; }
+        var startYm = $('si-first-month').value || '2024-05';
+        while (siRows.length < cnt) {
+            siRows.push({ month: formatMmmYy(startYm, siRows.length), emi: 0 });
+        }
+        var per = Math.floor(san / cnt);
+        var sum = 0;
+        for (var i = 0; i < siRows.length; i++) {
+            if (i < cnt - 1) { siRows[i].emi = per; sum += per; }
+            else if (i === cnt - 1) { siRows[i].emi = Math.round((san - sum) * 100) / 100; }
+            else { siRows[i].emi = 0; }
+        }
+        $('si-fill-amt').value = per;
+        recalcSi();
+        renderSiTable();
+        showToast('✅ ' + cnt + ' बराबर माह की किस्तें भर दी गईं।');
+    };
+
+    window.addSiRows = function (n) {
+        var startYm = $('si-first-month').value || '2024-05';
+        if (siRows.length >= 240) { showToast('अधिकतम 240 पंक्तियाँ ही जोड़ी जा सकती हैं।'); return; }
+        for (var i = 0; i < n && siRows.length < 240; i++) {
+            siRows.push({ month: formatMmmYy(startYm, siRows.length), emi: 0 });
+        }
+        recalcSi();
+        renderSiTable();
+        showToast('➕ ' + n + ' नई माहवार पंक्तियाँ जोड़ी गईं।');
+    };
+
+    window.clearSiEmis = function () {
+        for (var i = 0; i < siRows.length; i++) siRows[i].emi = 0;
+        recalcSi();
+        renderSiTable();
+        showToast('🗑️ सभी माह की EMI राशि 0 कर दी गई।');
+    };
+
+    window.loadSiDemo = function () {
+        $('si-dod').value = '2024-04-01';
+        $('si-sanctioned').value = 100000;
+        $('si-rate').value = 7.5;
+        $('si-auto-rate-badge').textContent = 'ऑटो दर: 7.5%';
+        $('si-first-month').value = '2024-05';
+        $('si-dep-int').value = 0;
+        $('si-fill-amt').value = 5000;
+        siRows = initDefaultSiRows('2024-05', 60);
+        for (var i = 0; i < 20; i++) siRows[i].emi = 5000;
+        recalcSi();
+        renderSiTable();
+        showToast('✨ ₹1,00,000 @ 7.5% (20 × ₹5,000) सैंपल उदाहरण लोड हुआ।');
+    };
+
+    window.openBulkModal = function () { $('modal-bulk').classList.add('open'); };
+    window.closeBulkModal = function () { $('modal-bulk').classList.remove('open'); };
+    window.applyBulkEmis = function () {
+        var raw = ($('bulk-emi-text').value || '').trim();
+        if (!raw) { showToast('⚠️ कृपया कम से कम एक राशि पेस्ट करें।'); return; }
+        // Support vertical Excel column (newline), horizontal row (tab), or semicolon-separated lists
+        var tokens = raw.replace(/\r\n/g, '\n').split(/[\n\t;]+/);
+        if (tokens.length === 1 && tokens[0].indexOf(',') !== -1) {
+            // Only split on commas when single-line comma-separated values like "5000, 5000, 0"
+            tokens = tokens[0].split(',');
+        }
+        var parsed = [];
+        tokens.forEach(function (tok) {
+            var t = tok.trim();
+            if (t === '') return;
+            var cleaned = t.replace(/[₹,\s]/g, '');
+            parsed.push(Math.max(0, num(cleaned)));
+        });
+        if (!parsed.length) { showToast('⚠️ कोई मान्य संख्या नहीं मिली।'); return; }
+        var startYm = $('si-first-month').value || '2024-05';
+        while (siRows.length < Math.min(240, parsed.length)) {
+            siRows.push({ month: formatMmmYy(startYm, siRows.length), emi: 0 });
+        }
+        for (var i = 0; i < siRows.length; i++) {
+            siRows[i].emi = i < parsed.length ? parsed[i] : 0;
+        }
+        closeBulkModal();
+        recalcSi();
+        renderSiTable();
+        showToast('✅ ' + parsed.length + ' माह की EMI राशि तालिका में लागू हो गई।');
+    };
+
+    /* Exact Excel Formula Calculation */
+    function computeSiData() {
+        var san = Math.max(0, num($('si-sanctioned').value));
+        var rate = Math.max(0, num($('si-rate').value));
+        var depInt = Math.max(0, num($('si-dep-int').value));
+
+        var prevOut = san;
+        var outRows = [];
+        var totalEmi = 0, totalInt = 0, hasNeg = false, activeCount = 0;
+
+        for (var i = 0; i < siRows.length; i++) {
+            var emi = Math.max(0, num(siRows[i].emi));
+            var out = prevOut - emi; // Exact: Row1 = E5-C7, RowN = D_{n-1}-C_n
+            var interest = (emi + out) * rate / 1200; // Exact: =(C_n+D_n)*G5/1200
+            if (out < -0.005) hasNeg = true;
+            if (emi > 0 || Math.abs(interest) > 0.005) activeCount++;
+            totalEmi += emi;
+            totalInt += interest;
+            outRows.push({
+                sno: i + 1,
+                month: siRows[i].month,
+                emi: emi,
+                out: out,
+                interest: interest
+            });
+            prevOut = out;
+        }
+
+        var netInt = totalInt - depInt;
+        return {
+            sanctioned: san, rate: rate, depInt: depInt,
+            rows: outRows, totalEmi: totalEmi, totalInt: totalInt,
+            lastOut: prevOut, netInt: netInt, hasNeg: hasNeg,
+            activeCount: activeCount
+        };
+    }
+
+    function updateSiKPIsAndAlerts() {
+        var c = siComputed;
+        $('si-kpi-int').textContent = fmt2(c.totalInt);
+        $('si-kpi-rate-sub').textContent = 'ब्याज दर: ' + c.rate + '% वार्षिक (' + c.activeCount + ' सक्रिय माह)';
+        $('si-kpi-san').textContent = fmt0(c.sanctioned);
+        $('si-kpi-paid-sub').textContent = 'कुल जमा EMI: ' + fmt0(c.totalEmi);
+        $('si-kpi-out').textContent = fmt0(c.lastOut);
+        $('si-kpi-net-int').textContent = fmt2(c.netInt);
+        $('si-kpi-dep-sub').textContent = 'पूर्व जमा ब्याज: ' + fmt2(c.depInt);
+        $('si-row-total-lbl').textContent = siRows.length;
+        $('si-active-count-lbl').textContent = siRows.length + ' माह (' + c.activeCount + ' सक्रिय)';
+
+        var oc = $('si-kpi-out-card');
+        if (c.hasNeg) {
+            oc.className = 'kpi-card kpi-red';
+            $('si-kpi-out-sub').textContent = '⚠️ अतिरिक्त कटौती (ऋणात्मक)';
+        } else if (c.sanctioned > 0 && Math.abs(c.lastOut) < 0.5) {
+            oc.className = 'kpi-card kpi-green';
+            $('si-kpi-out-sub').textContent = '✅ मूलधन पूर्ण चुकता';
+        } else {
+            oc.className = 'kpi-card kpi-teal';
+            $('si-kpi-out-sub').textContent = 'शेष मूलधन राशि';
+        }
+
+        var negA = $('si-neg-alert'), paidA = $('si-paid-alert');
+        if (c.hasNeg) {
+            negA.innerHTML = '⚠️ <strong>चेतावनी:</strong> कुछ माह में कुल जमा EMI स्वीकृत ऋण राशि से अधिक हो गई है, जिससे बकाया ऋण ऋणात्मक (Negative) दिख रहा है। कृपया लाल पंक्तियों की EMI राशि जाँच लें।';
+            negA.classList.add('show');
+            paidA.classList.remove('show');
+        } else if (c.sanctioned > 0 && Math.abs(c.lastOut) < 0.5) {
+            negA.classList.remove('show');
+            paidA.innerHTML = '✅ <strong>मूलधन चुकता:</strong> स्वीकृत ऋण ' + fmt0(c.sanctioned) + ' पूर्णतः चुकता है। कुल अर्जित ब्याज: <strong>' + fmt2(c.totalInt) + '</strong>' + (c.depInt > 0 ? (' | पूर्व जमा ब्याज घटाकर शेष देय: <strong>' + fmt2(c.netInt) + '</strong>') : '') + '।';
+            paidA.classList.add('show');
+        } else {
+            negA.classList.remove('show');
+            paidA.classList.remove('show');
+        }
+
+        highlightSlabs($('si-dod').value, c.rate);
+    }
+
+    function renderSiCharts() {
+        var c = siComputed;
+        var isDark = document.body.classList.contains('dark');
+        var txtCol = isDark ? '#e2e8f0' : '#0f172a';
+        var mutedCol = isDark ? '#94a3b8' : '#475569';
+        var p = Math.max(0, c.sanctioned), intr = Math.max(0, c.totalInt), tot = p + intr || 1;
+        $('si-leg-p').textContent = (c.sanctioned > 0 ? (p * 100 / tot).toFixed(1) : '0.0') + '%';
+        $('si-leg-i').textContent = (c.totalInt > 0 ? (intr * 100 / tot).toFixed(1) : '0.0') + '%';
+
+        var r = 64, circ = 2 * Math.PI * r;
+        var pLen = c.sanctioned > 0 ? (p / tot) * circ : circ;
+        var iLen = circ - pLen;
+        $('si-donut-svg').innerHTML =
+            '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="' + (isDark ? '#1e293b' : '#e2e8f0') + '" stroke-width="26"/>' +
+            '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="#0f2b5b" stroke-width="26" stroke-dasharray="' + pLen.toFixed(2) + ' ' + circ.toFixed(2) + '" transform="rotate(-90 90 90)"/>' +
+            '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="#ff6b00" stroke-width="26" stroke-dasharray="' + iLen.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="-' + pLen.toFixed(2) + '" transform="rotate(-90 90 90)"/>' +
+            '<text x="90" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + mutedCol + '">कुल ब्याज</text>' +
+            '<text x="90" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="' + txtCol + '">' + esc(fmt2(c.totalInt)) + '</text>';
+
+        // Outstanding Trend Line + Interest Bars
+        var showRows = c.rows.filter(function (x, i) { return i === 0 || x.emi > 0 || x.out > 0; }).slice(0, 60);
+        if (showRows.length < 2) {
+            $('si-trend-svg').innerHTML = '<text x="300" y="80" text-anchor="middle" font-size="12" fill="' + mutedCol + '">ग्राफ देखने के लिए स्वीकृत ऋण राशि व EMI दर्ज करें।</text>';
+            return;
+        }
+        var maxOut = Math.max.apply(null, showRows.map(function (x) { return Math.max(0, x.out); }).concat([c.sanctioned, 1]));
+        var W = 600, H = 155, padL = 56, padB = 22, padT = 12, cw = W - padL - 12, ch = H - padT - padB;
+        var svg = '';
+        for (var g = 0; g <= 3; g++) {
+            var gv = maxOut * (g / 3);
+            var gy = padT + ch - ch * (g / 3);
+            svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - 10) + '" y2="' + gy + '" stroke="' + (isDark ? '#2c3a57' : '#cbd5e1') + '" stroke-dasharray="3 3"/>';
+            var lbl = gv >= 100000 ? (gv / 100000).toFixed(1) + 'L' : Math.round(gv / 1000) + 'K';
+            svg += '<text x="' + (padL - 6) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="9.5" fill="' + mutedCol + '">' + lbl + '</text>';
+        }
+        var pts = showRows.map(function (x, i) {
+            var px = padL + (i / Math.max(1, showRows.length - 1)) * cw;
+            var py = padT + ch - (Math.max(0, x.out) / maxOut) * ch;
+            return px.toFixed(1) + ',' + py.toFixed(1);
+        });
+        svg += '<polygon points="' + padL + ',' + (padT + ch) + ' ' + pts.join(' ') + ' ' + (padL + cw) + ',' + (padT + ch) + '" fill="rgba(15,43,91,0.16)"/>';
+        svg += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#0f2b5b" stroke-width="2.5"/>';
+        // Interest mini overlay normalized to maxInt
+        var maxInt = Math.max.apply(null, showRows.map(function (x) { return Math.max(0, x.interest); }).concat([1]));
+        var ipts = showRows.map(function (x, i) {
+            var px = padL + (i / Math.max(1, showRows.length - 1)) * cw;
+            var py = padT + ch - (Math.max(0, x.interest) / maxInt) * (ch * 0.55);
+            return px.toFixed(1) + ',' + py.toFixed(1);
+        });
+        svg += '<polyline points="' + ipts.join(' ') + '" fill="none" stroke="#ff6b00" stroke-width="2" stroke-dasharray="4 2"/>';
+        svg += '<text x="' + padL + '" y="' + (H - 5) + '" font-size="9.5" font-weight="700" fill="' + txtCol + '">' + esc(showRows[0].month) + '</text>';
+        svg += '<text x="' + (padL + cw) + '" y="' + (H - 5) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="' + txtCol + '">' + esc(showRows[showRows.length - 1].month) + '</text>';
+        $('si-trend-svg').innerHTML = svg;
+    }
+
+    function updateSiTableCellsInPlace() {
+        var c = siComputed;
+        c.rows.forEach(function (r, idx) {
+            var tr = document.querySelector('#si-tbody tr[data-idx="' + idx + '"]');
+            if (!tr) return;
+            var tdOut = tr.querySelector('.out-cell');
+            var tdInt = tr.querySelector('.int-cell');
+            if (tdOut) tdOut.textContent = fmtN0(r.out);
+            if (tdInt) tdInt.textContent = fmtN2(r.interest);
+            tr.classList.toggle('row-zero', r.emi === 0 && r.interest === 0);
+            tr.classList.toggle('row-neg', r.out < -0.005);
+            tr.classList.toggle('row-paid', r.emi > 0 && Math.abs(r.out) < 0.5);
+        });
+        renderSiFooter();
+    }
+
+    function renderSiFooter() {
+        var c = siComputed;
+        $('si-tfoot').innerHTML =
+            '<tr>' +
+                '<td colspan="2" class="c">Total / योग (Total Interest)</td>' +
+                '<td>' + fmtN0(c.totalEmi) + '</td>' +
+                '<td>' + fmtN0(c.lastOut) + '</td>' +
+                '<td style="color:#c2410c;">' + fmtN2(c.totalInt) + '</td>' +
+            '</tr>' +
+            (c.depInt > 0 ?
+                '<tr><td colspan="4" class="c">पूर्व में जमा ऋण ब्याज (ऋण ब्याज कॉलम में)</td><td>- ' + fmtN2(c.depInt) + '</td></tr>' +
+                '<tr><td colspan="4" class="c">शेष देय ऋण ब्याज (Balance Payable Interest)</td><td style="color:#15803d;">' + fmtN2(c.netInt) + '</td></tr>'
+                : '');
+    }
+
+    window.renderSiTable = function () {
+        var onlyAct = $('si-only-active').checked;
+        var c = siComputed;
+        var html = '';
+        for (var i = 0; i < c.rows.length; i++) {
+            var r = c.rows[i];
+            if (onlyAct && r.emi === 0 && Math.abs(r.interest) < 0.005) continue;
+            var cls = r.out < -0.005 ? 'row-neg' : (r.emi > 0 && Math.abs(r.out) < 0.5 ? 'row-paid' : (r.emi === 0 && r.interest === 0 ? 'row-zero' : ''));
+            html += '<tr data-idx="' + i + '" class="' + cls + '">' +
+                '<td class="c"><strong>' + r.sno + '</strong></td>' +
+                '<td class="c"><input type="text" class="cell-in mon-in" value="' + esc(r.month) + '" oninput="onSiMonthInput(' + i + ',this.value)"></td>' +
+                '<td class="c"><input type="number" class="cell-in" min="0" step="100" value="' + (r.emi === 0 ? '0' : r.emi) + '" oninput="onSiEmiInput(' + i + ',this.value)"></td>' +
+                '<td class="out-cell">' + fmtN0(r.out) + '</td>' +
+                '<td class="int-cell">' + fmtN2(r.interest) + '</td>' +
+            '</tr>';
+        }
+        $('si-tbody').innerHTML = html || '<tr><td colspan="5" class="c" style="padding:14px;">कोई सक्रिय पंक्ति नहीं है। ऊपर "सभी EMI" या फ़िल्टर हटाकर देखें।</td></tr>';
+        renderSiFooter();
+    };
+
+    window.onSiMonthInput = function (idx, val) {
+        if (siRows[idx]) { siRows[idx].month = val; saveSiState(); }
+    };
+    window.onSiEmiInput = function (idx, val) {
+        if (!siRows[idx]) return;
+        siRows[idx].emi = Math.max(0, num(val));
+        siComputed = computeSiData();
+        updateSiKPIsAndAlerts();
+        renderSiCharts();
+        updateSiTableCellsInPlace();
+        saveSiState();
+    };
+
+    window.recalcSi = function () {
+        siComputed = computeSiData();
+        updateSiKPIsAndAlerts();
+        renderSiCharts();
+        updateSiTableCellsInPlace();
+        saveSiState();
+    };
+
+    window.saveSiState = function saveSiState() {
+        try {
+            localStorage.setItem(LS_SI_KEY, JSON.stringify({
+                office: $('si-office').value, name: $('si-name').value,
+                policy: $('si-policy').value, empid: $('si-empid').value,
+                dod: $('si-dod').value, sanctioned: $('si-sanctioned').value,
+                rate: $('si-rate').value, firstMonth: $('si-first-month').value,
+                depInt: $('si-dep-int').value, remark: $('si-remark').value,
+                rows: siRows
+            }));
+        } catch (e) {}
+    }
+
+    function loadSiState() {
+        try {
+            var raw = localStorage.getItem(LS_SI_KEY);
+            if (!raw) return false;
+            var d = JSON.parse(raw);
+            if (d.office !== undefined) $('si-office').value = d.office;
+            if (d.name !== undefined) $('si-name').value = d.name;
+            if (d.policy !== undefined) $('si-policy').value = d.policy;
+            if (d.empid !== undefined) $('si-empid').value = d.empid;
+            if (d.dod) $('si-dod').value = d.dod;
+            if (d.sanctioned !== undefined) $('si-sanctioned').value = d.sanctioned;
+            if (d.rate !== undefined) {
+                $('si-rate').value = d.rate;
+                $('si-auto-rate-badge').textContent = 'लागू दर: ' + d.rate + '%';
+            }
+            if (d.firstMonth) $('si-first-month').value = d.firstMonth;
+            if (d.depInt !== undefined) $('si-dep-int').value = d.depInt;
+            if (d.remark !== undefined) $('si-remark').value = d.remark;
+            if (Array.isArray(d.rows) && d.rows.length) {
+                siRows = d.rows;
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+
+    /* ================================================================ */
+    /* TAB 2: बैंक EMI कैलकुलेटर (Reducing Balance)                      */
+    /* ================================================================ */
+    function getDefaultStartDate() {
+        var d = new Date(); d.setMonth(d.getMonth() + 1); d.setDate(1);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-01';
+    }
+    function addMoLabel(dateStr, off) {
+        var p = String(dateStr || '').split('-').map(Number);
+        var d = new Date(p[0] || 2027, (p[1] || 1) - 1 + off, 1);
+        return { label: MON_HI[d.getMonth()] + ' ' + d.getFullYear(), year: d.getFullYear() };
+    }
+    window.syncEmiRng = function (k) {
+        var v = num($('emi-' + k).value), r = $('emi-rng-' + k);
+        r.value = Math.min(num(r.max), Math.max(num(r.min), v));
+    };
+    window.syncEmiInp = function (k) { $('emi-' + k).value = $('emi-rng-' + k).value; };
+    window.setEmiUnit = function (u) {
+        if (emiUnit === u) return;
+        var cur = Math.max(1, Math.round(num($('emi-t').value)));
+        var rng = $('emi-rng-t');
+        if (u === 'mo') { rng.min = 1; rng.max = 360; $('emi-t').value = Math.min(360, cur * 12); }
+        else { rng.min = 1; rng.max = 30; $('emi-t').value = Math.min(30, Math.max(1, Math.round(cur / 12))); }
+        emiUnit = u;
+        $('emi-u-yr').classList.toggle('active', u === 'yr');
+        $('emi-u-mo').classList.toggle('active', u === 'mo');
+        syncEmiRng('t');
+        calcEmi();
+    };
+    window.applyEmiPreset = function (p, r, yr) {
+        $('emi-p').value = p; $('emi-r').value = r;
+        emiUnit = 'yr'; $('emi-u-yr').classList.add('active'); $('emi-u-mo').classList.remove('active');
+        $('emi-rng-t').min = 1; $('emi-rng-t').max = 30; $('emi-t').value = yr;
+        syncEmiRng('p'); syncEmiRng('r'); syncEmiRng('t');
+        calcEmi();
+    };
+    window.setEmiView = function (v) {
+        emiView = v;
+        $('emi-v-mo').classList.toggle('active', v === 'mo');
+        $('emi-v-yr').classList.toggle('active', v === 'yr');
+        $('emi-yr-filter').style.display = v === 'mo' ? 'inline-block' : 'none';
+        renderEmiTable();
+    };
+
+    function computeReducingEMI(P, R, months, startDate, extra, fee) {
+        var r = R / 1200;
+        var emi = r === 0 ? (P / months) : (P * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+        var baseInt = emi * months - P;
+        var rows = [], rem = P, totI = 0, totE = 0, cum = 0;
+        for (var i = 1; i <= months; i++) {
+            if (rem <= 0.01) break;
+            var dt = addMoLabel(startDate, i - 1);
+            var open = rem, intr = open * r, pp = emi - intr, ex = Math.max(0, extra || 0);
+            if (pp >= open) { pp = open; ex = 0; }
+            else if (pp + ex > open) { ex = open - pp; }
+            var tot = pp + intr + ex;
+            rem = Math.max(0, open - pp - ex);
+            totI += intr; totE += ex; cum += tot;
+            rows.push({ no: i, label: dt.label, year: dt.year, open: open, principal: pp, interest: intr, extra: ex, total: tot, close: rem, cum: cum, pct: 0 });
+        }
+        var totalPay = P + totI;
+        rows.forEach(function (x) { x.pct = totalPay > 0 ? Math.min(100, x.cum * 100 / totalPay) : 100; });
+        return { P: P, R: R, months: months, actualMonths: rows.length, emi: emi, totI: totI, totPay: totalPay, totE: totE, fee: fee || 0, savedM: Math.max(0, months - rows.length), savedI: Math.max(0, baseInt - totI), rows: rows };
+    }
+
+    function aggYearly(res) {
+        var map = {}, ord = [];
+        res.rows.forEach(function (x) {
+            if (!map[x.year]) { map[x.year] = { year: x.year, count: 0, open: x.open, principal: 0, interest: 0, extra: 0, total: 0, close: x.close, pct: x.pct }; ord.push(x.year); }
+            var g = map[x.year];
+            g.count++; g.principal += x.principal; g.interest += x.interest; g.extra += x.extra; g.total += x.total; g.close = x.close; g.pct = x.pct;
+        });
+        return ord.map(function (y) { return map[y]; });
+    }
+
+    window.calcEmi = function () {
+        var P = Math.max(100, num($('emi-p').value));
+        var R = Math.max(0, Math.min(40, num($('emi-r').value)));
+        var rawT = Math.max(1, Math.round(num($('emi-t').value)));
+        var mo = emiUnit === 'yr' ? Math.min(360, rawT * 12) : Math.min(360, rawT);
+        var sd = $('emi-start').value || getDefaultStartDate();
+        var fee = Math.max(0, num($('emi-fee').value));
+        var ex = Math.max(0, num($('emi-prepay').value));
+
+        $('emi-lbl-p').textContent = fmt0(P);
+        $('emi-lbl-r').textContent = R.toFixed(2) + '%';
+        $('emi-t-help').textContent = 'कुल किस्तें: ' + mo + ' माह (' + (mo / 12).toFixed(mo % 12 === 0 ? 0 : 1) + ' वर्ष)';
+
+        emiResult = computeReducingEMI(P, R, mo, sd, ex, fee);
+        var r = emiResult;
+        $('emi-kpi1').textContent = fmt0(r.emi);
+        $('emi-kpi1-sub').textContent = r.actualMonths + ' किस्तें';
+        $('emi-kpi2').textContent = fmt0(P);
+        $('emi-kpi2-sub').textContent = fee > 0 ? ('शुल्क: ' + fmt0(fee)) : 'कुल ऋण राशि';
+        $('emi-kpi3').textContent = fmt0(r.totI);
+        $('emi-kpi3-sub').textContent = (r.totPay > 0 ? (r.totI * 100 / r.totPay).toFixed(1) : '0.0') + '% कुल भुगतान का';
+        $('emi-kpi4').textContent = fmt0(r.totPay + fee);
+        $('emi-kpi4-sub').textContent = fee > 0 ? 'मूलधन + ब्याज + शुल्क' : 'मूलधन + कुल ब्याज';
+
+        var sb = $('emi-save-banner');
+        if (r.savedI > 10) {
+            sb.innerHTML = '🎉 <strong>प्री-पेमेंट बचत:</strong> हर माह ' + fmt0(ex) + ' अतिरिक्त देने से लोन <strong>' + r.savedM + ' माह पहले</strong> खत्म होगा और लगभग <strong>' + fmt0(r.savedI) + '</strong> ब्याज बचेगा।';
+            sb.classList.add('show');
+        } else sb.classList.remove('show');
+
+        var yrs = [];
+        r.rows.forEach(function (x) { if (yrs.indexOf(x.year) === -1) yrs.push(x.year); });
+        var curY = $('emi-yr-filter').value;
+        $('emi-yr-filter').innerHTML = '<option value="">सभी वर्ष (' + yrs.length + ')</option>' + yrs.map(function (y) { return '<option value="' + y + '">वर्ष ' + y + '</option>'; }).join('');
+        $('emi-yr-filter').value = yrs.indexOf(Number(curY)) !== -1 ? curY : '';
+        $('emi-payoff-lbl').textContent = 'अंतिम किस्त: ' + (r.rows.length ? r.rows[r.rows.length - 1].label : '-');
+
+        renderEmiCharts(r);
+        renderEmiTable();
+    };
+
+    function renderEmiCharts(res) {
+        var isDark = document.body.classList.contains('dark');
+        var txtCol = isDark ? '#e2e8f0' : '#0f172a';
+        var mutedCol = isDark ? '#94a3b8' : '#475569';
+        var p = res.P, intr = res.totI, tot = p + intr || 1;
+        $('emi-leg-p').textContent = (p * 100 / tot).toFixed(1) + '%';
+        $('emi-leg-i').textContent = (intr * 100 / tot).toFixed(1) + '%';
+        var r = 64, circ = 2 * Math.PI * r, pLen = (p / tot) * circ, iLen = circ - pLen;
+        $('emi-donut-svg').innerHTML =
+            '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="' + (isDark ? '#1e293b' : '#e2e8f0') + '" stroke-width="26"/>' +
+            '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="#0f2b5b" stroke-width="26" stroke-dasharray="' + pLen.toFixed(2) + ' ' + circ.toFixed(2) + '" transform="rotate(-90 90 90)"/>' +
+            '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="#ff6b00" stroke-width="26" stroke-dasharray="' + iLen.toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="-' + pLen.toFixed(2) + '" transform="rotate(-90 90 90)"/>' +
+            '<text x="90" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + mutedCol + '">कुल भुगतान</text>' +
+            '<text x="90" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="' + txtCol + '">' + esc(fmt0(tot)) + '</text>';
+
+        var yRows = aggYearly(res).slice(0, 20);
+        var maxT = Math.max.apply(null, yRows.map(function (y) { return y.principal + y.interest + y.extra; }).concat([1]));
+        var W = 560, H = 165, padL = 52, padB = 24, padT = 10, cw = W - padL - 10, ch = H - padT - padB;
+        var slot = cw / Math.max(1, yRows.length), bw = Math.min(34, Math.max(8, slot * 0.62)), bars = '';
+        for (var g = 0; g <= 3; g++) {
+            var gv = maxT * (g / 3), gy = padT + ch - ch * (g / 3);
+            bars += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - 10) + '" y2="' + gy + '" stroke="' + (isDark ? '#2c3a57' : '#cbd5e1') + '" stroke-dasharray="3 3"/>';
+            bars += '<text x="' + (padL - 5) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="9.5" fill="' + mutedCol + '">' + (gv >= 100000 ? (gv / 100000).toFixed(1) + 'L' : Math.round(gv / 1000) + 'K') + '</text>';
+        }
+        yRows.forEach(function (y, i) {
+            var x = padL + i * slot + (slot - bw) / 2;
+            var pH = ((y.principal + y.extra) / maxT) * ch, iH = (y.interest / maxT) * ch;
+            var py = padT + ch - pH, iy = py - iH;
+            bars += '<rect x="' + x.toFixed(1) + '" y="' + py.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + pH.toFixed(1) + '" fill="#0f2b5b" rx="2"/>';
+            bars += '<rect x="' + x.toFixed(1) + '" y="' + iy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + iH.toFixed(1) + '" fill="#ff6b00" rx="2"/>';
+            bars += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="' + txtCol + '">' + (yRows.length > 10 ? String(y.year).slice(-2) : y.year) + '</text>';
+        });
+        $('emi-bar-svg').innerHTML = bars;
+    }
+
+    function buildEmiTableHTML(forPrint) {
+        var r = emiResult; if (!r) return { th: '', tb: '', tf: '' };
+        var hasEx = r.rows.some(function (x) { return x.extra > 0; });
+        if (emiView === 'yr') {
+            var ys = aggYearly(r), sP = 0, sI = 0, sE = 0, sT = 0;
+            var th = '<tr><th>वर्ष</th><th>किस्तें</th><th>प्रारंभिक शेष</th><th>मूलधन</th><th>ब्याज</th>' + (hasEx ? '<th>प्री-पेमेंट</th>' : '') + '<th>कुल भुगतान</th><th>अंतिम शेष</th><th>चुकता %</th></tr>';
+            var tb = ys.map(function (y) {
+                sP += y.principal; sI += y.interest; sE += y.extra; sT += y.total;
+                return '<tr><td class="c"><strong>' + y.year + '</strong></td><td class="c">' + y.count + '</td><td>' + fmtN0(y.open) + '</td><td>' + fmtN0(y.principal) + '</td><td>' + fmtN0(y.interest) + '</td>' + (hasEx ? '<td>' + fmtN0(y.extra) + '</td>' : '') + '<td><strong>' + fmtN0(y.total) + '</strong></td><td>' + fmtN0(y.close) + '</td><td class="c">' + y.pct.toFixed(1) + '%</td></tr>';
+            }).join('');
+            var tf = '<tr><td class="c">योग</td><td class="c">' + r.rows.length + '</td><td>-</td><td>' + fmtN0(sP) + '</td><td>' + fmtN0(sI) + '</td>' + (hasEx ? '<td>' + fmtN0(sE) + '</td>' : '') + '<td>' + fmtN0(sT) + '</td><td>0</td><td class="c">100%</td></tr>';
+            return { th: th, tb: tb, tf: tf };
+        }
+        var yrF = $('emi-yr-filter').value;
+        var list = yrF ? r.rows.filter(function (x) { return String(x.year) === String(yrF); }) : r.rows;
+        var th2 = '<tr><th>क्र.</th><th>माह</th><th>प्रारंभिक शेष</th><th>मासिक EMI</th><th>मूलधन</th><th>ब्याज</th>' + (hasEx ? '<th>प्री-पेमेंट</th>' : '') + '<th>अंतिम शेष</th><th>चुकता %</th></tr>';
+        var sp = 0, si = 0, se = 0, st = 0;
+        var tb2 = list.map(function (x) {
+            sp += x.principal; si += x.interest; se += x.extra; st += x.total;
+            var pctHtml = forPrint ? (x.pct.toFixed(1) + '%') : ('<span class="prog-mini"><span style="width:' + x.pct.toFixed(0) + '%"></span></span>' + x.pct.toFixed(1) + '%');
+            return '<tr><td class="c">' + x.no + '</td><td class="l">' + esc(x.label) + '</td><td>' + fmtN0(x.open) + '</td><td><strong>' + fmtN0(x.total) + '</strong></td><td>' + fmtN0(x.principal) + '</td><td>' + fmtN0(x.interest) + '</td>' + (hasEx ? '<td>' + fmtN0(x.extra) + '</td>' : '') + '<td>' + fmtN0(x.close) + '</td><td class="c">' + pctHtml + '</td></tr>';
+        }).join('');
+        var tf2 = '<tr><td colspan="2" class="c">योग</td><td>-</td><td>' + fmtN0(st) + '</td><td>' + fmtN0(sp) + '</td><td>' + fmtN0(si) + '</td>' + (hasEx ? '<td>' + fmtN0(se) + '</td>' : '') + '<td>-</td><td class="c">100%</td></tr>';
+        return { th: th2, tb: tb2, tf: tf2 };
+    }
+
+    window.renderEmiTable = function () {
+        var b = buildEmiTableHTML(false);
+        $('emi-thead').innerHTML = b.th; $('emi-tbody').innerHTML = b.tb; $('emi-tfoot').innerHTML = b.tf;
+    };
+
+    /* ================================================================ */
+    /* TAB 3: तुलना (SI Excel formula vs Bank EMI vs Flat SI)             */
+    /* ================================================================ */
+    window.renderCompare = function () {
+        var P = Math.max(100, num($('cmp-p').value));
+        var R = Math.max(0, Math.min(40, num($('cmp-r').value)));
+        var M = Math.max(1, Math.min(240, Math.round(num($('cmp-m').value))));
+        // SI Excel formula (equal principal installments)
+        var prev = P, siInt = 0, pInst = P / M;
+        for (var i = 1; i <= M; i++) {
+            var em = i === M ? prev : pInst;
+            var out = prev - em;
+            siInt += (em + out) * R / 1200;
+            prev = out;
+        }
+        var emiObj = computeReducingEMI(P, R, M, getDefaultStartDate(), 0, 0);
+        var flatInt = (P * R * (M / 12)) / 100;
+        var flatEmi = (P + flatInt) / M;
+
+        var items = [
+            { name: '🏛️ राज्य बीमा (SI सूत्र)', inst: fmt0(pInst) + ' (केवल मूलधन)', intr: siInt, tot: P + siInt },
+            { name: '📊 बैंक EMI (Reducing)', inst: fmt0(emiObj.emi), intr: emiObj.totI, tot: P + emiObj.totI },
+            { name: '🧮 साधारण ब्याज (Flat SI)', inst: fmt0(flatEmi), intr: flatInt, tot: P + flatInt }
+        ];
+        var minI = Math.min.apply(null, items.map(function (x) { return x.intr; }));
+        $('cmp-cards').innerHTML = items.map(function (x) {
+            var best = Math.abs(x.intr - minI) < 1;
+            return '<div class="cmp-card ' + (best ? 'best' : '') + '">' +
+                '<h3><span>' + x.name + '</span>' + (best ? '<span class="badge-kind">सबसे कम ब्याज</span>' : '') + '</h3>' +
+                '<div class="cmp-row"><span>मूलधन:</span><strong>' + fmt0(P) + '</strong></div>' +
+                '<div class="cmp-row"><span>मासिक किस्त:</span><strong>' + x.inst + '</strong></div>' +
+                '<div class="cmp-row"><span>कुल ब्याज:</span><strong style="color:#c2410c;">' + fmt2(x.intr) + '</strong></div>' +
+                '<div class="cmp-row"><span>कुल भुगतान:</span><strong>' + fmt2(x.tot) + '</strong></div>' +
+                '<div class="cmp-row"><span>ब्याज अंतर:</span><strong style="color:' + (best ? '#15803d' : '#dc2626') + ';">' + (best ? 'न्यूनतम' : '+ ' + fmt2(x.intr - minI)) + '</strong></div>' +
+            '</div>';
+        }).join('');
+
+        var maxT = Math.max.apply(null, items.map(function (x) { return x.tot; }).concat([1]));
+        var isDark = document.body.classList.contains('dark');
+        var svg = items.map(function (x, i) {
+            var y = 14 + i * 44, pw = (P / maxT) * 340, iw = (x.intr / maxT) * 340;
+            return '<text x="4" y="' + (y + 15) + '" font-size="11.5" font-weight="700" fill="' + (isDark ? '#f1f5f9' : '#0f172a') + '">' + x.name.replace(/^[^\s]+\s/, '') + '</text>' +
+                '<rect x="175" y="' + y + '" width="' + pw.toFixed(1) + '" height="22" fill="#0f2b5b" rx="3"/>' +
+                '<rect x="' + (175 + pw).toFixed(1) + '" y="' + y + '" width="' + iw.toFixed(1) + '" height="22" fill="#ff6b00" rx="3"/>' +
+                '<text x="' + (182 + pw + iw).toFixed(1) + '" y="' + (y + 15) + '" font-size="11" font-weight="800" fill="' + (isDark ? '#fde047' : '#0f2b5b') + '">' + fmt0(x.tot) + '</text>';
+        }).join('');
+        $('cmp-svg-wrap').innerHTML = '<svg width="100%" height="142" viewBox="0 0 650 142" preserveAspectRatio="xMidYMid meet">' + svg + '</svg>';
+        $('cmp-tbl').innerHTML =
+            '<thead><tr><th>गणना विधि</th><th>मूलधन</th><th>दर</th><th>मासिक किस्त</th><th>कुल ब्याज</th><th>कुल भुगतान</th></tr></thead>' +
+            '<tbody>' + items.map(function (x) {
+                return '<tr><td class="l">' + x.name + '</td><td>' + fmt0(P) + '</td><td class="c">' + R.toFixed(2) + '%</td><td>' + x.inst + '</td><td><strong>' + fmt2(x.intr) + '</strong></td><td><strong>' + fmt2(x.tot) + '</strong></td></tr>';
+            }).join('') + '</tbody>';
+    };
+
+    /* ================================================================ */
+    /* प्रिंट, PDF, Excel CSV व WhatsApp                                  */
+    /* ================================================================ */
+    function formatDateIN(iso) {
+        if (!iso || iso.length < 10) return iso || '-';
+        var p = iso.split('-'); return p[2] + '-' + p[1] + '-' + p[0];
+    }
+
+    function buildActivePrintHTML() {
+        var today = new Date();
+        var dtStr = String(today.getDate()).padStart(2, '0') + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + today.getFullYear();
+
+        if (activeTab === 'compare') {
+            return '<div class="pr-header"><h2>State Insurance (SI) बनाम Bank EMI तुलनात्मक रिपोर्ट</h2></div><table class="pr-table">' + $('cmp-tbl').innerHTML + '</table>';
+        }
+        if (activeTab === 'emi') {
+            var r = emiResult, b = buildEmiTableHTML(true);
+            return '<div class="pr-header"><div style="font-size:10.5px;font-weight:700;color:#475569;">' + esc($('si-office').value) + '</div><h2>बैंक EMI लोन रिपेमेंट रिपोर्ट (Reducing Balance)</h2><div style="font-size:10px;color:#475569;">रिपोर्ट दिनांक: ' + dtStr + '</div></div>' +
+                '<div class="pr-kpis"><div class="pr-kpi"><small>मासिक EMI</small><strong>' + fmt0(r.emi) + '</strong></div><div class="pr-kpi"><small>मूलधन</small><strong>' + fmt0(r.P) + '</strong></div><div class="pr-kpi"><small>कुल ब्याज</small><strong>' + fmt0(r.totI) + '</strong></div><div class="pr-kpi"><small>कुल रिपेमेंट</small><strong>' + fmt0(r.totPay) + '</strong></div></div>' +
+                '<table class="pr-table"><thead>' + b.th + '</thead><tbody>' + b.tb + '</tbody><tfoot>' + b.tf + '</tfoot></table>' +
+                '<div class="pr-sign"><span>दिनांक: ' + dtStr + '</span><span>आवेदक हस्ताक्षर</span><span>सत्यापनकर्ता / DDO</span></div>';
+        }
+
+        // State Insurance (SI) Official Statement
+        var c = siComputed;
+        var onlyAct = $('si-only-active').checked;
+        var prRows = c.rows.filter(function (x) { return !onlyAct || x.emi > 0 || Math.abs(x.interest) > 0.005; });
+        var rowsHtml = prRows.map(function (x) {
+            return '<tr><td class="c">' + x.sno + '</td><td class="c">' + esc(x.month) + '</td><td>' + fmtN0(x.emi) + '</td><td>' + fmtN0(x.out) + '</td><td>' + fmtN2(x.interest) + '</td></tr>';
+        }).join('');
+        var name = $('si-name').value.trim() || '-';
+        var pol = $('si-policy').value.trim() || '-';
+        var emp = $('si-empid').value.trim() || '-';
+        var dod = formatDateIN($('si-dod').value);
+        var rem = $('si-remark').value.trim();
+
+        return '<div class="pr-header">' +
+            '<div style="font-size:10.5px;font-weight:700;color:#475569;">' + esc($('si-office').value) + '</div>' +
+            '<h2>State Insurance Loan Interest Calculator — ब्याज गणना पत्रक</h2>' +
+            '<div style="font-size:10px;color:#475569;">रिपोर्ट दिनांक: ' + dtStr + '</div>' +
+        '</div>' +
+        '<div class="pr-meta">' +
+            '<div><strong>Name:</strong> ' + esc(name) + '</div>' +
+            '<div><strong>Policy No.:</strong> ' + esc(pol) + '</div>' +
+            '<div><strong>Employee ID:</strong> ' + esc(emp) + '</div>' +
+            '<div><strong>DoD (ऋण तिथि):</strong> ' + esc(dod) + '</div>' +
+            '<div><strong>Sanctioned Loan:</strong> ' + fmt0(c.sanctioned) + '</div>' +
+            '<div><strong>Interest Rate:</strong> ' + c.rate + '% वार्षिक</div>' +
+            (rem ? '<div style="grid-column:1/-1;"><strong>टिप्पणी:</strong> ' + esc(rem) + '</div>' : '') +
+        '</div>' +
+        '<div class="pr-kpis">' +
+            '<div class="pr-kpi"><small>कुल अर्जित ब्याज</small><strong>' + fmt2(c.totalInt) + '</strong></div>' +
+            '<div class="pr-kpi"><small>कुल जमा EMI</small><strong>' + fmt0(c.totalEmi) + '</strong></div>' +
+            '<div class="pr-kpi"><small>शेष मूलधन</small><strong>' + fmt0(c.lastOut) + '</strong></div>' +
+            '<div class="pr-kpi"><small>शेष देय ब्याज</small><strong>' + fmt2(c.netInt) + '</strong></div>' +
+        '</div>' +
+        '<table class="pr-table"><thead><tr><th>S.No.</th><th>Deduction Month</th><th>EMI RS.</th><th>Outstanding Loan</th><th>Interest</th></tr></thead>' +
+        '<tbody>' + rowsHtml + '</tbody>' +
+        '<tfoot><tr><td colspan="2" class="c">Total / योग</td><td>' + fmtN0(c.totalEmi) + '</td><td>' + fmtN0(c.lastOut) + '</td><td>' + fmtN2(c.totalInt) + '</td></tr>' +
+        (c.depInt > 0 ? '<tr><td colspan="4" class="c">पूर्व में जमा ऋण ब्याज (ऋण ब्याज कॉलम में)</td><td>- ' + fmtN2(c.depInt) + '</td></tr><tr><td colspan="4" class="c">शेष देय ऋण ब्याज</td><td>' + fmtN2(c.netInt) + '</td></tr>' : '') +
+        '</tfoot></table>' +
+        '<div class="pr-notes"><strong>नोट:</strong>' + OFFICIAL_NOTES_HTML + '</div>' +
+        '<div class="pr-sign"><span>हस्ताक्षर कार्मिक (' + esc(name === '-' ? '____________' : name) + ')</span><span>जाँचकर्ता / लेखा लिपिक</span><span>संस्था प्रधान / DDO मोहर</span></div>';
+    }
+
+    window.printActiveReport = function () {
+        $('print-root').innerHTML = buildActivePrintHTML();
+        window.print();
+    };
+
+    window.downloadActivePDF = async function () {
+        if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+            showToast('ℹ️ ऑफ़लाइन मोड में प्रिंट डायलॉग से "Save as PDF" चुनें।');
+            printActiveReport();
+            return;
+        }
+        showToast('⏳ A4 PDF तैयार हो रही है...', 4000);
+        try {
+            var wrap = document.createElement('div');
+            wrap.style.cssText = 'position:fixed;left:-9999px;top:0;width:760px;background:#fff;color:#000;padding:16px;font-family:"Noto Sans Devanagari",Arial,sans-serif;';
+            wrap.innerHTML = buildActivePrintHTML();
+            document.body.appendChild(wrap);
+            var canvas = await html2canvas(wrap, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+            document.body.removeChild(wrap);
+            var pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
+            var pw = 210, ph = 297, m = 8, iw = pw - m * 2, ih = (canvas.height * iw) / canvas.width;
+            var img = canvas.toDataURL('image/jpeg', 0.94);
+            var left = ih, pos = m;
+            pdf.addImage(img, 'JPEG', m, pos, iw, ih);
+            left -= (ph - m * 2);
+            while (left > 2) { pos = left - ih + m; pdf.addPage(); pdf.addImage(img, 'JPEG', m, pos, iw, ih); left -= (ph - m * 2); }
+            pdf.save((activeTab === 'sipf' ? 'SI_Loan_Interest_' : 'EMI_Report_') + 'Statement.pdf');
+            showToast('✅ A4 PDF डाउनलोड हो गई!');
+        } catch (err) { printActiveReport(); }
+    };
+
+    window.exportActiveCSV = function () {
+        var lines = [];
+        if (activeTab === 'emi' && emiResult) {
+            lines.push(['Sr.','Month','Opening','EMI/Total','Principal','Interest','Prepayment','Closing','Paid%'].join(','));
+            emiResult.rows.forEach(function (x) {
+                lines.push([x.no, '"' + x.label + '"', Math.round(x.open), Math.round(x.total), Math.round(x.principal), Math.round(x.interest), Math.round(x.extra), Math.round(x.close), x.pct.toFixed(1)].join(','));
+            });
+        } else {
+            var c = siComputed;
+            lines.push(['State Insurance Loan Interest Calculator']);
+            lines.push(['Name', '"' + $('si-name').value + '"', 'Policy No.', '"' + $('si-policy').value + '"', 'Employee ID', '"' + $('si-empid').value + '"'].join(','));
+            lines.push(['DoD', '"' + formatDateIN($('si-dod').value) + '"', 'Sanctioned Loan Amount', c.sanctioned, 'Interest Rate (%)', c.rate].join(','));
+            lines.push(['S.No.', 'Deduction Month', 'EMI RS.', 'Outstanding Loan', 'Interest'].join(','));
+            c.rows.forEach(function (x) {
+                lines.push([x.sno, '"' + x.month + '"', x.emi, x.out, x.interest.toFixed(2)].join(','));
+            });
+            lines.push(['Total Interest', '', c.totalEmi, c.lastOut, c.totalInt.toFixed(2)].join(','));
+            if (c.depInt > 0) lines.push(['Net Payable Interest (After Deposited)', '', '', '', c.netInt.toFixed(2)].join(','));
+        }
+        var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (activeTab === 'emi' ? 'EMI_Schedule' : 'SI_Loan_Interest_Calculation') + '.csv';
+        a.click();
+        showToast('✅ Excel (CSV) फ़ाइल डाउनलोड हो गई!');
+    };
+
+    window.shareActiveWhatsApp = function () {
+        var txt = '';
+        if (activeTab === 'emi' && emiResult) {
+            txt = '📊 *बैंक EMI गणना*\nमूलधन: ' + fmt0(emiResult.P) + '\nदर: ' + emiResult.R + '%\nअवधि: ' + emiResult.actualMonths + ' माह\nEMI: ' + fmt0(emiResult.emi) + '\nकुल ब्याज: ' + fmt0(emiResult.totI) + '\nकुल भुगतान: ' + fmt0(emiResult.totPay);
+        } else {
+            var c = siComputed;
+            txt = '🏛️ *State Insurance Loan Interest गणना*\n' +
+                ($('si-name').value ? 'नाम: ' + $('si-name').value + '\n' : '') +
+                ($('si-policy').value ? 'Policy No.: ' + $('si-policy').value + '\n' : '') +
+                'DoD: ' + formatDateIN($('si-dod').value) + '\n' +
+                'स्वीकृत ऋण: ' + fmt0(c.sanctioned) + '\n' +
+                'ब्याज दर: ' + c.rate + '%\n' +
+                'कुल जमा EMI: ' + fmt0(c.totalEmi) + '\n' +
+                'शेष ऋण: ' + fmt0(c.lastOut) + '\n' +
+                'कुल अर्जित ब्याज: ' + fmt2(c.totalInt) +
+                (c.depInt > 0 ? ('\nपूर्व जमा ब्याज: ' + fmt2(c.depInt) + '\nशेष देय ब्याज: ' + fmt2(c.netInt)) : '');
+        }
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    };
+
+    /* ===== आरंभीकरण ===== */
+    initThemeAndNav();
+    $('emi-start').value = getDefaultStartDate();
+    if (!loadSiState()) {
+        siRows = initDefaultSiRows('2024-05', 60);
+        for (var i = 0; i < 20; i++) siRows[i].emi = 5000;
+    }
+    siComputed = computeSiData();
+    updateSiKPIsAndAlerts();
+    renderSiCharts();
+    renderSiTable();
+    calcEmi();
+})();
+</script>
+</body>
+</html>
