@@ -6,49 +6,7 @@
 <meta name="theme-color" content="#123b80">
 <meta name="description" content="Gyanora — ज्ञान का आधुनिक संसार। शिक्षा, शिक्षक, विद्यार्थी और विद्यालयों के लिए डिजिटल टूल्स एवं संसाधन।">
 <title>Gyanora | ज्ञान का आधुनिक संसार</title>
-<style>
-:root{--royal:#123b80;--blue:#2563eb;--sky:#eaf1ff;--ink:#17243b;--muted:#64748b;--white:#fff;--line:#e3eaf5;--bg:#f6f8fc;--shadow:0 12px 34px rgba(18,59,128,.09)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
-a{text-decoration:none;color:inherit}.topbar{background:var(--royal);color:#eaf1ff;text-align:center;padding:8px 16px;font-size:13px}
-header{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
-.nav{max-width:1180px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--royal);font-size:24px;letter-spacing:-.5px}
-.logo{width:46px;height:46px;display:grid;place-items:center;background:linear-gradient(145deg,#123b80,#3478e5);border-radius:14px;box-shadow:0 7px 18px #123b8030}
-.logo svg{width:31px;height:31px}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:0}
-nav{display:flex;gap:22px;align-items:center;font-size:14px;color:#334155;font-weight:600}nav a:hover{color:var(--blue)}
-.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;color:var(--royal);font-size:19px}
-.hero{background:linear-gradient(120deg,#0e3474 0%,#174b9c 58%,#2873db 100%);color:white;overflow:hidden}
-.hero-inner{max-width:1180px;margin:auto;padding:68px 22px 74px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff45;background:#ffffff12;border-radius:99px;padding:7px 13px;font-size:12px;color:#e5efff}
-.hero h1{font-size:clamp(34px,5vw,55px);line-height:1.16;margin:18px 0 13px;letter-spacing:-1.2px}
-.hero h1 span{color:#cfe1ff}.hero p{max-width:650px;color:#e1ebff;font-size:17px;margin:0 0 25px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:11px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer}
-.btn-white{background:white;color:var(--royal)}.btn-outline{border-color:#ffffff75;color:white;background:#ffffff0d}
-.hero-art{display:flex;justify-content:center;align-items:center;min-height:260px}.orbit{width:260px;height:260px;border:1px solid #ffffff50;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#ffffff20,transparent 67%)}
-.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;inset:25px}.orbit:after{inset:-18px;border-style:dashed;opacity:.55}
-.bookmark{width:142px;height:142px;border-radius:38px;background:linear-gradient(145deg,#fff,#dce9ff);display:grid;place-items:center;box-shadow:0 20px 50px #001d4b55}
-.bookmark svg{width:95px;height:95px}
-.float{position:absolute;background:white;color:var(--royal);padding:9px 13px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:var(--shadow)}.f1{top:22px;right:-10px}.f2{bottom:25px;left:-20px}
-main{max-width:1180px;margin:auto;padding:0 22px 55px}.section{padding-top:48px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
-.kicker{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
-h2{font-size:27px;margin:5px 0;color:var(--royal)}.sub{color:var(--muted);font-size:14px;margin:0}
-.search{width:min(100%,330px);border:1px solid var(--line);background:white;border-radius:12px;padding:12px 15px;font-size:14px;outline:none}.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 4px 18px #123b8008;transition:.2s;min-height:174px}
-.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c8d9f5}
-.ico{width:43px;height:43px;border-radius:13px;background:var(--sky);display:grid;place-items:center;font-size:21px;margin-bottom:13px}
-.card h3{font-size:16px;color:var(--royal);margin:0 0 6px}.card p{font-size:13px;color:var(--muted);margin:0}
-.card .go{display:inline-block;color:var(--blue);font-size:12px;font-weight:800;margin-top:12px}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.quick a{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;align-items:center;gap:13px;font-weight:700;color:var(--royal)}
-.quick a span{width:40px;height:40px;border-radius:12px;background:#eef4ff;display:grid;place-items:center;font-size:19px}
-.notice{margin-top:42px;background:linear-gradient(110deg,#eaf1ff,#fff);border:1px solid #d8e5fb;border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.notice h3{margin:0 0 5px;color:var(--royal)}.notice p{margin:0;color:var(--muted);font-size:14px}
-footer{background:#0c2d63;color:#dbe8ff;margin-top:25px}.foot{max-width:1180px;margin:auto;padding:30px 22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{font-size:20px;color:white}.foot small{color:#b9ccec}
-.empty{display:none;color:var(--muted);padding:18px;text-align:center;grid-column:1/-1}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero-inner{grid-template-columns:1fr .7fr}.quick{grid-template-columns:repeat(2,1fr)}nav{gap:13px}}
-@media(max-width:650px){.nav{padding:11px 16px}.menu-btn{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:white;padding:16px 22px 20px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.brand{font-size:21px}.logo{width:42px;height:42px}.hero-inner{grid-template-columns:1fr;padding:48px 20px 42px}.hero-art{min-height:210px}.orbit{width:190px;height:190px}.bookmark{width:112px;height:112px;border-radius:30px}.bookmark svg{width:76px;height:76px}.f1{right:-18px}.f2{left:-24px}.hero p{font-size:15px}main{padding:0 16px 40px}.section{padding-top:36px}.section-head{align-items:flex-start;flex-direction:column}h2{font-size:23px}.grid{gap:11px}.card{padding:15px;min-height:170px}.quick{grid-template-columns:1fr}.notice{align-items:flex-start;flex-direction:column}.topbar{font-size:11px}}
-</style>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <div class="topbar">शिक्षा, तकनीक और उपयोगी संसाधन — सब कुछ एक ही जगह</div>
@@ -60,7 +18,7 @@ footer{background:#0c2d63;color:#dbe8ff;margin-top:25px}.foot{max-width:1180px;m
       </span>
       <span>Gyanora<small>ज्ञान का आधुनिक संसार</small></span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-label="मेन्यू खोलें">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="मेन्यू खोलें" aria-expanded="false">☰</button>
     <nav id="navLinks">
       <a href="#home">होम</a><a href="#tools">Education Tools</a><a href="#teachers">Teacher Corner</a><a href="#students">Student Corner</a><a href="#resources">Resources</a>
     </nav>
@@ -84,54 +42,21 @@ footer{background:#0c2d63;color:#dbe8ff;margin-top:25px}.foot{max-width:1180px;m
 <main>
   <section class="section" id="tools">
     <div class="section-head"><div><div class="kicker">Explore the platform</div><h2>Education Tools</h2><p class="sub">रोजमर्रा के शैक्षिक कार्यों को आसान बनाने वाले टूल्स।</p></div><input class="search" id="toolSearch" type="search" placeholder="टूल खोजें..." aria-label="टूल खोजें"></div>
-    <div class="grid" id="toolGrid">
-      <a class="card" href="#" data-search="pdf tools पीडीएफ"><div class="ico">📄</div><h3>PDF Tools</h3><p>PDF से जुड़े उपयोगी कार्यों के लिए डिजिटल टूल्स।</p><span class="go">जल्द उपलब्ध →</span></a>
-      <a class="card" href="#" data-search="json data upload download"><div class="ico">🧩</div><h3>JSON Tools</h3><p>JSON डेटा को व्यवस्थित करने और उपयोग करने की सुविधा।</p><span class="go">जल्द उपलब्ध →</span></a>
-      <a class="card" href="#" data-search="excel spreadsheet"><div class="ico">📊</div><h3>Excel Tools</h3><p>डेटा और स्प्रेडशीट से जुड़े उपयोगी संसाधन।</p><span class="go">जल्द उपलब्ध →</span></a>
-      <a class="card" href="#" data-search="image photo resize compress"><div class="ico">🖼️</div><h3>Image Tools</h3><p>फोटो का आकार बदलने और इमेज उपयोग के टूल्स।</p><span class="go">जल्द उपलब्ध →</span></a>
-      <a class="card" href="#" data-search="seniority seniority search वरिष्ठता"><div class="ico">🔎</div><h3>Seniority Search</h3><p>कर्मचारी वरिष्ठता संबंधी जानकारी खोजने का पोर्टल।</p><span class="go">जल्द उपलब्ध →</span></a>
-      <a class="card" href="#" data-search="school management विद्यालय"><div class="ico">🏫</div><h3>School Tools</h3><p>विद्यालय प्रबंधन और दैनिक कार्यों में सहायक सुविधाएं।</p><span class="go">जल्द उपलब्ध →</span></a>
-      <a class="card" href="#" data-search="teacher staff शिक्षक"><div class="ico">👩‍🏫</div><h3>Teacher Corner</h3><p>शिक्षकों के लिए जानकारी, उपयोगी लिंक और संसाधन।</p><span class="go">जल्द उपलब्ध →</span></a>
-      <a class="card" href="#" data-search="student विद्यार्थी"><div class="ico">🎓</div><h3>Student Corner</h3><p>विद्यार्थियों के लिए अध्ययन सामग्री और उपयोगी जानकारी।</p><span class="go">जल्द उपलब्ध →</span></a>
-      <div class="empty" id="emptyState">कोई मिलान वाला टूल नहीं मिला।</div>
-    </div>
+    <div class="grid" id="toolGrid" aria-live="polite"></div>
   </section>
   <section class="section" id="teachers">
     <div class="section-head"><div><div class="kicker">For educators</div><h2>Teacher Corner</h2><p class="sub">शिक्षकों और शिक्षा कर्मचारियों के लिए एक उपयोगी स्थान।</p></div></div>
-    <div class="quick">
-      <a href="#"><span>📚</span>शिक्षा विभाग की योजनाएं</a>
-      <a href="#"><span>🔍</span>वरिष्ठता एवं कर्मचारी खोज</a>
-      <a href="#"><span>🔗</span>शिक्षक उपयोगी लिंक</a>
-    </div>
+    <div class="quick" id="teacherLinks"></div>
   </section>
   <section class="section" id="students">
     <div class="section-head"><div><div class="kicker">For learners</div><h2>Student Corner</h2><p class="sub">विद्यार्थियों के लिए शैक्षिक सामग्री और मार्गदर्शन।</p></div></div>
-    <div class="quick">
-      <a href="#"><span>📝</span>परीक्षा एवं समय सारणी</a>
-      <a href="#"><span>📖</span>अध्ययन सामग्री</a>
-      <a href="#"><span>🏅</span>छात्रवृत्ति एवं योजनाएं</a>
-    </div>
+    <div class="quick" id="studentLinks"></div>
   </section>
   <section class="section" id="resources">
     <div class="notice"><div><h3>Gyanora — ज्ञान का आधुनिक संसार</h3><p>एक ऐसा डिजिटल प्लेटफॉर्म जहां शिक्षा से जुड़े उपयोगी टूल्स और संसाधन सरलता से मिलें।</p></div><a class="btn" style="background:#123b80;color:white" href="#home">ऊपर जाएं ↑</a></div>
   </section>
 </main>
 <footer><div class="foot"><div><strong>Gyanora</strong><br><small>ज्ञान का आधुनिक संसार</small></div><small>Developed &amp; Managed by: <strong style="color:#fff">FD Sir</strong><br>© <span id="year"></span> Gyanora. सभी अधिकार सुरक्षित।</small></div></footer>
-<script>
-const menuBtn=document.getElementById('menuBtn');
-const navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-document.getElementById('year').textContent=new Date().getFullYear();
-const search=document.getElementById('toolSearch');
-const cards=[...document.querySelectorAll('#toolGrid .card')];
-const empty=document.getElementById('emptyState');
-search.addEventListener('input',()=>{
- const q=search.value.trim().toLocaleLowerCase();
- let shown=0;
- cards.forEach(card=>{const hay=(card.innerText+' '+card.dataset.search).toLocaleLowerCase();const match=hay.includes(q);card.style.display=match?'':'none';if(match)shown++;});
- empty.style.display=shown?'none':'block';
-});
-</script>
+<script src="./script.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,119 @@
+{
+  "site": {
+    "name": "Gyanora",
+    "tagline": "ज्ञान का आधुनिक संसार",
+    "description": "शिक्षा, तकनीक और उपयोगी संसाधन — सब कुछ एक ही जगह",
+    "theme": {
+      "royalBlue": "#123B80",
+      "blue": "#2563EB",
+      "white": "#FFFFFF",
+      "lightBlue": "#EAF1FF"
+    }
+  },
+  "tools": [
+    {
+      "id": "pdf-tools",
+      "icon": "📄",
+      "title": "PDF Tools",
+      "description": "PDF से जुड़े उपयोगी कार्यों के लिए डिजिटल टूल्स।",
+      "search": "pdf tools पीडीएफ",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "id": "json-tools",
+      "icon": "🧩",
+      "title": "JSON Tools",
+      "description": "JSON डेटा को व्यवस्थित करने और उपयोग करने की सुविधा।",
+      "search": "json data upload download",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "id": "excel-tools",
+      "icon": "📊",
+      "title": "Excel Tools",
+      "description": "डेटा और स्प्रेडशीट से जुड़े उपयोगी संसाधन।",
+      "search": "excel spreadsheet",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "id": "image-tools",
+      "icon": "🖼️",
+      "title": "Image Tools",
+      "description": "फोटो का आकार बदलने और इमेज उपयोग के टूल्स।",
+      "search": "image photo resize compress",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "id": "seniority-search",
+      "icon": "🔎",
+      "title": "Seniority Search",
+      "description": "कर्मचारी वरिष्ठता संबंधी जानकारी खोजने का पोर्टल।",
+      "search": "seniority search वरिष्ठता",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "id": "school-tools",
+      "icon": "🏫",
+      "title": "School Tools",
+      "description": "विद्यालय प्रबंधन और दैनिक कार्यों में सहायक सुविधाएं।",
+      "search": "school management विद्यालय",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "id": "teacher-corner",
+      "icon": "👩‍🏫",
+      "title": "Teacher Corner",
+      "description": "शिक्षकों के लिए जानकारी, उपयोगी लिंक और संसाधन।",
+      "search": "teacher staff शिक्षक",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "id": "student-corner",
+      "icon": "🎓",
+      "title": "Student Corner",
+      "description": "विद्यार्थियों के लिए अध्ययन सामग्री और उपयोगी जानकारी।",
+      "search": "student विद्यार्थी",
+      "status": "जल्द उपलब्ध"
+    }
+  ],
+  "teacherLinks": [
+    {
+      "icon": "📚",
+      "title": "शिक्षा विभाग की योजनाएं",
+      "url": "#",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "icon": "🔍",
+      "title": "वरिष्ठता एवं कर्मचारी खोज",
+      "url": "#",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "icon": "🔗",
+      "title": "शिक्षक उपयोगी लिंक",
+      "url": "#",
+      "status": "जल्द उपलब्ध"
+    }
+  ],
+  "studentLinks": [
+    {
+      "icon": "📝",
+      "title": "परीक्षा एवं समय सारणी",
+      "url": "#",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "icon": "📖",
+      "title": "अध्ययन सामग्री",
+      "url": "#",
+      "status": "जल्द उपलब्ध"
+    },
+    {
+      "icon": "🏅",
+      "title": "छात्रवृत्ति एवं योजनाएं",
+      "url": "#",
+      "status": "जल्द उपलब्ध"
+    }
+  ]
+}
