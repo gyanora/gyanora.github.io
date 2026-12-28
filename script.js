@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const FALLBACK_DATA = {"site": {"name": "Gyanora", "tagline": "ज्ञान का आधुनिक संसार", "description": "शिक्षा, तकनीक और उपयोगी संसाधन — सब कुछ एक ही जगह", "theme": {"royalBlue": "#123B80", "blue": "#2563EB", "white": "#FFFFFF", "lightBlue": "#EAF1FF"}, "lastUpdated": "28 दिसंबर 2026, 11:15 AM IST", "githubRepo": "gyanora/gyanora.github.io", "firebaseDatabaseURL": "", "firestoreCollection": "gyanora_data", "firestoreDoc": "main", "firebaseConfig": {"apiKey": "AIzaSyBqbA8fMf9V3n7RcSwZ4CgurXjCRhUDLEE", "authDomain": "gyanora5.firebaseapp.com", "projectId": "gyanora5", "storageBucket": "gyanora5.firebasestorage.app", "messagingSenderId": "123685090522", "appId": "1:123685090522:web:9145678ae42a5c6e84a1e3", "measurementId": "G-PW0Z2TG8D0"}}, "tools": [{"id": "mdm-calculator", "icon": "🍲", "title": "MDM Calculator", "description": "दैनिक व बल्क एंट्री, स्टॉक रजिस्टर, मासिक UC, CBEO दूध सूचना, ADCF और 9-शीट लिंक्ड A4 Excel/PDF टूल।", "search": "mdm calculator mid day meal posahar uc cbeo adcf पोषाहार एमडीएम", "url": "./tools/mdm/", "status": "खोलें", "live": true}, {"id": "income-tax", "icon": "🧾", "title": "आयकर गणना (GA-55A + Form 124)", "description": "IFMS 3.0 GA-55A PDF ऑटो-सिंक, Old vs New टैक्स तुलना, A4 Landscape GA-55A व Form 124 PDF।", "search": "income tax ga55 ga-55a form 124 ifms आयकर टैक्स गणना", "url": "./tools/incometax.html", "status": "खोलें", "live": true}, {"id": "seniority-search", "icon": "🏅", "title": "Seniority Search (वरिष्ठता खोज)", "description": "Principal, Vice Principal, Lecturer, 2nd Grade व 3rd Grade मण्डलवार वरिष्ठता खोज, सीनियर गणना व आपत्ति पत्र।", "search": "seniority search principal vice principal lecturer 2nd 3rd grade वरिष्ठता", "url": "./tools/seniority-search.html", "status": "खोलें", "live": true}, {"id": "apar-acr", "icon": "📋", "title": "ACR / APAR फॉर्म मेकर (+ IPR)", "description": "वार्षिक कार्य मूल्यांकन प्रतिवेदन (भाग I से IV), स्थावर सम्पत्ति विवरण (IPR), सत्रवार वॉल्ट, Batch Print, Word व Excel।", "search": "apar acr ipr annual performance appraisal report वार्षिक कार्य मूल्यांकन प्रतिवेदन स्थावर सम्पत्ति", "url": "./tools/apar-acr.html", "status": "खोलें", "live": true}, {"id": "letterhead-pro", "icon": "📜", "title": "Letterhead & ID Pro (लेटर पैड, ID, पोस्टर व आमंत्रण)", "description": "4-in-1 विद्यालय डॉक्यूमेंट स्टूडियो: लेटर पैड व प्रमाण-पत्र (12 बॉर्डर, 1/2 सील), आमंत्रण पत्र, 29 पोस्टर/टाइम-टेबल एवं विद्यार्थी ID कार्ड (बारकोड + Excel बैच)।", "search": "letterhead id card pro poster pamphlet invitation certificate barcode excel लेटर पैड पहचान पत्र पोस्टर पंपलेट आमंत्रण प्रमाण पत्र", "url": "./tools/letterhead-pro.html", "status": "खोलें", "live": true}, {"id": "govt-schemes", "icon": "🏛️", "title": "सरकारी शिक्षा योजनाएँ (2026-27)", "description": "लाडो प्रोत्साहन (₹1.5 लाख), साइकिल, गार्गी, PM POSHAN, टैबलेट सहायता सहित 29 योजनाएँ — JSON से कभी भी अपडेट करें।", "search": "sarkari yojana schemes lado protsahan gargi bicycle textbook uniform tablet pm poshan सरकारी योजनाएं छात्रवृत्ति", "url": "./tools/schemes.html", "status": "खोलें", "live": true}, {"id": "sessional-marks", "icon": "📊", "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)", "description": "कक्षा 5 व 8 के विषयवार सत्रांक, समेकित शीट, विद्यालय स्तरीय विषय (100 अंक/ग्रेड) व Excel बल्क अपलोड।", "search": "sessional marks board class 5 8 सत्रांक मूल्यांकन परीक्षा", "url": "./tools/sessional-marks.html", "status": "खोलें", "live": true}, {"id": "question-paper", "icon": "📄", "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)", "description": "अर्द्धवार्षिक व वार्षिक परीक्षा के ऑटो रैंडम प्रश्न पत्र, सभी 7 विषय (उर्दू सहित), उत्तर कुंजी व A4 PDF।", "search": "question paper maker rbse class 6 7 8 exam answer key प्रश्न पत्र परीक्षा", "url": "./tools/question-paper.html", "status": "खोलें", "live": true}, {"id": "pl-order", "icon": "📝", "title": "PL आदेश मेकर (4-in-1)", "description": "उपार्जित अवकाश (PL) जमा आवेदन, कार्यालय आदेश, 15 दिन समर्पण व नकद भुगतान आदेश (PDF/Word/Excel)।", "search": "pl order surrender earned leave application उपार्जित अवकाश समर्पण आदेश", "url": "./tools/pl-order.html", "status": "खोलें", "live": true}, {"id": "arrear-maker", "icon": "💰", "title": "एरियर मेकर (Auto & Manual)", "description": "DA एरियर, ACP/MACP, फिक्सेशन, वेतन वृद्धि व बकाया वेतन अंतर गणना शीट (A4 Landscape PDF व Excel)।", "search": "arrear maker da acp macp fixation increment salary एरियर वेतन अंतर", "url": "./tools/arrear.html", "status": "खोलें", "live": true}, {"id": "si-emi-calculator", "icon": "🏦", "title": "SI Loan Interest & EMI कैलकुलेटर", "description": "राज्य बीमा (SI) लोन ब्याज गणना (DoD स्लैब), 60+ माह कटौती, बैंक EMI व तुलनात्मक रिपोर्ट।", "search": "si loan interest emi calculator sipf राज्य बीमा लोन ब्याज ईएमआई", "url": "./tools/si-emi-calculator.html", "status": "खोलें", "live": true}, {"id": "staffing-elementary", "icon": "🏫", "title": "प्रारम्भिक शिक्षा स्टाफिंग पैटर्न 2026", "description": "PS/UPS स्वीकृत पद गणना, विषय आवंटन, अधिशेष (Surplus) विश्लेषण व 41 जिला/संभाग कोटा।", "search": "staffing pattern elementary ps ups surplus पद गणना स्टाफिंग प्रारम्भिक", "url": "./tools/staffing-tool.html", "status": "खोलें", "live": true}, {"id": "staffing-secondary", "icon": "🏛️", "title": "माध्यमिक शिक्षा स्टाफिंग पैटर्न", "description": "उ.मा.वि. (1–4 संकाय), संकायवार व्याख्याता विषय, MGGS, नवक्रमोन्नत, लैब, मंत्रालयिक व PEEO पद गणना।", "search": "secondary staffing pattern gsss mggs peeo माध्यमिक स्टाफिंग पैटर्न", "url": "./tools/secondary-staffing-tool.html", "status": "खोलें", "live": true}, {"id": "circulars", "icon": "📢", "title": "आदेश एवं परिपत्र (Circulars)", "description": "विभागीय आदेश, परिपत्र एवं नवीनतम शिक्षा सूचनाएँ — लाइव PDF प्रीव्यू व डाउनलोड।", "search": "circulars orders notification pdf आदेश परिपत्र सूचना", "url": "./tools/circular.html", "status": "खोलें", "live": true}, {"id": "pdf-tools", "icon": "📑", "title": "PDF Tools", "description": "PDF से जुड़े उपयोगी कार्यों के लिए डिजिटल टूल्स।", "search": "pdf tools पीडीएफ", "status": "जल्द उपलब्ध", "url": "#", "live": false}, {"id": "json-tools", "icon": "🧩", "title": "JSON Tools", "description": "JSON डेटा को व्यवस्थित करने और उपयोग करने की सुविधा।", "search": "json data upload download", "status": "जल्द उपलब्ध", "url": "#", "live": false}, {"id": "excel-tools", "icon": "📈", "title": "Excel Tools", "description": "डेटा और स्प्रेडशीट से जुड़े उपयोगी संसाधन।", "search": "excel spreadsheet", "status": "जल्द उपलब्ध", "url": "#", "live": false}, {"id": "image-tools", "icon": "🖼️", "title": "Image Tools", "description": "फोटो का आकार बदलने और इमेज उपयोग के टूल्स।", "search": "image photo resize compress", "status": "जल्द उपलब्ध", "url": "#", "live": false}], "teacherLinks": [{"icon": "🏛️", "title": "राजस्थान शिक्षा विभाग की योजनाएँ (2026-27)", "url": "./tools/schemes.html", "status": "खोलें"}, {"icon": "🍲", "title": "MDM कैलकुलेटर (पोषाहार व UC)", "url": "./tools/mdm/", "status": "खोलें"}, {"icon": "🧾", "title": "आयकर गणना (GA-55A + Form 124)", "url": "./tools/incometax.html", "status": "खोलें"}, {"icon": "🏅", "title": "वरिष्ठता एवं कर्मचारी खोज (Seniority)", "url": "./tools/seniority-search.html", "status": "खोलें"}, {"icon": "📜", "title": "Letterhead & ID Pro (लेटर पैड, ID कार्ड व पोस्टर)", "url": "./tools/letterhead-pro.html", "status": "खोलें"}, {"icon": "📋", "title": "ACR / APAR फॉर्म मेकर (IPR सहित)", "url": "./tools/apar-acr.html", "status": "खोलें"}, {"icon": "🏫", "title": "स्टाफिंग पैटर्न (प्रारम्भिक 2026)", "url": "./tools/staffing-tool.html", "status": "खोलें"}, {"icon": "🏛️", "title": "स्टाफिंग पैटर्न (माध्यमिक शिक्षा)", "url": "./tools/secondary-staffing-tool.html", "status": "खोलें"}, {"icon": "📢", "title": "विभागीय आदेश एवं परिपत्र (Circulars)", "url": "./tools/circular.html", "status": "खोलें"}], "studentLinks": [{"icon": "📄", "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)", "url": "./tools/question-paper.html", "status": "खोलें"}, {"icon": "📊", "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)", "url": "./tools/sessional-marks.html", "status": "खोलें"}, {"icon": "🏅", "title": "छात्रवृत्ति एवं सरकारी योजनाएँ (2026-27)", "url": "./tools/schemes.html", "status": "खोलें"}], "usefulLinks": [{"id": "school-portals", "icon": "🏫", "title": "विद्यालय पोर्टल", "subtitle": "शाला दर्पण, PSP, UDISE+, RTE एवं विद्यालय प्रबंधन", "links": [{"icon": "🏛️", "title": "एकीकृत शाला दर्पण", "description": "विद्यालय, विद्यार्थी एवं स्टाफ संबंधी सभी प्रमुख कार्य।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "shala darpan integrated school portal शाला दर्पण"}, {"icon": "🔍", "title": "Schools in Rajasthan", "description": "राजस्थान के राजकीय एवं निजी विद्यालयों की खोज व जानकारी।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "schools in rajasthan school search विद्यालय जानकारी"}, {"icon": "📊", "title": "UDISE+", "description": "विद्यालय की वार्षिक जानकारी, नामांकन एवं डेटा प्रविष्टि।", "url": "https://udiseplus.gov.in/", "keywords": "udise plus annual data यूडाइस"}, {"icon": "📑", "title": "UDISE+ Report Module", "description": "UDISE रिपोर्ट, स्कूल रिपोर्ट कार्ड एवं स्कूल प्रोफाइल।", "url": "https://src.udiseplus.gov.in/", "keywords": "udise report module school profile report card"}, {"icon": "📈", "title": "Performance Grading Index (PGI)", "description": "विद्यालयी शिक्षा की गुणवत्ता एवं प्रदर्शन का राष्ट्रीय मूल्यांकन।", "url": "https://pgi.udiseplus.gov.in/", "keywords": "pgi performance grading index गुणवत्ता मूल्यांकन"}, {"icon": "🏢", "title": "राजस्थान प्राइवेट स्कूल पोर्टल (PSP)", "description": "निजी विद्यालय मान्यता, RTE एवं अन्य प्रशासनिक कार्य।", "url": "https://rajpsp.nic.in/", "keywords": "psp private school portal मान्यता"}, {"icon": "🎒", "title": "RTE Admission Portal", "description": "निःशुल्क एवं अनिवार्य बाल शिक्षा (RTE) प्रवेश आवेदन व जानकारी।", "url": "https://rajpsp.nic.in/", "keywords": "rte admission portal आरटीई प्रवेश"}, {"icon": "🤝", "title": "ज्ञान संकल्प पोर्टल", "description": "विद्यालयों की आधारभूत सुविधाओं व विकास हेतु CSR एवं दानदाता सहयोग।", "url": "https://gyansankalp.rajasthan.gov.in/", "keywords": "gyan sankalp csr donation ज्ञान संकल्प"}, {"icon": "📡", "title": "विद्या समीक्षा केंद्र (VSK)", "description": "शिक्षा संबंधी डिजिटल निगरानी एवं डेटा आधारित समीक्षा।", "url": "https://rajshiksha.gov.in/", "keywords": "vidya samiksha kendra vsk विद्या समीक्षा केंद्र"}, {"icon": "🌱", "title": "समग्र शिक्षा राजस्थान", "description": "विद्यालय विकास, प्रशिक्षण एवं समग्र शिक्षा कार्यक्रम।", "url": "https://rajsmsa.nic.in/", "keywords": "samagra shiksha smsa समग्र शिक्षा"}]}, {"id": "teacher-employee", "icon": "👨‍🏫", "title": "शिक्षक एवं कर्मचारी", "subtitle": "Staff Window, PayManager, IFMS, SIPF एवं Treasury", "links": [{"icon": "🪟", "title": "शाला दर्पण Staff Window", "description": "शिक्षक लॉगिन, प्रोफाइल, ट्रांसफर एवं स्टाफ संबंधी प्रमुख कार्य।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx", "keywords": "staff window shala darpan स्टाफ विंडो"}, {"icon": "🔐", "title": "Staff Login", "description": "शिक्षक एवं कार्मिक व्यक्तिगत लॉगिन (अवकाश, APAR, प्रपत्र-10)।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx", "keywords": "staff login teacher login शिक्षक लॉगिन"}, {"icon": "🪪", "title": "Staff Profile", "description": "कर्मचारी प्रोफाइल, सेवा विवरण एवं व्यक्तिगत जानकारी अपडेट।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx", "keywords": "staff profile prapatra 10 कर्मचारी प्रोफाइल"}, {"icon": "🔄", "title": "Teacher Transfer Orders", "description": "शिक्षक स्थानांतरण आदेश, कार्यग्रहण एवं कार्यक्रम संबंधी सूचनाएँ।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "teacher transfer orders स्थानांतरण आदेश"}, {"icon": "📢", "title": "Staff Circulars", "description": "शाला दर्पण एवं शिक्षा विभाग के विभागीय परिपत्र व आदेश।", "url": "https://rajshiksha.gov.in/", "keywords": "staff circulars orders परिपत्र आदेश"}, {"icon": "💼", "title": "IFMS 3.0 Rajasthan", "description": "एकीकृत वित्तीय प्रबंधन, वेतन एवं GA-55 संबंधी सेवाएँ।", "url": "https://ifms.rajasthan.gov.in/", "keywords": "ifms 3.0 rajasthan ga55 वित्तीय प्रबंधन"}, {"icon": "💵", "title": "PayManager (कर्मचारी)", "description": "कर्मचारी वेतन पर्ची (Pay Slip), GA-55 एवं वेतन संबंधी कार्य।", "url": "https://paymanager.rajasthan.gov.in/", "keywords": "paymanager salary slip पेमैनेजर वेतन पर्ची"}, {"icon": "🧾", "title": "PayManager DDO", "description": "DDO द्वारा वेतन बिल, एरियर एवं अन्य कार्यालयी बिल तैयार करना।", "url": "https://paymanager.rajasthan.gov.in/", "keywords": "paymanager ddo salary bill वेतन बिल"}, {"icon": "🛡️", "title": "SIPF Rajasthan", "description": "GPF, राज्य बीमा (SI) एवं कर्मचारी बीमा संबंधी सेवाएँ।", "url": "https://sipf.rajasthan.gov.in/", "keywords": "sipf gpf si loan राज्य बीमा"}, {"icon": "📋", "title": "SIPF Employee Portal", "description": "कर्मचारियों हेतु GPF लेजर, SI पॉलिसी एवं लोन ऑनलाइन पोर्टल।", "url": "https://sipfportal.rajasthan.gov.in/", "keywords": "sipf employee portal gpf ledger si policy"}, {"icon": "🏦", "title": "Rajasthan Treasury (राजकोष)", "description": "कोष एवं लेखा, ई-ग्रास एवं विभागीय कोषागार संबंधी जानकारी।", "url": "https://rajkosh.rajasthan.gov.in/", "keywords": "rajasthan treasury rajkosh कोष एवं लेखा"}]}, {"id": "student-scholarship", "icon": "🎓", "title": "विद्यार्थी एवं छात्रवृत्ति", "subtitle": "Beneficiary Portal, लाडो, गार्गी, पालनहार, NMMS एवं छात्रवृत्ति", "links": [{"icon": "🎁", "title": "Beneficiary Scheme Portal (शाला दर्पण)", "description": "छात्रवृत्ति, गार्गी पुरस्कार, आपकी बेटी एवं विद्यालय स्तर की छात्र योजनाएँ।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/BSP/Home/ApplyForScheme.aspx", "keywords": "beneficiary scheme portal bsp gargi apki beti छात्र लाभार्थी योजनाएं"}, {"icon": "💳", "title": "DBT Beneficiary Login", "description": "विद्यार्थी कल्याण योजनाओं के प्रत्यक्ष लाभ अंतरण (DBT) संबंधी कार्य।", "url": "https://dbt.rajasthan.gov.in/", "keywords": "dbt beneficiary login डीबीटी"}, {"icon": "⚖️", "title": "सामाजिक न्याय एवं अधिकारिता विभाग (SJMS)", "description": "SC, ST, OBC, EWS एवं अन्य सामाजिक सुरक्षा व छात्रवृत्ति योजनाएँ।", "url": "https://sje.rajasthan.gov.in/", "keywords": "sje sjms sc st obc scholarship सामाजिक न्याय"}, {"icon": "🏅", "title": "राजस्थान छात्रवृत्ति पोर्टल", "description": "उत्तर मैट्रिक एवं अन्य राज्य छात्रवृत्ति आवेदन व स्थिति जाँच।", "url": "https://sjmsnew.rajasthan.gov.in/scholarship/", "keywords": "rajasthan scholarship portal छात्रवृत्ति आवेदन"}, {"icon": "🇮🇳", "title": "National Scholarship Portal (NSP)", "description": "केंद्र सरकार की प्री-मैट्रिक, पोस्ट-मैट्रिक एवं मेरिट छात्रवृत्तियाँ।", "url": "https://scholarships.gov.in/", "keywords": "nsp national scholarship portal केंद्र सरकार छात्रवृत्ति"}, {"icon": "👧", "title": "लाडो प्रोत्साहन योजना", "description": "बालिका के जन्म से स्नातक शिक्षा तक ₹1.5 लाख की चरणबद्ध आर्थिक सहायता।", "url": "https://lado.rajasthan.gov.in/", "keywords": "lado protsahan yojana लाडो प्रोत्साहन योजना"}, {"icon": "🤲", "title": "पालनहार योजना", "description": "पात्र अनाथ एवं जरूरतमंद बच्चों के पालन-पोषण व शिक्षा हेतु मासिक सहायता।", "url": "https://sje.rajasthan.gov.in/", "keywords": "palanhar yojana पालनहार योजना"}, {"icon": "🎯", "title": "मुख्यमंत्री अनुप्रति कोचिंग योजना", "description": "पात्र विद्यार्थियों को प्रतियोगी परीक्षाओं की निःशुल्क कोचिंग हेतु सहायता।", "url": "https://sje.rajasthan.gov.in/", "keywords": "anuprati coaching yojana अनुप्रति कोचिंग"}, {"icon": "🏆", "title": "NMMS Scholarship", "description": "कक्षा 8 के मेधावी विद्यार्थियों हेतु राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति।", "url": "https://scholarships.gov.in/", "keywords": "nmms scholarship राष्ट्रीय साधन सह योग्यता छात्रवृत्ति"}]}, {"id": "learning-content", "icon": "📚", "title": "शिक्षण सामग्री", "subtitle": "DIKSHA, NCERT, ePathshala, RSCERT, शाला संवाद एवं ई-लर्निंग", "links": [{"icon": "📱", "title": "DIKSHA राजस्थान", "description": "राजस्थान के शिक्षकों व विद्यार्थियों के लिए डिजिटल पाठ्य सामग्री व प्रशिक्षण।", "url": "https://diksha.gov.in/rj/", "keywords": "diksha rajasthan दीक्षा राजस्थान"}, {"icon": "🌐", "title": "DIKSHA राष्ट्रीय पोर्टल", "description": "QR कोड आधारित पाठ्यपुस्तक सामग्री, वीडियो एवं ई-लर्निंग संसाधन।", "url": "https://diksha.gov.in/", "keywords": "diksha national qr code e-learning"}, {"icon": "📖", "title": "ePathshala", "description": "NCERT की कक्षा 1 से 12 तक की निःशुल्क डिजिटल पुस्तकें एवं ऑडियो-वीडियो।", "url": "https://epathshala.nic.in/", "keywords": "epathshala ncert digital books ई-पाठशाला"}, {"icon": "📘", "title": "NCERT", "description": "राष्ट्रीय पाठ्यक्रम, पाठ्यपुस्तकें, शिक्षक सामग्री एवं शैक्षणिक संसाधन।", "url": "https://ncert.nic.in/", "keywords": "ncert syllabus textbooks एनसीईआरटी"}, {"icon": "🏫", "title": "RSCERT उदयपुर", "description": "राज्य शैक्षणिक अनुसंधान, शिक्षक प्रशिक्षण, पाठ्यक्रम एवं शैक्षणिक सामग्री।", "url": "https://rscert.rajasthan.gov.in/", "keywords": "rscert udaipur training आरएससीईआरटी उदयपुर"}, {"icon": "📚", "title": "राजस्थान राज्य पाठ्यपुस्तक मंडल (RSTB)", "description": "राजकीय विद्यालयों हेतु पाठ्यपुस्तक मुद्रण एवं पुस्तक वितरण संबंधी जानकारी।", "url": "https://rstb.rajasthan.gov.in/", "keywords": "rstb textbook board पाठ्यपुस्तक मंडल"}, {"icon": "💬", "title": "शाला संवाद", "description": "SMILE, ई-कंटेंट, PRAYAS एवं विद्यार्थी अध्ययन सामग्री।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "shala samvad smile prayas शाला संवाद"}, {"icon": "🎬", "title": "शाला संवाद ई-लर्निंग", "description": "SMILE, e-Kaksha, PRAYAS, शैक्षणिक वीडियो एवं प्रश्न बैंक।", "url": "https://rajshiksha.gov.in/", "keywords": "shala samvad e-learning e-kaksha question bank"}, {"icon": "📺", "title": "PM e-Vidya", "description": "ऑनलाइन शिक्षा, टीवी चैनल एवं राष्ट्रीय डिजिटल अध्ययन सामग्री।", "url": "https://pmevidya.education.gov.in/", "keywords": "pm evidya digital learning पीएम ई-विद्या"}, {"icon": "💻", "title": "SWAYAM", "description": "भारत सरकार के निःशुल्क ऑनलाइन पाठ्यक्रम एवं प्रमाणित शिक्षा।", "url": "https://swayam.gov.in/", "keywords": "swayam online courses स्वयं"}, {"icon": "🕊️", "title": "NIOS", "description": "राष्ट्रीय मुक्त विद्यालयी शिक्षा संस्थान एवं ओपन परीक्षा संबंधी जानकारी।", "url": "https://nios.ac.in/", "keywords": "nios open schooling एनआईओएस"}]}, {"id": "exams-results", "icon": "📝", "title": "परीक्षा एवं परिणाम", "subtitle": "RBSE अजमेर (कक्षा 5, 8, 10, 12), NTA एवं CBSE", "links": [{"icon": "🏛️", "title": "RBSE अजमेर", "description": "राजस्थान माध्यमिक शिक्षा बोर्ड की आधिकारिक सूचनाएँ, आदेश एवं सेवाएँ।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse ajmer bser board आरबीएसई अजमेर"}, {"icon": "🎉", "title": "RBSE Result", "description": "कक्षा 10, 12 एवं अन्य राजस्थान बोर्ड परीक्षा परिणाम पोर्टल।", "url": "https://rajresults.nic.in/", "keywords": "rbse result board parinam परीक्षा परिणाम"}, {"icon": "🗓️", "title": "RBSE Time Table", "description": "माध्यमिक एवं उच्च माध्यमिक बोर्ड परीक्षा समय सारणी।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse time table exam schedule समय सारणी"}, {"icon": "📄", "title": "RBSE Model Papers", "description": "बोर्ड परीक्षा के आधिकारिक मॉडल प्रश्न पत्र एवं अभ्यास सामग्री।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse model papers sample paper मॉडल पेपर"}, {"icon": "📑", "title": "RBSE Syllabus", "description": "कक्षा 9 से 12 तक का नवीनतम पाठ्यक्रम एवं परीक्षा योजना।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse syllabus curriculum पाठ्यक्रम"}, {"icon": "🧪", "title": "NTA (राष्ट्रीय परीक्षा एजेंसी)", "description": "JEE, NEET, CUET सहित राष्ट्रीय स्तर की प्रतियोगी परीक्षाएँ।", "url": "https://nta.ac.in/", "keywords": "nta national testing agency jee neet cuet"}, {"icon": "🖥️", "title": "NTA Examination Portal", "description": "विभिन्न राष्ट्रीय परीक्षाओं के ऑनलाइन आवेदन, एडमिट कार्ड व परिणाम।", "url": "https://exams.nta.ac.in/", "keywords": "nta examination portal admit card application"}, {"icon": "🎓", "title": "CBSE", "description": "केंद्रीय माध्यमिक शिक्षा बोर्ड की परीक्षा, परिणाम एवं शैक्षणिक सूचनाएँ।", "url": "https://www.cbse.gov.in/", "keywords": "cbse central board सीबीएसई"}, {"icon": "📣", "title": "राष्ट्रीय परीक्षा सूचनाएँ", "description": "भारत सरकार के शिक्षा मंत्रालय की प्रवेश एवं प्रतियोगी परीक्षा अपडेट।", "url": "https://www.education.gov.in/", "keywords": "national exam updates ministry of education परीक्षा सूचनाएं"}]}, {"id": "govt-portals", "icon": "🏛️", "title": "सरकारी पोर्टल", "subtitle": "राजस्थान सरकार, SSO, जन आधार, RajKaj एवं वित्त विभाग", "links": [{"icon": "🔑", "title": "राजस्थान SSO", "description": "राजस्थान सरकार की सभी ऑनलाइन एवं विभागीय सेवाओं का एकीकृत लॉगिन।", "url": "https://sso.rajasthan.gov.in/signin", "keywords": "rajasthan sso single sign on एसएसओ"}, {"icon": "👨‍👩‍👧‍👦", "title": "जन आधार पोर्टल", "description": "जन आधार कार्ड, परिवार विवरण एवं सरकारी योजनाओं की पात्रता सेवाएँ।", "url": "https://janaadhaar.rajasthan.gov.in/", "keywords": "jan aadhaar janaadhaar जन आधार"}, {"icon": "📂", "title": "RajKaj", "description": "सरकारी कार्यालयों की ई-ऑफिस, IPR, APAR एवं फाइल ट्रैकिंग सेवाएँ।", "url": "https://rajkaj.rajasthan.gov.in/", "keywords": "rajkaj e-office ipr apar राजकाज"}, {"icon": "💰", "title": "वित्त विभाग राजस्थान", "description": "राज्य बजट, DA आदेश, वेतन नियम, वित्तीय आदेश एवं परिपत्र।", "url": "https://finance.rajasthan.gov.in/", "keywords": "finance department rajasthan budget da वित्त विभाग"}, {"icon": "🏰", "title": "राजस्थान सरकार", "description": "राजस्थान राज्य सरकार की मुख्य आधिकारिक वेबसाइट एवं विभाग निर्देशिका।", "url": "https://rajasthan.gov.in/", "keywords": "rajasthan government official portal राजस्थान सरकार"}, {"icon": "🎓", "title": "राजस्थान शिक्षा सेक्टर पोर्टल", "description": "राजस्थान शिक्षा विभाग के विभिन्न निदेशालयों एवं सेवाओं के एकीकृत लिंक।", "url": "https://education.rajasthan.gov.in/", "keywords": "rajasthan education sector portal शिक्षा सेक्टर"}, {"icon": "🏫", "title": "माध्यमिक शिक्षा विभाग", "description": "निदेशालय माध्यमिक शिक्षा बीकानेर के आधिकारिक आदेश, पदस्थापन एवं सूचनाएँ।", "url": "https://rajshiksha.gov.in/", "keywords": "secondary education department bikaner माध्यमिक शिक्षा विभाग"}]}]};
+  const FALLBACK_DATA = {"site": {"name": "Gyanora", "tagline": "ज्ञान का आधुनिक संसार", "description": "शिक्षा, तकनीक और उपयोगी संसाधन — सब कुछ एक ही जगह", "theme": {"royalBlue": "#123B80", "blue": "#2563EB", "white": "#FFFFFF", "lightBlue": "#EAF1FF"}, "lastUpdated": "28 दिसंबर 2026, 05:20 PM IST", "githubRepo": "gyanora/gyanora.github.io", "firebaseDatabaseURL": "", "firestoreCollection": "gyanora_data", "firestoreDoc": "main", "firebaseConfig": {"apiKey": "AIzaSyBqbA8fMf9V3n7RcSwZ4CgurXjCRhUDLEE", "authDomain": "gyanora5.firebaseapp.com", "projectId": "gyanora5", "storageBucket": "gyanora5.firebasestorage.app", "messagingSenderId": "123685090522", "appId": "1:123685090522:web:9145678ae42a5c6e84a1e3", "measurementId": "G-PW0Z2TG8D0"}, "notices": [{"icon": "✨", "text": "नया अपडेट: Image/PDF KB Compressor, Kruti Dev कन्वर्टर, शिविरा पंचांग 2026-27, 7th Pay Matrix, आयु/सेवा कैलकुलेटर व Student क्विज़ अब लाइव!", "url": "#tools"}, {"icon": "🏛️", "text": "सरकारी शिक्षा योजनाएँ 2026-27 (लाडो प्रोत्साहन ₹1.5 लाख सहित 29 योजनाएँ) देखें", "url": "./tools/schemes.html"}, {"icon": "📢", "text": "विभागीय आदेश एवं नवीनतम परिपत्र (Circulars) यहाँ से डाउनलोड करें", "url": "./tools/circular.html"}]}, "tools": [{"id": "mdm-calculator", "icon": "🍲", "title": "MDM Calculator", "description": "दैनिक व बल्क एंट्री, स्टॉक रजिस्टर, मासिक UC, CBEO दूध सूचना, ADCF और 9-शीट लिंक्ड A4 Excel/PDF टूल।", "search": "mdm calculator mid day meal posahar uc cbeo adcf पोषाहार एमडीएम", "url": "./tools/mdm/", "status": "खोलें", "live": true}, {"id": "income-tax", "icon": "🧾", "title": "आयकर गणना (GA-55A + Form 124)", "description": "IFMS 3.0 GA-55A PDF ऑटो-सिंक, Old vs New टैक्स तुलना, A4 Landscape GA-55A व Form 124 PDF।", "search": "income tax ga55 ga-55a form 124 ifms आयकर टैक्स गणना", "url": "./tools/incometax.html", "status": "खोलें", "live": true}, {"id": "seniority-search", "icon": "🏅", "title": "Seniority Search (वरिष्ठता खोज)", "description": "Principal, Vice Principal, Lecturer, 2nd Grade व 3rd Grade मण्डलवार वरिष्ठता खोज, सीनियर गणना व आपत्ति पत्र।", "search": "seniority search principal vice principal lecturer 2nd 3rd grade वरिष्ठता", "url": "./tools/seniority-search.html", "status": "खोलें", "live": true}, {"id": "apar-acr", "icon": "📋", "title": "ACR / APAR फॉर्म मेकर (+ IPR)", "description": "वार्षिक कार्य मूल्यांकन प्रतिवेदन (भाग I से IV), स्थावर सम्पत्ति विवरण (IPR), सत्रवार वॉल्ट, Batch Print, Word व Excel।", "search": "apar acr ipr annual performance appraisal report वार्षिक कार्य मूल्यांकन प्रतिवेदन स्थावर सम्पत्ति", "url": "./tools/apar-acr.html", "status": "खोलें", "live": true}, {"id": "letterhead-pro", "icon": "📜", "title": "Letterhead & ID Pro (लेटर पैड, ID, पोस्टर व आमंत्रण)", "description": "4-in-1 विद्यालय डॉक्यूमेंट स्टूडियो: लेटर पैड व प्रमाण-पत्र (12 बॉर्डर, 1/2 सील), आमंत्रण पत्र, 29 पोस्टर/टाइम-टेबल एवं विद्यार्थी ID कार्ड (बारकोड + Excel बैच)।", "search": "letterhead id card pro poster pamphlet invitation certificate barcode excel लेटर पैड पहचान पत्र पोस्टर पंपलेट आमंत्रण प्रमाण पत्र", "url": "./tools/letterhead-pro.html", "status": "खोलें", "live": true}, {"id": "govt-schemes", "icon": "🏛️", "title": "सरकारी शिक्षा योजनाएँ (2026-27)", "description": "लाडो प्रोत्साहन (₹1.5 लाख), साइकिल, गार्गी, PM POSHAN, टैबलेट सहायता सहित 29 योजनाएँ — JSON से कभी भी अपडेट करें।", "search": "sarkari yojana schemes lado protsahan gargi bicycle textbook uniform tablet pm poshan सरकारी योजनाएं छात्रवृत्ति", "url": "./tools/schemes.html", "status": "खोलें", "live": true}, {"id": "sessional-marks", "icon": "📊", "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)", "description": "कक्षा 5 व 8 के विषयवार सत्रांक, समेकित शीट, विद्यालय स्तरीय विषय (100 अंक/ग्रेड) व Excel बल्क अपलोड।", "search": "sessional marks board class 5 8 सत्रांक मूल्यांकन परीक्षा", "url": "./tools/sessional-marks.html", "status": "खोलें", "live": true}, {"id": "question-paper", "icon": "📄", "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)", "description": "अर्द्धवार्षिक व वार्षिक परीक्षा के ऑटो रैंडम प्रश्न पत्र, सभी 7 विषय (उर्दू सहित), उत्तर कुंजी व A4 PDF।", "search": "question paper maker rbse class 6 7 8 exam answer key प्रश्न पत्र परीक्षा", "url": "./tools/question-paper.html", "status": "खोलें", "live": true}, {"id": "pl-order", "icon": "📝", "title": "PL आदेश मेकर (4-in-1)", "description": "उपार्जित अवकाश (PL) जमा आवेदन, कार्यालय आदेश, 15 दिन समर्पण व नकद भुगतान आदेश (PDF/Word/Excel)।", "search": "pl order surrender earned leave application उपार्जित अवकाश समर्पण आदेश", "url": "./tools/pl-order.html", "status": "खोलें", "live": true}, {"id": "arrear-maker", "icon": "💰", "title": "एरियर मेकर (Auto & Manual)", "description": "DA एरियर, ACP/MACP, फिक्सेशन, वेतन वृद्धि व बकाया वेतन अंतर गणना शीट (A4 Landscape PDF व Excel)।", "search": "arrear maker da acp macp fixation increment salary एरियर वेतन अंतर", "url": "./tools/arrear.html", "status": "खोलें", "live": true}, {"id": "si-emi-calculator", "icon": "🏦", "title": "SI Loan Interest & EMI कैलकुलेटर", "description": "राज्य बीमा (SI) लोन ब्याज गणना (DoD स्लैब), 60+ माह कटौती, बैंक EMI व तुलनात्मक रिपोर्ट।", "search": "si loan interest emi calculator sipf राज्य बीमा लोन ब्याज ईएमआई", "url": "./tools/si-emi-calculator.html", "status": "खोलें", "live": true}, {"id": "staffing-elementary", "icon": "🏫", "title": "प्रारम्भिक शिक्षा स्टाफिंग पैटर्न 2026", "description": "PS/UPS स्वीकृत पद गणना, विषय आवंटन, अधिशेष (Surplus) विश्लेषण व 41 जिला/संभाग कोटा।", "search": "staffing pattern elementary ps ups surplus पद गणना स्टाफिंग प्रारम्भिक", "url": "./tools/staffing-tool.html", "status": "खोलें", "live": true}, {"id": "staffing-secondary", "icon": "🏛️", "title": "माध्यमिक शिक्षा स्टाफिंग पैटर्न", "description": "उ.मा.वि. (1–4 संकाय), संकायवार व्याख्याता विषय, MGGS, नवक्रमोन्नत, लैब, मंत्रालयिक व PEEO पद गणना।", "search": "secondary staffing pattern gsss mggs peeo माध्यमिक स्टाफिंग पैटर्न", "url": "./tools/secondary-staffing-tool.html", "status": "खोलें", "live": true}, {"id": "circulars", "icon": "📢", "title": "आदेश एवं परिपत्र (Circulars)", "description": "विभागीय आदेश, परिपत्र एवं नवीनतम शिक्षा सूचनाएँ — लाइव PDF प्रीव्यू व डाउनलोड।", "search": "circulars orders notification pdf आदेश परिपत्र सूचना", "url": "./tools/circular.html", "status": "खोलें", "live": true}, {"id": "image-pdf-tools", "icon": "🖼️", "title": "Image & PDF Pro (KB कंप्रेसर, मर्ज व स्प्लिट)", "description": "शाला दर्पण/SSO हेतु 20 KB व 50 KB फोटो कम्प्रेशन, पासपोर्ट क्रॉप, फोटो से PDF, PDF मर्ज और पेज स्प्लिट (100% प्राइवेट)।", "search": "image pdf tools compress 20kb 50kb passport crop merge split फोटो कंप्रेसर पीडीएफ", "url": "./tools/image-pdf-tools.html", "status": "खोलें", "live": true}, {"id": "hindi-font-converter", "icon": "🔤", "title": "हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev ↔ Unicode)", "description": "Kruti Dev 010 / DevLys 010 से Unicode (Mangal) व MS Word (.doc) 1-क्लिक ऑफलाइन कन्वर्टर।", "search": "hindi font converter kruti dev 010 devlys unicode mangal हिंदी फॉन्ट कन्वर्टर कुर्तिदेव", "url": "./tools/hindi-font-converter.html", "status": "खोलें", "live": true}, {"id": "shivira-panchang", "icon": "📅", "title": "शिविरा पंचांग 2026-27 (डिजिटल कैलेंडर)", "description": "माहवार राजकीय अवकाश, नो-बैग-डे, स्थानीय कलेक्टर अवकाश टॉगल और ऑटो MDM कार्यदिवस गणक।", "search": "shivira panchang 2026 27 calendar holiday mdm working days शिविरा पंचांग कैलेंडर अवकाश", "url": "./tools/shivira-panchang.html", "status": "खोलें", "live": true}, {"id": "age-service-calculator", "icon": "🧮", "title": "आयु, RTE एवं सेवा अवधि कैलकुलेटर", "description": "सटीक आयु गणना, RTE कक्षा-1 प्रवेश पात्रता, RSR 60 वर्ष सेवानिवृत्ति तिथि व 9/18/27 ACP/MACP गणना।", "search": "age calculator rte admission service retirement rsr 60 acp macp 9 18 27 आयु सेवा अवधि सेवानिवृत्ति", "url": "./tools/age-service-calculator.html", "status": "खोलें", "live": true}, {"id": "pay-matrix-calculator", "icon": "💵", "title": "राजस्थान 7th Pay Matrix, HRA व Fixation", "description": "Level L-1 से L-24 बेसिक पे, DA, HRA (9/18 व 10/20%), SI कटौती, वार्षिक Increment व पदोन्नति Fixation।", "search": "7th pay matrix rajasthan salary da hra si increment fixation 26b पे मैट्रिक्स वेतन फिक्सेशन", "url": "./tools/pay-matrix-calculator.html", "status": "खोलें", "live": true}, {"id": "student-quiz", "icon": "🎓", "title": "RBSE क्विज़, सूत्र शीट व छात्रवृत्ति जाँचक", "description": "कक्षा 5 व 8 के लिए विषयवार इंटरैक्टिव MCQ अभ्यास क्विज़, A4 सूत्र शीट और राजस्थान छात्रवृत्ति पात्रता जाँचक।", "search": "student quiz rbse class 5 8 mcq formula notes scholarship eligibility छात्रवृत्ति क्विज सूत्र", "url": "./tools/student-quiz.html", "status": "खोलें", "live": true}, {"id": "excel-json-tools", "icon": "📈", "title": "Excel & JSON स्टूडियो (कन्वर्टर व क्लीनर)", "description": "Excel/CSV ↔ JSON कन्वर्टर, JSON वैलिडेटर, डुप्लीकेट रिमूवर, 10-अंक मोबाइल वैलिडेटर और हिंदी/अंग्रेज़ी सॉर्टर।", "search": "excel json csv converter validator duplicate remover mobile sort एक्सेल जेसन", "url": "./tools/excel-json-tools.html", "status": "खोलें", "live": true}], "teacherLinks": [{"icon": "🏛️", "title": "राजस्थान शिक्षा विभाग की योजनाएँ (2026-27)", "url": "./tools/schemes.html", "status": "खोलें"}, {"icon": "🍲", "title": "MDM कैलकुलेटर (पोषाहार व UC)", "url": "./tools/mdm/", "status": "खोलें"}, {"icon": "🧾", "title": "आयकर गणना (GA-55A + Form 124)", "url": "./tools/incometax.html", "status": "खोलें"}, {"icon": "🏅", "title": "वरिष्ठता एवं कर्मचारी खोज (Seniority)", "url": "./tools/seniority-search.html", "status": "खोलें"}, {"icon": "📜", "title": "Letterhead & ID Pro (लेटर पैड, ID कार्ड व पोस्टर)", "url": "./tools/letterhead-pro.html", "status": "खोलें"}, {"icon": "📋", "title": "ACR / APAR फॉर्म मेकर (IPR सहित)", "url": "./tools/apar-acr.html", "status": "खोलें"}, {"icon": "🏫", "title": "स्टाफिंग पैटर्न (प्रारम्भिक 2026)", "url": "./tools/staffing-tool.html", "status": "खोलें"}, {"icon": "🏛️", "title": "स्टाफिंग पैटर्न (माध्यमिक शिक्षा)", "url": "./tools/secondary-staffing-tool.html", "status": "खोलें"}, {"icon": "📢", "title": "विभागीय आदेश एवं परिपत्र (Circulars)", "url": "./tools/circular.html", "status": "खोलें"}, {"icon": "🖼️", "title": "Image & PDF KB कंप्रेसर (20/50 KB)", "url": "./tools/image-pdf-tools.html", "status": "खोलें"}, {"icon": "🔤", "title": "हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev ↔ Unicode)", "url": "./tools/hindi-font-converter.html", "status": "खोलें"}, {"icon": "📅", "title": "शिविरा पंचांग 2026-27 व MDM कार्यदिवस", "url": "./tools/shivira-panchang.html", "status": "खोलें"}, {"icon": "💵", "title": "राजस्थान 7th Pay Matrix, HRA व Fixation", "url": "./tools/pay-matrix-calculator.html", "status": "खोलें"}, {"icon": "🧮", "title": "आयु, RTE व RSR 60 वर्ष सेवा कैलकुलेटर", "url": "./tools/age-service-calculator.html", "status": "खोलें"}, {"icon": "📈", "title": "Excel & JSON कन्वर्टर व लिस्ट क्लीनर", "url": "./tools/excel-json-tools.html", "status": "खोलें"}], "studentLinks": [{"icon": "📄", "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)", "url": "./tools/question-paper.html", "status": "खोलें"}, {"icon": "📊", "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)", "url": "./tools/sessional-marks.html", "status": "खोलें"}, {"icon": "🏅", "title": "छात्रवृत्ति एवं सरकारी योजनाएँ (2026-27)", "url": "./tools/schemes.html", "status": "खोलें"}, {"icon": "🎯", "title": "RBSE कक्षा 5 व 8 अभ्यास क्विज़ एवं सूत्र शीट", "url": "./tools/student-quiz.html", "status": "खोलें"}, {"icon": "🧮", "title": "आयु एवं RTE प्रवेश पात्रता कैलकुलेटर", "url": "./tools/age-service-calculator.html", "status": "खोलें"}, {"icon": "🖼️", "title": "फोटो KB कंप्रेसर एवं PDF मेकर (ऑनलाइन फॉर्म हेतु)", "url": "./tools/image-pdf-tools.html", "status": "खोलें"}], "usefulLinks": [{"id": "school-portals", "icon": "🏫", "title": "विद्यालय पोर्टल", "subtitle": "शाला दर्पण, PSP, UDISE+, RTE एवं विद्यालय प्रबंधन", "links": [{"icon": "🏛️", "title": "एकीकृत शाला दर्पण", "description": "विद्यालय, विद्यार्थी एवं स्टाफ संबंधी सभी प्रमुख कार्य।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "shala darpan integrated school portal शाला दर्पण"}, {"icon": "🔍", "title": "Schools in Rajasthan", "description": "राजस्थान के राजकीय एवं निजी विद्यालयों की खोज व जानकारी।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "schools in rajasthan school search विद्यालय जानकारी"}, {"icon": "📊", "title": "UDISE+", "description": "विद्यालय की वार्षिक जानकारी, नामांकन एवं डेटा प्रविष्टि।", "url": "https://udiseplus.gov.in/", "keywords": "udise plus annual data यूडाइस"}, {"icon": "📑", "title": "UDISE+ Report Module", "description": "UDISE रिपोर्ट, स्कूल रिपोर्ट कार्ड एवं स्कूल प्रोफाइल।", "url": "https://src.udiseplus.gov.in/", "keywords": "udise report module school profile report card"}, {"icon": "📈", "title": "Performance Grading Index (PGI)", "description": "विद्यालयी शिक्षा की गुणवत्ता एवं प्रदर्शन का राष्ट्रीय मूल्यांकन।", "url": "https://pgi.udiseplus.gov.in/", "keywords": "pgi performance grading index गुणवत्ता मूल्यांकन"}, {"icon": "🏢", "title": "राजस्थान प्राइवेट स्कूल पोर्टल (PSP)", "description": "निजी विद्यालय मान्यता, RTE एवं अन्य प्रशासनिक कार्य।", "url": "https://rajpsp.nic.in/", "keywords": "psp private school portal मान्यता"}, {"icon": "🎒", "title": "RTE Admission Portal", "description": "निःशुल्क एवं अनिवार्य बाल शिक्षा (RTE) प्रवेश आवेदन व जानकारी।", "url": "https://rajpsp.nic.in/", "keywords": "rte admission portal आरटीई प्रवेश"}, {"icon": "🤝", "title": "ज्ञान संकल्प पोर्टल", "description": "विद्यालयों की आधारभूत सुविधाओं व विकास हेतु CSR एवं दानदाता सहयोग।", "url": "https://gyansankalp.rajasthan.gov.in/", "keywords": "gyan sankalp csr donation ज्ञान संकल्प"}, {"icon": "📡", "title": "विद्या समीक्षा केंद्र (VSK)", "description": "शिक्षा संबंधी डिजिटल निगरानी एवं डेटा आधारित समीक्षा।", "url": "https://rajshiksha.gov.in/", "keywords": "vidya samiksha kendra vsk विद्या समीक्षा केंद्र"}, {"icon": "🌱", "title": "समग्र शिक्षा राजस्थान", "description": "विद्यालय विकास, प्रशिक्षण एवं समग्र शिक्षा कार्यक्रम।", "url": "https://rajsmsa.nic.in/", "keywords": "samagra shiksha smsa समग्र शिक्षा"}]}, {"id": "teacher-employee", "icon": "👨‍🏫", "title": "शिक्षक एवं कर्मचारी", "subtitle": "Staff Window, PayManager, IFMS, SIPF एवं Treasury", "links": [{"icon": "🪟", "title": "शाला दर्पण Staff Window", "description": "शिक्षक लॉगिन, प्रोफाइल, ट्रांसफर एवं स्टाफ संबंधी प्रमुख कार्य।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx", "keywords": "staff window shala darpan स्टाफ विंडो"}, {"icon": "🔐", "title": "Staff Login", "description": "शिक्षक एवं कार्मिक व्यक्तिगत लॉगिन (अवकाश, APAR, प्रपत्र-10)।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx", "keywords": "staff login teacher login शिक्षक लॉगिन"}, {"icon": "🪪", "title": "Staff Profile", "description": "कर्मचारी प्रोफाइल, सेवा विवरण एवं व्यक्तिगत जानकारी अपडेट।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx", "keywords": "staff profile prapatra 10 कर्मचारी प्रोफाइल"}, {"icon": "🔄", "title": "Teacher Transfer Orders", "description": "शिक्षक स्थानांतरण आदेश, कार्यग्रहण एवं कार्यक्रम संबंधी सूचनाएँ।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "teacher transfer orders स्थानांतरण आदेश"}, {"icon": "📢", "title": "Staff Circulars", "description": "शाला दर्पण एवं शिक्षा विभाग के विभागीय परिपत्र व आदेश।", "url": "https://rajshiksha.gov.in/", "keywords": "staff circulars orders परिपत्र आदेश"}, {"icon": "💼", "title": "IFMS 3.0 Rajasthan", "description": "एकीकृत वित्तीय प्रबंधन, वेतन एवं GA-55 संबंधी सेवाएँ।", "url": "https://ifms.rajasthan.gov.in/", "keywords": "ifms 3.0 rajasthan ga55 वित्तीय प्रबंधन"}, {"icon": "💵", "title": "PayManager (कर्मचारी)", "description": "कर्मचारी वेतन पर्ची (Pay Slip), GA-55 एवं वेतन संबंधी कार्य।", "url": "https://paymanager.rajasthan.gov.in/", "keywords": "paymanager salary slip पेमैनेजर वेतन पर्ची"}, {"icon": "🧾", "title": "PayManager DDO", "description": "DDO द्वारा वेतन बिल, एरियर एवं अन्य कार्यालयी बिल तैयार करना।", "url": "https://paymanager.rajasthan.gov.in/", "keywords": "paymanager ddo salary bill वेतन बिल"}, {"icon": "🛡️", "title": "SIPF Rajasthan", "description": "GPF, राज्य बीमा (SI) एवं कर्मचारी बीमा संबंधी सेवाएँ।", "url": "https://sipf.rajasthan.gov.in/", "keywords": "sipf gpf si loan राज्य बीमा"}, {"icon": "📋", "title": "SIPF Employee Portal", "description": "कर्मचारियों हेतु GPF लेजर, SI पॉलिसी एवं लोन ऑनलाइन पोर्टल।", "url": "https://sipfportal.rajasthan.gov.in/", "keywords": "sipf employee portal gpf ledger si policy"}, {"icon": "🏦", "title": "Rajasthan Treasury (राजकोष)", "description": "कोष एवं लेखा, ई-ग्रास एवं विभागीय कोषागार संबंधी जानकारी।", "url": "https://rajkosh.rajasthan.gov.in/", "keywords": "rajasthan treasury rajkosh कोष एवं लेखा"}]}, {"id": "student-scholarship", "icon": "🎓", "title": "विद्यार्थी एवं छात्रवृत्ति", "subtitle": "Beneficiary Portal, लाडो, गार्गी, पालनहार, NMMS एवं छात्रवृत्ति", "links": [{"icon": "🎁", "title": "Beneficiary Scheme Portal (शाला दर्पण)", "description": "छात्रवृत्ति, गार्गी पुरस्कार, आपकी बेटी एवं विद्यालय स्तर की छात्र योजनाएँ।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/BSP/Home/ApplyForScheme.aspx", "keywords": "beneficiary scheme portal bsp gargi apki beti छात्र लाभार्थी योजनाएं"}, {"icon": "💳", "title": "DBT Beneficiary Login", "description": "विद्यार्थी कल्याण योजनाओं के प्रत्यक्ष लाभ अंतरण (DBT) संबंधी कार्य।", "url": "https://dbt.rajasthan.gov.in/", "keywords": "dbt beneficiary login डीबीटी"}, {"icon": "⚖️", "title": "सामाजिक न्याय एवं अधिकारिता विभाग (SJMS)", "description": "SC, ST, OBC, EWS एवं अन्य सामाजिक सुरक्षा व छात्रवृत्ति योजनाएँ।", "url": "https://sje.rajasthan.gov.in/", "keywords": "sje sjms sc st obc scholarship सामाजिक न्याय"}, {"icon": "🏅", "title": "राजस्थान छात्रवृत्ति पोर्टल", "description": "उत्तर मैट्रिक एवं अन्य राज्य छात्रवृत्ति आवेदन व स्थिति जाँच।", "url": "https://sjmsnew.rajasthan.gov.in/scholarship/", "keywords": "rajasthan scholarship portal छात्रवृत्ति आवेदन"}, {"icon": "🇮🇳", "title": "National Scholarship Portal (NSP)", "description": "केंद्र सरकार की प्री-मैट्रिक, पोस्ट-मैट्रिक एवं मेरिट छात्रवृत्तियाँ।", "url": "https://scholarships.gov.in/", "keywords": "nsp national scholarship portal केंद्र सरकार छात्रवृत्ति"}, {"icon": "👧", "title": "लाडो प्रोत्साहन योजना", "description": "बालिका के जन्म से स्नातक शिक्षा तक ₹1.5 लाख की चरणबद्ध आर्थिक सहायता।", "url": "https://lado.rajasthan.gov.in/", "keywords": "lado protsahan yojana लाडो प्रोत्साहन योजना"}, {"icon": "🤲", "title": "पालनहार योजना", "description": "पात्र अनाथ एवं जरूरतमंद बच्चों के पालन-पोषण व शिक्षा हेतु मासिक सहायता।", "url": "https://sje.rajasthan.gov.in/", "keywords": "palanhar yojana पालनहार योजना"}, {"icon": "🎯", "title": "मुख्यमंत्री अनुप्रति कोचिंग योजना", "description": "पात्र विद्यार्थियों को प्रतियोगी परीक्षाओं की निःशुल्क कोचिंग हेतु सहायता।", "url": "https://sje.rajasthan.gov.in/", "keywords": "anuprati coaching yojana अनुप्रति कोचिंग"}, {"icon": "🏆", "title": "NMMS Scholarship", "description": "कक्षा 8 के मेधावी विद्यार्थियों हेतु राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति।", "url": "https://scholarships.gov.in/", "keywords": "nmms scholarship राष्ट्रीय साधन सह योग्यता छात्रवृत्ति"}]}, {"id": "learning-content", "icon": "📚", "title": "शिक्षण सामग्री", "subtitle": "DIKSHA, NCERT, ePathshala, RSCERT, शाला संवाद एवं ई-लर्निंग", "links": [{"icon": "📱", "title": "DIKSHA राजस्थान", "description": "राजस्थान के शिक्षकों व विद्यार्थियों के लिए डिजिटल पाठ्य सामग्री व प्रशिक्षण।", "url": "https://diksha.gov.in/rj/", "keywords": "diksha rajasthan दीक्षा राजस्थान"}, {"icon": "🌐", "title": "DIKSHA राष्ट्रीय पोर्टल", "description": "QR कोड आधारित पाठ्यपुस्तक सामग्री, वीडियो एवं ई-लर्निंग संसाधन।", "url": "https://diksha.gov.in/", "keywords": "diksha national qr code e-learning"}, {"icon": "📖", "title": "ePathshala", "description": "NCERT की कक्षा 1 से 12 तक की निःशुल्क डिजिटल पुस्तकें एवं ऑडियो-वीडियो।", "url": "https://epathshala.nic.in/", "keywords": "epathshala ncert digital books ई-पाठशाला"}, {"icon": "📘", "title": "NCERT", "description": "राष्ट्रीय पाठ्यक्रम, पाठ्यपुस्तकें, शिक्षक सामग्री एवं शैक्षणिक संसाधन।", "url": "https://ncert.nic.in/", "keywords": "ncert syllabus textbooks एनसीईआरटी"}, {"icon": "🏫", "title": "RSCERT उदयपुर", "description": "राज्य शैक्षणिक अनुसंधान, शिक्षक प्रशिक्षण, पाठ्यक्रम एवं शैक्षणिक सामग्री।", "url": "https://rscert.rajasthan.gov.in/", "keywords": "rscert udaipur training आरएससीईआरटी उदयपुर"}, {"icon": "📚", "title": "राजस्थान राज्य पाठ्यपुस्तक मंडल (RSTB)", "description": "राजकीय विद्यालयों हेतु पाठ्यपुस्तक मुद्रण एवं पुस्तक वितरण संबंधी जानकारी।", "url": "https://rstb.rajasthan.gov.in/", "keywords": "rstb textbook board पाठ्यपुस्तक मंडल"}, {"icon": "💬", "title": "शाला संवाद", "description": "SMILE, ई-कंटेंट, PRAYAS एवं विद्यार्थी अध्ययन सामग्री।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "shala samvad smile prayas शाला संवाद"}, {"icon": "🎬", "title": "शाला संवाद ई-लर्निंग", "description": "SMILE, e-Kaksha, PRAYAS, शैक्षणिक वीडियो एवं प्रश्न बैंक।", "url": "https://rajshiksha.gov.in/", "keywords": "shala samvad e-learning e-kaksha question bank"}, {"icon": "📺", "title": "PM e-Vidya", "description": "ऑनलाइन शिक्षा, टीवी चैनल एवं राष्ट्रीय डिजिटल अध्ययन सामग्री।", "url": "https://pmevidya.education.gov.in/", "keywords": "pm evidya digital learning पीएम ई-विद्या"}, {"icon": "💻", "title": "SWAYAM", "description": "भारत सरकार के निःशुल्क ऑनलाइन पाठ्यक्रम एवं प्रमाणित शिक्षा।", "url": "https://swayam.gov.in/", "keywords": "swayam online courses स्वयं"}, {"icon": "🕊️", "title": "NIOS", "description": "राष्ट्रीय मुक्त विद्यालयी शिक्षा संस्थान एवं ओपन परीक्षा संबंधी जानकारी।", "url": "https://nios.ac.in/", "keywords": "nios open schooling एनआईओएस"}]}, {"id": "exams-results", "icon": "📝", "title": "परीक्षा एवं परिणाम", "subtitle": "RBSE अजमेर (कक्षा 5, 8, 10, 12), NTA एवं CBSE", "links": [{"icon": "🏛️", "title": "RBSE अजमेर", "description": "राजस्थान माध्यमिक शिक्षा बोर्ड की आधिकारिक सूचनाएँ, आदेश एवं सेवाएँ।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse ajmer bser board आरबीएसई अजमेर"}, {"icon": "🎉", "title": "RBSE Result", "description": "कक्षा 10, 12 एवं अन्य राजस्थान बोर्ड परीक्षा परिणाम पोर्टल।", "url": "https://rajresults.nic.in/", "keywords": "rbse result board parinam परीक्षा परिणाम"}, {"icon": "🗓️", "title": "RBSE Time Table", "description": "माध्यमिक एवं उच्च माध्यमिक बोर्ड परीक्षा समय सारणी।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse time table exam schedule समय सारणी"}, {"icon": "📄", "title": "RBSE Model Papers", "description": "बोर्ड परीक्षा के आधिकारिक मॉडल प्रश्न पत्र एवं अभ्यास सामग्री।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse model papers sample paper मॉडल पेपर"}, {"icon": "📑", "title": "RBSE Syllabus", "description": "कक्षा 9 से 12 तक का नवीनतम पाठ्यक्रम एवं परीक्षा योजना।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse syllabus curriculum पाठ्यक्रम"}, {"icon": "🧪", "title": "NTA (राष्ट्रीय परीक्षा एजेंसी)", "description": "JEE, NEET, CUET सहित राष्ट्रीय स्तर की प्रतियोगी परीक्षाएँ।", "url": "https://nta.ac.in/", "keywords": "nta national testing agency jee neet cuet"}, {"icon": "🖥️", "title": "NTA Examination Portal", "description": "विभिन्न राष्ट्रीय परीक्षाओं के ऑनलाइन आवेदन, एडमिट कार्ड व परिणाम।", "url": "https://exams.nta.ac.in/", "keywords": "nta examination portal admit card application"}, {"icon": "🎓", "title": "CBSE", "description": "केंद्रीय माध्यमिक शिक्षा बोर्ड की परीक्षा, परिणाम एवं शैक्षणिक सूचनाएँ।", "url": "https://www.cbse.gov.in/", "keywords": "cbse central board सीबीएसई"}, {"icon": "📣", "title": "राष्ट्रीय परीक्षा सूचनाएँ", "description": "भारत सरकार के शिक्षा मंत्रालय की प्रवेश एवं प्रतियोगी परीक्षा अपडेट।", "url": "https://www.education.gov.in/", "keywords": "national exam updates ministry of education परीक्षा सूचनाएं"}]}, {"id": "govt-portals", "icon": "🏛️", "title": "सरकारी पोर्टल", "subtitle": "राजस्थान सरकार, SSO, जन आधार, RajKaj एवं वित्त विभाग", "links": [{"icon": "🔑", "title": "राजस्थान SSO", "description": "राजस्थान सरकार की सभी ऑनलाइन एवं विभागीय सेवाओं का एकीकृत लॉगिन।", "url": "https://sso.rajasthan.gov.in/signin", "keywords": "rajasthan sso single sign on एसएसओ"}, {"icon": "👨‍👩‍👧‍👦", "title": "जन आधार पोर्टल", "description": "जन आधार कार्ड, परिवार विवरण एवं सरकारी योजनाओं की पात्रता सेवाएँ।", "url": "https://janaadhaar.rajasthan.gov.in/", "keywords": "jan aadhaar janaadhaar जन आधार"}, {"icon": "📂", "title": "RajKaj", "description": "सरकारी कार्यालयों की ई-ऑफिस, IPR, APAR एवं फाइल ट्रैकिंग सेवाएँ।", "url": "https://rajkaj.rajasthan.gov.in/", "keywords": "rajkaj e-office ipr apar राजकाज"}, {"icon": "💰", "title": "वित्त विभाग राजस्थान", "description": "राज्य बजट, DA आदेश, वेतन नियम, वित्तीय आदेश एवं परिपत्र।", "url": "https://finance.rajasthan.gov.in/", "keywords": "finance department rajasthan budget da वित्त विभाग"}, {"icon": "🏰", "title": "राजस्थान सरकार", "description": "राजस्थान राज्य सरकार की मुख्य आधिकारिक वेबसाइट एवं विभाग निर्देशिका।", "url": "https://rajasthan.gov.in/", "keywords": "rajasthan government official portal राजस्थान सरकार"}, {"icon": "🎓", "title": "राजस्थान शिक्षा सेक्टर पोर्टल", "description": "राजस्थान शिक्षा विभाग के विभिन्न निदेशालयों एवं सेवाओं के एकीकृत लिंक।", "url": "https://education.rajasthan.gov.in/", "keywords": "rajasthan education sector portal शिक्षा सेक्टर"}, {"icon": "🏫", "title": "माध्यमिक शिक्षा विभाग", "description": "निदेशालय माध्यमिक शिक्षा बीकानेर के आधिकारिक आदेश, पदस्थापन एवं सूचनाएँ।", "url": "https://rajshiksha.gov.in/", "keywords": "secondary education department bikaner माध्यमिक शिक्षा विभाग"}]}]};
 
   let siteData = null;
   let fbApp = null;
@@ -235,6 +235,48 @@
       ".gy-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1200;background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;box-shadow:0 10px 28px rgba(0,0,0,.3)}",
       ".gy-toast.show{display:block}",
       ".gy-toast.is-err{background:#b91c1c}",
+      
+      /* Dark Mode Full Support */
+      "body.dark{background:#0b1324 !important;color:#f8fafc !important}",
+      "body.dark header,body.dark .gy-tab-strip,body.dark .card,body.dark .ul-card,body.dark .gy-hub-card,body.dark .gy-quick-portals-box,body.dark .gy-res-card,body.dark .quick a,body.dark .gy-global-search-wrap,body.dark .gy-gs-results{background:#13203b !important;border-color:#283a5e !important;color:#f8fafc !important}",
+      "body.dark h2,body.dark h3,body.dark h4,body.dark .brand,body.dark .card h3,body.dark .ul-card h3,body.dark .gy-hub-card h3,body.dark .gy-crumb-title,body.dark .gy-qp-link{color:#fde68a !important}",
+      "body.dark p,body.dark .sub,body.dark .card p,body.dark .ul-card p,body.dark .gy-hub-card p,body.dark .ul-host,body.dark header nav a{color:#cbd5e1 !important}",
+      "body.dark .search,body.dark .gy-gs-input,body.dark .ul-tab,body.dark .gy-strip-btn,body.dark .gy-tf-pill,body.dark .gy-qp-link{background:#0b1324 !important;border-color:#283a5e !important;color:#f8fafc !important}",
+      "body.dark .ul-cat-head,body.dark .gy-tab-crumb,body.dark .notice{background:linear-gradient(110deg,#162647,#13203b) !important;border-color:#2c426e !important}",
+      "body.dark .ico,body.dark .ul-ico,body.dark .gy-hub-ico,body.dark .quick a span{background:#1d315c !important}",
+      /* Topbar Action Pills */
+      ".gy-top-btn{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;vertical-align:middle;transition:.15s}",
+      ".gy-top-btn:hover{background:#ff6b00;border-color:#ff6b00}",
+      ".gy-top-install{display:none;background:#ff6b00;border-color:#fde047}",
+      /* Live Notice Ticker */
+      ".gy-ticker{background:linear-gradient(90deg,#fff7ed,#ffffff);border:1.5px solid #fed7aa;border-left:5px solid #ff6b00;border-radius:14px;padding:10px 14px;margin-bottom:22px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(255,107,0,.08);overflow:hidden}",
+      "body.dark .gy-ticker{background:linear-gradient(90deg,#271a0e,#13203b);border-color:#9a3412}",
+      ".gy-ticker-badge{background:#ff6b00;color:#fff;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}",
+      ".gy-ticker-list{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;align-items:center;font-size:13px;font-weight:700;color:#123b80;white-space:nowrap}",
+      "body.dark .gy-ticker-list{color:#fde68a}",
+      ".gy-ticker-list::-webkit-scrollbar{display:none}",
+      ".gy-ticker-item{display:inline-flex;align-items:center;gap:5px;padding:2px 6px;border-radius:8px;transition:.15s}",
+      ".gy-ticker-item:hover{background:rgba(255,107,0,.14);color:#ea580c}",
+      /* Unified Global Search Box */
+      ".gy-global-search-wrap{background:#ffffff;border:2px solid #cfe0fc;border-radius:16px;padding:14px 16px;margin-bottom:24px;box-shadow:0 8px 24px rgba(18,59,128,.08)}",
+      ".gy-gs-row{display:flex;gap:10px;align-items:center}",
+      ".gy-gs-input{flex:1;border:1.5px solid #dbe4f2;border-radius:12px;padding:12px 15px;font-size:14.5px;font-family:inherit;outline:none;background:#f8fafc;color:#0f172a}",
+      ".gy-gs-input:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.15)}",
+      ".gy-gs-results{display:none;margin-top:12px;border-top:1px dashed #dbe4f2;padding-top:12px;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}",
+      ".gy-gs-results.open{display:grid}",
+      ".gy-gs-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:11px;border:1px solid #dbe4f2;background:#f8fafc;font-size:13px;font-weight:700;color:#123b80;transition:.15s}",
+      "body.dark .gy-gs-item{background:#0b1324;border-color:#283a5e;color:#f8fafc}",
+      ".gy-gs-item:hover{border-color:#ff6b00;background:#fff7ed}",
+      ".gy-gs-tag{font-size:10.5px;padding:2px 7px;border-radius:999px;background:#eaf1ff;color:#123b80;white-space:nowrap}",
+      /* Favorite Star Button */
+      ".gy-fav-btn{border:1px solid #dbe4f2;background:#f8fafc;color:#94a3b8;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:14px;cursor:pointer;transition:.15s;flex-shrink:0}",
+      ".gy-fav-btn:hover{border-color:#f59e0b;color:#f59e0b;transform:scale(1.08)}",
+      ".gy-fav-btn.active{background:#fef3c7;border-color:#f59e0b;color:#d97706}",
+      ".gy-pinned-sec{background:linear-gradient(110deg,#fffbeb,#ffffff);border:1.5px solid #fde68a;border-radius:16px;padding:16px;margin-bottom:28px}",
+      "body.dark .gy-pinned-sec{background:linear-gradient(110deg,#241c0d,#13203b);border-color:#78350f}",
+      "@media(max-width:960px){.gy-gs-results{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+      "@media(max-width:650px){.gy-gs-results{grid-template-columns:1fr}.gy-ticker{flex-direction:column;align-items:flex-start;gap:6px}}",
+
       "@media(max-width:960px){.grid,.ul-grid,.gy-featured-grid,.gy-qp-grid,.gy-res-extras{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.gy-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
       "@media(max-width:760px){.gy-tab-strip{display:block}}",
       "@media(max-width:650px){.grid,.ul-grid,.gy-featured-grid,.gy-qp-grid,.gy-res-extras,.gy-grid-2{grid-template-columns:1fr !important}.gy-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gy-hub-card{padding:14px}.gy-hub-card h3{font-size:14.5px}.gy-hub-card p{font-size:11.8px}.ul-cat-head{flex-direction:column;align-items:flex-start}.gy-status-bar{padding:12px 14px}.gy-status-inner{flex-direction:column;align-items:flex-start}.gy-pill{font-size:11.8px;padding:6px 11px}.gy-top-live{margin-left:6px;font-size:10.5px}.gy-adm-row{flex-direction:column;align-items:flex-start}.gy-admin-bar{bottom:8px;padding:9px 10px}.hero-inner{padding:26px 16px 28px !important}.hero-art{display:none !important}}"
@@ -403,19 +445,200 @@
     });
   }
 
+
+  /* ===== Favorites (Pin Tools), Dark Mode, PWA Install & Feedback ===== */
+  const FAV_KEY = "gyanora_fav_tools_v1";
+  const THEME_KEY = "gyanora_theme_v1";
+  let pwaDeferredPrompt = null;
+  let latestCircularItems = [];
+
+  function getFavIds() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function toggleFavTool(toolId, ev) {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    let favs = getFavIds();
+    if (favs.includes(toolId)) {
+      favs = favs.filter((id) => id !== toolId);
+      showToast("पसंदीदा टूल्स से हटाया गया");
+    } else {
+      favs.unshift(toolId);
+      showToast("⭐ टूल होम पेज पर पिन हो गया!");
+    }
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (e) {}
+    renderHomeDashboard();
+    renderTools(siteData ? siteData.tools : FALLBACK_DATA.tools);
+  }
+
+  function initDarkModeAndPwa() {
+    try {
+      if (localStorage.getItem(THEME_KEY) === "dark") document.body.classList.add("dark");
+    } catch (e) {}
+
+    if (!document.querySelector('link[rel="manifest"]')) {
+      const l = document.createElement("link");
+      l.rel = "manifest";
+      l.href = "./manifest.json";
+      document.head.appendChild(l);
+    }
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+      const ic = document.createElement("link");
+      ic.rel = "apple-touch-icon";
+      ic.href = "./icon-192.png";
+      document.head.appendChild(ic);
+    }
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    const topbar = document.querySelector(".topbar");
+    if (topbar) {
+      if (!byId("gyThemeToggleBtn")) {
+        const tb = document.createElement("button");
+        tb.type = "button";
+        tb.id = "gyThemeToggleBtn";
+        tb.className = "gy-top-btn";
+        tb.textContent = document.body.classList.contains("dark") ? "☀️ लाइट" : "🌙 डार्क";
+        tb.addEventListener("click", () => {
+          document.body.classList.toggle("dark");
+          const isD = document.body.classList.contains("dark");
+          tb.textContent = isD ? "☀️ लाइट" : "🌙 डार्क";
+          try { localStorage.setItem(THEME_KEY, isD ? "dark" : "light"); } catch (e) {}
+        });
+        topbar.appendChild(tb);
+      }
+      if (!byId("gyInstallPwaBtn")) {
+        const ib = document.createElement("button");
+        ib.type = "button";
+        ib.id = "gyInstallPwaBtn";
+        ib.className = "gy-top-btn gy-top-install";
+        ib.textContent = "📲 ऐप इंस्टॉल";
+        ib.addEventListener("click", async () => {
+          if (!pwaDeferredPrompt) {
+            showToast('ब्राउज़र मेन्यू (⋮) से "Add to Home screen" चुनें');
+            return;
+          }
+          pwaDeferredPrompt.prompt();
+          const res = await pwaDeferredPrompt.userChoice;
+          if (res && res.outcome === "accepted") {
+            ib.style.display = "none";
+            showToast("✅ Gyanora ऐप इंस्टॉल हो गया!");
+          }
+          pwaDeferredPrompt = null;
+        });
+        topbar.appendChild(ib);
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      pwaDeferredPrompt = e;
+      const ib = byId("gyInstallPwaBtn");
+      if (ib) ib.style.display = "inline-flex";
+    });
+    window.addEventListener("appinstalled", () => {
+      const ib = byId("gyInstallPwaBtn");
+      if (ib) ib.style.display = "none";
+    });
+  }
+
+  async function fetchLatestCircularsForHome() {
+    try {
+      const resp = await fetch("./circulars/index.json?t=" + Date.now(), { cache: "no-store" });
+      if (!resp.ok) return;
+      const arr = await resp.json();
+      if (Array.isArray(arr) && arr.length) {
+        latestCircularItems = arr.slice(0, 3);
+        renderHomeDashboard();
+      }
+    } catch (e) {}
+  }
+
+  function openFeedbackModal() {
+    let wrap = byId("gyFeedbackModal");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "gyFeedbackModal";
+      wrap.className = "gy-modal-bg";
+      wrap.innerHTML = `
+        <div class="gy-modal">
+          <div class="gy-modal-head">
+            <h3>💬 सुझाव / नया टूल अनुरोध</h3>
+            <button type="button" class="gy-close" id="gyFbClose">✕</button>
+          </div>
+          <p style="margin:0 0 12px;font-size:12.5px;color:#475569;">यदि आप कोई नया टूल जुड़वाना चाहते हैं या किसी लिंक में त्रुटि है, तो नीचे लिखें:</p>
+          <form id="gyFbForm">
+            <div class="gy-field">
+              <label for="fbName">आपका नाम / विद्यालय (वैकल्पिक)</label>
+              <input type="text" id="fbName" placeholder="उदा. राजेश शर्मा, रा.उ.प्रा.वि.">
+            </div>
+            <div class="gy-field">
+              <label for="fbType">विषय</label>
+              <select id="fbType">
+                <option value="नया टूल अनुरोध">नया टूल अनुरोध</option>
+                <option value="लिंक सुधार / त्रुटि रिपोर्ट">लिंक सुधार / त्रुटि रिपोर्ट</option>
+                <option value="सुझाव / फीडबैक">सुझाव / फीडबैक</option>
+              </select>
+            </div>
+            <div class="gy-field">
+              <label for="fbMsg">विवरण *</label>
+              <textarea id="fbMsg" rows="3" required placeholder="अपना सुझाव या अनुरोध विस्तार से लिखें..."></textarea>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+              <button type="button" class="gy-btn gy-btn-ghost" id="gyFbCancel">रद्द करें</button>
+              <button type="submit" class="gy-btn gy-btn-green">📲 WhatsApp से भेजें</button>
+            </div>
+          </form>
+        </div>
+      `;
+      document.body.appendChild(wrap);
+      byId("gyFbClose").onclick = () => wrap.classList.remove("open");
+      byId("gyFbCancel").onclick = () => wrap.classList.remove("open");
+      wrap.addEventListener("click", (e) => { if (e.target === wrap) wrap.classList.remove("open"); });
+      byId("gyFbForm").addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const nm = (byId("fbName").value || "Gyanora User").trim();
+        const tp = byId("fbType").value;
+        const msg = byId("fbMsg").value.trim();
+        const txt = `📩 *Gyanora ${tp}*\nनाम: ${nm}\nसंदेश: ${msg}\n— https://gyanora.github.io`;
+        window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+        wrap.classList.remove("open");
+        byId("gyFbForm").reset();
+        showToast("✅ संदेश तैयार — WhatsApp में भेजें!");
+      });
+    }
+    wrap.classList.add("open");
+  }
+
   function renderHomeDashboard() {
     const dash = byId("gyHomeDashboard");
     if (!dash || !siteData) return;
 
     const allTools = Array.isArray(siteData.tools) ? siteData.tools : [];
     const liveTools = allTools.filter((t) => t.live !== false && t.url && t.url !== "#");
+    const favIds = getFavIds();
+    const pinnedTools = favIds.map((id) => liveTools.find((t) => t.id === id)).filter(Boolean);
     const featuredTools = liveTools.slice(0, 6);
     const teacherCnt = (siteData.teacherLinks || []).length;
     const studentCnt = (siteData.studentLinks || []).length;
     const usefulCats = Array.isArray(siteData.usefulLinks) ? siteData.usefulLinks : [];
     const usefulTotal = usefulCats.reduce((acc, c) => acc + (Array.isArray(c.links) ? c.links.length : 0), 0);
 
-    /* Top 6 essential portals for instant 1-click access on Home */
+    const notices = Array.isArray(siteData.site && siteData.site.notices) && siteData.site.notices.length
+      ? siteData.site.notices
+      : (FALLBACK_DATA.site.notices || []);
+    const circularTickerItems = latestCircularItems.map((c) => ({
+      icon: "📄",
+      text: `नया परिपत्र: ${c.title || "विभागीय आदेश"} (${c.date || ""})`,
+      url: "./tools/circular.html"
+    }));
+    const tickerAll = [...circularTickerItems, ...notices];
+
     const quickPortals = [
       { icon: "🏛️", title: "एकीकृत शाला दर्पण", url: "https://rajshaladarpan.rajasthan.gov.in/" },
       { icon: "🪟", title: "शाला दर्पण Staff Window", url: "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx" },
@@ -425,7 +648,57 @@
       { icon: "🔑", title: "राजस्थान SSO", url: "https://sso.rajasthan.gov.in/signin" }
     ];
 
+    const cardMarkup = (item) => {
+      const isFav = favIds.includes(item.id);
+      return `
+        <a class="card is-live" href="${safe(item.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <div class="ico">${safe(item.icon)}</div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="gy-fav-btn ${isFav ? "active" : ""}" data-fav-id="${safe(item.id)}" title="${isFav ? "पिन हटाएँ" : "होम पर पिन करें"}">${isFav ? "★" : "☆"}</button>
+              <span class="badge badge-live">लाइव</span>
+            </div>
+          </div>
+          <h3>${safe(item.title)}</h3>
+          <p>${safe(item.description)}</p>
+          <span class="go">${safe(item.status || "खोलें")} →</span>
+        </a>`;
+    };
+
     dash.innerHTML = `
+      ${tickerAll.length ? `
+      <div class="gy-ticker" aria-label="नवीनतम सूचनाएँ">
+        <span class="gy-ticker-badge">🔔 ताज़ा अपडेट</span>
+        <div class="gy-ticker-list">
+          ${tickerAll.map((n) => {
+            const isHash = String(n.url || "").startsWith("#");
+            return isHash
+              ? `<a class="gy-ticker-item" href="${safe(n.url)}" data-jump="${safe(n.url.replace('#',''))}">${safe(n.icon || "📌")} ${safe(n.text)}</a>`
+              : `<a class="gy-ticker-item" href="${safe(n.url || "#")}" target="_blank" rel="noopener noreferrer">${safe(n.icon || "📌")} ${safe(n.text)} ↗</a>`;
+          }).join('<span style="opacity:.35;">|</span>')}
+        </div>
+      </div>` : ""}
+
+      <div class="gy-global-search-wrap">
+        <div class="gy-gs-row">
+          <input type="search" id="gyGlobalSearch" class="gy-gs-input" placeholder="🔍 पूरे Gyanora में खोजें... (MDM, फोटो 20KB, Kruti Dev, शिविरा, PayMatrix, शाला दर्पण, RBSE)" aria-label="ग्लोबल सर्च">
+        </div>
+        <div id="gyGlobalSearchResults" class="gy-gs-results"></div>
+      </div>
+
+      ${pinnedTools.length ? `
+      <div class="gy-pinned-sec">
+        <div class="gy-dash-head" style="margin-bottom:12px;">
+          <div>
+            <div class="kicker">Pinned • मेरे पसंदीदा</div>
+            <h2 style="font-size:20px;">⭐ मेरे पिन किए गए टूल्स (${pinnedTools.length})</h2>
+          </div>
+        </div>
+        <div class="gy-featured-grid" style="margin-bottom:0;">
+          ${pinnedTools.map(cardMarkup).join("")}
+        </div>
+      </div>` : ""}
+
       <div class="gy-hub-grid">
         <button type="button" class="gy-hub-card" data-jump="tools">
           <div class="gy-hub-top">
@@ -433,8 +706,8 @@
             <span class="gy-hub-cnt">${liveTools.length} लाइव</span>
           </div>
           <h3>Education Tools</h3>
-          <p>MDM, आयकर, वरिष्ठता, APAR, स्टाफिंग पैटर्न व शिक्षा योजनाएँ।</p>
-          <span class="gy-hub-go">सभी टूल्स खोलें →</span>
+          <p>MDM, आयकर, वरिष्ठता, APAR, फोटो/PDF, Kruti Dev, शिविरा पंचांग व Pay Matrix।</p>
+          <span class="gy-hub-go">सभी ${liveTools.length} टूल्स खोलें →</span>
         </button>
 
         <button type="button" class="gy-hub-card accent-orange" data-jump="teachers">
@@ -443,7 +716,7 @@
             <span class="gy-hub-cnt">${teacherCnt} लिंक</span>
           </div>
           <h3>Teacher Corner</h3>
-          <p>शिक्षकों के विभागीय, वित्तीय और दैनिक विद्यालयी कार्यों के त्वरित लिंक।</p>
+          <p>शिक्षकों के विभागीय, वित्तीय, सेवा गणना और दैनिक विद्यालयी कार्यों के त्वरित लिंक।</p>
           <span class="gy-hub-go">Teacher Corner →</span>
         </button>
 
@@ -453,7 +726,7 @@
             <span class="gy-hub-cnt">${studentCnt} संसाधन</span>
           </div>
           <h3>Student Corner</h3>
-          <p>RBSE प्रश्न पत्र मेकर, बोर्ड सत्रांक गणना एवं सरकारी छात्रवृत्ति योजनाएँ।</p>
+          <p>RBSE क्विज़, सूत्र शीट, प्रश्न पत्र मेकर, बोर्ड सत्रांक एवं छात्रवृत्ति पात्रता जाँचक।</p>
           <span class="gy-hub-go">Student Corner →</span>
         </button>
 
@@ -477,17 +750,7 @@
       </div>
 
       <div class="gy-featured-grid">
-        ${featuredTools.map((item) => `
-          <a class="card is-live" href="${safe(item.url)}" target="_blank" rel="noopener noreferrer">
-            <div class="card-top">
-              <div class="ico">${safe(item.icon)}</div>
-              <span class="badge badge-live">लाइव</span>
-            </div>
-            <h3>${safe(item.title)}</h3>
-            <p>${safe(item.description)}</p>
-            <span class="go">${safe(item.status || "खोलें")} →</span>
-          </a>
-        `).join("")}
+        ${featuredTools.map(cardMarkup).join("")}
       </div>
 
       <div class="gy-quick-portals-box">
@@ -510,8 +773,43 @@
     `;
 
     dash.querySelectorAll("[data-jump]").forEach((btn) => {
-      btn.addEventListener("click", () => switchMainTab(btn.dataset.jump, true));
+      btn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        switchMainTab(btn.dataset.jump, true);
+      });
     });
+
+    dash.querySelectorAll("[data-fav-id]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => toggleFavTool(btn.dataset.favId, ev));
+    });
+
+    const gsInput = byId("gyGlobalSearch");
+    const gsRes = byId("gyGlobalSearchResults");
+    if (gsInput && gsRes) {
+      gsInput.addEventListener("input", () => {
+        const q = gsInput.value.trim().toLocaleLowerCase("hi");
+        if (!q) { gsRes.classList.remove("open"); gsRes.innerHTML = ""; return; }
+        const matches = [];
+        liveTools.forEach((t) => {
+          const hay = `${t.title} ${t.description} ${t.search || ""}`.toLocaleLowerCase("hi");
+          if (hay.includes(q)) matches.push({ icon: t.icon, title: t.title, url: t.url, tag: "टूल" });
+        });
+        usefulCats.forEach((c) => {
+          (c.links || []).forEach((lk) => {
+            const hay = `${c.title} ${lk.title} ${lk.description} ${lk.keywords || ""}`.toLocaleLowerCase("hi");
+            if (hay.includes(q)) matches.push({ icon: lk.icon || "🔗", title: lk.title, url: lk.url, tag: c.title });
+          });
+        });
+        gsRes.classList.add("open");
+        gsRes.innerHTML = matches.length
+          ? matches.slice(0, 12).map((m) => `
+              <a class="gy-gs-item" href="${safe(m.url)}" target="_blank" rel="noopener noreferrer">
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${safe(m.icon)} ${safe(m.title)}</span>
+                <span class="gy-gs-tag">${safe(m.tag)} ↗</span>
+              </a>`).join("")
+          : '<div style="grid-column:1/-1;text-align:center;color:#64748b;font-size:13px;padding:8px;">कोई मिलान नहीं मिला — दूसरा शब्द लिखें।</div>';
+      });
+    }
   }
 
   function enhanceResourcesTab(resourcesSections) {
@@ -656,13 +954,20 @@
       <a class="card ${isLive ? "is-live" : "is-soon"}" ${attrs} data-search="${safe(item.search || "")}">
         <div class="card-top">
           <div class="ico">${safe(item.icon)}</div>
-          <span class="badge ${isLive ? "badge-live" : "badge-soon"}">${isLive ? "लाइव" : "जल्द"}</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            ${isLive && item.id ? `<button type="button" class="gy-fav-btn ${getFavIds().includes(item.id) ? "active" : ""}" data-fav-id="${safe(item.id)}" title="होम पर पिन करें">${getFavIds().includes(item.id) ? "★" : "☆"}</button>` : ""}
+            <span class="badge ${isLive ? "badge-live" : "badge-soon"}">${isLive ? "लाइव" : "जल्द"}</span>
+          </div>
         </div>
         <h3>${safe(item.title)}</h3>
         <p>${safe(item.description)}</p>
         <span class="go">${safe(item.status || (isLive ? "खोलें" : "जल्द उपलब्ध"))} →</span>
       </a>`;
     }).join("") + '<div class="empty" id="emptyState">कोई मिलान वाला टूल नहीं मिला।</div>';
+
+    grid.querySelectorAll("[data-fav-id]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => toggleFavTool(btn.dataset.favId, ev));
+    });
 
     if (query) {
       let shown = 0;
@@ -850,7 +1155,7 @@
         </div>
         <div class="gy-right-meta">
           <span class="gy-clock-text" id="gyLiveClock"></span>
-          <button type="button" id="gyAdminLockBtn" class="gy-admin-lock" title="Admin Login">🔒</button>
+          <button type="button" id="gyFeedbackBtn" class="gy-admin-lock" title="सुझाव या नया टूल अनुरोध">💬 सुझाव</button><button type="button" id="gyAdminLockBtn" class="gy-admin-lock" title="Admin Login">🔒</button>
         </div>
       </div>
     `;
@@ -859,6 +1164,7 @@
     if (footer) footer.appendChild(bar);
     else document.body.appendChild(bar);
 
+    const fbBtn = byId("gyFeedbackBtn"); if (fbBtn) fbBtn.addEventListener("click", openFeedbackModal);
     const lockBtn = byId("gyAdminLockBtn");
     if (lockBtn) {
       lockBtn.addEventListener("click", () => {
@@ -1610,6 +1916,10 @@
             <input type="url" id="gySetRtdb" value="${safe(s.firebaseDatabaseURL || "")}" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app">
           </div>
         </div>
+        <div class="gy-field">
+          <label for="gySetNotice">🔔 होम पेज लाइव नोटिस पट्टी (प्रमुख घोषणा — खाली छोड़ने पर डिफ़ॉल्ट दिखेगा)</label>
+          <input type="text" id="gySetNotice" value="${safe((s.notices && s.notices[0] && s.notices[0].text) || "")}" placeholder="जैसे: नया DA आदेश जारी — Circulars टैब देखें">
+        </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
           <button type="button" class="gy-btn gy-btn-primary gy-btn-sm" id="gyApplySettingsBtn">✓ सेटिंग्स लागू करें</button>
           <a href="./tools/schemes.html?admin=1" target="_blank" rel="noopener noreferrer" class="gy-btn gy-btn-amber gy-btn-sm" style="text-decoration:none;">🏛️ सरकारी योजनाएँ (Admin Mode) खोलें ↗</a>
@@ -1621,9 +1931,16 @@
         }
       };
       byId("gyApplySettingsBtn").onclick = () => {
+        const customNoticeText = (byId("gySetNotice") && byId("gySetNotice").value.trim()) || "";
+        const updatedNotices = Array.isArray(siteData.site && siteData.site.notices) ? cloneObj(siteData.site.notices) : cloneObj(FALLBACK_DATA.site.notices || []);
+        if (customNoticeText) {
+          if (updatedNotices.length) updatedNotices[0].text = customNoticeText;
+          else updatedNotices.unshift({ icon: "📢", text: customNoticeText, url: "#tools" });
+        }
         siteData.site = Object.assign({}, siteData.site || {}, {
           githubRepo: byId("gySetRepo").value.trim(),
-          firebaseDatabaseURL: byId("gySetRtdb").value.trim()
+          firebaseDatabaseURL: byId("gySetRtdb").value.trim(),
+          notices: updatedNotices
         });
         markModified();
         showToast("✓ सेटिंग्स लागू हो गईं — लाइव करने हेतु क्लाउड पर सेव करें।");
@@ -1834,6 +2151,7 @@
 
   async function init() {
     injectEnhancedStyles();
+    initDarkModeAndPwa();
     setupNavigation();
     blockDisabledLinks();
     const year = byId("year");
@@ -1859,10 +2177,12 @@
       const deletedIds = new Set(Array.isArray(cloudData._deletedToolIds) ? cloudData._deletedToolIds : []);
 
       if (Array.isArray(cloudData.tools)) {
+        const obsoleteSoonIds = new Set(["pdf-tools", "json-tools", "excel-tools", "image-tools"]);
+        cloudData.tools = cloudData.tools.filter((t) => !(t && obsoleteSoonIds.has(t.id) && t.live === false));
         const cloudToolIds = new Set(cloudData.tools.map((t) => t && t.id).filter(Boolean));
         const newLocalTools = localTools.filter((t) => t && t.id && t.live !== false && !cloudToolIds.has(t.id) && !deletedIds.has(t.id));
         if (newLocalTools.length) {
-          cloudData.tools = [...newLocalTools, ...cloudData.tools];
+          cloudData.tools = [...cloudData.tools, ...newLocalTools];
         }
       }
       if (Array.isArray(cloudData.teacherLinks)) {
@@ -1870,6 +2190,14 @@
         const newLocalTLinks = localTLinks.filter((t) => t && t.url && !cloudUrls.has(t.url));
         if (newLocalTLinks.length) {
           cloudData.teacherLinks = [...cloudData.teacherLinks, ...newLocalTLinks];
+        }
+      }
+      const localSLinks = Array.isArray(siteData.studentLinks) ? siteData.studentLinks : [];
+      if (Array.isArray(cloudData.studentLinks)) {
+        const cloudSUrls = new Set(cloudData.studentLinks.map((t) => t && t.url).filter(Boolean));
+        const newLocalSLinks = localSLinks.filter((t) => t && t.url && !cloudSUrls.has(t.url));
+        if (newLocalSLinks.length) {
+          cloudData.studentLinks = [...cloudData.studentLinks, ...newLocalSLinks];
         }
       }
 
@@ -1883,6 +2211,7 @@
     }
 
     startRealTimeLiveTracking(siteData.site);
+    fetchLatestCircularsForHome();
 
     /* Open Admin Login automatically if URL contains ?admin=1 */
     try {

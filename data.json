@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "28 दिसंबर 2026, 11:15 AM IST",
+    "lastUpdated": "28 दिसंबर 2026, 05:20 PM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -22,7 +22,24 @@
       "messagingSenderId": "123685090522",
       "appId": "1:123685090522:web:9145678ae42a5c6e84a1e3",
       "measurementId": "G-PW0Z2TG8D0"
-    }
+    },
+    "notices": [
+      {
+        "icon": "✨",
+        "text": "नया अपडेट: Image/PDF KB Compressor, Kruti Dev कन्वर्टर, शिविरा पंचांग 2026-27, 7th Pay Matrix, आयु/सेवा कैलकुलेटर व Student क्विज़ अब लाइव!",
+        "url": "#tools"
+      },
+      {
+        "icon": "🏛️",
+        "text": "सरकारी शिक्षा योजनाएँ 2026-27 (लाडो प्रोत्साहन ₹1.5 लाख सहित 29 योजनाएँ) देखें",
+        "url": "./tools/schemes.html"
+      },
+      {
+        "icon": "📢",
+        "text": "विभागीय आदेश एवं नवीनतम परिपत्र (Circulars) यहाँ से डाउनलोड करें",
+        "url": "./tools/circular.html"
+      }
+    ]
   },
   "tools": [
     {
@@ -166,44 +183,74 @@
       "live": true
     },
     {
-      "id": "pdf-tools",
-      "icon": "📑",
-      "title": "PDF Tools",
-      "description": "PDF से जुड़े उपयोगी कार्यों के लिए डिजिटल टूल्स।",
-      "search": "pdf tools पीडीएफ",
-      "status": "जल्द उपलब्ध",
-      "url": "#",
-      "live": false
-    },
-    {
-      "id": "json-tools",
-      "icon": "🧩",
-      "title": "JSON Tools",
-      "description": "JSON डेटा को व्यवस्थित करने और उपयोग करने की सुविधा।",
-      "search": "json data upload download",
-      "status": "जल्द उपलब्ध",
-      "url": "#",
-      "live": false
-    },
-    {
-      "id": "excel-tools",
-      "icon": "📈",
-      "title": "Excel Tools",
-      "description": "डेटा और स्प्रेडशीट से जुड़े उपयोगी संसाधन।",
-      "search": "excel spreadsheet",
-      "status": "जल्द उपलब्ध",
-      "url": "#",
-      "live": false
-    },
-    {
-      "id": "image-tools",
+      "id": "image-pdf-tools",
       "icon": "🖼️",
-      "title": "Image Tools",
-      "description": "फोटो का आकार बदलने और इमेज उपयोग के टूल्स।",
-      "search": "image photo resize compress",
-      "status": "जल्द उपलब्ध",
-      "url": "#",
-      "live": false
+      "title": "Image & PDF Pro (KB कंप्रेसर, मर्ज व स्प्लिट)",
+      "description": "शाला दर्पण/SSO हेतु 20 KB व 50 KB फोटो कम्प्रेशन, पासपोर्ट क्रॉप, फोटो से PDF, PDF मर्ज और पेज स्प्लिट (100% प्राइवेट)।",
+      "search": "image pdf tools compress 20kb 50kb passport crop merge split फोटो कंप्रेसर पीडीएफ",
+      "url": "./tools/image-pdf-tools.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "hindi-font-converter",
+      "icon": "🔤",
+      "title": "हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev ↔ Unicode)",
+      "description": "Kruti Dev 010 / DevLys 010 से Unicode (Mangal) व MS Word (.doc) 1-क्लिक ऑफलाइन कन्वर्टर।",
+      "search": "hindi font converter kruti dev 010 devlys unicode mangal हिंदी फॉन्ट कन्वर्टर कुर्तिदेव",
+      "url": "./tools/hindi-font-converter.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "shivira-panchang",
+      "icon": "📅",
+      "title": "शिविरा पंचांग 2026-27 (डिजिटल कैलेंडर)",
+      "description": "माहवार राजकीय अवकाश, नो-बैग-डे, स्थानीय कलेक्टर अवकाश टॉगल और ऑटो MDM कार्यदिवस गणक।",
+      "search": "shivira panchang 2026 27 calendar holiday mdm working days शिविरा पंचांग कैलेंडर अवकाश",
+      "url": "./tools/shivira-panchang.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "age-service-calculator",
+      "icon": "🧮",
+      "title": "आयु, RTE एवं सेवा अवधि कैलकुलेटर",
+      "description": "सटीक आयु गणना, RTE कक्षा-1 प्रवेश पात्रता, RSR 60 वर्ष सेवानिवृत्ति तिथि व 9/18/27 ACP/MACP गणना।",
+      "search": "age calculator rte admission service retirement rsr 60 acp macp 9 18 27 आयु सेवा अवधि सेवानिवृत्ति",
+      "url": "./tools/age-service-calculator.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "pay-matrix-calculator",
+      "icon": "💵",
+      "title": "राजस्थान 7th Pay Matrix, HRA व Fixation",
+      "description": "Level L-1 से L-24 बेसिक पे, DA, HRA (9/18 व 10/20%), SI कटौती, वार्षिक Increment व पदोन्नति Fixation।",
+      "search": "7th pay matrix rajasthan salary da hra si increment fixation 26b पे मैट्रिक्स वेतन फिक्सेशन",
+      "url": "./tools/pay-matrix-calculator.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "student-quiz",
+      "icon": "🎓",
+      "title": "RBSE क्विज़, सूत्र शीट व छात्रवृत्ति जाँचक",
+      "description": "कक्षा 5 व 8 के लिए विषयवार इंटरैक्टिव MCQ अभ्यास क्विज़, A4 सूत्र शीट और राजस्थान छात्रवृत्ति पात्रता जाँचक।",
+      "search": "student quiz rbse class 5 8 mcq formula notes scholarship eligibility छात्रवृत्ति क्विज सूत्र",
+      "url": "./tools/student-quiz.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "excel-json-tools",
+      "icon": "📈",
+      "title": "Excel & JSON स्टूडियो (कन्वर्टर व क्लीनर)",
+      "description": "Excel/CSV ↔ JSON कन्वर्टर, JSON वैलिडेटर, डुप्लीकेट रिमूवर, 10-अंक मोबाइल वैलिडेटर और हिंदी/अंग्रेज़ी सॉर्टर।",
+      "search": "excel json csv converter validator duplicate remover mobile sort एक्सेल जेसन",
+      "url": "./tools/excel-json-tools.html",
+      "status": "खोलें",
+      "live": true
     }
   ],
   "teacherLinks": [
@@ -260,6 +307,42 @@
       "title": "विभागीय आदेश एवं परिपत्र (Circulars)",
       "url": "./tools/circular.html",
       "status": "खोलें"
+    },
+    {
+      "icon": "🖼️",
+      "title": "Image & PDF KB कंप्रेसर (20/50 KB)",
+      "url": "./tools/image-pdf-tools.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "🔤",
+      "title": "हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev ↔ Unicode)",
+      "url": "./tools/hindi-font-converter.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "📅",
+      "title": "शिविरा पंचांग 2026-27 व MDM कार्यदिवस",
+      "url": "./tools/shivira-panchang.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "💵",
+      "title": "राजस्थान 7th Pay Matrix, HRA व Fixation",
+      "url": "./tools/pay-matrix-calculator.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "🧮",
+      "title": "आयु, RTE व RSR 60 वर्ष सेवा कैलकुलेटर",
+      "url": "./tools/age-service-calculator.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "📈",
+      "title": "Excel & JSON कन्वर्टर व लिस्ट क्लीनर",
+      "url": "./tools/excel-json-tools.html",
+      "status": "खोलें"
     }
   ],
   "studentLinks": [
@@ -279,6 +362,24 @@
       "icon": "🏅",
       "title": "छात्रवृत्ति एवं सरकारी योजनाएँ (2026-27)",
       "url": "./tools/schemes.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "🎯",
+      "title": "RBSE कक्षा 5 व 8 अभ्यास क्विज़ एवं सूत्र शीट",
+      "url": "./tools/student-quiz.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "🧮",
+      "title": "आयु एवं RTE प्रवेश पात्रता कैलकुलेटर",
+      "url": "./tools/age-service-calculator.html",
+      "status": "खोलें"
+    },
+    {
+      "icon": "🖼️",
+      "title": "फोटो KB कंप्रेसर एवं PDF मेकर (ऑनलाइन फॉर्म हेतु)",
+      "url": "./tools/image-pdf-tools.html",
       "status": "खोलें"
     }
   ],
