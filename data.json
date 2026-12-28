@@ -47,7 +47,7 @@
       "title": "ACR / APAR फॉर्म मेकर (+ IPR)",
       "description": "वार्षिक कार्य मूल्यांकन प्रतिवेदन (भाग I से IV), स्थावर सम्पत्ति विवरण (IPR), सत्रवार वॉल्ट, Batch Print, Word व Excel।",
       "search": "apar acr ipr annual performance appraisal report वार्षिक कार्य मूल्यांकन प्रतिवेदन स्थावर सम्पत्ति",
-      "url": "./tools/apar-acr/",
+      "url": "./tools/apar-acr.html",
       "status": "खोलें",
       "live": true
     },
@@ -57,7 +57,7 @@
       "title": "सरकारी शिक्षा योजनाएँ (2026-27)",
       "description": "लाडो प्रोत्साहन (₹1.5 लाख), साइकिल, गार्गी, PM POSHAN, टैबलेट सहायता सहित 29 योजनाएँ — JSON से कभी भी अपडेट करें।",
       "search": "sarkari yojana schemes lado protsahan gargi bicycle textbook uniform tablet pm poshan सरकारी योजनाएं छात्रवृत्ति",
-      "url": "./tools/schemes/",
+      "url": "./tools/schemes.html",
       "status": "खोलें",
       "live": true
     },
@@ -186,7 +186,7 @@
     {
       "icon": "🏛️",
       "title": "राजस्थान शिक्षा विभाग की योजनाएँ (2026-27)",
-      "url": "./tools/schemes/",
+      "url": "./tools/schemes.html",
       "status": "खोलें"
     },
     {
@@ -210,7 +210,7 @@
     {
       "icon": "📋",
       "title": "ACR / APAR फॉर्म मेकर (IPR सहित)",
-      "url": "./tools/apar-acr/",
+      "url": "./tools/apar-acr.html",
       "status": "खोलें"
     },
     {
@@ -248,7 +248,7 @@
     {
       "icon": "🏅",
       "title": "छात्रवृत्ति एवं सरकारी योजनाएँ (2026-27)",
-      "url": "./tools/schemes/",
+      "url": "./tools/schemes.html",
       "status": "खोलें"
     }
   ]
