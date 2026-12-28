@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b80">
+<meta name="description" content="Gyanora — राजस्थान शिक्षा विभाग की प्रमुख सरकारी योजनाएँ, पात्रता, लाभ राशि, किस्तें एवं आधिकारिक पोर्टल लिंक।">
+<title>सरकारी शिक्षा योजनाएँ | Gyanora</title>
+<style>
+:root {
+  --royal: #123b80;
+  --blue: #2563eb;
+  --sky: #eaf1ff;
+  --ink: #17243b;
+  --muted: #64748b;
+  --white: #ffffff;
+  --line: #dbe4f2;
+  --bg: #f6f8fc;
+  --green: #15803d;
+  --green-bg: #e7f8ee;
+  --amber: #b45309;
+  --amber-bg: #fef3c7;
+  --red: #dc2626;
+  --red-bg: #fee2e2;
+  --shadow: 0 10px 28px rgba(18, 59, 128, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, "Noto Sans Devanagari", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+a { color: inherit; text-decoration: none; }
+.topbar {
+  background: var(--royal);
+  color: #eaf1ff;
+  text-align: center;
+  padding: 7px 14px;
+  font-size: 12.5px;
+}
+header {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  max-width: 1180px;
+  margin: auto;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--royal);
+  font-size: 20px;
+}
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #123b80, #2563eb);
+  color: #fff;
+  font-size: 20px;
+  box-shadow: 0 6px 16px rgba(18, 59, 128, .22);
+}
+.brand small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.nav-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .16s;
+}
+.btn:hover { transform: translateY(-1px); opacity: .94; }
+.btn-primary { background: var(--royal); color: #fff; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-amber { background: #d97706; color: #fff; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-outline { background: #fff; color: var(--royal); border-color: var(--line); }
+.btn-soft { background: var(--sky); color: var(--royal); border-color: #c8daf8; }
+.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+.hero {
+  background: linear-gradient(120deg, #0e3474 0%, #174b9c 58%, #2873db 100%);
+  color: #fff;
+  padding: 34px 18px 38px;
+}
+.hero-inner {
+  max-width: 1180px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.12);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hero h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(24px, 4vw, 36px);
+  line-height: 1.2;
+}
+.hero p {
+  margin: 0;
+  max-width: 720px;
+  color: #e1ebff;
+  font-size: 14.5px;
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(95px, 1fr));
+  gap: 10px;
+}
+.stat-box {
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 13px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.stat-box strong {
+  display: block;
+  font-size: 20px;
+  color: #fde68a;
+  line-height: 1.2;
+}
+.stat-box span {
+  font-size: 11.5px;
+  color: #e5efff;
+}
+
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 20px 18px 50px;
+}
+
+.editor-bar {
+  display: none;
+  background: linear-gradient(110deg, #fffbeb, #ffffff);
+  border: 2px solid #f59e0b;
+  border-radius: 15px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.editor-bar.open { display: block; }
+.editor-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.editor-bar h3 {
+  margin: 0;
+  font-size: 15.5px;
+  color: #92400e;
+}
+.editor-hint {
+  font-size: 12.5px;
+  color: #78350f;
+  margin: 0 0 10px;
+}
+.draft-pill {
+  display: none;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.draft-pill.show { display: flex; }
+
+.controls {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(18, 59, 128, .05);
+}
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.search-input {
+  flex: 1 1 260px;
+  border: 1.5px solid var(--line);
+  border-radius: 11px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+.search-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .14);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.chip {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: #334155;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .15s;
+}
+.chip:hover { border-color: var(--blue); color: var(--royal); }
+.chip.active { background: var(--royal); color: #fff; border-color: var(--royal); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(18, 59, 128, .06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: .18s;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: #b7cef4;
+}
+.card.featured {
+  border: 2px solid #2563eb;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 35%);
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.cat-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--royal);
+}
+.amt-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--green-bg);
+  color: var(--green);
+  white-space: nowrap;
+}
+.card h3 {
+  margin: 0;
+  font-size: 16.5px;
+  color: var(--royal);
+  line-height: 1.35;
+}
+.dept-line {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.card-desc {
+  margin: 0;
+  font-size: 13.3px;
+  color: #334155;
+}
+.benefit-box {
+  background: #f8fafc;
+  border-left: 3.5px solid var(--blue);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.benefit-box strong { color: var(--royal); }
+.note-line {
+  font-size: 11.8px;
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+.card-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  border-top: 1px dashed var(--line);
+}
+.edit-controls {
+  display: none;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid #fde68a;
+}
+body.edit-mode .edit-controls { display: flex; }
+
+.portal-section {
+  margin-top: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+.portal-section h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  color: var(--royal);
+}
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+}
+.portal-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--royal);
+  transition: .16s;
+}
+.portal-link:hover {
+  background: var(--sky);
+  border-color: var(--blue);
+}
+.disclaimer {
+  margin-top: 18px;
+  background: linear-gradient(110deg, #eaf1ff, #ffffff);
+  border: 1px solid #cfe0fc;
+  border-left: 5px solid var(--royal);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #334155;
+}
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 16px;
+  background: #fff;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .58);
+  z-index: 100;
+  padding: 16px;
+  overflow-y: auto;
+  align-items: flex-start;
+  justify-content: center;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff;
+  width: min(100%, 760px);
+  border-radius: 18px;
+  padding: 20px;
+  margin: 20px auto;
+  box-shadow: 0 24px 60px rgba(0,0,0,.28);
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.modal-head h2 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--royal);
+}
+.close-btn {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.detail-sec {
+  margin-bottom: 14px;
+}
+.detail-sec h4 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  color: var(--royal);
+}
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 6px;
+}
+.detail-table th, .detail-table td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+}
+.detail-table th {
+  background: var(--sky);
+  color: var(--royal);
+}
+.detail-table td.num, .detail-table th.num { text-align: right; font-weight: 700; white-space: nowrap; }
+.elig-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+}
+.elig-list li { margin-bottom: 4px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.full { grid-column: 1 / -1; }
+.field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--royal);
+}
+.field input, .field textarea, .field select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--blue);
+}
+.inst-row {
+  display: grid;
+  grid-template-columns: 1.6fr 0.7fr 1.2fr auto;
+  gap: 6px;
+  margin-bottom: 6px;
+  align-items: center;
+}
+
+footer {
+  background: #0c2d63;
+  color: #dbe8ff;
+  margin-top: 26px;
+}
+.foot {
+  max-width: 1180px;
+  margin: auto;
+  padding: 24px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.foot strong { color: #fff; font-size: 17px; }
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 200;
+  display: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+}
+.toast.show { display: block; }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .hero-stats { width: 100%; }
+  .inst-row { grid-template-columns: 1fr; background: var(--bg); padding: 8px; border-radius: 10px; }
+}
+@media print {
+  .no-print, header, .topbar, .editor-bar, .controls, .card-actions, .edit-controls, footer { display: none !important; }
+  body { background: #fff; }
+  .hero { background: #123b80 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 14px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="topbar no-print">Gyanora — शिक्षा विभाग की प्रमुख सरकारी योजनाएँ, पात्रता एवं आधिकारिक पोर्टल</div>
+<header class="no-print">
+  <div class="nav">
+    <a class="brand" href="../index.html">
+      <span class="logo">📚</span>
+      <span>Gyanora<small>सरकारी शिक्षा योजनाएँ पोर्टल</small></span>
+    </a>
+    <div class="nav-actions">
+      <a class="btn btn-soft btn-sm" href="../index.html">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ प्रिंट / PDF</button>
+      <button type="button" class="btn btn-amber btn-sm" id="toggleEditBtn" onclick="toggleEditMode()" style="display:none;">✏️ एडमिन एडिट</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">✦ <span id="heroState">राजस्थान</span> • वित्तीय वर्ष <span id="heroFY">2026-27</span></span>
+      <h1 id="heroTitle">राजस्थान शिक्षा विभाग की प्रमुख योजनाएँ</h1>
+      <p id="heroDesc">विद्यालयी शिक्षा, विद्यार्थी कल्याण, बालिका शिक्षा, पोषण, डिजिटल शिक्षा और विद्यालय विकास से संबंधित प्रमुख योजनाओं का संकलन।</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><strong id="statTotal">0</strong><span>कुल योजनाएँ</span></div>
+      <div class="stat-box"><strong id="statCats">0</strong><span>श्रेणियाँ</span></div>
+      <div class="stat-box"><strong id="statUpdated">-</strong><span>अंतिम अपडेट</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="draft-pill no-print" id="draftPill">
+    <span>📝 आप अपने ब्राउज़र में किए गए बदलाव (ड्राफ्ट) देख रहे हैं। सभी के लिए लाइव करने हेतु नया <code>schemes.json</code> डाउनलोड करके GitHub के <code>tools/</code> फोल्डर में अपलोड करें।</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-green btn-sm" onclick="downloadSchemesJson()">⬇️ schemes.json डाउनलोड</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetToLiveJson()">↺ लाइव डेटा लोड करें</button>
+    </div>
+  </div>
+
+  <section class="editor-bar no-print" id="editorBar">
+    <div class="editor-bar-head">
+      <h3>🔐 सुरक्षित एडमिन योजना मैनेजर <span id="admUserTag" style="font-size:12px;color:#15803d;font-weight:700;"></span></h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-red btn-sm" onclick="adminLogout()">🚪 लॉगआउट</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleEditMode()">✖ एडिट बंद</button>
+      </div>
+    </div>
+    <p class="editor-hint">
+      आप सुरक्षित Firebase Admin Mode में लॉगिन हैं। बदलाव करने के बाद <strong>“☁️ क्लाउड पर लाइव सेव करें”</strong> दबाएँ — सभी यूज़र्स को 1 सेकंड में नई योजनाएँ दिखने लगेंगी (आप चाहें तो <code>schemes.json</code> बैकअप भी डाउनलोड कर सकते हैं)।
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="btn btn-green btn-sm" id="btnCloudSaveSchemes" onclick="saveSchemesToCloud()">☁️ क्लाउड पर लाइव सेव करें</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openSchemeEditor(-1)">➕ नई योजना जोड़ें</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="openMetaEditor()">⚙️ सत्र / शीर्षक / नोट बदलें</button>
+      <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+        📤 JSON फाइल अपलोड करें
+        <input type="file" accept=".json,application/json" style="display:none;" onchange="importSchemesJson(event)">
+      </label>
+      <button type="button" class="btn btn-outline btn-sm" onclick="downloadSchemesJson()">⬇️ schemes.json बैकअप</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetToLiveJson()">↺ मूल लाइव डेटा रीलोड</button>
+    </div>
+  </section>
+
+  <section class="controls no-print">
+    <div class="search-row">
+      <input type="search" id="searchInput" class="search-input" placeholder="योजना का नाम, कक्षा, राशि, विभाग या कीवर्ड खोजें... (जैसे: लाडो, साइकिल, गार्गी, टैबलेट)" aria-label="योजना खोजें">
+      <span id="shownCount" style="font-size:13px;font-weight:700;color:var(--royal);white-space:nowrap;"></span>
+    </div>
+    <div class="chips" id="categoryChips"></div>
+  </section>
+
+  <section class="grid" id="schemesGrid" aria-live="polite"></section>
+
+  <section class="portal-section" id="portalSection" style="display:none;">
+    <h2>🔗 प्रमुख आधिकारिक विभागीय पोर्टल</h2>
+    <div class="portal-grid" id="portalGrid"></div>
+  </section>
+
+  <div class="disclaimer" id="importantNoteBox" style="display:none;"></div>
+</main>
+
+<footer class="no-print">
+  <div class="foot">
+    <div><strong>Gyanora</strong><br><small>ज्ञान का आधुनिक संसार</small></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div>Developed &amp; Managed by: <strong style="font-size:13px;">FD Sir</strong><br><small>© <span id="yearNow"></span> Gyanora. सभी अधिकार सुरक्षित।</small></div>
+      <button type="button" id="schemesAdminLock" onclick="openAdminLogin()" title="Admin Login" style="border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#dbe8ff;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer;">🔒</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop no-print" id="adminLoginModal" onclick="if(event.target===this) closeModal('adminLoginModal')">
+  <div class="modal" style="max-width:430px;">
+    <div class="modal-head">
+      <h2>🔐 सुरक्षित Admin Login (योजनाएँ)</h2>
+      <button type="button" class="close-btn" onclick="closeModal('adminLoginModal')">✕</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:#475569;">केवल अधिकृत एडमिन ईमेल व पासवर्ड से लॉगिन करें।</p>
+    <div id="admLoginErr" style="display:none;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;margin-bottom:10px;"></div>
+    <form onsubmit="submitAdminLogin(event)">
+      <div class="field" style="margin-bottom:10px;">
+        <label for="admEmail">Admin Email</label>
+        <input type="email" id="admEmail" required autocomplete="username" placeholder="gyanora50@gmail.com">
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label for="admPass">Password</label>
+        <input type="password" id="admPass" required autocomplete="current-password" placeholder="अपना पासवर्ड लिखें">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('adminLoginModal')">रद्द करें</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="admLoginBtn">🔐 लॉगिन करें</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop no-print" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <span class="cat-badge" id="dmCategory"></span>
+        <h2 id="dmTitle" style="margin-top:6px;"></h2>
+      </div>
+      <button type="button" class="close-btn" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div id="dmBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop no-print" id="schemeEditModal" onclick="if(event.target===this) closeModal('schemeEditModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="seModalTitle">➕ नई योजना जोड़ें</h2>
+      <button type="button" class="close-btn" onclick="closeModal('schemeEditModal')">✕</button>
+    </div>
+    <form id="schemeForm" onsubmit="saveSchemeForm(event)">
+      <input type="hidden" id="seIndex" value="-1">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="seName">योजना का नाम *</label>
+          <input type="text" id="seName" required placeholder="जैसे: लाडो प्रोत्साहन योजना">
+        </div>
+        <div class="field">
+          <label for="seCategory">श्रेणी (Category) *</label>
+          <input type="text" id="seCategory" list="categorySuggestions" required placeholder="जैसे: बालिका शिक्षा">
+          <datalist id="categorySuggestions"></datalist>
+        </div>
+        <div class="field">
+          <label for="seDept">विभाग (Department)</label>
+          <input type="text" id="seDept" placeholder="जैसे: स्कूल शिक्षा विभाग">
+        </div>
+        <div class="field full">
+          <label for="seDesc">विवरण (Description) *</label>
+          <textarea id="seDesc" rows="3" required placeholder="योजना का उद्देश्य एवं संक्षिप्त जानकारी"></textarea>
+        </div>
+        <div class="field">
+          <label for="seBenefit">प्रमुख लाभ (Benefit)</label>
+          <input type="text" id="seBenefit" placeholder="जैसे: ₹20,000 तक सहायता / निःशुल्क साइकिल">
+        </div>
+        <div class="field">
+          <label for="seTotalInr">कुल आर्थिक राशि ₹ (वैकल्पिक — केवल संख्या)</label>
+          <input type="number" id="seTotalInr" min="0" placeholder="जैसे: 150000">
+        </div>
+        <div class="field full">
+          <label for="seEligibility">पात्रता (एक से अधिक शर्तें हों तो नई लाइन में लिखें)</label>
+          <textarea id="seEligibility" rows="3" placeholder="पात्रता की शर्तें..."></textarea>
+        </div>
+        <div class="field full">
+          <label for="seProcess">आवेदन प्रक्रिया (वैकल्पिक)</label>
+          <textarea id="seProcess" rows="2" placeholder="आवेदन कैसे और कहाँ करना है..."></textarea>
+        </div>
+        <div class="field">
+          <label for="sePayment">भुगतान माध्यम (वैकल्पिक)</label>
+          <input type="text" id="sePayment" placeholder="जैसे: DBT / बैंक खाते में ऑनलाइन">
+        </div>
+        <div class="field">
+          <label for="sePortal">आधिकारिक वेबसाइट / पोर्टल लिंक</label>
+          <input type="url" id="sePortal" placeholder="https://...">
+        </div>
+        <div class="field full">
+          <label for="seGuideline">आधिकारिक दिशानिर्देश PDF लिंक (वैकल्पिक)</label>
+          <input type="url" id="seGuideline" placeholder="https://...pdf">
+        </div>
+        <div class="field full">
+          <label for="seStatusNote">स्थिति / विशेष नोट (वैकल्पिक)</label>
+          <input type="text" id="seStatusNote" placeholder="जैसे: 2026-27 बजट घोषणा / नवीनतम आदेश देखें">
+        </div>
+        <div class="field full">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <label style="margin:0;">चरणवार किस्तें (Installments — वैकल्पिक)</label>
+            <button type="button" class="btn btn-soft btn-sm" onclick="addInstallmentRow()">＋ किस्त जोड़ें</button>
+          </div>
+          <div id="instContainer"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('schemeEditModal')">रद्द करें</button>
+        <button type="submit" class="btn btn-primary">✓ योजना सेव करें</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop no-print" id="metaEditModal" onclick="if(event.target===this) closeModal('metaEditModal')">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>⚙️ सत्र, शीर्षक एवं महत्वपूर्ण नोट बदलें</h2>
+      <button type="button" class="close-btn" onclick="closeModal('metaEditModal')">✕</button>
+    </div>
+    <form onsubmit="saveMetaForm(event)">
+      <div class="form-grid">
+        <div class="field full">
+          <label for="meTitle">पेज का मुख्य शीर्षक</label>
+          <input type="text" id="meTitle" required>
+        </div>
+        <div class="field">
+          <label for="meState">राज्य</label>
+          <input type="text" id="meState" required>
+        </div>
+        <div class="field">
+          <label for="meFY">वित्तीय वर्ष (Financial Year)</label>
+          <input type="text" id="meFY" required placeholder="जैसे: 2026-27 या 2027-28">
+        </div>
+        <div class="field full">
+          <label for="meDesc">परिचय (Description)</label>
+          <textarea id="meDesc" rows="2"></textarea>
+        </div>
+        <div class="field full">
+          <label for="meNote">महत्वपूर्ण नोट / अस्वीकरण (Important Note)</label>
+          <textarea id="meNote" rows="3"></textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('metaEditModal')">रद्द करें</button>
+        <button type="submit" class="btn btn-primary">✓ विवरण सेव करें</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script id="fallback-schemes-json" type="application/json">{
+  "title": "राजस्थान शिक्षा विभाग की प्रमुख योजनाएँ",
+  "state": "राजस्थान",
+  "financial_year": "2026-27",
+  "language": "hi",
+  "description": "विद्यालयी शिक्षा, विद्यार्थी कल्याण, बालिका शिक्षा, पोषण, डिजिटल शिक्षा और विद्यालय विकास से संबंधित प्रमुख योजनाओं का संकलन। योजना की पात्रता, राशि और संचालन की स्थिति नवीनतम विभागीय आदेश से सत्यापित करें।",
+  "schemes": [
+    {
+      "id": "lado_protsahan_yojana",
+      "name": "लाडो प्रोत्साहन योजना",
+      "category": "बालिका शिक्षा एवं आर्थिक सहायता",
+      "department": "महिला एवं बाल विकास विभाग; चिकित्सा एवं स्वास्थ्य विभाग; शिक्षा विभाग; उच्च शिक्षा विभाग",
+      "description": "बालिका के जन्म से लेकर स्नातक शिक्षा पूर्ण करने और 21 वर्ष की आयु पूरी करने तक चरणबद्ध आर्थिक सहायता देकर बालिका के स्वास्थ्य, शिक्षा और सशक्तिकरण को प्रोत्साहित करना।",
+      "total_benefit_inr": 150000,
+      "installments": [
+        {
+          "stage": "पात्र चिकित्सा संस्थान में बालिका का जन्म",
+          "amount_inr": 2500,
+          "responsible_department": "चिकित्सा एवं स्वास्थ्य विभाग"
+        },
+        {
+          "stage": "बालिका की आयु एक वर्ष पूर्ण होने एवं समस्त टीकाकरण पर",
+          "amount_inr": 2500,
+          "responsible_department": "चिकित्सा एवं स्वास्थ्य विभाग"
+        },
+        {
+          "stage": "कक्षा 1 में प्रवेश",
+          "amount_inr": 4000,
+          "responsible_department": "शिक्षा विभाग"
+        },
+        {
+          "stage": "कक्षा 6 में प्रवेश",
+          "amount_inr": 5000,
+          "responsible_department": "शिक्षा विभाग"
+        },
+        {
+          "stage": "कक्षा 10 में प्रवेश",
+          "amount_inr": 11000,
+          "responsible_department": "शिक्षा विभाग"
+        },
+        {
+          "stage": "कक्षा 12 में प्रवेश",
+          "amount_inr": 25000,
+          "responsible_department": "शिक्षा विभाग"
+        },
+        {
+          "stage": "मान्यता प्राप्त संस्थान से स्नातक उत्तीर्ण करने एवं 21 वर्ष की आयु पूर्ण होने पर",
+          "amount_inr": 100000,
+          "responsible_department": "उच्च शिक्षा विभाग"
+        }
+      ],
+      "eligibility": [
+        "योजना की वर्तमान दिशा-निर्देशों के अनुसार पात्र बालिका",
+        "माता राजस्थान की मूल निवासी हो",
+        "बालिका का जन्म जननी सुरक्षा योजना के अंतर्गत पात्र सरकारी अथवा अनुमोदित निजी चिकित्सा संस्थान में हुआ हो",
+        "विद्यालयी किस्तों के लिए राजकीय अथवा राज्य सरकार से मान्यता प्राप्त निजी विद्यालय में निर्धारित कक्षा में प्रवेश"
+      ],
+      "application_process": "गर्भावस्था के दौरान ANC जांच में जन आधार एवं बैंक विवरण दर्ज कराएँ। जन्म के समय PCTS ID प्राप्त करें। विद्यालयी चरणों की जानकारी संबंधित विद्यालय द्वारा पोर्टल पर अपडेट की जाती है।",
+      "payment_mode": "DBT / बैंक खाते में ऑनलाइन भुगतान",
+      "official_website": "https://lado.rajasthan.gov.in/",
+      "official_guidelines_source": "https://janaadhaar.rajasthan.gov.in/content/dam/doitassets/janaadhaar/PDF/State_Schemes_Notified_under_Aadhaar/41.LPY%20Notification.pdf",
+      "status_note": "शिक्षा विभाग तीसरी से छठी किस्त के विद्यालयी चरणों में सहभागी है। नवीनतम पात्रता एवं प्रक्रिया आधिकारिक दिशा-निर्देश से जाँचें।"
+    },
+    {
+      "id": "free_textbook_distribution",
+      "name": "निःशुल्क पाठ्यपुस्तक वितरण योजना",
+      "category": "विद्यार्थी कल्याण",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "पात्र राजकीय विद्यालयों के विद्यार्थियों को निर्धारित कक्षाओं एवं नियमों के अनुसार निःशुल्क पाठ्यपुस्तकें उपलब्ध कराना।",
+      "benefit": "निर्धारित पाठ्यपुस्तकें निःशुल्क",
+      "eligibility": "विभागीय नियमों के अनुसार पात्र विद्यार्थी",
+      "official_portal": "https://rajshaladarpan.rajasthan.gov.in/"
+    },
+    {
+      "id": "student_uniform_assistance",
+      "name": "विद्यार्थी गणवेश हेतु सहयोग राशि योजना",
+      "category": "विद्यार्थी कल्याण",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "पात्र विद्यार्थियों को गणवेश के लिए निर्धारित आर्थिक सहायता उपलब्ध कराना।",
+      "benefit": "वर्तमान विभागीय आदेश के अनुसार सहायता राशि",
+      "eligibility": "योजना के नियमों के अनुसार पात्र विद्यार्थी",
+      "official_portal": "https://rajshaladarpan.rajasthan.gov.in/SD1/BSP/Home/ApplyForScheme.aspx"
+    },
+    {
+      "id": "free_bicycle_scheme",
+      "name": "निःशुल्क साइकिल वितरण योजना",
+      "category": "बालिका एवं विद्यार्थी प्रोत्साहन",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "पात्र विद्यार्थियों, विशेषकर बालिकाओं, को विद्यालय आने-जाने की सुविधा हेतु साइकिल उपलब्ध कराना। विभिन्न श्रेणियों और कक्षाओं के लिए अलग प्रावधान हो सकते हैं।",
+      "benefit": "निःशुल्क साइकिल",
+      "eligibility": "संबंधित योजना-श्रेणी, कक्षा एवं विभागीय दिशा-निर्देशों के अनुसार",
+      "official_portal": "https://rajshaladarpan.rajasthan.gov.in/SD1/BSP/Home/ApplyForScheme.aspx"
+    },
+    {
+      "id": "gargi_award",
+      "name": "गार्गी पुरस्कार योजना",
+      "category": "बालिका शिक्षा",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "बोर्ड परीक्षा में निर्धारित शैक्षणिक उपलब्धि प्राप्त करने वाली पात्र छात्राओं को आगे की पढ़ाई जारी रखने के लिए प्रोत्साहन।",
+      "benefit": "निर्धारित नियमों के अनुसार पुरस्कार राशि",
+      "eligibility": "राजस्थान बोर्ड की संबंधित परीक्षा में निर्धारित अंक तथा आगे नियमित अध्ययन की शर्तें"
+    },
+    {
+      "id": "balika_protsahan_puraskar",
+      "name": "बालिका प्रोत्साहन पुरस्कार योजना",
+      "category": "बालिका शिक्षा",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "कक्षा 12 की परीक्षा में निर्धारित योग्यता प्राप्त करने वाली पात्र छात्राओं को प्रोत्साहित करना।",
+      "benefit": "विभागीय नियमों के अनुसार पुरस्कार",
+      "eligibility": "निर्धारित परीक्षा परिणाम एवं विभागीय पात्रता"
+    },
+    {
+      "id": "mukhyamantri_hamari_betiyan",
+      "name": "मुख्यमंत्री हमारी बेटियाँ योजना",
+      "category": "बालिका शिक्षा",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "मेधावी एवं निर्धारित विशेष श्रेणियों की बालिकाओं को आगे की शिक्षा के लिए आर्थिक सहायता देना।",
+      "benefit": "निर्धारित नियमों के अनुसार शैक्षणिक सहायता",
+      "eligibility": "जिला, परीक्षा परिणाम एवं अधिसूचित श्रेणी संबंधी शर्तें"
+    },
+    {
+      "id": "kgbv",
+      "name": "कस्तूरबा गांधी बालिका विद्यालय योजना",
+      "category": "बालिका शिक्षा एवं आवासीय शिक्षा",
+      "department": "स्कूल शिक्षा विभाग / समग्र शिक्षा",
+      "description": "वंचित एवं शैक्षिक रूप से पिछड़े समूहों की बालिकाओं के लिए आवासीय विद्यालयों के माध्यम से शिक्षा, आवास और सहायक सुविधाएँ उपलब्ध कराना।",
+      "benefit": "नियमों के अनुसार आवासीय शिक्षा एवं सुविधाएँ",
+      "eligibility": "योजना के निर्धारित सामाजिक एवं शैक्षणिक मानदंड"
+    },
+    {
+      "id": "kgbv_fixed_deposit",
+      "name": "कस्तूरबा गांधी विशेष सावधि जमा रसीद योजना",
+      "category": "बालिका शिक्षा",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "KGBV से आगे की शिक्षा जारी रखने वाली पात्र बालिकाओं को निर्धारित शैक्षणिक पड़ावों पर प्रोत्साहन।",
+      "benefit": "विभागीय नियमों के अनुसार सावधि जमा प्रोत्साहन",
+      "eligibility": "KGBV एवं आगे की पढ़ाई से संबंधित निर्धारित शर्तें"
+    },
+    {
+      "id": "pm_poshan",
+      "name": "PM POSHAN योजना (मिड-डे मील)",
+      "category": "पोषण एवं स्वास्थ्य",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "पात्र विद्यालयों में कक्षा 1 से 8 तक के विद्यार्थियों को निर्धारित मानकों के अनुसार पका हुआ पौष्टिक भोजन उपलब्ध कराना।",
+      "benefit": "विद्यालय में पौष्टिक पका हुआ भोजन",
+      "eligibility": "योजना के अंतर्गत आने वाले विद्यालयों के पात्र विद्यार्थी"
+    },
+    {
+      "id": "bal_gopal_milk",
+      "name": "पन्नाधाय बाल गोपाल योजना",
+      "category": "पोषण एवं स्वास्थ्य",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "पात्र राजकीय विद्यालयों के विद्यार्थियों को निर्धारित कार्यक्रम एवं दिशा-निर्देशों के अनुसार दूध उपलब्ध कराना।",
+      "benefit": "निर्धारित मात्रा एवं दिनों में दूध",
+      "eligibility": "योजना में सम्मिलित विद्यालयों के पात्र विद्यार्थी"
+    },
+    {
+      "id": "rbsk",
+      "name": "राष्ट्रीय बाल स्वास्थ्य कार्यक्रम (RBSK)",
+      "category": "पोषण एवं स्वास्थ्य",
+      "department": "चिकित्सा एवं स्वास्थ्य विभाग; शिक्षा विभाग से समन्वय",
+      "description": "बच्चों में जन्मजात दोष, बीमारियों, कमियों एवं विकास संबंधी समस्याओं की पहचान, जाँच और आवश्यक रेफरल।",
+      "benefit": "स्वास्थ्य परीक्षण एवं आवश्यक उपचार/रेफरल",
+      "eligibility": "कार्यक्रम के दायरे में आने वाले बच्चे"
+    },
+    {
+      "id": "samagra_shiksha",
+      "name": "समग्र शिक्षा अभियान",
+      "category": "विद्यालय विकास एवं गुणवत्ता",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "विद्यालयी शिक्षा की गुणवत्ता, समान अवसर, आधारभूत सुविधाएँ, शिक्षक प्रशिक्षण, समावेशी शिक्षा, डिजिटल संसाधन और शैक्षणिक सुधार को समर्थन देना।",
+      "benefit": "विद्यालयों एवं विद्यार्थियों के लिए स्वीकृत घटकों के अनुसार सुविधाएँ",
+      "eligibility": "स्वीकृत विद्यालय एवं कार्यक्रम घटक"
+    },
+    {
+      "id": "pm_shri",
+      "name": "PM SHRI विद्यालय योजना",
+      "category": "विद्यालय विकास एवं गुणवत्ता",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "चयनित विद्यालयों को राष्ट्रीय शिक्षा नीति के अनुरूप आदर्श विद्यालय के रूप में विकसित करना।",
+      "benefit": "चयनित विद्यालयों में आधुनिक शिक्षण, प्रयोगशाला, पुस्तकालय, खेल एवं आधारभूत सुविधाओं का विकास",
+      "eligibility": "योजना के अंतर्गत चयनित विद्यालय"
+    },
+    {
+      "id": "cm_rise",
+      "name": "CM-RISE विद्यालय पहल",
+      "category": "विद्यालय विकास एवं गुणवत्ता",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "विद्यालयों में बेहतर आधारभूत संरचना, शिक्षण व्यवस्था और शैक्षणिक गुणवत्ता विकसित करने की पहल।",
+      "benefit": "चयन एवं स्वीकृति के अनुसार विद्यालय उन्नयन",
+      "eligibility": "विभाग द्वारा चयनित/स्वीकृत विद्यालय",
+      "status_note": "वर्तमान में लागू घटकों और स्वीकृतियों की विभागीय पुष्टि करें।"
+    },
+    {
+      "id": "school_on_wheels",
+      "name": "स्कूल ऑन व्हील्स – राज पहल",
+      "category": "शिक्षा से जोड़ने की पहल",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "दूरस्थ एवं शिक्षा से वंचित क्षेत्रों के बच्चों तक शिक्षण गतिविधियाँ पहुँचाने के लिए मोबाइल शिक्षण सुविधा की बजट घोषणा।",
+      "benefit": "घोषित कार्यक्रम के क्रियान्वयन एवं उपलब्धता के अनुसार शिक्षण सहायता",
+      "status_note": "बजट घोषणा और वास्तविक संचालन/जिला-वार उपलब्धता अलग-अलग सत्यापित करें।"
+    },
+    {
+      "id": "ai_personalised_learning_labs",
+      "name": "AI आधारित Personalised Learning Labs",
+      "category": "डिजिटल शिक्षा",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "विद्यार्थियों की सीखने की आवश्यकता के अनुरूप डिजिटल एवं AI आधारित व्यक्तिगत शिक्षण सहायता उपलब्ध कराने की बजट घोषणा।",
+      "benefit": "चयनित विद्यालयों में व्यक्तिगत शिक्षण तकनीक",
+      "status_note": "2026-27 की बजट घोषणा; विद्यालय-वार स्थापना की पुष्टि आवश्यक।"
+    },
+    {
+      "id": "ict_digital_education",
+      "name": "ICT एवं डिजिटल शिक्षा कार्यक्रम",
+      "category": "डिजिटल शिक्षा",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "विद्यालयों में कंप्यूटर, स्मार्ट क्लास, डिजिटल शिक्षण सामग्री और तकनीकी प्रशिक्षण को बढ़ावा देना।",
+      "benefit": "स्वीकृत विद्यालयों में ICT सुविधाएँ",
+      "eligibility": "विभागीय स्वीकृति के अनुसार विद्यालय"
+    },
+    {
+      "id": "tablet_laptop_assistance",
+      "name": "मेधावी विद्यार्थियों के लिए टैबलेट/लैपटॉप सहायता",
+      "category": "डिजिटल शिक्षा एवं विद्यार्थी प्रोत्साहन",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "बजट 2026-27 में कक्षा 8, 10 एवं 12 के चयनित मेधावी विद्यार्थियों को उपकरण खरीद हेतु e-Voucher से सहायता देने की घोषणा।",
+      "benefit": "घोषित प्रावधान के अनुसार ₹20,000 तक",
+      "eligibility": "चयनित मेधावी विद्यार्थी; अंतिम पात्रता विभागीय आदेश से निर्धारित होगी",
+      "status_note": "बजट घोषणा; वास्तविक वितरण एवं पात्रता की नवीनतम अधिसूचना देखें।"
+    },
+    {
+      "id": "shala_darpan",
+      "name": "शाला दर्पण पोर्टल",
+      "category": "डिजिटल प्रशासन",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "विद्यालय, विद्यार्थी, शिक्षक, कार्मिक, उपस्थिति, परीक्षा, विद्यालय सुविधाओं और विभिन्न प्रशासनिक प्रक्रियाओं के डिजिटल प्रबंधन का पोर्टल।",
+      "benefit": "ऑनलाइन विद्यालयी एवं प्रशासनिक सेवाएँ",
+      "official_portal": "https://rajshaladarpan.rajasthan.gov.in/"
+    },
+    {
+      "id": "transport_voucher",
+      "name": "ट्रांसपोर्ट वाउचर योजना",
+      "category": "शिक्षा तक पहुँच",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "दूरस्थ क्षेत्रों से विद्यालय आने वाले पात्र विद्यार्थियों को निर्धारित शर्तों के अनुसार परिवहन सहायता देना।",
+      "benefit": "दूरी एवं पात्रता के अनुसार परिवहन सहायता",
+      "eligibility": "विभागीय दिशा-निर्देशों के अनुसार पात्र विद्यार्थी"
+    },
+    {
+      "id": "out_of_school_children",
+      "name": "स्कूल से बाहर बच्चों को मुख्यधारा से जोड़ना",
+      "category": "शिक्षा तक पहुँच",
+      "department": "स्कूल शिक्षा विभाग / समग्र शिक्षा",
+      "description": "विद्यालय से बाहर बच्चों की पहचान, सर्वेक्षण, विशेष प्रशिक्षण और पुनः नामांकन के माध्यम से उन्हें औपचारिक शिक्षा से जोड़ना।",
+      "benefit": "विशेष प्रशिक्षण एवं विद्यालय में पुनः प्रवेश",
+      "eligibility": "स्कूल से बाहर बच्चे"
+    },
+    {
+      "id": "vocational_education",
+      "name": "व्यावसायिक शिक्षा योजना",
+      "category": "कौशल विकास",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "विद्यालय स्तर पर रोजगारोन्मुखी कौशल, व्यावहारिक प्रशिक्षण और व्यावसायिक विषयों के अवसर उपलब्ध कराना।",
+      "benefit": "चयनित विद्यालयों में कौशल आधारित शिक्षा",
+      "eligibility": "व्यावसायिक शिक्षा संचालित विद्यालयों के विद्यार्थी"
+    },
+    {
+      "id": "inclusive_education",
+      "name": "समावेशी शिक्षा",
+      "category": "विशेष आवश्यकता वाले विद्यार्थी",
+      "department": "स्कूल शिक्षा विभाग / समग्र शिक्षा",
+      "description": "विशेष आवश्यकता वाले बच्चों को शिक्षा की मुख्यधारा से जोड़ने के लिए सहायक उपकरण, शैक्षणिक सहयोग और बाधारहित वातावरण उपलब्ध कराना।",
+      "benefit": "आवश्यकतानुसार शैक्षणिक एवं सहायक सुविधाएँ",
+      "eligibility": "विशेष आवश्यकता वाले पात्र विद्यार्थी"
+    },
+    {
+      "id": "nishtha",
+      "name": "निष्ठा शिक्षक प्रशिक्षण",
+      "category": "शिक्षक प्रशिक्षण",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "शिक्षकों एवं विद्यालय प्रमुखों की शिक्षण क्षमता, बाल-केंद्रित शिक्षण और शैक्षणिक नेतृत्व को मजबूत करने का प्रशिक्षण कार्यक्रम।",
+      "benefit": "प्रशिक्षण एवं क्षमता विकास",
+      "eligibility": "निर्धारित शिक्षक एवं विद्यालय प्रमुख"
+    },
+    {
+      "id": "teacher_capacity_building",
+      "name": "शिक्षक क्षमता विकास एवं प्रशिक्षण",
+      "category": "शिक्षक प्रशिक्षण",
+      "department": "स्कूल शिक्षा विभाग / DIET",
+      "description": "विषय आधारित, डिजिटल, मूल्यांकन एवं शिक्षण पद्धति संबंधी प्रशिक्षण के माध्यम से शिक्षकों की क्षमता बढ़ाना।",
+      "benefit": "सेवारत शिक्षक प्रशिक्षण",
+      "eligibility": "विभाग द्वारा नामित/निर्धारित शिक्षक"
+    },
+    {
+      "id": "foundational_literacy_numeracy",
+      "name": "FLN – बुनियादी साक्षरता एवं संख्यात्मक ज्ञान",
+      "category": "शैक्षणिक गुणवत्ता",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "प्रारंभिक कक्षाओं के बच्चों में पढ़ने, लिखने, समझने और बुनियादी गणितीय कौशल विकसित करना।",
+      "benefit": "आधारभूत भाषा एवं गणितीय दक्षताओं का विकास",
+      "eligibility": "प्रारंभिक कक्षाओं के विद्यार्थी"
+    },
+    {
+      "id": "nipun_bharat",
+      "name": "निपुण भारत मिशन",
+      "category": "शैक्षणिक गुणवत्ता",
+      "department": "स्कूल शिक्षा विभाग",
+      "description": "प्राथमिक स्तर पर बच्चों को आयु एवं कक्षा के अनुरूप बुनियादी पढ़ने-समझने और गणितीय दक्षताओं तक पहुँचाना।",
+      "benefit": "दक्षता आधारित शिक्षण एवं आकलन",
+      "eligibility": "प्रारंभिक स्तर के विद्यार्थी"
+    },
+    {
+      "id": "pratibha_sports",
+      "name": "प्रतिभा खेल पहचान पहल",
+      "category": "खेल एवं प्रतिभा विकास",
+      "department": "स्कूल शिक्षा विभाग एवं खेल विभाग",
+      "description": "बच्चों की खेल प्रतिभा और शारीरिक क्षमताओं की पहचान कर उन्हें खेल प्रशिक्षण के अवसरों से जोड़ना।",
+      "benefit": "प्रतिभा पहचान एवं प्रशिक्षण अवसर",
+      "eligibility": "कार्यक्रम के दायरे में आने वाले बच्चे"
+    }
+  ],
+  "official_links": {
+    "shala_darpan_beneficiary_scheme_portal": "https://rajshaladarpan.rajasthan.gov.in/SD1/BSP/Home/ApplyForScheme.aspx",
+    "lado_protsahan_yojana": "https://lado.rajasthan.gov.in/",
+    "school_education_department": "https://rajshiksha.gov.in/",
+    "rajasthan_finance_department": "https://finance.rajasthan.gov.in/"
+  },
+  "important_note": "यह सामान्य जानकारी हेतु तैयार संकलन है, आधिकारिक स्वीकृति/पात्रता सूची नहीं। राशि, कक्षा, आय सीमा, जाति श्रेणी, दस्तावेज, आवेदन प्रक्रिया और योजना की सक्रिय स्थिति के लिए संबंधित नवीनतम सरकारी आदेश/पोर्टल को अंतिम मानें।",
+  "last_updated": "28-12-2026"
+}
+</script>
+<script>
+(function () {
+  "use strict";
+
+  const DRAFT_KEY = "gyanora_schemes_draft_v1";
+  let liveData = null;
+  let data = null;
+  let activeCategory = "ALL";
+  let editMode = false;
+
+  const PORTAL_LABELS = {
+    shala_darpan_beneficiary_scheme_portal: "शाला दर्पण — लाभार्थी योजना पोर्टल",
+    lado_protsahan_yojana: "लाडो प्रोत्साहन योजना आधिकारिक पोर्टल",
+    school_education_department: "स्कूल शिक्षा विभाग, राजस्थान",
+    rajasthan_finance_department: "वित्त विभाग, राजस्थान सरकार"
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  function formatINR(n) {
+    const num = Number(n);
+    if (!num || isNaN(num)) return "";
+    return "₹" + num.toLocaleString("en-IN");
+  }
+
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function todayIN() {
+    const d = new Date();
+    return String(d.getDate()).padStart(2, "0") + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + d.getFullYear();
+  }
+
+  function slugify(str) {
+    const s = String(str || "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+    return s || ("scheme_" + Date.now());
+  }
+
+  function getCategoryGroup(cat) {
+    const c = String(cat || "").trim();
+    if (!c) return "अन्य";
+    if (c.includes("बालिका")) return "बालिका शिक्षा";
+    if (c.includes("विद्यार्थी")) return "विद्यार्थी कल्याण";
+    if (c.includes("पोषण") || c.includes("स्वास्थ्य")) return "पोषण एवं स्वास्थ्य";
+    if (c.includes("डिजिटल")) return "डिजिटल शिक्षा";
+    if (c.includes("विद्यालय विकास")) return "विद्यालय विकास";
+    if (c.includes("शिक्षक")) return "शिक्षक प्रशिक्षण";
+    if (c.includes("शैक्षणिक गुणवत्ता")) return "शैक्षणिक गुणवत्ता";
+    return c;
+  }
+
+  function saveDraft() {
+    data.last_updated = todayIN();
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      $("draftPill").classList.add("show");
+    } catch (e) {}
+  }
+
+  function renderHeader() {
+    $("heroTitle").textContent = data.title || "राजस्थान शिक्षा विभाग की प्रमुख योजनाएँ";
+    $("heroState").textContent = data.state || "राजस्थान";
+    $("heroFY").textContent = data.financial_year || "2026-27";
+    $("heroDesc").textContent = data.description || "";
+    const list = Array.isArray(data.schemes) ? data.schemes : [];
+    const cats = new Set(list.map((s) => getCategoryGroup(s.category)));
+    $("statTotal").textContent = list.length;
+    $("statCats").textContent = cats.size;
+    $("statUpdated").textContent = data.last_updated || data.financial_year || "-";
+    document.title = (data.title || "सरकारी शिक्षा योजनाएँ") + " | Gyanora";
+  }
+
+  function renderCategories() {
+    const list = Array.isArray(data.schemes) ? data.schemes : [];
+    const counts = new Map();
+    const rawCats = new Set();
+    list.forEach((s) => {
+      const g = getCategoryGroup(s.category);
+      counts.set(g, (counts.get(g) || 0) + 1);
+      if (s.category) rawCats.add(s.category);
+    });
+
+    const ordered = ["ALL", ...Array.from(counts.keys())];
+    $("categoryChips").innerHTML = ordered.map((cat) => {
+      const label = cat === "ALL" ? `सभी (${list.length})` : `${cat} (${counts.get(cat)})`;
+      const cls = activeCategory === cat ? "chip active" : "chip";
+      return `<button type="button" class="${cls}" data-cat="${esc(cat)}">${esc(label)}</button>`;
+    }).join("");
+
+    $("categoryChips").querySelectorAll(".chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        renderCategories();
+        renderGrid();
+      });
+    });
+
+    $("categorySuggestions").innerHTML = Array.from(rawCats).map((c) => `<option value="${esc(c)}"></option>`).join("");
+  }
+
+  function matchesQuery(scheme, q) {
+    if (!q) return true;
+    const parts = [
+      scheme.name, scheme.category, scheme.department, scheme.description,
+      scheme.benefit, scheme.status_note, scheme.application_process,
+      Array.isArray(scheme.eligibility) ? scheme.eligibility.join(" ") : scheme.eligibility,
+      Array.isArray(scheme.installments) ? scheme.installments.map((x) => x.stage + " " + x.amount_inr).join(" ") : ""
+    ].join(" ").toLocaleLowerCase("hi");
+    return parts.includes(q);
+  }
+
+  function renderGrid() {
+    const list = Array.isArray(data.schemes) ? data.schemes : [];
+    const q = ($("searchInput").value || "").trim().toLocaleLowerCase("hi");
+    const filtered = list
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => {
+        const catOk = activeCategory === "ALL" || getCategoryGroup(item.category) === activeCategory;
+        return catOk && matchesQuery(item, q);
+      });
+
+    $("shownCount").textContent = `${filtered.length} / ${list.length} योजनाएँ`;
+
+    if (!filtered.length) {
+      $("schemesGrid").innerHTML = `<div class="empty">खोज से मेल खाती कोई योजना नहीं मिली।</div>`;
+      return;
+    }
+
+    $("schemesGrid").innerHTML = filtered.map(({ item: s, idx }) => {
+      const isFeatured = Number(s.total_benefit_inr) > 0 || (Array.isArray(s.installments) && s.installments.length > 0);
+      const amtBadge = Number(s.total_benefit_inr) > 0
+        ? `<span class="amt-badge">कुल ${esc(formatINR(s.total_benefit_inr))}</span>`
+        : "";
+      const benefitText = s.benefit || (Number(s.total_benefit_inr) > 0 ? `कुल ${formatINR(s.total_benefit_inr)} (${(s.installments || []).length} किस्तों में)` : "");
+      const portalUrl = s.official_website || s.official_portal || "";
+
+      return `
+      <article class="card ${isFeatured ? "featured" : ""}">
+        <div class="card-head">
+          <span class="cat-badge">${esc(s.category || "शिक्षा योजना")}</span>
+          ${amtBadge}
+        </div>
+        <h3>${esc(s.name)}</h3>
+        ${s.department ? `<div class="dept-line">🏛️ ${esc(s.department)}</div>` : ""}
+        <p class="card-desc">${esc(s.description || "")}</p>
+        ${benefitText ? `<div class="benefit-box"><strong>लाभ:</strong> ${esc(benefitText)}</div>` : ""}
+        ${s.status_note ? `<div class="note-line">ℹ️ ${esc(s.status_note)}</div>` : ""}
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openDetail(${idx})">📄 पूरा विवरण</button>
+          ${portalUrl ? `<a class="btn btn-soft btn-sm" href="${esc(portalUrl)}" target="_blank" rel="noopener noreferrer">🌐 पोर्टल ↗</a>` : ""}
+          <button type="button" class="btn btn-outline btn-sm" onclick="shareWhatsApp(${idx})">📲 शेयर</button>
+        </div>
+        <div class="edit-controls">
+          <button type="button" class="btn btn-amber btn-sm" onclick="openSchemeEditor(${idx})">✏️ एडिट</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="moveScheme(${idx}, -1)" title="ऊपर ले जाएँ">⬆️</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="moveScheme(${idx}, 1)" title="नीचे ले जाएँ">⬇️</button>
+          <button type="button" class="btn btn-red btn-sm" onclick="deleteScheme(${idx})">🗑️ हटाएँ</button>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function renderPortalsAndNote() {
+    const links = data.official_links && typeof data.official_links === "object" ? Object.entries(data.official_links) : [];
+    if (links.length) {
+      $("portalSection").style.display = "block";
+      $("portalGrid").innerHTML = links.map(([k, url]) => {
+        const title = PORTAL_LABELS[k] || k.replace(/_/g, " ");
+        return `<a class="portal-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>🌐 ${esc(title)}</span><span>↗</span></a>`;
+      }).join("");
+    } else {
+      $("portalSection").style.display = "none";
+    }
+
+    if (data.important_note) {
+      $("importantNoteBox").style.display = "block";
+      $("importantNoteBox").innerHTML = `<strong>⚠️ महत्वपूर्ण सूचना:</strong> ${esc(data.important_note)}`;
+    } else {
+      $("importantNoteBox").style.display = "none";
+    }
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderCategories();
+    renderGrid();
+    renderPortalsAndNote();
+  }
+
+  window.openDetail = function (idx) {
+    const s = (data.schemes || [])[idx];
+    if (!s) return;
+    $("dmCategory").textContent = s.category || "शिक्षा योजना";
+    $("dmTitle").textContent = s.name || "";
+
+    let html = "";
+    if (s.department) html += `<div class="detail-sec"><h4>🏛️ संबंधित विभाग</h4><div>${esc(s.department)}</div></div>`;
+    if (s.description) html += `<div class="detail-sec"><h4>📝 योजना का विवरण</h4><div>${esc(s.description)}</div></div>`;
+    if (s.benefit || Number(s.total_benefit_inr) > 0) {
+      const bText = s.benefit ? esc(s.benefit) : `कुल ${esc(formatINR(s.total_benefit_inr))}`;
+      html += `<div class="detail-sec"><h4>🎁 प्रमुख लाभ</h4><div class="benefit-box">${bText}</div></div>`;
+    }
+    if (Array.isArray(s.installments) && s.installments.length) {
+      const total = Number(s.total_benefit_inr) || s.installments.reduce((acc, r) => acc + (Number(r.amount_inr) || 0), 0);
+      html += `<div class="detail-sec">
+        <h4>💰 चरणवार किस्तों का विवरण</h4>
+        <table class="detail-table">
+          <thead><tr><th>क्र.</th><th>चरण / पड़ाव</th><th>विभाग</th><th class="num">राशि</th></tr></thead>
+          <tbody>
+            ${s.installments.map((inst, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td>${esc(inst.stage)}</td>
+                <td>${esc(inst.responsible_department || "-")}</td>
+                <td class="num">${esc(formatINR(inst.amount_inr))}</td>
+              </tr>`).join("")}
+            <tr style="background:#f8fafc;">
+              <td colspan="3" style="text-align:right;font-weight:800;">कुल सहायता राशि</td>
+              <td class="num" style="color:var(--green);">${esc(formatINR(total))}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`;
+    }
+    if (s.eligibility) {
+      const eligHtml = Array.isArray(s.eligibility)
+        ? `<ul class="elig-list">${s.eligibility.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>`
+        : `<div>${esc(s.eligibility)}</div>`;
+      html += `<div class="detail-sec"><h4>✅ पात्रता</h4>${eligHtml}</div>`;
+    }
+    if (s.application_process) {
+      html += `<div class="detail-sec"><h4>📋 आवेदन प्रक्रिया</h4><div>${esc(s.application_process)}</div></div>`;
+    }
+    if (s.payment_mode) {
+      html += `<div class="detail-sec"><h4>🏦 भुगतान माध्यम</h4><div>${esc(s.payment_mode)}</div></div>`;
+    }
+    if (s.status_note) {
+      html += `<div class="detail-sec"><div class="note-line">ℹ️ ${esc(s.status_note)}</div></div>`;
+    }
+
+    const portalUrl = s.official_website || s.official_portal || "";
+    const guideUrl = s.official_guidelines_source || "";
+    html += `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);">
+      ${portalUrl ? `<a class="btn btn-primary btn-sm" href="${esc(portalUrl)}" target="_blank" rel="noopener noreferrer">🌐 आधिकारिक पोर्टल खोलें ↗</a>` : ""}
+      ${guideUrl ? `<a class="btn btn-soft btn-sm" href="${esc(guideUrl)}" target="_blank" rel="noopener noreferrer">📑 आधिकारिक दिशानिर्देश PDF ↗</a>` : ""}
+      <button type="button" class="btn btn-green btn-sm" onclick="shareWhatsApp(${idx})">📲 WhatsApp पर शेयर करें</button>
+    </div>`;
+
+    $("dmBody").innerHTML = html;
+    $("detailModal").classList.add("open");
+  };
+
+  window.shareWhatsApp = function (idx) {
+    const s = (data.schemes || [])[idx];
+    if (!s) return;
+    let txt = "📚 *" + s.name + "* (" + (data.state || "राजस्थान") + " — " + (data.financial_year || "") + ")\n";
+    if (s.category) txt += "श्रेणी: " + s.category + "\n";
+    if (s.department) txt += "विभाग: " + s.department + "\n";
+    if (s.description) txt += "\n" + s.description + "\n";
+    if (Number(s.total_benefit_inr) > 0) txt += "\n💰 कुल सहायता: " + formatINR(s.total_benefit_inr) + "\n";
+    else if (s.benefit) txt += "\n🎁 लाभ: " + s.benefit + "\n";
+    if (Array.isArray(s.installments) && s.installments.length) {
+      txt += "\n*किस्तें:*\n" + s.installments.map((x, i) => (i + 1) + ". " + x.stage + " — " + formatINR(x.amount_inr)).join("\n") + "\n";
+    }
+    const url = s.official_website || s.official_portal || "";
+    if (url) txt += "\n🌐 पोर्टल: " + url + "\n";
+    txt += "\n— Gyanora (https://gyanora.github.io/tools/schemes.html)";
+    window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+  };
+
+  window.closeModal = function (id) {
+    $(id).classList.remove("open");
+  };
+
+  const FB_CONFIG = {
+    apiKey: "AIzaSyBqbA8fMf9V3n7RcSwZ4CgurXjCRhUDLEE",
+    authDomain: "gyanora5.firebaseapp.com",
+    projectId: "gyanora5",
+    storageBucket: "gyanora5.firebasestorage.app",
+    messagingSenderId: "123685090522",
+    appId: "1:123685090522:web:9145678ae42a5c6e84a1e3",
+    measurementId: "G-PW0Z2TG8D0"
+  };
+  let fbApp = null, fbAuth = null, fbDb = null, currentAdmin = null;
+
+  function loadSdk(src) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector('script[src="' + src + '"]')) { resolve(); return; }
+      const s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("SDK load failed"));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function initFirebase() {
+    if (fbApp && fbAuth && fbDb) return true;
+    try {
+      await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+      await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
+      await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
+      if (!window.firebase) return false;
+      const appName = "gyanora_schemes_admin";
+      fbApp = window.firebase.apps.find((a) => a.name === appName) || window.firebase.initializeApp(FB_CONFIG, appName);
+      fbAuth = fbApp.auth();
+      fbDb = fbApp.firestore();
+      try { await fbAuth.setPersistence(window.firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
+      fbAuth.onAuthStateChanged((user) => {
+        currentAdmin = user || null;
+        const btn = $("toggleEditBtn");
+        const lock = $("schemesAdminLock");
+        const tag = $("admUserTag");
+        if (btn) btn.style.display = currentAdmin ? "inline-flex" : "none";
+        if (lock) lock.textContent = currentAdmin ? "🔓 Admin" : "🔒";
+        if (tag) tag.textContent = currentAdmin ? ("(" + (currentAdmin.email || "Admin") + ")") : "";
+        if (!currentAdmin && editMode) {
+          editMode = false;
+          document.body.classList.remove("edit-mode");
+          $("editorBar").classList.remove("open");
+        }
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  window.openAdminLogin = async function () {
+    if (currentAdmin) {
+      if (!editMode) window.toggleEditMode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const err = $("admLoginErr");
+    if (err) { err.style.display = "none"; err.textContent = ""; }
+    $("adminLoginModal").classList.add("open");
+    await initFirebase();
+    setTimeout(() => { if ($("admEmail")) $("admEmail").focus(); }, 60);
+  };
+
+  window.submitAdminLogin = async function (ev) {
+    ev.preventDefault();
+    const err = $("admLoginErr");
+    const btn = $("admLoginBtn");
+    err.style.display = "none";
+    const ok = await initFirebase();
+    if (!ok || !fbAuth) {
+      err.textContent = "Firebase कनेक्ट नहीं हो सका।";
+      err.style.display = "block";
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "⏳ जाँच हो रही है...";
+    try {
+      const cred = await fbAuth.signInWithEmailAndPassword($("admEmail").value.trim(), $("admPass").value);
+      currentAdmin = cred.user;
+      $("admPass").value = "";
+      closeModal("adminLoginModal");
+      editMode = true;
+      document.body.classList.add("edit-mode");
+      $("editorBar").classList.add("open");
+      $("toggleEditBtn").style.display = "inline-flex";
+      $("toggleEditBtn").textContent = "✅ एडिट मोड चालू";
+      showToast("✅ सुरक्षित Admin लॉगिन सफल!");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      err.textContent = "ईमेल या पासवर्ड गलत है।";
+      err.style.display = "block";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🔐 लॉगिन करें";
+    }
+  };
+
+  window.adminLogout = async function () {
+    if (fbAuth) { try { await fbAuth.signOut(); } catch (e) {} }
+    currentAdmin = null;
+    editMode = false;
+    document.body.classList.remove("edit-mode");
+    $("editorBar").classList.remove("open");
+    $("toggleEditBtn").style.display = "none";
+    showToast("🚪 सुरक्षित लॉगआउट हो गया।");
+  };
+
+  window.saveSchemesToCloud = async function () {
+    if (!currentAdmin) { window.openAdminLogin(); return; }
+    const ok = await initFirebase();
+    if (!ok || !fbDb) { showToast("Firebase लोड नहीं हुआ"); return; }
+    const btn = $("btnCloudSaveSchemes");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ क्लाउड पर सेव हो रहा है..."; }
+    try {
+      data.last_updated = todayIN();
+      await fbDb.collection("gyanora_data").doc("schemes").set({
+        payload: JSON.stringify(data),
+        last_updated: data.last_updated,
+        updatedBy: currentAdmin.email || currentAdmin.uid,
+        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+      });
+      liveData = JSON.parse(JSON.stringify(data));
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      $("draftPill").classList.remove("show");
+      renderAll();
+      showToast("✅ सभी योजनाएँ क्लाउड पर लाइव सेव हो गईं!");
+    } catch (e) {
+      if (e && e.code && e.code.includes("permission-denied")) {
+        showToast("⛔ Permission Denied: gyanora5 के Firestore Rules में gyanora50@gmail.com नियम Publish करें।");
+      } else {
+        showToast("❌ सेव विफल: " + (e.message || ""));
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "☁️ क्लाउड पर लाइव सेव करें"; }
+    }
+  };
+
+  window.toggleEditMode = function () {
+    if (!currentAdmin) { window.openAdminLogin(); return; }
+    editMode = !editMode;
+    document.body.classList.toggle("edit-mode", editMode);
+    $("editorBar").classList.toggle("open", editMode);
+    $("toggleEditBtn").textContent = editMode ? "✅ एडिट मोड चालू" : "✏️ एडमिन एडिट";
+  };
+
+  window.addInstallmentRow = function (stage = "", amount = "", dept = "") {
+    const row = document.createElement("div");
+    row.className = "inst-row";
+    row.innerHTML = `
+      <input type="text" class="inst-stage" placeholder="चरण (जैसे: कक्षा 1 में प्रवेश)" value="${esc(stage)}">
+      <input type="number" class="inst-amt" min="0" placeholder="राशि ₹" value="${esc(amount)}">
+      <input type="text" class="inst-dept" placeholder="विभाग (जैसे: शिक्षा विभाग)" value="${esc(dept)}">
+      <button type="button" class="btn btn-red btn-sm" onclick="this.parentElement.remove()">✕</button>
+    `;
+    $("instContainer").appendChild(row);
+  };
+
+  window.openSchemeEditor = function (idx) {
+    $("seIndex").value = idx;
+    $("instContainer").innerHTML = "";
+    if (idx >= 0 && data.schemes[idx]) {
+      const s = data.schemes[idx];
+      $("seModalTitle").textContent = "✏️ योजना संपादित करें";
+      $("seName").value = s.name || "";
+      $("seCategory").value = s.category || "";
+      $("seDept").value = s.department || "";
+      $("seDesc").value = s.description || "";
+      $("seBenefit").value = s.benefit || "";
+      $("seTotalInr").value = s.total_benefit_inr || "";
+      $("seEligibility").value = Array.isArray(s.eligibility) ? s.eligibility.join("\n") : (s.eligibility || "");
+      $("seProcess").value = s.application_process || "";
+      $("sePayment").value = s.payment_mode || "";
+      $("sePortal").value = s.official_website || s.official_portal || "";
+      $("seGuideline").value = s.official_guidelines_source || "";
+      $("seStatusNote").value = s.status_note || "";
+      if (Array.isArray(s.installments)) {
+        s.installments.forEach((x) => addInstallmentRow(x.stage, x.amount_inr, x.responsible_department));
+      }
+    } else {
+      $("seModalTitle").textContent = "➕ नई योजना जोड़ें";
+      $("schemeForm").reset();
+      $("seDept").value = "स्कूल शिक्षा विभाग";
+    }
+    $("schemeEditModal").classList.add("open");
+  };
+
+  window.saveSchemeForm = function (ev) {
+    ev.preventDefault();
+    const idx = parseInt($("seIndex").value, 10);
+    const name = $("seName").value.trim();
+    const existing = idx >= 0 ? data.schemes[idx] : null;
+    const obj = {
+      id: existing && existing.id ? existing.id : slugify(name),
+      name,
+      category: $("seCategory").value.trim(),
+      department: $("seDept").value.trim(),
+      description: $("seDesc").value.trim()
+    };
+    const benefit = $("seBenefit").value.trim();
+    if (benefit) obj.benefit = benefit;
+    const totalInr = Number($("seTotalInr").value);
+    if (totalInr > 0) obj.total_benefit_inr = totalInr;
+
+    const instRows = Array.from($("instContainer").querySelectorAll(".inst-row")).map((r) => ({
+      stage: r.querySelector(".inst-stage").value.trim(),
+      amount_inr: Number(r.querySelector(".inst-amt").value) || 0,
+      responsible_department: r.querySelector(".inst-dept").value.trim()
+    })).filter((x) => x.stage);
+    if (instRows.length) obj.installments = instRows;
+
+    const eligLines = $("seEligibility").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (eligLines.length === 1) obj.eligibility = eligLines[0];
+    else if (eligLines.length > 1) obj.eligibility = eligLines;
+
+    const proc = $("seProcess").value.trim();
+    if (proc) obj.application_process = proc;
+    const pay = $("sePayment").value.trim();
+    if (pay) obj.payment_mode = pay;
+    const portal = $("sePortal").value.trim();
+    if (portal) obj.official_portal = portal;
+    const guide = $("seGuideline").value.trim();
+    if (guide) obj.official_guidelines_source = guide;
+    const note = $("seStatusNote").value.trim();
+    if (note) obj.status_note = note;
+
+    if (idx >= 0) data.schemes[idx] = obj;
+    else data.schemes.unshift(obj);
+
+    saveDraft();
+    closeModal("schemeEditModal");
+    renderAll();
+    showToast(idx >= 0 ? "योजना अपडेट हो गई ✓ (लाइव करने हेतु JSON डाउनलोड करें)" : "नई योजना जुड़ गई ✓");
+  };
+
+  window.moveScheme = function (idx, dir) {
+    const target = idx + dir;
+    if (target < 0 || target >= data.schemes.length) return;
+    const temp = data.schemes[idx];
+    data.schemes[idx] = data.schemes[target];
+    data.schemes[target] = temp;
+    saveDraft();
+    renderAll();
+  };
+
+  window.deleteScheme = function (idx) {
+    const s = data.schemes[idx];
+    if (!s || !confirm(`क्या आप "${s.name}" योजना को हटाना चाहते हैं?`)) return;
+    data.schemes.splice(idx, 1);
+    saveDraft();
+    renderAll();
+    showToast("योजना हटा दी गई");
+  };
+
+  window.openMetaEditor = function () {
+    $("meTitle").value = data.title || "";
+    $("meState").value = data.state || "राजस्थान";
+    $("meFY").value = data.financial_year || "2026-27";
+    $("meDesc").value = data.description || "";
+    $("meNote").value = data.important_note || "";
+    $("metaEditModal").classList.add("open");
+  };
+
+  window.saveMetaForm = function (ev) {
+    ev.preventDefault();
+    data.title = $("meTitle").value.trim();
+    data.state = $("meState").value.trim();
+    data.financial_year = $("meFY").value.trim();
+    data.description = $("meDesc").value.trim();
+    data.important_note = $("meNote").value.trim();
+    saveDraft();
+    closeModal("metaEditModal");
+    renderAll();
+    showToast("सत्र व मुख्य विवरण अपडेट हो गया ✓");
+  };
+
+  window.downloadSchemesJson = function () {
+    data.last_updated = todayIN();
+    const jsonStr = JSON.stringify(data, null, 2) + "\n";
+    const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "schemes.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast("schemes.json डाउनलोड हो गई ✓ — इसे GitHub के tools/ में अपलोड करें");
+  };
+
+  window.importSchemesJson = function (ev) {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || !Array.isArray(parsed.schemes)) throw new Error("schemes एरे नहीं मिला");
+        data = parsed;
+        activeCategory = "ALL";
+        saveDraft();
+        renderAll();
+        showToast(`${data.schemes.length} योजनाएँ सफलतापूर्वक लोड हो गईं ✓`);
+      } catch (err) {
+        showToast("अमान्य JSON फाइल: " + err.message);
+      }
+    };
+    reader.readAsText(file, "UTF-8");
+    ev.target.value = "";
+  };
+
+  window.resetToLiveJson = function () {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    $("draftPill").classList.remove("show");
+    data = JSON.parse(JSON.stringify(liveData));
+    activeCategory = "ALL";
+    renderAll();
+    showToast("मूल लाइव योजनाओं पर वापस आ गए ✓");
+  };
+
+  async function init() {
+    $("yearNow").textContent = new Date().getFullYear();
+    $("searchInput").addEventListener("input", renderGrid);
+
+    try {
+      const resp = await fetch("./schemes.json", { cache: "no-cache" });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      liveData = await resp.json();
+    } catch (e) {
+      liveData = JSON.parse($("fallback-schemes-json").textContent);
+    }
+
+    try {
+      const saved = localStorage.getItem(DRAFT_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.schemes)) {
+          data = parsed;
+          $("draftPill").classList.add("show");
+        }
+      }
+    } catch (e) {}
+
+    if (!data) data = JSON.parse(JSON.stringify(liveData));
+    renderAll();
+
+    const fbOk = await initFirebase();
+    if (fbOk && fbDb) {
+      try {
+        const snap = await fbDb.collection("gyanora_data").doc("schemes").get();
+        if (snap.exists && snap.data() && typeof snap.data().payload === "string") {
+          const cloudParsed = JSON.parse(snap.data().payload);
+          if (cloudParsed && Array.isArray(cloudParsed.schemes)) {
+            liveData = cloudParsed;
+            if (!localStorage.getItem(DRAFT_KEY)) {
+              data = JSON.parse(JSON.stringify(liveData));
+              renderAll();
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("admin") === "1") {
+        setTimeout(() => window.openAdminLogin(), 350);
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
