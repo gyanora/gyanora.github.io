@@ -52,6 +52,16 @@
       "live": true
     },
     {
+      "id": "govt-schemes",
+      "icon": "🏛️",
+      "title": "सरकारी शिक्षा योजनाएँ (2026-27)",
+      "description": "लाडो प्रोत्साहन (₹1.5 लाख), साइकिल, गार्गी, PM POSHAN, टैबलेट सहायता सहित 29 योजनाएँ — JSON से कभी भी अपडेट करें।",
+      "search": "sarkari yojana schemes lado protsahan gargi bicycle textbook uniform tablet pm poshan सरकारी योजनाएं छात्रवृत्ति",
+      "url": "./tools/schemes/",
+      "status": "खोलें",
+      "live": true
+    },
+    {
       "id": "sessional-marks",
       "icon": "📊",
       "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)",
@@ -174,6 +184,12 @@
   ],
   "teacherLinks": [
     {
+      "icon": "🏛️",
+      "title": "राजस्थान शिक्षा विभाग की योजनाएँ (2026-27)",
+      "url": "./tools/schemes/",
+      "status": "खोलें"
+    },
+    {
       "icon": "🍲",
       "title": "MDM कैलकुलेटर (पोषाहार व UC)",
       "url": "./tools/mdm/",
@@ -231,9 +247,9 @@
     },
     {
       "icon": "🏅",
-      "title": "छात्रवृत्ति एवं योजनाएं",
-      "url": "#",
-      "status": "जल्द उपलब्ध"
+      "title": "छात्रवृत्ति एवं सरकारी योजनाएँ (2026-27)",
+      "url": "./tools/schemes/",
+      "status": "खोलें"
     }
   ]
 }
