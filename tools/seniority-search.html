@@ -2130,7 +2130,7 @@ footer {
         <form id="admin-login-form" onsubmit="submitAdminLogin(event)">
             <div class="field">
                 <label for="adm-email">एडमिन ईमेल (Admin Email) *</label>
-                <input type="email" id="adm-email" class="input" placeholder="gupsthinglonkidhani@gmail.com" autocomplete="username" required>
+                <input type="email" id="adm-email" class="input" placeholder="gyanora50@gmail.com" autocomplete="username" required>
             </div>
             <div class="field">
                 <label for="adm-pass">पासवर्ड (Password) *</label>
@@ -2336,7 +2336,7 @@ footer {
     var SESSION_FLAG_KEY = 'gups_active_login_session_v1';
     var IDB_NAME = 'gups_seniority_permanent_db_v1';
     var IDB_STORE = 'cadres';
-    var CLOUD_COLLECTION = 'school_portal';
+    var CLOUD_COLLECTION = 'gyanora_data';
     var CLOUD_CHUNK_SIZE = 650000;
     var REMOTE_COMBINED_URL = 'seniority-data/seniority-data.json';
     var PAGE_SIZE = 50;
@@ -4162,12 +4162,13 @@ footer {
         try {
             if (typeof window.firebase === 'undefined' || !window.firebase.initializeApp) return;
             var firebaseConfig = {
-                apiKey: "AIzaSyA5Mn41dFu9GHb7MUhVNbIuSBjfemrddUs",
-                authDomain: "gups-thinglon-ki-dhani-6f41e.firebaseapp.com",
-                projectId: "gups-thinglon-ki-dhani-6f41e",
-                storageBucket: "gups-thinglon-ki-dhani-6f41e.firebasestorage.app",
-                messagingSenderId: "1028820395437",
-                appId: "1:1028820395437:web:b0d57c275454da2ef0ed24"
+                apiKey: "AIzaSyBqbA8fMf9V3n7RcSwZ4CgurXjCRhUDLEE",
+                authDomain: "gyanora5.firebaseapp.com",
+                projectId: "gyanora5",
+                storageBucket: "gyanora5.firebasestorage.app",
+                messagingSenderId: "123685090522",
+                appId: "1:123685090522:web:9145678ae42a5c6e84a1e3",
+                measurementId: "G-PW0Z2TG8D0"
             };
             if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
             fbDb = firebase.firestore();
