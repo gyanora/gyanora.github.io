@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "28 दिसंबर 2026, 05:20 PM IST",
+    "lastUpdated": "28 दिसंबर 2026, 07:35 PM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -50,7 +50,8 @@
       "search": "mdm calculator mid day meal posahar uc cbeo adcf पोषाहार एमडीएम",
       "url": "./tools/mdm/",
       "status": "खोलें",
-      "live": true
+      "live": true,
+      "installUrl": "https://gups-tkd.github.io/tkd/?install=1"
     },
     {
       "id": "income-tax",
@@ -60,7 +61,8 @@
       "search": "income tax ga55 ga-55a form 124 ifms आयकर टैक्स गणना",
       "url": "./tools/incometax.html",
       "status": "खोलें",
-      "live": true
+      "live": true,
+      "installUrl": "https://gups-tkd.github.io/itax/?install=1"
     },
     {
       "id": "seniority-search",
@@ -80,7 +82,8 @@
       "search": "apar acr ipr annual performance appraisal report वार्षिक कार्य मूल्यांकन प्रतिवेदन स्थावर सम्पत्ति",
       "url": "./tools/apar-acr.html",
       "status": "खोलें",
-      "live": true
+      "live": true,
+      "installUrl": "https://gups-tkd.github.io/acr/?install=1"
     },
     {
       "id": "letterhead-pro",
@@ -90,7 +93,8 @@
       "search": "letterhead id card pro poster pamphlet invitation certificate barcode excel लेटर पैड पहचान पत्र पोस्टर पंपलेट आमंत्रण प्रमाण पत्र",
       "url": "./tools/letterhead-pro.html",
       "status": "खोलें",
-      "live": true
+      "live": true,
+      "installUrl": "https://gups-tkd.github.io/letterhead-pro/?install=1"
     },
     {
       "id": "govt-schemes",
@@ -110,7 +114,8 @@
       "search": "sessional marks board class 5 8 सत्रांक मूल्यांकन परीक्षा",
       "url": "./tools/sessional-marks.html",
       "status": "खोलें",
-      "live": true
+      "live": true,
+      "installUrl": "https://gups-tkd.github.io/sessional-marks/?install=1"
     },
     {
       "id": "question-paper",
