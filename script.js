@@ -248,15 +248,36 @@
       ".gy-top-btn{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;vertical-align:middle;transition:.15s}",
       ".gy-top-btn:hover{background:#ff6b00;border-color:#ff6b00}",
       ".gy-top-install{display:none;background:#ff6b00;border-color:#fde047}",
-      /* Live Notice Ticker */
-      ".gy-ticker{background:linear-gradient(90deg,#fff7ed,#ffffff);border:1.5px solid #fed7aa;border-left:5px solid #ff6b00;border-radius:14px;padding:10px 14px;margin-bottom:22px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(255,107,0,.08);overflow:hidden}",
+      /* WhatsApp Share Buttons */
+      ".gy-top-wa{background:#16a34a !important;border-color:#4ade80 !important;color:#fff !important}",
+      ".gy-top-wa:hover{background:#15803d !important}",
+      ".gy-hero-wa{background:#25d366 !important;color:#052e16 !important;border-color:#86efac !important;font-weight:800 !important;gap:6px !important}",
+      ".gy-hero-wa:hover{background:#16a34a !important;color:#ffffff !important}",
+      ".gy-wa-btn{border:1px solid #bbf7d0;background:#f0fdf4;color:#15803d;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;transition:.15s;flex-shrink:0;padding:0}",
+      ".gy-wa-btn:hover{background:#16a34a;border-color:#16a34a;color:#ffffff;transform:scale(1.08)}",
+      ".gy-wa-btn svg{width:15px;height:15px;display:block;fill:currentColor}",
+      "body.dark .gy-wa-btn{background:#052e16;border-color:#166534;color:#86efac}",
+      "body.dark .gy-wa-btn:hover{background:#16a34a;color:#fff}",
+      ".gy-foot-wa{background:rgba(22,163,74,.25) !important;border-color:rgba(74,222,128,.55) !important;color:#bbf7d0 !important;opacity:.95 !important}",
+      ".gy-foot-wa:hover{background:#16a34a !important;color:#fff !important}",
+      /* Live Running Notice Ticker (Seamless Auto-Marquee) */
+      "@keyframes gyTickerScroll{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}",
+      ".gy-ticker{background:linear-gradient(90deg,#fff7ed,#ffffff);border:1.5px solid #fed7aa;border-left:5px solid #ff6b00;border-radius:14px;padding:8px 12px;margin-bottom:22px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px rgba(255,107,0,.1);overflow:hidden}",
       "body.dark .gy-ticker{background:linear-gradient(90deg,#271a0e,#13203b);border-color:#9a3412}",
-      ".gy-ticker-badge{background:#ff6b00;color:#fff;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0}",
-      ".gy-ticker-list{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;align-items:center;font-size:13px;font-weight:700;color:#123b80;white-space:nowrap}",
-      "body.dark .gy-ticker-list{color:#fde68a}",
-      ".gy-ticker-list::-webkit-scrollbar{display:none}",
-      ".gy-ticker-item{display:inline-flex;align-items:center;gap:5px;padding:2px 6px;border-radius:8px;transition:.15s}",
-      ".gy-ticker-item:hover{background:rgba(255,107,0,.14);color:#ea580c}",
+      ".gy-ticker-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#dc2626,#ff6b00);color:#fff;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap;flex-shrink:0;box-shadow:0 3px 10px rgba(220,38,38,.25)}",
+      ".gy-ticker-badge .gy-pulse{background:#fff;width:7px;height:7px}",
+      ".gy-ticker-badge .gy-pulse:after{border-color:#fde047}",
+      ".gy-ticker-viewport{flex:1;min-width:0;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%)}",
+      ".gy-ticker-track{display:inline-flex;align-items:center;width:max-content;will-change:transform;animation:gyTickerScroll var(--gy-ticker-dur,26s) linear infinite}",
+      ".gy-ticker:hover .gy-ticker-track,.gy-ticker.is-paused .gy-ticker-track{animation-play-state:paused}",
+      ".gy-ticker-group{display:inline-flex;align-items:center;gap:18px;padding-right:34px;font-size:13.2px;font-weight:700;color:#123b80;white-space:nowrap}",
+      "body.dark .gy-ticker-group{color:#fde68a}",
+      ".gy-ticker-sep{color:#ff6b00;opacity:.7;font-weight:900;user-select:none}",
+      ".gy-ticker-item{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:8px;transition:.15s}",
+      ".gy-ticker-item:hover{background:rgba(255,107,0,.15);color:#ea580c}",
+      ".gy-ticker-ctrl{flex-shrink:0;border:1px solid #fed7aa;background:#fff7ed;color:#c2410c;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:12px;cursor:pointer;font-family:inherit;transition:.15s}",
+      ".gy-ticker-ctrl:hover{background:#ff6b00;color:#fff;border-color:#ff6b00}",
+      "body.dark .gy-ticker-ctrl{background:#1e293b;border-color:#9a3412;color:#fde68a}",
       /* Unified Global Search Box */
       ".gy-global-search-wrap{background:#ffffff;border:2px solid #cfe0fc;border-radius:16px;padding:14px 16px;margin-bottom:24px;box-shadow:0 8px 24px rgba(18,59,128,.08)}",
       ".gy-gs-row{display:flex;gap:10px;align-items:center}",
@@ -275,7 +296,7 @@
       ".gy-pinned-sec{background:linear-gradient(110deg,#fffbeb,#ffffff);border:1.5px solid #fde68a;border-radius:16px;padding:16px;margin-bottom:28px}",
       "body.dark .gy-pinned-sec{background:linear-gradient(110deg,#241c0d,#13203b);border-color:#78350f}",
       "@media(max-width:960px){.gy-gs-results{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-      "@media(max-width:650px){.gy-gs-results{grid-template-columns:1fr}.gy-ticker{flex-direction:column;align-items:flex-start;gap:6px}}",
+      "@media(max-width:650px){.gy-gs-results{grid-template-columns:1fr}.gy-ticker{padding:7px 9px;gap:7px}.gy-ticker-badge{font-size:10.5px;padding:4px 8px}.gy-ticker-group{font-size:12.5px}}",
 
       "@media(max-width:960px){.grid,.ul-grid,.gy-featured-grid,.gy-qp-grid,.gy-res-extras{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.gy-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
       "@media(max-width:760px){.gy-tab-strip{display:block}}",
@@ -473,6 +494,49 @@
     renderTools(siteData ? siteData.tools : FALLBACK_DATA.tools);
   }
 
+
+  const WA_ICON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42zm-8.46 18.33h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.73.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.89-9.91 9.89zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>';
+
+  function resolveFullUrl(relUrl) {
+    if (!relUrl || relUrl === "#") return "https://gyanora.github.io/";
+    try {
+      return new URL(relUrl, window.location.href).href;
+    } catch (e) {
+      return "https://gyanora.github.io/";
+    }
+  }
+
+  function sharePortalOnWhatsApp(ev) {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    const liveCnt = (siteData && Array.isArray(siteData.tools))
+      ? siteData.tools.filter((t) => t.live !== false && t.url && t.url !== "#").length
+      : 21;
+    const ulCnt = (siteData && Array.isArray(siteData.usefulLinks))
+      ? siteData.usefulLinks.reduce((acc, c) => acc + (Array.isArray(c.links) ? c.links.length : 0), 0)
+      : 57;
+    const msg =
+      `📚 *Gyanora — ज्ञान का आधुनिक संसार*\n` +
+      `राजस्थान शिक्षा विभाग के शिक्षकों, विद्यालयों व विद्यार्थियों के लिए ऑल-इन-वन डिजिटल पोर्टल:\n\n` +
+      `✅ ${liveCnt} लाइव एजुकेशन टूल्स (MDM, आयकर GA-55A, वरिष्ठता, APAR/IPR, लेटर पैड व ID Pro, फोटो 20/50 KB कंप्रेसर, Kruti Dev कन्वर्टर, शिविरा पंचांग 2026-27, 7th Pay Matrix, RBSE क्विज़)\n` +
+      `🔗 ${ulCnt} महत्वपूर्ण सरकारी पोर्टल (शाला दर्पण, PayManager, IFMS 3.0, RBSE, SSO)\n\n` +
+      `👉 अभी खोलें:\nhttps://gyanora.github.io/`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+  }
+
+  function shareToolOnWhatsApp(toolId, ev) {
+    if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+    const tools = (siteData && Array.isArray(siteData.tools)) ? siteData.tools : FALLBACK_DATA.tools;
+    const item = tools.find((t) => t && t.id === toolId);
+    if (!item) { sharePortalOnWhatsApp(); return; }
+    const fullUrl = resolveFullUrl(item.url);
+    const msg =
+      `${item.icon || "🧰"} *${item.title}*\n` +
+      `${item.description || ""}\n\n` +
+      `👉 सीधा टूल खोलें:\n${fullUrl}\n\n` +
+      `📚 सभी 21 शिक्षा टूल्स देखें — Gyanora:\nhttps://gyanora.github.io/`;
+    window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+  }
+
   function initDarkModeAndPwa() {
     try {
       if (localStorage.getItem(THEME_KEY) === "dark") document.body.classList.add("dark");
@@ -533,6 +597,28 @@
         });
         topbar.appendChild(ib);
       }
+      if (!byId("gyTopWaBtn")) {
+        const wb = document.createElement("button");
+        wb.type = "button";
+        wb.id = "gyTopWaBtn";
+        wb.className = "gy-top-btn gy-top-wa";
+        wb.title = "Gyanora को WhatsApp पर शेयर करें";
+        wb.innerHTML = `${WA_ICON_SVG.replace("<svg ", '<svg style="width:12px;height:12px;fill:currentColor;" ')}<span>शेयर</span>`;
+        wb.addEventListener("click", sharePortalOnWhatsApp);
+        topbar.appendChild(wb);
+      }
+    }
+
+    /* Add WhatsApp Share button in Hero Banner Actions */
+    const heroActions = document.querySelector(".hero .actions");
+    if (heroActions && !byId("gyHeroWaBtn")) {
+      const hwb = document.createElement("button");
+      hwb.type = "button";
+      hwb.id = "gyHeroWaBtn";
+      hwb.className = "btn gy-hero-wa";
+      hwb.innerHTML = `${WA_ICON_SVG.replace("<svg ", '<svg style="width:16px;height:16px;fill:currentColor;" ')}<span>WhatsApp पर शेयर करें</span>`;
+      hwb.addEventListener("click", sharePortalOnWhatsApp);
+      heroActions.appendChild(hwb);
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -655,6 +741,7 @@
           <div class="card-top">
             <div class="ico">${safe(item.icon)}</div>
             <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="gy-wa-btn" data-wa-id="${safe(item.id)}" title="इस टूल को WhatsApp पर शेयर करें">${WA_ICON_SVG}</button>
               <button type="button" class="gy-fav-btn ${isFav ? "active" : ""}" data-fav-id="${safe(item.id)}" title="${isFav ? "पिन हटाएँ" : "होम पर पिन करें"}">${isFav ? "★" : "☆"}</button>
               <span class="badge badge-live">लाइव</span>
             </div>
@@ -665,18 +752,26 @@
         </a>`;
     };
 
+    const tickerItemsHtml = tickerAll.map((n) => {
+      const isHash = String(n.url || "").startsWith("#");
+      return isHash
+        ? `<a class="gy-ticker-item" href="${safe(n.url)}" data-jump="${safe(n.url.replace('#',''))}">${safe(n.icon || "📌")} ${safe(n.text)}</a>`
+        : `<a class="gy-ticker-item" href="${safe(n.url || "#")}" target="_blank" rel="noopener noreferrer">${safe(n.icon || "📌")} ${safe(n.text)} ↗</a>`;
+    }).join('<span class="gy-ticker-sep">✦</span>');
+    const totalTickerChars = tickerAll.reduce((acc, n) => acc + String(n.text || "").length, 0);
+    const tickerDurSec = Math.max(18, Math.min(70, Math.round(totalTickerChars * 0.22)));
+
     dash.innerHTML = `
       ${tickerAll.length ? `
-      <div class="gy-ticker" aria-label="नवीनतम सूचनाएँ">
-        <span class="gy-ticker-badge">🔔 ताज़ा अपडेट</span>
-        <div class="gy-ticker-list">
-          ${tickerAll.map((n) => {
-            const isHash = String(n.url || "").startsWith("#");
-            return isHash
-              ? `<a class="gy-ticker-item" href="${safe(n.url)}" data-jump="${safe(n.url.replace('#',''))}">${safe(n.icon || "📌")} ${safe(n.text)}</a>`
-              : `<a class="gy-ticker-item" href="${safe(n.url || "#")}" target="_blank" rel="noopener noreferrer">${safe(n.icon || "📌")} ${safe(n.text)} ↗</a>`;
-          }).join('<span style="opacity:.35;">|</span>')}
+      <div class="gy-ticker" id="gyLiveTicker" aria-label="ताज़ा सूचना पट्टी">
+        <span class="gy-ticker-badge"><span class="gy-pulse"></span><span>ताज़ा सूचना</span></span>
+        <div class="gy-ticker-viewport">
+          <div class="gy-ticker-track" style="--gy-ticker-dur:${tickerDurSec}s;">
+            <div class="gy-ticker-group">${tickerItemsHtml}<span class="gy-ticker-sep">✦</span></div>
+            <div class="gy-ticker-group" aria-hidden="true">${tickerItemsHtml}<span class="gy-ticker-sep">✦</span></div>
+          </div>
         </div>
+        <button type="button" class="gy-ticker-ctrl" id="gyTickerToggle" title="सूचना पट्टी रोकें / चलाएँ">⏸</button>
       </div>` : ""}
 
       <div class="gy-global-search-wrap">
@@ -782,6 +877,20 @@
     dash.querySelectorAll("[data-fav-id]").forEach((btn) => {
       btn.addEventListener("click", (ev) => toggleFavTool(btn.dataset.favId, ev));
     });
+
+    dash.querySelectorAll("[data-wa-id]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => shareToolOnWhatsApp(btn.dataset.waId, ev));
+    });
+
+    const tkWrap = byId("gyLiveTicker");
+    const tkBtn = byId("gyTickerToggle");
+    if (tkWrap && tkBtn) {
+      tkBtn.addEventListener("click", () => {
+        const paused = tkWrap.classList.toggle("is-paused");
+        tkBtn.textContent = paused ? "▶" : "⏸";
+        tkBtn.title = paused ? "सूचना पट्टी चलाएँ" : "सूचना पट्टी रोकें";
+      });
+    }
 
     const gsInput = byId("gyGlobalSearch");
     const gsRes = byId("gyGlobalSearchResults");
@@ -955,6 +1064,7 @@
         <div class="card-top">
           <div class="ico">${safe(item.icon)}</div>
           <div style="display:flex;align-items:center;gap:6px;">
+            ${isLive && item.id ? `<button type="button" class="gy-wa-btn" data-wa-id="${safe(item.id)}" title="इस टूल को WhatsApp पर शेयर करें">${WA_ICON_SVG}</button>` : ""}
             ${isLive && item.id ? `<button type="button" class="gy-fav-btn ${getFavIds().includes(item.id) ? "active" : ""}" data-fav-id="${safe(item.id)}" title="होम पर पिन करें">${getFavIds().includes(item.id) ? "★" : "☆"}</button>` : ""}
             <span class="badge ${isLive ? "badge-live" : "badge-soon"}">${isLive ? "लाइव" : "जल्द"}</span>
           </div>
@@ -967,6 +1077,9 @@
 
     grid.querySelectorAll("[data-fav-id]").forEach((btn) => {
       btn.addEventListener("click", (ev) => toggleFavTool(btn.dataset.favId, ev));
+    });
+    grid.querySelectorAll("[data-wa-id]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => shareToolOnWhatsApp(btn.dataset.waId, ev));
     });
 
     if (query) {
@@ -1155,7 +1268,7 @@
         </div>
         <div class="gy-right-meta">
           <span class="gy-clock-text" id="gyLiveClock"></span>
-          <button type="button" id="gyFeedbackBtn" class="gy-admin-lock" title="सुझाव या नया टूल अनुरोध">💬 सुझाव</button><button type="button" id="gyAdminLockBtn" class="gy-admin-lock" title="Admin Login">🔒</button>
+          <button type="button" id="gyFooterWaBtn" class="gy-admin-lock gy-foot-wa" title="Gyanora को WhatsApp पर शेयर करें">📲 शेयर करें</button><button type="button" id="gyFeedbackBtn" class="gy-admin-lock" title="सुझाव या नया टूल अनुरोध">💬 सुझाव</button><button type="button" id="gyAdminLockBtn" class="gy-admin-lock" title="Admin Login">🔒</button>
         </div>
       </div>
     `;
@@ -1164,6 +1277,7 @@
     if (footer) footer.appendChild(bar);
     else document.body.appendChild(bar);
 
+    const fwaBtn = byId("gyFooterWaBtn"); if (fwaBtn) fwaBtn.addEventListener("click", sharePortalOnWhatsApp);
     const fbBtn = byId("gyFeedbackBtn"); if (fbBtn) fbBtn.addEventListener("click", openFeedbackModal);
     const lockBtn = byId("gyAdminLockBtn");
     if (lockBtn) {
@@ -1917,8 +2031,8 @@
           </div>
         </div>
         <div class="gy-field">
-          <label for="gySetNotice">🔔 होम पेज लाइव नोटिस पट्टी (प्रमुख घोषणा — खाली छोड़ने पर डिफ़ॉल्ट दिखेगा)</label>
-          <input type="text" id="gySetNotice" value="${safe((s.notices && s.notices[0] && s.notices[0].text) || "")}" placeholder="जैसे: नया DA आदेश जारी — Circulars टैब देखें">
+          <label for="gySetNotice">🔔 होम पेज लाइव चलती सूचना पट्टी (हर पंक्ति में एक सूचना लिखें — वैकल्पिक लिंक के लिए <code>|</code> लगाएँ)</label>
+          <textarea id="gySetNotice" rows="4" placeholder="उदा. नया DA आदेश जारी | ./tools/circular.html&#10;शिविरा पंचांग 2026-27 लाइव है | ./tools/shivira-panchang.html">${safe((Array.isArray(s.notices) && s.notices.length ? s.notices : (FALLBACK_DATA.site.notices || [])).map((n) => n.text + (n.url && n.url !== "#tools" ? " | " + n.url : "")).join("\n"))}</textarea>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
           <button type="button" class="gy-btn gy-btn-primary gy-btn-sm" id="gyApplySettingsBtn">✓ सेटिंग्स लागू करें</button>
@@ -1931,12 +2045,15 @@
         }
       };
       byId("gyApplySettingsBtn").onclick = () => {
-        const customNoticeText = (byId("gySetNotice") && byId("gySetNotice").value.trim()) || "";
-        const updatedNotices = Array.isArray(siteData.site && siteData.site.notices) ? cloneObj(siteData.site.notices) : cloneObj(FALLBACK_DATA.site.notices || []);
-        if (customNoticeText) {
-          if (updatedNotices.length) updatedNotices[0].text = customNoticeText;
-          else updatedNotices.unshift({ icon: "📢", text: customNoticeText, url: "#tools" });
-        }
+        const rawLines = ((byId("gySetNotice") && byId("gySetNotice").value) || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const updatedNotices = rawLines.length
+          ? rawLines.map((line, idx) => {
+              const parts = line.split("|");
+              const text = (parts[0] || "").trim();
+              const url = (parts[1] || "").trim() || "#tools";
+              return { icon: idx === 0 ? "📢" : "✨", text, url };
+            })
+          : cloneObj(FALLBACK_DATA.site.notices || []);
         siteData.site = Object.assign({}, siteData.site || {}, {
           githubRepo: byId("gySetRepo").value.trim(),
           firebaseDatabaseURL: byId("gySetRtdb").value.trim(),
