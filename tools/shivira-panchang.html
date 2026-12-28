@@ -390,6 +390,8 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
         </table>
       </div>
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+        <button type="button" class="btn btn-orange btn-sm" onclick="sendHolidaysToMdm()">🍲 MDM कैलकुलेटर में अवकाश सिंक करें</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="exportMdmHolidaysJson()">📤 MDM अवकाश फाइल (.json)</button>
         <button type="button" class="btn btn-green btn-sm" onclick="shareMonthWa()">📲 इस माह का विवरण WhatsApp करें</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="resetCurrentMonthSynced()">↺ इस माह के सिंक्ड/स्थानीय बदलाव रीसेट</button>
       </div>
@@ -401,7 +403,10 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
     <div class="card no-print">
       <h2>
         <span id="uploadHeading">📤 माहवार शिविरा पंचांग PDF / फोटो अपलोड व ऑटो-सिंक</span>
-        <span class="badge badge-blue">⚡ PDF टेक्स्ट + हिंदी OCR ऑटो-सिंक</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="badge badge-blue">⚡ PDF टेक्स्ट + हिंदी OCR ऑटो-सिंक</span>
+          <button type="button" class="btn btn-orange btn-sm" onclick="sendHolidaysToMdm()">🍲 MDM में अवकाश भेजें</button>
+        </span>
       </h2>
 
       <div class="grid-2">
@@ -691,6 +696,7 @@ try {
 } catch (e) {}
 
 function persistLocalStore() {
+  shiviraStore.updatedAtTs = Date.now();
   try { localStorage.setItem(LS_STATE, JSON.stringify(shiviraStore)); } catch (e) {}
   try { localStorage.setItem(LS_CUST, JSON.stringify(customHols)); } catch (e) {}
 }
@@ -1426,6 +1432,7 @@ function renderSyncReviewBox(items, rawText) {
       <strong style="color:var(--green);font-size:14px;">✅ ऑटो-सिंक समीक्षा (${items.length} प्रविष्टियाँ डिजिटल कैलेंडर में लागू)</strong>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="btn btn-navy btn-sm" onclick="switchMainTab('cal', document.getElementById('tabBtnCal'))">📅 सिंक्ड कैलेंडर देखें</button>
+        <button type="button" class="btn btn-orange btn-sm" onclick="sendHolidaysToMdm()">🍲 MDM कैलकुलेटर में भेजें</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('syncReviewWrap').style.display='none'">बंद करें</button>
       </div>
     </div>
@@ -1639,6 +1646,9 @@ async function loadCloudShiviraData() {
     if (parsed.syncedEvents) {
       shiviraStore.syncedEvents = Object.assign({}, parsed.syncedEvents, shiviraStore.syncedEvents);
     }
+    if (parsed.customHols) {
+      customHols = Object.assign({}, parsed.customHols, customHols);
+    }
     if (parsed.monthDocs) {
       Object.keys(parsed.monthDocs).forEach(k => {
         if (!shiviraStore.monthDocs[k] || !shiviraStore.monthDocs[k].localIdb) {
@@ -1702,13 +1712,13 @@ async function saveToCloudFirestore() {
       const m = shiviraStore.monthDocs[k];
       if (m && m.url) cloudMonthDocs[k] = { type: m.type, name: m.name, url: m.url, syncedCount: m.syncedCount || 0, updatedAt: m.updatedAt || '' };
     });
-    const payloadObj = { syncedEvents: shiviraStore.syncedEvents, monthDocs: cloudMonthDocs };
+    const payloadObj = { syncedEvents: shiviraStore.syncedEvents, customHols: customHols, monthDocs: cloudMonthDocs, updatedAtTs: Date.now() };
     await fbDb.collection('gyanora_data').doc('shivira_panchang').set({
       payload: JSON.stringify(payloadObj),
       updatedBy: currentAdmin.email || currentAdmin.uid,
       updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
     });
-    showToast('✅ क्लाउड पर लाइव सेव हो गया! अब सभी यूज़र्स को दिखेगा।');
+    showToast('✅ क्लाउड पर लाइव सेव हो गया! अब सभी यूज़र्स के शिविरा व MDM कैलकुलेटर में सिंक हो जाएगा।');
   } catch (e) {
     showToast('❌ क्लाउड सेव विफल: ' + (e.message || ''));
   } finally {
@@ -1796,6 +1806,81 @@ async function uploadCurrentDocToGitHub() {
     setSyncProgress(false);
     showToast('❌ GitHub अपलोड त्रुटि: ' + (e.message || ''));
   }
+}
+
+function buildMdmHolidayRanges(includeBaseDefaults) {
+  const byDate = {};
+  if (includeBaseDefaults) {
+    Object.keys(BASE_EVENTS).forEach(k => {
+      if (BASE_EVENTS[k] && BASE_EVENTS[k].hol) byDate[k] = BASE_EVENTS[k].text;
+    });
+  }
+  Object.keys(shiviraStore.syncedEvents || {}).forEach(k => {
+    const ev = shiviraStore.syncedEvents[k];
+    if (ev && ev.hol) byDate[k] = ev.text || 'शिविरा अवकाश';
+    else if (ev && ev.hol === false && byDate[k]) delete byDate[k];
+  });
+  Object.keys(customHols || {}).forEach(k => {
+    if (customHols[k]) byDate[k] = customHols[k];
+  });
+
+  const dates = Object.keys(byDate).sort();
+  const ranges = [];
+  for (const dk of dates) {
+    const reason = String(byDate[dk] || 'अवकाश').trim();
+    const prev = ranges[ranges.length - 1];
+    if (prev && prev.reason === reason) {
+      const pDt = new Date(prev.end + 'T00:00:00');
+      pDt.setDate(pDt.getDate() + 1);
+      if (keyOf(pDt.getFullYear(), pDt.getMonth(), pDt.getDate()) === dk) {
+        prev.end = dk;
+        prev.type = 'long';
+        prev.id = 'shiv_' + prev.start + '_' + prev.end;
+        continue;
+      }
+    }
+    ranges.push({ id: 'shiv_' + dk + '_' + dk, start: dk, end: dk, type: 'holiday', reason, shiviraSync: true });
+  }
+  return { byDate, ranges };
+}
+
+function exportMdmHolidaysJson() {
+  const hasCustomOrSynced = Object.values(shiviraStore.syncedEvents || {}).some(ev => ev && ev.hol) || Object.keys(customHols || {}).length > 0;
+  const includeBase = !hasCustomOrSynced || confirm('क्या फाइल में सिंक्ड व स्थानीय अवकाश के साथ शिविरा पंचांग 2026-27 के सभी डिफ़ॉल्ट अवकाश भी शामिल करें?\n\n• OK = सभी 2026-27 अवकाश (पूर्ण)\n• Cancel = केवल PDF/फोटो से सिंक्ड व स्थानीय अवकाश');
+  const built = buildMdmHolidayRanges(includeBase);
+  const payload = {
+    format: 'gyanora-shivira-mdm-v1',
+    session: '2026-27',
+    exportedAt: new Date().toISOString(),
+    syncedEvents: shiviraStore.syncedEvents || {},
+    customHols: customHols || {},
+    holidays: built.ranges
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gyanora-mdm-shivira-holidays-2026-27.json';
+  a.click();
+  showToast(`📤 MDM अवकाश फाइल तैयार (${built.ranges.length} प्रविष्टियाँ / ${Object.keys(built.byDate).length} दिन) ✓`);
+}
+
+function sendHolidaysToMdm() {
+  persistLocalStore();
+  const hasCustomOrSynced = Object.values(shiviraStore.syncedEvents || {}).some(ev => ev && ev.hol) || Object.keys(customHols || {}).length > 0;
+  const built = buildMdmHolidayRanges(!hasCustomOrSynced);
+  try {
+    localStorage.setItem('gyanora_shivira_to_mdm_bridge_v1', JSON.stringify({
+      ts: Date.now(),
+      updatedAtTs: shiviraStore.updatedAtTs || Date.now(),
+      syncedEvents: shiviraStore.syncedEvents || {},
+      customHols: customHols || {},
+      holidays: built.ranges
+    }));
+  } catch (e) {}
+  showToast(`🍲 ${built.ranges.length} अवकाश प्रविष्टियाँ MDM कैलकुलेटर में भेजी जा रही हैं...`);
+  setTimeout(() => {
+    window.open('./mdm/?sync=shivira', '_blank', 'noopener');
+  }, 300);
 }
 
 function exportShiviraJson() {
