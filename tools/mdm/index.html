@@ -854,10 +854,22 @@ const REMINDER_MSG_12PM = 'आपने अभी तक मिड डे मी
 let _reminder12Timer = null;
 let _deferredInstallPrompt = null;
 
+let _wantsInstallBanner = false;
+try{
+  const _uspInst = new URLSearchParams(window.location.search);
+  if(_uspInst.get('install') === '1') _wantsInstallBanner = true;
+}catch(e){}
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   _deferredInstallPrompt = e;
-  if(route === 'more') render();
+  if(route === 'more' || route === 'home' || route === 'landing') render();
+});
+window.addEventListener('appinstalled', () => {
+  _deferredInstallPrompt = null;
+  _wantsInstallBanner = false;
+  showToast('✅ MDM Calculator ऑफ़लाइन ऐप इंस्टॉल हो गया!');
+  render();
 });
 
 window._installPWAApp = async function(){
@@ -1451,10 +1463,14 @@ function renderLanding(){
       <h2 style="font-size:24px;margin-bottom:4px;">MDM Calculator</h2>
       <div style="font-size:14px;opacity:0.92;margin-bottom:16px;">एक ऐप में पूरा मिड-डे मील (PM POSHAN) हिसाब — रोज़ की एंट्री से सरकारी UC, CBEO दूध सूचना व वार्षिक ADCF तक।</div>
       <button class="btn" style="background:#fff;color:#1d4ed8;margin-bottom:10px;" onclick="window._startSetup()">🚀 शुरू करें</button>
-      <label class="btn" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.4);cursor:pointer;">
+      <label class="btn" style="background:rgba(255,255,255,0.18);color:#fff;border:1px solid rgba(255,255,255,0.4);cursor:pointer;margin-bottom:10px;">
         📥 पुराने बैकअप से डेटा वापस लाएँ
         <input type="file" accept=".json" style="display:none;" onchange="window._importBackup(event)">
       </label>
+      <div class="grid2" style="gap:8px;">
+        <a href="https://gyanora.github.io/" class="btn btn-sm" style="width:100%;background:rgba(255,255,255,0.16);color:#fff;border:1.5px solid rgba(255,255,255,0.5);text-decoration:none;">🏠 Gyanora होम</a>
+        <button type="button" class="btn btn-sm" style="width:100%;background:var(--btn-bg);color:var(--btn-text);border:1.5px solid rgba(255,255,255,0.55);" onclick="window._installPWAApp()">📲 ऐप इंस्टॉल करें</button>
+      </div>
     </div>
 
     <h3 style="margin:12px 2px 8px;color:var(--blue-dark);">प्रमुख विशेषताएँ</h3>
@@ -1629,9 +1645,10 @@ function renderHome(){
           <div style="font-size:11px;opacity:0.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(state.school.name || 'हमारा विद्यालय सेट करें')}</div>
         </div>
       </div>
-      <div class="row" style="gap:6px;flex-shrink:0;">
+      <div class="row" style="gap:5px;flex-shrink:0;">
+        <a href="https://gyanora.github.io/" class="icon-btn" title="Gyanora मुख्य पोर्टल पर जाएँ" style="text-decoration:none;width:auto;padding:0 8px;gap:3px;font-size:12px;font-weight:800;">🏠 होम</a>
         <button class="icon-btn" title="थीम बदलें" onclick="window._toggleTheme()">🎨</button>
-        <button class="pill-btn" onclick="if('Notification' in window && Notification.permission==='default')window._requestReminderPermission(true);window._go('entry','${todayISO}')">＋ आज की एंट्री</button>
+        <button class="pill-btn" onclick="if('Notification' in window && Notification.permission==='default')window._requestReminderPermission(true);window._go('entry','${todayISO}')">＋ एंट्री</button>
       </div>
     </div>
     <div class="page home-page">
@@ -1695,6 +1712,11 @@ function renderHome(){
         <div class="shortcut" onclick="window._go('holidays')"><div class="shortcut-ico" style="background:#ecfdf5;color:#059669;">📅</div>अवकाश</div>
         <div class="shortcut" onclick="window._go('bill')"><div class="shortcut-ico" style="background:var(--pink-soft);color:var(--pink-dark);">🧾</div>बिल / UC PDF</div>
       </div>
+
+      ${(!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) && (_deferredInstallPrompt || _wantsInstallBanner)) ? `
+      <button type="button" class="btn rajsims-btn" style="background:#16a34a;color:#fff;border:1.5px solid #15803d;" onclick="window._installPWAApp()">
+        📲 MDM ऑफ़लाइन ऐप इंस्टॉल करें
+      </button>` : ''}
 
       <a href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer" class="btn btn-primary rajsims-btn" style="text-decoration:none;">
         🌐 Rajsims लॉगिन (SSO पोर्टल) ↗
@@ -3095,7 +3117,7 @@ function renderMore(){
   const fy = getFY(new Date(activeYear, activeMonth, 1));
   const curTheme = state.theme === 'green_yellow' ? 'green_yellow' : 'navy_orange';
   return `
-    <div class="topbar"><div class="topbar-title">अधिक सेटिंग्स</div></div>
+    <div class="topbar"><div class="topbar-title">अधिक सेटिंग्स</div><a href="https://gyanora.github.io/" class="pill-btn" style="text-decoration:none;">🏠 Gyanora होम</a></div>
     <div class="page">
       ${isAdminMode() ? `
       <div class="card" style="border:2px solid var(--header-bg);">
@@ -3185,6 +3207,7 @@ function renderMore(){
         <div class="list-item" onclick="window._go('holidays')"><div class="row"><span>📅</span><div><div class="bold">अवकाश (शिविरा पंचांग)</div><div class="small muted">ग्रीष्म, शीतकालीन, मध्यावधि व स्थानीय अवकाश</div></div></div><span>›</span></div>
         <div class="list-item" onclick="window._go('adcfEntry')"><div class="row"><span>📝</span><div><div class="bold">ADCF Entry (${esc(fy)})</div><div class="small muted">वार्षिक ADCF का आवश्यक डेटा भरें व ऑटो-सिंक PDF निकालें</div></div></div><span>›</span></div>
         <a href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer" class="list-item" style="text-decoration:none;"><div class="row"><span>🌐</span><div><div class="bold">Rajsims लॉगिन</div><div class="small muted">Rajasthan SSO पोर्टल (sso.rajasthan.gov.in/signin)</div></div></div><span>↗</span></a>
+        <a href="https://gyanora.github.io/" class="list-item" style="text-decoration:none;"><div class="row"><span>🏠</span><div><div class="bold">Gyanora मुख्य पोर्टल (होम)</div><div class="small muted">सभी 21 शिक्षा टूल्स व 57 सरकारी पोर्टल (gyanora.github.io)</div></div></div><span>↗</span></a>
       </div>
 
       <div class="card">
