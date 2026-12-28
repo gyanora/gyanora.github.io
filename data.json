@@ -251,5 +251,454 @@
       "url": "./tools/schemes.html",
       "status": "खोलें"
     }
+  ],
+  "usefulLinks": [
+    {
+      "id": "school-portals",
+      "icon": "🏫",
+      "title": "विद्यालय पोर्टल",
+      "subtitle": "शाला दर्पण, PSP, UDISE+, RTE एवं विद्यालय प्रबंधन",
+      "links": [
+        {
+          "icon": "🏛️",
+          "title": "एकीकृत शाला दर्पण",
+          "description": "विद्यालय, विद्यार्थी एवं स्टाफ संबंधी सभी प्रमुख कार्य।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/",
+          "keywords": "shala darpan integrated school portal शाला दर्पण"
+        },
+        {
+          "icon": "🔍",
+          "title": "Schools in Rajasthan",
+          "description": "राजस्थान के राजकीय एवं निजी विद्यालयों की खोज व जानकारी।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/",
+          "keywords": "schools in rajasthan school search विद्यालय जानकारी"
+        },
+        {
+          "icon": "📊",
+          "title": "UDISE+",
+          "description": "विद्यालय की वार्षिक जानकारी, नामांकन एवं डेटा प्रविष्टि।",
+          "url": "https://udiseplus.gov.in/",
+          "keywords": "udise plus annual data यूडाइस"
+        },
+        {
+          "icon": "📑",
+          "title": "UDISE+ Report Module",
+          "description": "UDISE रिपोर्ट, स्कूल रिपोर्ट कार्ड एवं स्कूल प्रोफाइल।",
+          "url": "https://src.udiseplus.gov.in/",
+          "keywords": "udise report module school profile report card"
+        },
+        {
+          "icon": "📈",
+          "title": "Performance Grading Index (PGI)",
+          "description": "विद्यालयी शिक्षा की गुणवत्ता एवं प्रदर्शन का राष्ट्रीय मूल्यांकन।",
+          "url": "https://pgi.udiseplus.gov.in/",
+          "keywords": "pgi performance grading index गुणवत्ता मूल्यांकन"
+        },
+        {
+          "icon": "🏢",
+          "title": "राजस्थान प्राइवेट स्कूल पोर्टल (PSP)",
+          "description": "निजी विद्यालय मान्यता, RTE एवं अन्य प्रशासनिक कार्य।",
+          "url": "https://rajpsp.nic.in/",
+          "keywords": "psp private school portal मान्यता"
+        },
+        {
+          "icon": "🎒",
+          "title": "RTE Admission Portal",
+          "description": "निःशुल्क एवं अनिवार्य बाल शिक्षा (RTE) प्रवेश आवेदन व जानकारी।",
+          "url": "https://rajpsp.nic.in/",
+          "keywords": "rte admission portal आरटीई प्रवेश"
+        },
+        {
+          "icon": "🤝",
+          "title": "ज्ञान संकल्प पोर्टल",
+          "description": "विद्यालयों की आधारभूत सुविधाओं व विकास हेतु CSR एवं दानदाता सहयोग।",
+          "url": "https://gyansankalp.rajasthan.gov.in/",
+          "keywords": "gyan sankalp csr donation ज्ञान संकल्प"
+        },
+        {
+          "icon": "📡",
+          "title": "विद्या समीक्षा केंद्र (VSK)",
+          "description": "शिक्षा संबंधी डिजिटल निगरानी एवं डेटा आधारित समीक्षा।",
+          "url": "https://rajshiksha.gov.in/",
+          "keywords": "vidya samiksha kendra vsk विद्या समीक्षा केंद्र"
+        },
+        {
+          "icon": "🌱",
+          "title": "समग्र शिक्षा राजस्थान",
+          "description": "विद्यालय विकास, प्रशिक्षण एवं समग्र शिक्षा कार्यक्रम।",
+          "url": "https://rajsmsa.nic.in/",
+          "keywords": "samagra shiksha smsa समग्र शिक्षा"
+        }
+      ]
+    },
+    {
+      "id": "teacher-employee",
+      "icon": "👨‍🏫",
+      "title": "शिक्षक एवं कर्मचारी",
+      "subtitle": "Staff Window, PayManager, IFMS, SIPF एवं Treasury",
+      "links": [
+        {
+          "icon": "🪟",
+          "title": "शाला दर्पण Staff Window",
+          "description": "शिक्षक लॉगिन, प्रोफाइल, ट्रांसफर एवं स्टाफ संबंधी प्रमुख कार्य।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx",
+          "keywords": "staff window shala darpan स्टाफ विंडो"
+        },
+        {
+          "icon": "🔐",
+          "title": "Staff Login",
+          "description": "शिक्षक एवं कार्मिक व्यक्तिगत लॉगिन (अवकाश, APAR, प्रपत्र-10)।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx",
+          "keywords": "staff login teacher login शिक्षक लॉगिन"
+        },
+        {
+          "icon": "🪪",
+          "title": "Staff Profile",
+          "description": "कर्मचारी प्रोफाइल, सेवा विवरण एवं व्यक्तिगत जानकारी अपडेट।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx",
+          "keywords": "staff profile prapatra 10 कर्मचारी प्रोफाइल"
+        },
+        {
+          "icon": "🔄",
+          "title": "Teacher Transfer Orders",
+          "description": "शिक्षक स्थानांतरण आदेश, कार्यग्रहण एवं कार्यक्रम संबंधी सूचनाएँ।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/",
+          "keywords": "teacher transfer orders स्थानांतरण आदेश"
+        },
+        {
+          "icon": "📢",
+          "title": "Staff Circulars",
+          "description": "शाला दर्पण एवं शिक्षा विभाग के विभागीय परिपत्र व आदेश।",
+          "url": "https://rajshiksha.gov.in/",
+          "keywords": "staff circulars orders परिपत्र आदेश"
+        },
+        {
+          "icon": "💼",
+          "title": "IFMS 3.0 Rajasthan",
+          "description": "एकीकृत वित्तीय प्रबंधन, वेतन एवं GA-55 संबंधी सेवाएँ।",
+          "url": "https://ifms.rajasthan.gov.in/",
+          "keywords": "ifms 3.0 rajasthan ga55 वित्तीय प्रबंधन"
+        },
+        {
+          "icon": "💵",
+          "title": "PayManager (कर्मचारी)",
+          "description": "कर्मचारी वेतन पर्ची (Pay Slip), GA-55 एवं वेतन संबंधी कार्य।",
+          "url": "https://paymanager.rajasthan.gov.in/",
+          "keywords": "paymanager salary slip पेमैनेजर वेतन पर्ची"
+        },
+        {
+          "icon": "🧾",
+          "title": "PayManager DDO",
+          "description": "DDO द्वारा वेतन बिल, एरियर एवं अन्य कार्यालयी बिल तैयार करना।",
+          "url": "https://paymanager.rajasthan.gov.in/",
+          "keywords": "paymanager ddo salary bill वेतन बिल"
+        },
+        {
+          "icon": "🛡️",
+          "title": "SIPF Rajasthan",
+          "description": "GPF, राज्य बीमा (SI) एवं कर्मचारी बीमा संबंधी सेवाएँ।",
+          "url": "https://sipf.rajasthan.gov.in/",
+          "keywords": "sipf gpf si loan राज्य बीमा"
+        },
+        {
+          "icon": "📋",
+          "title": "SIPF Employee Portal",
+          "description": "कर्मचारियों हेतु GPF लेजर, SI पॉलिसी एवं लोन ऑनलाइन पोर्टल।",
+          "url": "https://sipfportal.rajasthan.gov.in/",
+          "keywords": "sipf employee portal gpf ledger si policy"
+        },
+        {
+          "icon": "🏦",
+          "title": "Rajasthan Treasury (राजकोष)",
+          "description": "कोष एवं लेखा, ई-ग्रास एवं विभागीय कोषागार संबंधी जानकारी।",
+          "url": "https://rajkosh.rajasthan.gov.in/",
+          "keywords": "rajasthan treasury rajkosh कोष एवं लेखा"
+        }
+      ]
+    },
+    {
+      "id": "student-scholarship",
+      "icon": "🎓",
+      "title": "विद्यार्थी एवं छात्रवृत्ति",
+      "subtitle": "Beneficiary Portal, लाडो, गार्गी, पालनहार, NMMS एवं छात्रवृत्ति",
+      "links": [
+        {
+          "icon": "🎁",
+          "title": "Beneficiary Scheme Portal (शाला दर्पण)",
+          "description": "छात्रवृत्ति, गार्गी पुरस्कार, आपकी बेटी एवं विद्यालय स्तर की छात्र योजनाएँ।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/BSP/Home/ApplyForScheme.aspx",
+          "keywords": "beneficiary scheme portal bsp gargi apki beti छात्र लाभार्थी योजनाएं"
+        },
+        {
+          "icon": "💳",
+          "title": "DBT Beneficiary Login",
+          "description": "विद्यार्थी कल्याण योजनाओं के प्रत्यक्ष लाभ अंतरण (DBT) संबंधी कार्य।",
+          "url": "https://dbt.rajasthan.gov.in/",
+          "keywords": "dbt beneficiary login डीबीटी"
+        },
+        {
+          "icon": "⚖️",
+          "title": "सामाजिक न्याय एवं अधिकारिता विभाग (SJMS)",
+          "description": "SC, ST, OBC, EWS एवं अन्य सामाजिक सुरक्षा व छात्रवृत्ति योजनाएँ।",
+          "url": "https://sje.rajasthan.gov.in/",
+          "keywords": "sje sjms sc st obc scholarship सामाजिक न्याय"
+        },
+        {
+          "icon": "🏅",
+          "title": "राजस्थान छात्रवृत्ति पोर्टल",
+          "description": "उत्तर मैट्रिक एवं अन्य राज्य छात्रवृत्ति आवेदन व स्थिति जाँच।",
+          "url": "https://sjmsnew.rajasthan.gov.in/scholarship/",
+          "keywords": "rajasthan scholarship portal छात्रवृत्ति आवेदन"
+        },
+        {
+          "icon": "🇮🇳",
+          "title": "National Scholarship Portal (NSP)",
+          "description": "केंद्र सरकार की प्री-मैट्रिक, पोस्ट-मैट्रिक एवं मेरिट छात्रवृत्तियाँ।",
+          "url": "https://scholarships.gov.in/",
+          "keywords": "nsp national scholarship portal केंद्र सरकार छात्रवृत्ति"
+        },
+        {
+          "icon": "👧",
+          "title": "लाडो प्रोत्साहन योजना",
+          "description": "बालिका के जन्म से स्नातक शिक्षा तक ₹1.5 लाख की चरणबद्ध आर्थिक सहायता।",
+          "url": "https://lado.rajasthan.gov.in/",
+          "keywords": "lado protsahan yojana लाडो प्रोत्साहन योजना"
+        },
+        {
+          "icon": "🤲",
+          "title": "पालनहार योजना",
+          "description": "पात्र अनाथ एवं जरूरतमंद बच्चों के पालन-पोषण व शिक्षा हेतु मासिक सहायता।",
+          "url": "https://sje.rajasthan.gov.in/",
+          "keywords": "palanhar yojana पालनहार योजना"
+        },
+        {
+          "icon": "🎯",
+          "title": "मुख्यमंत्री अनुप्रति कोचिंग योजना",
+          "description": "पात्र विद्यार्थियों को प्रतियोगी परीक्षाओं की निःशुल्क कोचिंग हेतु सहायता।",
+          "url": "https://sje.rajasthan.gov.in/",
+          "keywords": "anuprati coaching yojana अनुप्रति कोचिंग"
+        },
+        {
+          "icon": "🏆",
+          "title": "NMMS Scholarship",
+          "description": "कक्षा 8 के मेधावी विद्यार्थियों हेतु राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति।",
+          "url": "https://scholarships.gov.in/",
+          "keywords": "nmms scholarship राष्ट्रीय साधन सह योग्यता छात्रवृत्ति"
+        }
+      ]
+    },
+    {
+      "id": "learning-content",
+      "icon": "📚",
+      "title": "शिक्षण सामग्री",
+      "subtitle": "DIKSHA, NCERT, ePathshala, RSCERT, शाला संवाद एवं ई-लर्निंग",
+      "links": [
+        {
+          "icon": "📱",
+          "title": "DIKSHA राजस्थान",
+          "description": "राजस्थान के शिक्षकों व विद्यार्थियों के लिए डिजिटल पाठ्य सामग्री व प्रशिक्षण।",
+          "url": "https://diksha.gov.in/rj/",
+          "keywords": "diksha rajasthan दीक्षा राजस्थान"
+        },
+        {
+          "icon": "🌐",
+          "title": "DIKSHA राष्ट्रीय पोर्टल",
+          "description": "QR कोड आधारित पाठ्यपुस्तक सामग्री, वीडियो एवं ई-लर्निंग संसाधन।",
+          "url": "https://diksha.gov.in/",
+          "keywords": "diksha national qr code e-learning"
+        },
+        {
+          "icon": "📖",
+          "title": "ePathshala",
+          "description": "NCERT की कक्षा 1 से 12 तक की निःशुल्क डिजिटल पुस्तकें एवं ऑडियो-वीडियो।",
+          "url": "https://epathshala.nic.in/",
+          "keywords": "epathshala ncert digital books ई-पाठशाला"
+        },
+        {
+          "icon": "📘",
+          "title": "NCERT",
+          "description": "राष्ट्रीय पाठ्यक्रम, पाठ्यपुस्तकें, शिक्षक सामग्री एवं शैक्षणिक संसाधन।",
+          "url": "https://ncert.nic.in/",
+          "keywords": "ncert syllabus textbooks एनसीईआरटी"
+        },
+        {
+          "icon": "🏫",
+          "title": "RSCERT उदयपुर",
+          "description": "राज्य शैक्षणिक अनुसंधान, शिक्षक प्रशिक्षण, पाठ्यक्रम एवं शैक्षणिक सामग्री।",
+          "url": "https://rscert.rajasthan.gov.in/",
+          "keywords": "rscert udaipur training आरएससीईआरटी उदयपुर"
+        },
+        {
+          "icon": "📚",
+          "title": "राजस्थान राज्य पाठ्यपुस्तक मंडल (RSTB)",
+          "description": "राजकीय विद्यालयों हेतु पाठ्यपुस्तक मुद्रण एवं पुस्तक वितरण संबंधी जानकारी।",
+          "url": "https://rstb.rajasthan.gov.in/",
+          "keywords": "rstb textbook board पाठ्यपुस्तक मंडल"
+        },
+        {
+          "icon": "💬",
+          "title": "शाला संवाद",
+          "description": "SMILE, ई-कंटेंट, PRAYAS एवं विद्यार्थी अध्ययन सामग्री।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/",
+          "keywords": "shala samvad smile prayas शाला संवाद"
+        },
+        {
+          "icon": "🎬",
+          "title": "शाला संवाद ई-लर्निंग",
+          "description": "SMILE, e-Kaksha, PRAYAS, शैक्षणिक वीडियो एवं प्रश्न बैंक।",
+          "url": "https://rajshiksha.gov.in/",
+          "keywords": "shala samvad e-learning e-kaksha question bank"
+        },
+        {
+          "icon": "📺",
+          "title": "PM e-Vidya",
+          "description": "ऑनलाइन शिक्षा, टीवी चैनल एवं राष्ट्रीय डिजिटल अध्ययन सामग्री।",
+          "url": "https://pmevidya.education.gov.in/",
+          "keywords": "pm evidya digital learning पीएम ई-विद्या"
+        },
+        {
+          "icon": "💻",
+          "title": "SWAYAM",
+          "description": "भारत सरकार के निःशुल्क ऑनलाइन पाठ्यक्रम एवं प्रमाणित शिक्षा।",
+          "url": "https://swayam.gov.in/",
+          "keywords": "swayam online courses स्वयं"
+        },
+        {
+          "icon": "🕊️",
+          "title": "NIOS",
+          "description": "राष्ट्रीय मुक्त विद्यालयी शिक्षा संस्थान एवं ओपन परीक्षा संबंधी जानकारी।",
+          "url": "https://nios.ac.in/",
+          "keywords": "nios open schooling एनआईओएस"
+        }
+      ]
+    },
+    {
+      "id": "exams-results",
+      "icon": "📝",
+      "title": "परीक्षा एवं परिणाम",
+      "subtitle": "RBSE अजमेर (कक्षा 5, 8, 10, 12), NTA एवं CBSE",
+      "links": [
+        {
+          "icon": "🏛️",
+          "title": "RBSE अजमेर",
+          "description": "राजस्थान माध्यमिक शिक्षा बोर्ड की आधिकारिक सूचनाएँ, आदेश एवं सेवाएँ।",
+          "url": "https://rajeduboard.rajasthan.gov.in/",
+          "keywords": "rbse ajmer bser board आरबीएसई अजमेर"
+        },
+        {
+          "icon": "🎉",
+          "title": "RBSE Result",
+          "description": "कक्षा 10, 12 एवं अन्य राजस्थान बोर्ड परीक्षा परिणाम पोर्टल।",
+          "url": "https://rajresults.nic.in/",
+          "keywords": "rbse result board parinam परीक्षा परिणाम"
+        },
+        {
+          "icon": "🗓️",
+          "title": "RBSE Time Table",
+          "description": "माध्यमिक एवं उच्च माध्यमिक बोर्ड परीक्षा समय सारणी।",
+          "url": "https://rajeduboard.rajasthan.gov.in/",
+          "keywords": "rbse time table exam schedule समय सारणी"
+        },
+        {
+          "icon": "📄",
+          "title": "RBSE Model Papers",
+          "description": "बोर्ड परीक्षा के आधिकारिक मॉडल प्रश्न पत्र एवं अभ्यास सामग्री।",
+          "url": "https://rajeduboard.rajasthan.gov.in/",
+          "keywords": "rbse model papers sample paper मॉडल पेपर"
+        },
+        {
+          "icon": "📑",
+          "title": "RBSE Syllabus",
+          "description": "कक्षा 9 से 12 तक का नवीनतम पाठ्यक्रम एवं परीक्षा योजना।",
+          "url": "https://rajeduboard.rajasthan.gov.in/",
+          "keywords": "rbse syllabus curriculum पाठ्यक्रम"
+        },
+        {
+          "icon": "🧪",
+          "title": "NTA (राष्ट्रीय परीक्षा एजेंसी)",
+          "description": "JEE, NEET, CUET सहित राष्ट्रीय स्तर की प्रतियोगी परीक्षाएँ।",
+          "url": "https://nta.ac.in/",
+          "keywords": "nta national testing agency jee neet cuet"
+        },
+        {
+          "icon": "🖥️",
+          "title": "NTA Examination Portal",
+          "description": "विभिन्न राष्ट्रीय परीक्षाओं के ऑनलाइन आवेदन, एडमिट कार्ड व परिणाम।",
+          "url": "https://exams.nta.ac.in/",
+          "keywords": "nta examination portal admit card application"
+        },
+        {
+          "icon": "🎓",
+          "title": "CBSE",
+          "description": "केंद्रीय माध्यमिक शिक्षा बोर्ड की परीक्षा, परिणाम एवं शैक्षणिक सूचनाएँ।",
+          "url": "https://www.cbse.gov.in/",
+          "keywords": "cbse central board सीबीएसई"
+        },
+        {
+          "icon": "📣",
+          "title": "राष्ट्रीय परीक्षा सूचनाएँ",
+          "description": "भारत सरकार के शिक्षा मंत्रालय की प्रवेश एवं प्रतियोगी परीक्षा अपडेट।",
+          "url": "https://www.education.gov.in/",
+          "keywords": "national exam updates ministry of education परीक्षा सूचनाएं"
+        }
+      ]
+    },
+    {
+      "id": "govt-portals",
+      "icon": "🏛️",
+      "title": "सरकारी पोर्टल",
+      "subtitle": "राजस्थान सरकार, SSO, जन आधार, RajKaj एवं वित्त विभाग",
+      "links": [
+        {
+          "icon": "🔑",
+          "title": "राजस्थान SSO",
+          "description": "राजस्थान सरकार की सभी ऑनलाइन एवं विभागीय सेवाओं का एकीकृत लॉगिन।",
+          "url": "https://sso.rajasthan.gov.in/signin",
+          "keywords": "rajasthan sso single sign on एसएसओ"
+        },
+        {
+          "icon": "👨‍👩‍👧‍👦",
+          "title": "जन आधार पोर्टल",
+          "description": "जन आधार कार्ड, परिवार विवरण एवं सरकारी योजनाओं की पात्रता सेवाएँ।",
+          "url": "https://janaadhaar.rajasthan.gov.in/",
+          "keywords": "jan aadhaar janaadhaar जन आधार"
+        },
+        {
+          "icon": "📂",
+          "title": "RajKaj",
+          "description": "सरकारी कार्यालयों की ई-ऑफिस, IPR, APAR एवं फाइल ट्रैकिंग सेवाएँ।",
+          "url": "https://rajkaj.rajasthan.gov.in/",
+          "keywords": "rajkaj e-office ipr apar राजकाज"
+        },
+        {
+          "icon": "💰",
+          "title": "वित्त विभाग राजस्थान",
+          "description": "राज्य बजट, DA आदेश, वेतन नियम, वित्तीय आदेश एवं परिपत्र।",
+          "url": "https://finance.rajasthan.gov.in/",
+          "keywords": "finance department rajasthan budget da वित्त विभाग"
+        },
+        {
+          "icon": "🏰",
+          "title": "राजस्थान सरकार",
+          "description": "राजस्थान राज्य सरकार की मुख्य आधिकारिक वेबसाइट एवं विभाग निर्देशिका।",
+          "url": "https://rajasthan.gov.in/",
+          "keywords": "rajasthan government official portal राजस्थान सरकार"
+        },
+        {
+          "icon": "🎓",
+          "title": "राजस्थान शिक्षा सेक्टर पोर्टल",
+          "description": "राजस्थान शिक्षा विभाग के विभिन्न निदेशालयों एवं सेवाओं के एकीकृत लिंक।",
+          "url": "https://education.rajasthan.gov.in/",
+          "keywords": "rajasthan education sector portal शिक्षा सेक्टर"
+        },
+        {
+          "icon": "🏫",
+          "title": "माध्यमिक शिक्षा विभाग",
+          "description": "निदेशालय माध्यमिक शिक्षा बीकानेर के आधिकारिक आदेश, पदस्थापन एवं सूचनाएँ।",
+          "url": "https://rajshiksha.gov.in/",
+          "keywords": "secondary education department bikaner माध्यमिक शिक्षा विभाग"
+        }
+      ]
+    }
   ]
 }
