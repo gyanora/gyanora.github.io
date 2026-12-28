@@ -1,4 +1,4 @@
-/* Gyanora - site interactions, live data.json loader & built-in fallback */
+/* Gyanora - site interactions, live data.json loader, auto Useful Links binding & fallback */
 (function () {
   "use strict";
 
@@ -53,37 +53,79 @@
     }).join("");
   }
 
-  function ensureUsefulLinksTabAndSection() {
+  function scrollToUsefulLinks(event) {
+    const target = byId("useful-links");
+    if (!target) return;
+    if (event) event.preventDefault();
     const nav = byId("navLinks");
-    if (nav && !nav.querySelector('a[href="#useful-links"]')) {
+    const menuBtn = byId("menuBtn");
+    if (nav) nav.classList.remove("open");
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    target.hidden = false;
+    target.style.display = "block";
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function bindUsefulLinkTriggers() {
+    let foundInNav = false;
+    const nav = byId("navLinks") || document.querySelector("header nav");
+    const allTriggers = document.querySelectorAll("a, button");
+
+    allTriggers.forEach((el) => {
+      const txt = (el.textContent || "").trim().toLowerCase();
+      const href = (el.getAttribute("href") || "").trim().toLowerCase();
+      const isUsefulTrigger =
+        txt.includes("useful link") ||
+        txt.includes("उपयोगी लिंक") ||
+        href === "#useful-links" ||
+        href === "#useful" ||
+        href === "#usefullinks";
+
+      if (isUsefulTrigger && !el.closest("#useful-links")) {
+        if (el.tagName === "A") {
+          el.setAttribute("href", "#useful-links");
+          el.removeAttribute("target");
+        }
+        el.removeAttribute("aria-disabled");
+        el.removeAttribute("data-disabled");
+        if (!el.dataset.ulBound) {
+          el.dataset.ulBound = "1";
+          el.addEventListener("click", scrollToUsefulLinks);
+        }
+        if (nav && nav.contains(el)) foundInNav = true;
+      }
+    });
+
+    if (nav && !foundInNav) {
       const link = document.createElement("a");
       link.href = "#useful-links";
       link.textContent = "Useful Links";
-      link.addEventListener("click", () => {
-        nav.classList.remove("open");
-        const menuBtn = byId("menuBtn");
-        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-      });
+      link.dataset.ulBound = "1";
+      link.addEventListener("click", scrollToUsefulLinks);
       nav.appendChild(link);
     }
+  }
 
+  function ensureUsefulLinksSection() {
     let section = byId("useful-links");
     if (!section) {
-      const main = document.querySelector("main");
-      if (!main) return null;
+      const container = document.querySelector("main") || document.body;
       section = document.createElement("section");
       section.className = "section ul-section";
       section.id = "useful-links";
-      const notice = main.querySelector(".notice");
-      if (notice) main.insertBefore(section, notice);
-      else main.appendChild(section);
+      const notice = container.querySelector(".notice");
+      const footer = container.querySelector("footer");
+      if (notice) container.insertBefore(section, notice);
+      else if (footer) container.insertBefore(section, footer);
+      else container.appendChild(section);
     }
+    bindUsefulLinkTriggers();
     return section;
   }
 
   function renderUsefulLinks(categories) {
     if (!Array.isArray(categories) || !categories.length) return;
-    const section = ensureUsefulLinksTabAndSection();
+    const section = ensureUsefulLinksSection();
     if (!section) return;
 
     const totalCount = categories.reduce((acc, cat) => acc + (Array.isArray(cat.links) ? cat.links.length : 0), 0);
