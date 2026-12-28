@@ -4,29 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0F2B5B">
-<title>शिविरा पंचांग 2026-27 — डिजिटल कैलेंडर व MDM कार्यदिवस | Gyanora</title>
+<title>शिविरा पंचांग 2026-27 — माहवार PDF/फोटो अपलोड, ऑटो-सिंक डिजिटल कैलेंडर व MDM कार्यदिवस | Gyanora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-.cal-grid { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; margin-top:10px; }
-.cal-dow { text-align:center; font-size:12px; font-weight:800; padding:7px 4px; background:var(--navy); color:#fff; border-radius:8px; }
-.cal-cell { min-height:76px; border:1px solid var(--line); border-radius:10px; padding:6px; background:var(--card); cursor:pointer; display:flex; flex-direction:column; gap:3px; transition:.14s; }
-.cal-cell:hover { border-color:var(--orange); transform:translateY(-1px); }
-.cal-cell.empty { background:transparent; border:none; cursor:default; }
-.cal-cell.sun { background:rgba(220,38,38,.08); border-color:rgba(220,38,38,.3); }
-.cal-cell.hol { background:rgba(255,107,0,.13); border-color:rgba(255,107,0,.45); }
-.cal-cell.custom-hol { background:rgba(124,58,237,.14); border-color:#7C3AED; }
-.cal-cell.sat { background:rgba(37,99,235,.07); border-color:rgba(37,99,235,.25); }
-.cal-num { font-size:14px; font-weight:800; display:flex; justify-content:space-between; align-items:center; }
-.cal-tag { font-size:10px; font-weight:700; line-height:1.25; color:var(--royal); }
-body.dark .cal-tag { color:#FDE68A; }
-.cal-cell.sun .cal-num, .cal-cell.hol .cal-num { color:#DC2626; }
-.legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; font-weight:700; margin-top:10px; }
-.lg-dot { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:middle; }
-@media(max-width:650px) { .cal-cell { min-height:58px; padding:4px; } .cal-tag { font-size:9px; } }
-</style>
-
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
 :root {
   --navy: #0F2B5B;
@@ -41,6 +23,8 @@ body.dark .cal-tag { color:#FDE68A; }
   --line: #DBE4F2;
   --green: #15803D;
   --red: #DC2626;
+  --purple: #7C3AED;
+  --teal: #0F766E;
   --shadow: 0 8px 26px rgba(15, 43, 91, .08);
 }
 body.dark {
@@ -70,7 +54,7 @@ a { color: inherit; text-decoration: none; }
   border-bottom: 3px solid var(--orange);
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 50;
   box-shadow: 0 4px 16px rgba(9, 26, 58, .22);
 }
 .topbar-in {
@@ -88,176 +72,544 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(135deg, #FF6B00, #F59E0B);
   display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
 }
-.brand h1 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
-.brand small { display: block; font-size: 11.5px; color: #FDE68A; font-weight: 600; }
+.brand h1 { margin: 0; font-size: 16.5px; font-weight: 800; line-height: 1.25; }
+.brand small { display: block; font-size: 11.2px; color: #FDE68A; font-weight: 600; }
 .nav-acts { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 8px 14px; border-radius: 9px; border: 1px solid transparent;
+  padding: 8px 13px; border-radius: 9px; border: 1px solid transparent;
   font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: .15s;
 }
-.btn:hover { opacity: .93; transform: translateY(-1px); }
+.btn:hover:not(:disabled) { opacity: .93; transform: translateY(-1px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
 .btn-navy { background: var(--navy); color: #fff; }
 .btn-blue { background: var(--blue); color: #fff; }
 .btn-orange { background: var(--orange); color: #fff; }
 .btn-green { background: var(--green); color: #fff; }
 .btn-red { background: var(--red); color: #fff; }
+.btn-purple { background: var(--purple); color: #fff; }
 .btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.32); }
 .btn-outline { background: var(--card); color: var(--ink); border-color: var(--line); }
 .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-main { max-width: 1180px; width: 100%; margin: auto; padding: 18px 16px 46px; flex: 1; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+main { max-width: 1180px; width: 100%; margin: auto; padding: 16px 14px 48px; flex: 1; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .tab-btn {
   border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-  padding: 9px 15px; border-radius: 11px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  padding: 9px 14px; border-radius: 11px; font-family: inherit; font-size: 13px; font-weight: 800;
+  cursor: pointer; transition: .15s; display: inline-flex; align-items: center; gap: 6px;
 }
-.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--orange); }
+.tab-btn:hover { border-color: var(--orange); }
+.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--orange); box-shadow: 0 5px 14px rgba(15,43,91,.2); }
+
 .card {
   background: var(--card); border: 1px solid var(--line); border-radius: 15px;
-  padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+  padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow);
 }
 .card h2 {
-  margin: 0 0 10px; font-size: 17px; color: var(--royal);
+  margin: 0 0 10px; font-size: 16.5px; color: var(--royal);
   border-bottom: 1.5px dashed var(--line); padding-bottom: 7px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
 }
 body.dark .card h2 { color: #FDE68A; }
+
+/* Shared Month Control Bar */
+.month-bar {
+  background: linear-gradient(120deg, var(--card), var(--sky));
+  border: 1.5px solid var(--line);
+  border-left: 5px solid var(--orange);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.month-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+  border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap;
+}
+.badge-green { background: rgba(21,128,61,.14); color: var(--green); border: 1px solid rgba(21,128,61,.3); }
+.badge-orange { background: rgba(255,107,0,.15); color: #C2410C; border: 1px solid rgba(255,107,0,.35); }
+.badge-blue { background: rgba(37,99,235,.13); color: var(--blue); border: 1px solid rgba(37,99,235,.3); }
+body.dark .badge-green { color: #86EFAC; }
+body.dark .badge-orange { color: #FDBA74; }
+body.dark .badge-blue { color: #93C5FD; }
+
+/* 12-Month Quick Pills */
+.m-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.m-pill {
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font-family: inherit;
+  font-size: 11.8px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+}
+.m-pill.active { background: var(--navy); color: #fff; border-color: var(--orange); }
+.m-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #CBD5E1; display: inline-block; }
+.m-pill.has-doc .dot { background: #22C55E; box-shadow: 0 0 0 2px rgba(34,197,94,.25); }
+
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .field { margin-bottom: 10px; }
-.field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-input[type="text"], input[type="number"], input[type="date"], select, textarea {
+.field label { display: block; font-size: 12.2px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+input[type="text"], input[type="url"], input[type="email"], input[type="password"], input[type="date"], input[type="file"], select, textarea {
   width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 9px;
   background: var(--card); color: var(--ink); font-family: inherit; font-size: 13.5px; outline: none;
 }
-input:focus, select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,0,.14); }
-.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin: 12px 0; }
-.stat-box { background: var(--sky); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 12px; padding: 12px 14px; }
-.stat-box small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+input:focus, select:focus, textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,0,.14); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin: 10px 0 14px; }
+.stat-box { background: var(--sky); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 12px; padding: 11px 13px; }
+.stat-box small { display: block; font-size: 11.2px; color: var(--muted); font-weight: 700; }
 .stat-box strong { display: block; font-size: 19px; color: var(--navy); margin-top: 2px; }
 body.dark .stat-box strong { color: #FDE68A; }
+
+/* Calendar Grid */
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.cal-dow { text-align: center; font-size: 12px; font-weight: 800; padding: 7px 4px; background: var(--navy); color: #fff; border-radius: 8px; }
+.cal-cell {
+  min-height: 78px; border: 1px solid var(--line); border-radius: 10px; padding: 6px;
+  background: var(--card); cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: .14s;
+}
+.cal-cell:hover { border-color: var(--orange); transform: translateY(-1px); }
+.cal-cell.empty { background: transparent; border: none; cursor: default; }
+.cal-cell.empty:hover { transform: none; }
+.cal-cell.sun { background: rgba(220,38,38,.08); border-color: rgba(220,38,38,.32); }
+.cal-cell.hol { background: rgba(255,107,0,.13); border-color: rgba(255,107,0,.48); }
+.cal-cell.custom-hol { background: rgba(124,58,237,.14); border-color: var(--purple); }
+.cal-cell.synced-ev { background: rgba(15,118,110,.10); border-color: rgba(15,118,110,.38); }
+.cal-cell.sat { background: rgba(37,99,235,.07); border-color: rgba(37,99,235,.25); }
+.cal-cell.today { box-shadow: inset 0 0 0 2px var(--blue); }
+.cal-num { font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+.cal-tag { font-size: 10px; font-weight: 700; line-height: 1.25; color: var(--royal); overflow-wrap: anywhere; }
+body.dark .cal-tag { color: #FDE68A; }
+.cal-cell.sun .cal-num, .cal-cell.hol .cal-num { color: #DC2626; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.8px; font-weight: 700; margin-top: 10px; }
+.lg-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+
+/* Upload Dropzone & Progress */
+.upload-zone {
+  border: 2px dashed var(--blue);
+  background: var(--sky);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  transition: .16s;
+}
+.upload-zone.dragover { border-color: var(--orange); background: rgba(255,107,0,.1); }
+.progress-box {
+  display: none; margin-top: 12px; padding: 12px 14px; border-radius: 11px;
+  background: var(--card); border: 1.5px solid var(--blue); text-align: left;
+}
+.progress-box.show { display: block; }
+.prog-track { width: 100%; height: 9px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 7px; }
+.prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--orange)); transition: width .2s; }
+
+/* Document Preview Viewer */
+.viewer-wrap {
+  border: 1.5px solid var(--line); border-radius: 13px; overflow: hidden;
+  background: #1E293B; min-height: 220px; position: relative;
+}
+.viewer-empty {
+  padding: 36px 18px; text-align: center; color: var(--muted); background: var(--bg);
+}
+.pdf-canvas-stack {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 14px; max-height: 760px; overflow-y: auto;
+}
+.pdf-canvas-stack canvas {
+  max-width: 100%; height: auto !important; background: #fff;
+  border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.photo-preview-box {
+  padding: 12px; text-align: center; max-height: 760px; overflow-y: auto;
+}
+.photo-preview-box img {
+  max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.35);
+}
+.iframe-viewer { width: 100%; height: 680px; border: none; background: #fff; display: block; }
+
+/* Sync Review Table */
+.sync-review-box {
+  border: 1.5px solid var(--green); background: rgba(21,128,61,.05);
+  border-radius: 13px; padding: 14px; margin-top: 12px;
+}
 .tbl-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin-top: 8px; }
+th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
 th { background: var(--navy); color: #fff; font-weight: 700; }
-.hint { background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 13px; border-radius: 9px; font-size: 12.5px; margin: 10px 0; }
+tr:nth-child(even) td { background: rgba(15,43,91,.025); }
+.hint { background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 13px; border-radius: 9px; font-size: 12.4px; margin: 10px 0; }
+
+/* Admin Dock & Modal */
+.admin-bar {
+  display: none; background: #0F172A; color: #fff; border: 1.5px solid #38BDF8;
+  border-radius: 13px; padding: 11px 14px; margin-bottom: 14px;
+  align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.admin-bar.open { display: flex; }
+.modal-bg {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(15,23,42,.72); padding: 14px; overflow-y: auto;
+  align-items: flex-start; justify-content: center;
+}
+.modal-bg.open { display: flex; }
+.modal-box {
+  background: var(--card); color: var(--ink); width: min(100%, 480px);
+  border-radius: 16px; padding: 18px; margin: 32px auto; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 9px; margin-bottom: 12px; }
+.modal-head h3 { margin: 0; font-size: 17px; color: var(--royal); }
+body.dark .modal-head h3 { color: #FDE68A; }
+
 .toast {
   position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
   background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 999px;
   font-size: 13px; font-weight: 700; display: none; z-index: 999; border-left: 4px solid var(--orange);
+  box-shadow: 0 10px 26px rgba(0,0,0,.35);
 }
 .toast.show { display: block; }
 footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 14px; border-top: 3px solid var(--orange); font-size: 12.5px; }
-@media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+@media (max-width: 820px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .iframe-viewer { height: 520px; }
+}
+@media (max-width: 650px) {
+  .cal-cell { min-height: 58px; padding: 4px; }
+  .cal-tag { font-size: 8.8px; }
+  .month-bar { padding: 10px; }
+}
 @media print {
-  .no-print, .topbar, .tabs, footer { display: none !important; }
+  .no-print, .topbar, .tabs, .month-bar, .m-pills, .admin-bar, footer { display: none !important; }
   body { background: #fff !important; color: #000 !important; }
+  .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
 }
 </style>
 </head>
 <body>
+
 <header class="topbar no-print">
   <div class="topbar-in">
     <div class="brand">
       <div class="brand-ico">📅</div>
-      <div><h1>शिविरा पंचांग 2026-27 — डिजिटल कैलेंडर व MDM कार्यदिवस</h1><small>माहवार अवकाश, नो-बैग-डे, स्थानीय अवकाश व MDM कार्यदिवस गणक</small></div>
+      <div>
+        <h1>शिविरा पंचांग 2026-27 — डिजिटल कैलेंडर व PDF/फोटो ऑटो-सिंक</h1>
+        <small>माहवार PDF / फोटो अपलोड, ऑटो-सिंक डिजिटल कैलेंडर, MDM कार्यदिवस व राजस्थान सरकार कैलेंडर</small>
+      </div>
     </div>
     <div class="nav-acts">
       <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
       <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ प्रिंट</button>
       <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleToolTheme()">🌙 डार्क</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="adminLockBtn" onclick="openAdminAction()">🔒 एडमिन</button>
     </div>
   </div>
 </header>
+
 <main>
-<div class="card">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-    <h2 style="margin:0;border:none;padding:0;">📅 शिविरा पंचांग 2026-27 (माहवार कैलेंडर व MDM कार्यदिवस)</h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
-      <button type="button" class="btn btn-outline btn-sm" onclick="stepMonth(-1)">◀ पिछला माह</button>
-      <select id="monthSel" style="width:auto;padding:6px 10px;" onchange="renderCal()"></select>
-      <button type="button" class="btn btn-outline btn-sm" onclick="stepMonth(1)">अगला माह ▶</button>
+  <!-- Admin Cloud Sync Dock (Visible only when Admin logs in) -->
+  <div id="adminBar" class="admin-bar no-print">
+    <div>
+      <span class="badge badge-green" style="background:#16A34A;color:#fff;border:none;">🔐 ADMIN MODE</span>
+      <span id="adminEmailLbl" style="font-size:12.5px;font-weight:700;margin-left:6px;"></span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;">
+      <button type="button" class="btn btn-green btn-sm" id="btnCloudSave" onclick="saveToCloudFirestore()">☁️ सभी यूज़र्स के लिए क्लाउड पर लाइव सेव</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="openGithubModal()">🐙 GitHub PDF/फोटो सेटिंग</button>
+      <button type="button" class="btn btn-outline btn-sm" style="background:#1E293B;color:#fff;border-color:#475569;" onclick="exportShiviraJson()">⬇️ JSON बैकअप</button>
+      <button type="button" class="btn btn-red btn-sm" onclick="adminLogout()">🚪 लॉगआउट</button>
     </div>
   </div>
 
-  <div class="stat-grid">
-    <div class="stat-box"><small>माह के कुल दिन</small><strong id="stDays">0</strong></div>
-    <div class="stat-box"><small>रविवार</small><strong id="stSun" style="color:var(--red);">0</strong></div>
-    <div class="stat-box"><small>राजकीय / स्थानीय अवकाश</small><strong id="stHol" style="color:var(--orange);">0</strong></div>
-    <div class="stat-box"><small>अनुमानित विद्यालय / MDM कार्यदिवस</small><strong id="stWork" style="color:var(--green);">0</strong></div>
+  <!-- Main 3-Tab Navigation -->
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" id="tabBtnCal" onclick="switchMainTab('cal', this)">📅 डिजिटल कैलेंडर व MDM कार्यदिवस</button>
+    <button type="button" class="tab-btn" id="tabBtnDoc" onclick="switchMainTab('doc', this)">📖 माहवार शिविरा पंचांग (PDF / फोटो अपलोड व ऑटो-सिंक)</button>
+    <button type="button" class="tab-btn" id="tabBtnGov" onclick="switchMainTab('gov', this)">🏛️ राजस्थान सरकार कैलेंडर (लाइव)</button>
   </div>
 
-  <div class="cal-grid" id="calGrid"></div>
+  <!-- Shared Month Control Bar -->
+  <div class="month-bar no-print" id="sharedMonthBar">
+    <div class="month-controls">
+      <button type="button" class="btn btn-outline btn-sm" onclick="stepMonth(-1)">◀ पिछला</button>
+      <select id="monthSel" style="width:auto;min-width:195px;padding:7px 10px;font-weight:800;" onchange="onMonthChanged()"></select>
+      <button type="button" class="btn btn-outline btn-sm" onclick="stepMonth(1)">अगला ▶</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="jumpToCurrentMonth()">📍 वर्तमान माह पर लौटें</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;" id="monthStatusBadges"></div>
+  </div>
 
-  <div class="legend">
-    <span><span class="lg-dot" style="background:rgba(220,38,38,.35);"></span>रविवार</span>
-    <span><span class="lg-dot" style="background:rgba(255,107,0,.45);"></span>राजकीय/शिविरा अवकाश</span>
-    <span><span class="lg-dot" style="background:rgba(124,58,237,.45);"></span>कलेक्टर/स्थानीय अवकाश (तिथि पर क्लिक कर जोड़ें/हटाएँ)</span>
-    <span><span class="lg-dot" style="background:rgba(37,99,235,.28);"></span>शनिवार (नो-बैग-डे)</span>
-  </div>
-  <div class="hint no-print">💡 किसी भी तारीख पर क्लिक करके आप <strong>स्थानीय / जिला कलेक्टर अवकाश</strong> जोड़ या हटा सकते हैं — MDM कार्यदिवस अपने आप अपडेट हो जाएँगे। (अंतिम पुष्टि हेतु विभागीय शिविरा पंचांग आदेश देखें।)</div>
-</div>
+  <!-- 12-Month Quick Status Strip -->
+  <div class="m-pills no-print" id="monthPills"></div>
 
-<div class="card">
-  <h2>📋 इस माह के प्रमुख अवकाश एवं शैक्षणिक गतिविधियाँ</h2>
-  <div class="tbl-wrap">
-    <table>
-      <thead><tr><th>दिनांक</th><th>वार</th><th>प्रकार</th><th>विवरण</th></tr></thead>
-      <tbody id="eventRows"></tbody>
-    </table>
-  </div>
-  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
-    <button type="button" class="btn btn-green btn-sm" onclick="shareMonthWa()">📲 इस माह का विवरण WhatsApp करें</button>
-    <button type="button" class="btn btn-outline btn-sm" onclick="resetCustomHolidays()">↺ स्थानीय अवकाश रीसेट</button>
-  </div>
-</div>
+  <!-- ==================== TAB 1: DIGITAL CALENDAR ==================== -->
+  <section id="pane-cal">
+    <div class="card">
+      <h2>
+        <span id="calHeading">📅 शिविरा पंचांग 2026-27 (माहवार कैलेंडर व MDM कार्यदिवस)</span>
+        <span class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-orange btn-sm" onclick="switchMainTab('doc', document.getElementById('tabBtnDoc'))">📤 इस माह की PDF / फोटो अपलोड करें</button>
+        </span>
+      </h2>
+
+      <div class="stat-grid">
+        <div class="stat-box"><small>माह के कुल दिन</small><strong id="stDays">0</strong></div>
+        <div class="stat-box"><small>रविवार</small><strong id="stSun" style="color:var(--red);">0</strong></div>
+        <div class="stat-box"><small>अवकाश (शिविरा / स्थानीय)</small><strong id="stHol" style="color:var(--orange);">0</strong></div>
+        <div class="stat-box"><small>उत्सव / गतिविधियाँ</small><strong id="stEvt" style="color:var(--blue);">0</strong></div>
+        <div class="stat-box"><small>अनुमानित विद्यालय / MDM कार्यदिवस</small><strong id="stWork" style="color:var(--green);">0</strong></div>
+      </div>
+
+      <div class="cal-grid" id="calGrid"></div>
+
+      <div class="legend">
+        <span><span class="lg-dot" style="background:rgba(220,38,38,.38);"></span>रविवार</span>
+        <span><span class="lg-dot" style="background:rgba(255,107,0,.48);"></span>राजकीय / शिविरा अवकाश</span>
+        <span><span class="lg-dot" style="background:rgba(124,58,237,.48);"></span>स्थानीय / कलेक्टर अवकाश (तिथि पर क्लिक करें)</span>
+        <span><span class="lg-dot" style="background:rgba(15,118,110,.38);"></span>PDF/फोटो से सिंक्ड उत्सव/गतिविधि</span>
+        <span><span class="lg-dot" style="background:rgba(37,99,235,.28);"></span>शनिवार (नो-बैग-डे)</span>
+      </div>
+
+      <div id="calDocQuickBar" class="hint no-print" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>📋 इस माह के अवकाश, उत्सव एवं शैक्षणिक गतिविधियाँ</span>
+        <span class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-navy btn-sm" onclick="openAddEventModal()">➕ नई तिथि / अवकाश जोड़ें</button>
+        </span>
+      </h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>दिनांक</th><th>वार</th><th>प्रकार</th><th>विवरण</th><th>स्रोत</th><th class="no-print">क्रिया</th></tr></thead>
+          <tbody id="eventRows"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+        <button type="button" class="btn btn-green btn-sm" onclick="shareMonthWa()">📲 इस माह का विवरण WhatsApp करें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetCurrentMonthSynced()">↺ इस माह के सिंक्ड/स्थानीय बदलाव रीसेट</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: MONTHLY PDF / PHOTO UPLOAD & AUTO-SYNC ==================== -->
+  <section id="pane-doc" style="display:none;">
+    <div class="card no-print">
+      <h2>
+        <span id="uploadHeading">📤 माहवार शिविरा पंचांग PDF / फोटो अपलोड व ऑटो-सिंक</span>
+        <span class="badge badge-blue">⚡ PDF टेक्स्ट + हिंदी OCR ऑटो-सिंक</span>
+      </h2>
+
+      <div class="grid-2">
+        <!-- Box 1: Direct PDF / Photo Upload -->
+        <div>
+          <div class="upload-zone" id="dropZone">
+            <div style="font-size:28px;margin-bottom:4px;">📄 🖼️</div>
+            <strong style="display:block;font-size:14.5px;color:var(--navy);">इस माह का शिविरा पंचांग PDF या फोटो चुनें</strong>
+            <div style="font-size:12px;color:var(--muted);margin:4px 0 10px;">PDF, JPG, PNG, WebP — अपलोड होते ही तारीखें, अवकाश व उत्सव स्वतः पढ़कर डिजिटल कैलेंडर में सिंक हो जाएँगे!</div>
+            <input type="file" id="docFileInput" accept="application/pdf,.pdf,image/*" onchange="handleFileUpload(event)" style="max-width:340px;margin:auto;background:var(--card);">
+            <div style="margin-top:9px;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;">
+              <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="chkAutoSyncOnUpload" checked style="width:auto;"> अपलोड करते ही डिजिटल कैलेंडर ऑटो-सिंक करें
+              </label>
+            </div>
+          </div>
+
+          <div class="progress-box" id="syncProgressBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:var(--royal);">
+              <span id="syncProgressMsg">⏳ फाइल पढ़ी जा रही है...</span>
+              <span id="syncProgressPct">0%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="syncProgressFill"></div></div>
+          </div>
+        </div>
+
+        <!-- Box 2: Google Drive Link / Direct URL + Text Paste Sync -->
+        <div>
+          <div class="field">
+            <label for="driveUrlInput">🔗 या Google Drive PDF / डायरेक्ट इमेज लिंक जोड़ें (लाइव व्यू हेतु):</label>
+            <div style="display:flex;gap:7px;">
+              <input type="url" id="driveUrlInput" placeholder="https://drive.google.com/file/d/.../view या PDF/JPG URL">
+              <button type="button" class="btn btn-navy btn-sm" style="white-space:nowrap;" onclick="saveDriveLinkForMonth()">💾 लिंक सेव</button>
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="pasteSyncText">📝 या पंचांग का टेक्स्ट पेस्ट कर तुरंत डिजिटल कैलेंडर ऑटो-सिंक करें (वैकल्पिक):</label>
+            <textarea id="pasteSyncText" rows="3" placeholder="जैसे:&#10;12 दिसम्बर से 24 दिसम्बर अर्द्धवार्षिक परीक्षाएँ&#10;25 दिसम्बर से 31 दिसम्बर शीतकालीन अवकाश"></textarea>
+            <div style="margin-top:6px;display:flex;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-green btn-sm" onclick="runTextPasteAutoSync()">⚡ टेक्स्ट से ऑटो-सिंक करें</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnReRunSync" onclick="reRunAutoSyncOnCurrentDoc()" style="display:none;">🔄 अपलोडेड PDF/फोटो से फिर सिंक करें</button>
+              <button type="button" class="btn btn-purple btn-sm" id="btnPushGhDoc" onclick="uploadCurrentDocToGitHub()" style="display:none;">🐙 GitHub पर लाइव अपलोड</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable Extracted Sync Results Box -->
+      <div id="syncReviewWrap" class="sync-review-box" style="display:none;"></div>
+    </div>
+
+    <!-- Live Monthly PDF / Photo Preview Viewer (Just like the video!) -->
+    <div class="card">
+      <h2>
+        <span id="viewerHeading">📖 इस माह का शिविरा पंचांग (लाइव व्यू)</span>
+        <span class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;" id="viewerToolbar"></span>
+      </h2>
+      <div class="viewer-wrap" id="docViewerWrap">
+        <div class="viewer-empty">
+          <div style="font-size:34px;margin-bottom:6px;">📂</div>
+          <strong>इस माह के लिए अभी कोई शिविरा पंचांग PDF या फोटो अपलोड नहीं है।</strong>
+          <div style="font-size:12.5px;margin-top:4px;">ऊपर से PDF / फोटो अपलोड करें या Google Drive लिंक सेव करें — यहाँ तुरंत लाइव प्रीव्यू दिखेगा और डिजिटल कैलेंडर ऑटो-सिंक हो जाएगा।</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: RAJASTHAN GOVT CALENDAR (LIVE) ==================== -->
+  <section id="pane-gov" style="display:none;">
+    <div class="card">
+      <h2>
+        <span>🏛️ राजस्थान सरकार कैलेंडर (लाइव पोर्टल — rajcalendar.online)</span>
+        <span class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="https://rajcalendar.online/" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">🔍 फुल स्क्रीन में खोलें ↗</a>
+        </span>
+      </h2>
+      <div class="hint no-print">📌 राजस्थान सरकार के आधिकारिक राजपत्रित व ऐच्छिक अवकाश, तिथि, विक्रम संवत व बैंक अवकाश यहाँ सीधे लाइव देख सकते हैं।</div>
+      <div class="viewer-wrap" style="background:#fff;">
+        <iframe id="govCalIframe" class="iframe-viewer" src="about:blank" loading="lazy" title="राजस्थान सरकार कैलेंडर (राजकैलेंडर)"></iframe>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer class="no-print">
   <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
-  Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+  शिविरा पंचांग 2026-27 • माहवार PDF/फोटो ऑटो-सिंक कैलेंडर • Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
 </footer>
+
+<!-- Add/Edit Single Date Event Modal -->
+<div id="eventModal" class="modal-bg no-print">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📅 तिथि / अवकाश / उत्सव जोड़ें</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('eventModal')">✕</button>
+    </div>
+    <form id="addEventForm" onsubmit="submitCustomEvent(event)">
+      <div class="grid-2">
+        <div class="field">
+          <label for="evStartDate">प्रारंभ तिथि *</label>
+          <input type="date" id="evStartDate" required>
+        </div>
+        <div class="field">
+          <label for="evEndDate">अंतिम तिथि (एक दिन हेतु खाली छोड़ें)</label>
+          <input type="date" id="evEndDate">
+        </div>
+      </div>
+      <div class="field">
+        <label for="evType">प्रकार *</label>
+        <select id="evType">
+          <option value="hol">🟠 राजकीय / शिविरा अवकाश (MDM कार्यदिवस घटेगा)</option>
+          <option value="custom_hol">🟣 स्थानीय / कलेक्टर अवकाश (MDM कार्यदिवस घटेगा)</option>
+          <option value="utsav">🟢 उत्सव / शैक्षणिक गतिविधि (कार्यदिवस रहेगा)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="evText">विवरण *</label>
+        <input type="text" id="evText" required placeholder="जैसे: शीतकालीन अवकाश / अर्द्धवार्षिक परीक्षा / जिला कलेक्टर अवकाश">
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('eventModal')">रद्द करें</button>
+        <button type="submit" class="btn btn-green btn-sm">✅ कैलेंडर में जोड़ें</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Firebase Login Modal -->
+<div id="adminLoginModal" class="modal-bg no-print">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🔐 Gyanora Admin Login (क्लाउड सिंक)</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('adminLoginModal')">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:0;">एडमिन लॉगिन के बाद आप माहवार PDF/फोटो और ऑटो-सिंक्ड डिजिटल कैलेंडर को सभी यूज़र्स के लिए क्लाउड पर लाइव सेव कर सकते हैं।</p>
+    <div id="admLoginErr" style="display:none;background:#FEE2E2;color:#991B1B;padding:8px 10px;border-radius:8px;font-size:12.5px;font-weight:700;margin-bottom:10px;"></div>
+    <form onsubmit="handleAdminLogin(event)">
+      <div class="field">
+        <label for="admEmail">Admin Email</label>
+        <input type="email" id="admEmail" required placeholder="gyanora50@gmail.com">
+      </div>
+      <div class="field">
+        <label for="admPass">Password</label>
+        <input type="password" id="admPass" required placeholder="पासवर्ड दर्ज करें">
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('adminLoginModal')">रद्द करें</button>
+        <button type="submit" class="btn btn-navy btn-sm" id="admLoginBtn">🔐 लॉगिन करें</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- GitHub Storage Settings Modal (for Admin permanent PDF/Photo hosting) -->
+<div id="ghModal" class="modal-bg no-print">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🐙 GitHub PDF / फोटो स्टोरेज सेटिंग</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('ghModal')">✕</button>
+    </div>
+    <p style="font-size:12.2px;color:var(--muted);margin-top:0;">यहाँ GitHub Fine-grained Token (Contents: Read &amp; Write) सेव करने पर आप सीधे यहीं से PDF/फोटो को <code>shivira/</code> फोल्डर में स्थायी रूप से लाइव अपलोड कर सकते हैं।</p>
+    <div class="grid-2">
+      <div class="field"><label>Owner</label><input type="text" id="ghOwner" value="gyanora"></div>
+      <div class="field"><label>Repository</label><input type="text" id="ghRepo" value="gyanora.github.io"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Branch</label><input type="text" id="ghBranch" value="main"></div>
+      <div class="field"><label>Personal Access Token</label><input type="password" id="ghToken" placeholder="github_pat_..."></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('ghModal')">बंद करें</button>
+      <button type="button" class="btn btn-navy btn-sm" onclick="saveGhCfg()">💾 सेटिंग सेव करें</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
+
 <script>
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  if (!t) return;
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(window._tTmr);
-  window._tTmr = setTimeout(() => t.classList.remove('show'), 2600);
-}
-function toggleToolTheme() {
-  document.body.classList.toggle('dark');
-  const isD = document.body.classList.contains('dark');
-  try { localStorage.setItem('gyanora_theme_v1', isD ? 'dark' : 'light'); } catch (e) {}
-  const b = document.getElementById('themeBtn');
-  if (b) b.textContent = isD ? '☀️ लाइट' : '🌙 डार्क';
-}
-(function() {
-  try {
-    if (localStorage.getItem('gyanora_theme_v1') === 'dark') {
-      document.body.classList.add('dark');
-      const b = document.getElementById('themeBtn');
-      if (b) b.textContent = '☀️ लाइट';
-    }
-  } catch (e) {}
-})();
+/* ============================================================================
+   GYANORA SHIVIRA PANCHANG 2026-27 — MONTHLY PDF/PHOTO + AUTO-SYNC ENGINE
+   ============================================================================ */
+
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBqbA8fMf9V3n7RcSwZ4CgurXjCRhUDLEE",
+  authDomain: "gyanora5.firebaseapp.com",
+  projectId: "gyanora5",
+  storageBucket: "gyanora5.firebasestorage.app",
+  messagingSenderId: "123685090522",
+  appId: "1:123685090522:web:9145678ae42a5c6e84a1e3",
+  measurementId: "G-PW0Z2TG8D0"
+};
 
 const SESSION_MONTHS = [
-  { y:2026, m:6,  name:'जुलाई 2026 (सत्र प्रारंभ)' },
-  { y:2026, m:7,  name:'अगस्त 2026' },
-  { y:2026, m:8,  name:'सितम्बर 2026' },
-  { y:2026, m:9,  name:'अक्टूबर 2026' },
-  { y:2026, m:10, name:'नवम्बर 2026' },
-  { y:2026, m:11, name:'दिसम्बर 2026' },
-  { y:2027, m:0,  name:'जनवरी 2027' },
-  { y:2027, m:1,  name:'फरवरी 2027' },
-  { y:2027, m:2,  name:'मार्च 2027' },
-  { y:2027, m:3,  name:'अप्रैल 2027' },
-  { y:2027, m:4,  name:'मई 2027' },
-  { y:2027, m:5,  name:'जून 2027 (ग्रीष्मावकाश)' }
+  { y:2026, m:6,  key:'2026-07', short:'जुलाई 26',  name:'जुलाई 2026 (सत्र प्रारंभ)' },
+  { y:2026, m:7,  key:'2026-08', short:'अगस्त 26',  name:'अगस्त 2026' },
+  { y:2026, m:8,  key:'2026-09', short:'सितम्बर 26', name:'सितम्बर 2026' },
+  { y:2026, m:9,  key:'2026-10', short:'अक्टूबर 26', name:'अक्टूबर 2026' },
+  { y:2026, m:10, key:'2026-11', short:'नवम्बर 26', name:'नवम्बर 2026' },
+  { y:2026, m:11, key:'2026-12', short:'दिसम्बर 26', name:'दिसम्बर 2026' },
+  { y:2027, m:0,  key:'2027-01', short:'जनवरी 27',  name:'जनवरी 2027' },
+  { y:2027, m:1,  key:'2027-02', short:'फरवरी 27',  name:'फरवरी 2027' },
+  { y:2027, m:2,  key:'2027-03', short:'मार्च 27',   name:'मार्च 2027' },
+  { y:2027, m:3,  key:'2027-04', short:'अप्रैल 27',  name:'अप्रैल 2027' },
+  { y:2027, m:4,  key:'2027-05', short:'मई 27',     name:'मई 2027' },
+  { y:2027, m:5,  key:'2027-06', short:'जून 27',    name:'जून 2027 (ग्रीष्मावकाश)' }
 ];
 
-/* Tentative 2026-27 Rajasthan school calendar dates (holiday:true deducts working day; note:false keeps working day) */
 const BASE_EVENTS = {
   '2026-07-01': { hol:false, text:'नवीन सत्र प्रारंभ / प्रवेशोत्सव' },
   '2026-07-29': { hol:false, text:'गुरु पूर्णिमा उत्सव' },
@@ -287,7 +639,7 @@ const BASE_EVENTS = {
   '2026-11-14': { hol:false, text:'बाल दिवस उत्सव' },
   '2026-11-24': { hol:true,  text:'गुरु नानक जयंती' },
   '2026-12-14': { hol:false, text:'अर्धवार्षिक परीक्षा (संभावित)' },
-  '2026-12-25': { hol:true,  text:'शीतकालीन अवकाश प्रारंभ' },
+  '2026-12-25': { hol:true,  text:'शीतकालीन अवकाश प्रारंभ / क्रिसमस डे' },
   '2026-12-26': { hol:true,  text:'शीतकालीन अवकाश' },
   '2026-12-27': { hol:true,  text:'शीतकालीन अवकाश' },
   '2026-12-28': { hol:true,  text:'शीतकालीन अवकाश' },
@@ -313,36 +665,199 @@ const BASE_EVENTS = {
   '2027-04-19': { hol:true,  text:'महावीर जयंती' },
   '2027-05-16': { hol:false, text:'सत्र समापन / परिणाम वितरण' }
 };
-
-// Fill May 17 - June 30 summer vacation
 for (let d = 17; d <= 31; d++) BASE_EVENTS['2027-05-' + String(d).padStart(2,'0')] = { hol:true, text:'ग्रीष्मावकाश' };
 for (let d = 1; d <= 30; d++) BASE_EVENTS['2027-06-' + String(d).padStart(2,'0')] = { hol:true, text:'ग्रीष्मावकाश' };
 
 const DOW = ['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
 const LS_CUST = 'gyanora_shivira_custom_hols_v1';
-let customHols = {};
-try { customHols = JSON.parse(localStorage.getItem(LS_CUST) || '{}') || {}; } catch (e) {}
+const LS_STATE = 'gyanora_shivira_synced_v2';
+const LS_GH = 'gyanora_shivira_gh_cfg_v1';
 
+let customHols = {};
+let shiviraStore = { syncedEvents: {}, monthDocs: {} };
+let localDocCache = {};
+let activeTab = 'cal';
+let govIframeLoaded = false;
+let fbApp = null, fbAuth = null, fbDb = null, currentAdmin = null;
+let lastDraftSyncItems = [];
+
+try { customHols = JSON.parse(localStorage.getItem(LS_CUST) || '{}') || {}; } catch (e) {}
+try {
+  const s = JSON.parse(localStorage.getItem(LS_STATE) || 'null');
+  if (s && typeof s === 'object') {
+    shiviraStore.syncedEvents = s.syncedEvents || {};
+    shiviraStore.monthDocs = s.monthDocs || {};
+  }
+} catch (e) {}
+
+function persistLocalStore() {
+  try { localStorage.setItem(LS_STATE, JSON.stringify(shiviraStore)); } catch (e) {}
+  try { localStorage.setItem(LS_CUST, JSON.stringify(customHols)); } catch (e) {}
+}
+
+/* ==================== IndexedDB for Large Monthly PDFs / Photos ==================== */
+const IDB_NAME = 'gyanora_shivira_files_v1';
+const IDB_STORE = 'monthly_files';
+function openIdb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error('IndexedDB unavailable')); return; }
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbPutFile(monthKey, fileObj) {
+  localDocCache[monthKey] = fileObj;
+  try {
+    const db = await openIdb();
+    await new Promise((res, rej) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(fileObj, monthKey);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  } catch (e) {}
+}
+async function idbGetFile(monthKey) {
+  if (localDocCache[monthKey]) return localDocCache[monthKey];
+  try {
+    const db = await openIdb();
+    const res = await new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const r = tx.objectStore(IDB_STORE).get(monthKey);
+      r.onsuccess = () => resolve(r.result || null);
+      r.onerror = () => reject(r.error);
+    });
+    if (res) localDocCache[monthKey] = res;
+    return res;
+  } catch (e) { return null; }
+}
+async function idbDeleteFile(monthKey) {
+  delete localDocCache[monthKey];
+  try {
+    const db = await openIdb();
+    await new Promise((res, rej) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).delete(monthKey);
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+  } catch (e) {}
+}
+
+/* ==================== Helpers & UI Controls ==================== */
+function safe(s) {
+  return String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 3000);
+}
+function toggleToolTheme() {
+  document.body.classList.toggle('dark');
+  const isD = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', isD ? 'dark' : 'light'); } catch (e) {}
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = isD ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function() {
+  try {
+    if (localStorage.getItem('gyanora_theme_v1') === 'dark') {
+      document.body.classList.add('dark');
+      const b = document.getElementById('themeBtn');
+      if (b) b.textContent = '☀️ लाइट';
+    }
+  } catch (e) {}
+})();
+function closeModal(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('open');
+}
 function keyOf(y, m, d) {
   return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
 }
+function currentMonthObj() {
+  const idx = Number(document.getElementById('monthSel').value) || 0;
+  return SESSION_MONTHS[idx] || SESSION_MONTHS[0];
+}
+function switchMainTab(name, btn) {
+  activeTab = name;
+  ['cal','doc','gov'].forEach(t => {
+    document.getElementById('pane-' + t).style.display = (t === name) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('sharedMonthBar').style.display = (name === 'gov') ? 'none' : 'flex';
+  document.getElementById('monthPills').style.display = (name === 'gov') ? 'none' : 'flex';
+  if (name === 'doc') renderMonthDocPane();
+  if (name === 'gov' && !govIframeLoaded) {
+    govIframeLoaded = true;
+    document.getElementById('govCalIframe').src = 'https://rajcalendar.online/';
+  }
+}
 
+/* ==================== Month Selection & Pills ==================== */
+function getCurrentSessionMonthIndex() {
+  const now = new Date();
+  const idx = SESSION_MONTHS.findIndex(o => o.y === now.getFullYear() && o.m === now.getMonth());
+  return idx >= 0 ? idx : 5;
+}
 function initMonths() {
   const sel = document.getElementById('monthSel');
   sel.innerHTML = SESSION_MONTHS.map((o, i) => `<option value="${i}">${o.name}</option>`).join('');
-  const now = new Date();
-  const idx = SESSION_MONTHS.findIndex(o => o.y === now.getFullYear() && o.m === now.getMonth());
-  sel.value = idx >= 0 ? idx : 5;
-  renderCal();
+  sel.value = String(getCurrentSessionMonthIndex());
+  onMonthChanged();
 }
-
 function stepMonth(delta) {
   const sel = document.getElementById('monthSel');
   const next = Math.max(0, Math.min(SESSION_MONTHS.length - 1, Number(sel.value) + delta));
-  sel.value = next;
+  sel.value = String(next);
+  onMonthChanged();
+}
+function jumpToCurrentMonth() {
+  document.getElementById('monthSel').value = String(getCurrentSessionMonthIndex());
+  onMonthChanged();
+  showToast('📍 वर्तमान माह पर लौट आए');
+}
+function selectMonthByIndex(idx) {
+  document.getElementById('monthSel').value = String(idx);
+  onMonthChanged();
+}
+function onMonthChanged() {
+  lastDraftSyncItems = [];
+  document.getElementById('syncReviewWrap').style.display = 'none';
+  renderMonthPills();
   renderCal();
+  renderMonthDocPane();
 }
 
+function renderMonthPills() {
+  const curIdx = Number(document.getElementById('monthSel').value) || 0;
+  const curM = SESSION_MONTHS[curIdx];
+  const pillsEl = document.getElementById('monthPills');
+  pillsEl.innerHTML = SESSION_MONTHS.map((o, i) => {
+    const hasDoc = Boolean(shiviraStore.monthDocs[o.key]);
+    return `<button type="button" class="m-pill ${i === curIdx ? 'active' : ''} ${hasDoc ? 'has-doc' : ''}" onclick="selectMonthByIndex(${i})" title="${hasDoc ? 'PDF/फोटो उपलब्ध' : 'अभी अपलोड नहीं'}"><span class="dot"></span>${o.short}</button>`;
+  }).join('');
+
+  const nowIdx = getCurrentSessionMonthIndex();
+  const docMeta = shiviraStore.monthDocs[curM.key];
+  const syncedCnt = Object.keys(shiviraStore.syncedEvents).filter(k => k.startsWith(curM.key + '-')).length;
+  const badges = [];
+  if (curIdx === nowIdx) badges.push('<span class="badge badge-orange">✨ वर्तमान माह (ऑटो-चयनित)</span>');
+  if (docMeta) badges.push(`<span class="badge badge-green">📄 ${docMeta.type === 'image' ? 'फोटो' : 'PDF'} उपलब्ध</span>`);
+  if (syncedCnt > 0) badges.push(`<span class="badge badge-blue">🔄 ${syncedCnt} तिथियाँ ऑटो-सिंक्ड</span>`);
+  document.getElementById('monthStatusBadges').innerHTML = badges.join('');
+}
+
+/* ==================== Digital Calendar Renderer ==================== */
 function toggleCustomHol(dateKey) {
   if (customHols[dateKey]) {
     delete customHols[dateKey];
@@ -351,61 +866,92 @@ function toggleCustomHol(dateKey) {
     customHols[dateKey] = 'स्थानीय / कलेक्टर अवकाश';
     showToast('स्थानीय अवकाश जोड़ा गया ✓');
   }
-  try { localStorage.setItem(LS_CUST, JSON.stringify(customHols)); } catch (e) {}
+  persistLocalStore();
   renderCal();
 }
 
-function resetCustomHolidays() {
-  customHols = {};
-  try { localStorage.removeItem(LS_CUST); } catch (e) {}
+function resetCurrentMonthSynced() {
+  const mo = currentMonthObj();
+  if (!confirm(`${mo.name} के ऑटो-सिंक्ड और स्थानीय बदलाव रीसेट करें?`)) return;
+  Object.keys(shiviraStore.syncedEvents).forEach(k => {
+    if (k.startsWith(mo.key + '-')) delete shiviraStore.syncedEvents[k];
+  });
+  Object.keys(customHols).forEach(k => {
+    if (k.startsWith(mo.key + '-')) delete customHols[k];
+  });
+  persistLocalStore();
+  renderMonthPills();
   renderCal();
-  showToast('स्थानीय अवकाश रीसेट हो गए');
+  showToast('↺ इस माह के बदलाव रीसेट हो गए');
+}
+
+function deleteSyncedEvent(dateKey) {
+  if (customHols[dateKey]) delete customHols[dateKey];
+  if (shiviraStore.syncedEvents[dateKey]) delete shiviraStore.syncedEvents[dateKey];
+  persistLocalStore();
+  renderMonthPills();
+  renderCal();
+  showToast('तिथि हटाई गई');
 }
 
 function renderCal() {
-  const idx = Number(document.getElementById('monthSel').value) || 0;
-  const { y, m, name } = SESSION_MONTHS[idx];
+  const mo = currentMonthObj();
+  const { y, m, name, key: mKey } = mo;
+  document.getElementById('calHeading').textContent = `📅 शिविरा पंचांग — ${name}`;
+
   const firstDow = new Date(y, m, 1).getDay();
   const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const todayKey = keyOf(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
 
   let html = DOW.map(d => `<div class="cal-dow">${d}</div>`).join('');
   for (let i = 0; i < firstDow; i++) html += '<div class="cal-cell empty"></div>';
 
-  let sunCount = 0, holCount = 0, workCount = 0;
+  let sunCount = 0, holCount = 0, evtCount = 0, workCount = 0;
   const eventsList = [];
 
   for (let d = 1; d <= daysInMonth; d++) {
     const dow = new Date(y, m, d).getDay();
     const k = keyOf(y, m, d);
+    const syncedEv = shiviraStore.syncedEvents[k];
     const baseEv = BASE_EVENTS[k];
     const custEv = customHols[k];
     const isSun = dow === 0;
     const isSat = dow === 6;
-    const isHol = Boolean((baseEv && baseEv.hol) || custEv);
+
+    const activeEv = syncedEv || baseEv || null;
+    const isHol = Boolean(custEv || (activeEv && activeEv.hol));
 
     if (isSun) sunCount++;
     else if (isHol) holCount++;
     else workCount++;
 
+    if (!isSun && !isHol && activeEv && activeEv.text) evtCount++;
+
     let cls = 'cal-cell';
     if (isSun) cls += ' sun';
     else if (custEv) cls += ' custom-hol';
     else if (isHol) cls += ' hol';
+    else if (syncedEv) cls += ' synced-ev';
     else if (isSat) cls += ' sat';
+    if (k === todayKey) cls += ' today';
 
-    const tagText = custEv ? custEv : (baseEv ? baseEv.text : (isSat ? 'नो-बैग-डे' : ''));
-    if (baseEv || custEv) {
+    const tagText = custEv ? custEv : (activeEv ? activeEv.text : (isSat ? 'नो-बैग-डे' : ''));
+    if (activeEv || custEv) {
+      const srcLabel = custEv ? 'स्थानीय' : (syncedEv ? (syncedEv.src === 'photo' ? '🖼️ फोटो सिंक' : (syncedEv.src === 'pdf' ? '📄 PDF सिंक' : '✏️ कस्टम')) : 'शिविरा डिफ़ॉल्ट');
       eventsList.push({
+        key: k,
         date: String(d).padStart(2,'0') + '-' + String(m+1).padStart(2,'0') + '-' + y,
         dow: DOW[dow],
-        type: custEv ? 'स्थानीय अवकाश' : (baseEv.hol ? 'अवकाश' : 'शैक्षणिक गतिविधि'),
-        text: custEv || baseEv.text
+        type: custEv ? 'स्थानीय अवकाश' : (activeEv.hol ? 'अवकाश' : 'उत्सव / गतिविधि'),
+        text: custEv || activeEv.text,
+        src: srcLabel,
+        canDelete: Boolean(custEv || syncedEv)
       });
     }
 
     html += `<div class="${cls}" onclick="toggleCustomHol('${k}')" title="स्थानीय अवकाश बदलने के लिए क्लिक करें">
-      <div class="cal-num"><span>${d}</span><span style="font-size:10px;opacity:.7;">${isSun ? '🔴' : (isHol ? '🟠' : '')}</span></div>
-      ${tagText ? `<div class="cal-tag">${tagText}</div>` : ''}
+      <div class="cal-num"><span>${d}</span><span style="font-size:10px;opacity:.75;">${isSun ? '🔴' : (custEv ? '🟣' : (isHol ? '🟠' : (syncedEv ? '🟢' : '')))}</span></div>
+      ${tagText ? `<div class="cal-tag">${safe(tagText)}</div>` : ''}
     </div>`;
   }
 
@@ -413,27 +959,871 @@ function renderCal() {
   document.getElementById('stDays').textContent = daysInMonth;
   document.getElementById('stSun').textContent = sunCount;
   document.getElementById('stHol').textContent = holCount;
+  document.getElementById('stEvt').textContent = evtCount;
   document.getElementById('stWork').textContent = workCount + ' दिन';
 
   document.getElementById('eventRows').innerHTML = eventsList.length
-    ? eventsList.map(e => `<tr><td>${e.date}</td><td>${e.dow}</td><td><strong>${e.type}</strong></td><td>${e.text}</td></tr>`).join('')
-    : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">इस माह कोई विशेष अवकाश दर्ज नहीं है।</td></tr>';
+    ? eventsList.map(e => `<tr>
+        <td style="white-space:nowrap;">${e.date}</td>
+        <td>${e.dow}</td>
+        <td><strong>${e.type}</strong></td>
+        <td>${safe(e.text)}</td>
+        <td><span class="badge ${e.canDelete ? 'badge-green' : 'badge-blue'}">${e.src}</span></td>
+        <td class="no-print">${e.canDelete ? `<button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="deleteSyncedEvent('${e.key}')">✕</button>` : '—'}</td>
+      </tr>`).join('')
+    : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">इस माह कोई विशेष अवकाश दर्ज नहीं है।</td></tr>';
+
+  const docMeta = shiviraStore.monthDocs[mKey];
+  const qbar = document.getElementById('calDocQuickBar');
+  if (docMeta) {
+    qbar.style.display = 'flex';
+    qbar.innerHTML = `<span>✅ <strong>${safe(mo.name)}</strong> का ${docMeta.type === 'image' ? 'फोटो' : 'शिविरा पंचांग PDF'} (<em>${safe(docMeta.name || 'अपलोडेड फाइल')}</em>) जुड़ा हुआ है।</span>
+      <button type="button" class="btn btn-navy btn-sm" onclick="switchMainTab('doc', document.getElementById('tabBtnDoc'))">📖 लाइव पंचांग देखें</button>`;
+  } else {
+    qbar.style.display = 'none';
+  }
 }
 
+/* ==================== Add Custom Date Event Modal ==================== */
+function openAddEventModal() {
+  const mo = currentMonthObj();
+  const defDt = keyOf(mo.y, mo.m, 1);
+  document.getElementById('evStartDate').value = defDt;
+  document.getElementById('evEndDate').value = '';
+  document.getElementById('evText').value = '';
+  document.getElementById('eventModal').classList.add('open');
+}
+function submitCustomEvent(ev) {
+  ev.preventDefault();
+  const sStr = document.getElementById('evStartDate').value;
+  const eStr = document.getElementById('evEndDate').value || sStr;
+  const tp = document.getElementById('evType').value;
+  const txt = document.getElementById('evText').value.trim();
+  if (!sStr || !txt) return;
+  const d1 = new Date(sStr + 'T00:00:00');
+  const d2 = new Date(eStr + 'T00:00:00');
+  if (d2 < d1) { showToast('अंतिम तिथि प्रारंभ तिथि से पहले नहीं हो सकती'); return; }
+  let count = 0;
+  for (let dt = new Date(d1); dt <= d2 && count < 60; dt.setDate(dt.getDate() + 1)) {
+    const k = keyOf(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    if (tp === 'custom_hol') {
+      customHols[k] = txt;
+    } else {
+      shiviraStore.syncedEvents[k] = { hol: tp === 'hol', text: txt, src: 'manual', monthOwner: k.slice(0,7) };
+    }
+    count++;
+  }
+  persistLocalStore();
+  closeModal('eventModal');
+  renderMonthPills();
+  renderCal();
+  showToast(`✅ ${count} दिन डिजिटल कैलेंडर में जुड़ गए!`);
+}
+
+/* ==================== Built-in Kruti Dev -> Unicode Helper (for legacy PDFs) ==================== */
+const KD1 = ["ñ","Q+Z","sas","aa",")Z","ZZ","å","ƒ","„","…","†","‡","ˆ","‰","Š","‹","Ùk","ä","é","à","á","â","ã","í","{k","=","K","J","Vª","Mª","Ø","Ý","æ","ç","Á","xz","#",":","vks","vkS","vk","v","bZ","b","m","Å",",s",",","d","[k","x","?k","p","N","t",">","V","B","M","<",".k","r","Fk","n","/k","èk","u","i","Q","c","Hk","e",";","j","y","o","'k","\"k","l","g","ks","kS","k","h","q","w","\x60","s","S","a","¡","~","A"];
+const KD2 = ["॰","QZ+","sa","a","र्द्ध","Z","०","१","२","३","४","५","६","७","८","९","त्त","क्त","न्न","ह्न","ह्य","हृ","ह्म","द्द","क्ष","त्र","ज्ञ","श्र","ट्र","ड्र","क्र","फ्र","द्र","प्र","प्र","ग्र","रु","रू","ओ","औ","आ","अ","ई","इ","उ","ऊ","ऐ","ए","क","ख","ग","घ","च","छ","ज","झ","ट","ठ","ड","ढ","ण","त","थ","द","ध","ध","न","प","फ","ब","भ","म","य","र","ल","व","श","ष","स","ह","ो","ौ","ा","ी","ु","ू","ृ","े","ै","ं","ँ","्","।"];
+function maybeConvertKrutiDev(text) {
+  const devChars = (text.match(/[\u0900-\u097F]/g) || []).length;
+  const asciiLetters = (text.match(/[a-zA-Z]/g) || []).length;
+  const kdHints = /(fnlEcj|tuojh|Qjojh|ekpZ|vizSy|ebZ|twu|tqykbZ|vxLr|flrEcj|vDVwcj|uoEcj|vodk'k|f'kfok|jktLFkku|dk;Zfnol|jfookj)/;
+  if (devChars < 15 && asciiLetters > 20 && kdHints.test(text)) {
+    let s = text;
+    for (let i = 0; i < KD1.length; i++) s = s.split(KD1[i]).join(KD2[i]);
+    s = s.replace(/f([\u0915-\u0939])/g, "$1ि");
+    return s;
+  }
+  return text;
+}
+
+/* ==================== SMART SHIVIRA PANCHANG PARSER (PDF & OCR TEXT -> DIGITAL CALENDAR) ==================== */
+const HI_MONTH_MAP = [
+  { m:0,  pats: ['जनवरी','january','jan'] },
+  { m:1,  pats: ['फरवरी','फ़रवरी','february','feb'] },
+  { m:2,  pats: ['मार्च','march','mar'] },
+  { m:3,  pats: ['अप्रैल','april','apr'] },
+  { m:4,  pats: ['मई','may'] },
+  { m:5,  pats: ['जून','june','jun'] },
+  { m:6,  pats: ['जुलाई','july','jul'] },
+  { m:7,  pats: ['अगस्त','august','aug'] },
+  { m:8,  pats: ['सितम्बर','सितंबर','september','sept','sep'] },
+  { m:9,  pats: ['अक्टूबर','अक्तूबर','october','oct'] },
+  { m:10, pats: ['नवम्बर','नवंबर','november','nov'] },
+  { m:11, pats: ['दिसम्बर','दिसंबर','december','dec'] }
+];
+
+function normalizeDevanagariDigits(str) {
+  const dev = '०१२३४५६७८९';
+  return String(str || '').replace(/[०-९]/g, ch => String(dev.indexOf(ch)));
+}
+
+function detectMonthIndexFromToken(tok) {
+  const t = String(tok || '').toLowerCase().trim();
+  for (const item of HI_MONTH_MAP) {
+    for (const p of item.pats) {
+      if (t === p || t.startsWith(p)) return item.m;
+    }
+  }
+  return -1;
+}
+
+function resolveYearForMonth(targetM, baseY, baseM) {
+  if (baseM === 11 && targetM === 0) return baseY + 1;
+  if (baseM === 0 && targetM === 11) return baseY - 1;
+  const found = SESSION_MONTHS.find(o => o.m === targetM);
+  return found ? found.y : baseY;
+}
+
+function classifyIsHoliday(desc) {
+  const s = String(desc || '').toLowerCase();
+  const explicitHol = /(अवकाश|छुट्टी|holiday|शीतकालीन|ग्रीष्मावकाश|ग्रीष्मकालीन अवकाश|मध्यावधि|दीपावली|दिवाली|गोवर्धन|भाई दूज|होली|धुलंडी|होलिका|दशहरा|विजयादशमी|रक्षाबंधन|जन्माष्टमी|महाशिवरात्रि|राम नवमी|रामनवमी|महावीर जयंती|अम्बेडकर जयंती|अंबेडकर जयंती|गांधी जयंती|नानक जयंती|क्रिसमस|ईद|मुहर्रम|मोहर्रम|गुड फ्राइडे|चेटीचंड|तेजा दशमी|रामदेव जयंती|परशुराम जयंती|प्रताप जयंती|आदिवासी दिवस)/i;
+  const nonHolActivity = /(उत्सव|प्रार्थना सभा|परीक्षा|परख|शनिवार|नो-बैग|नो बैग|कार्यक्रम|वार्ता|पखवाड़ा|प्रतियोगिता|सचेतना|स्वास्थ्य|दिवस|बैठक|पीटीएम|ptm|smc|sdmc|स्वतंत्रता दिवस|गणतंत्र दिवस|शिक्षक दिवस|बाल दिवस|गणित दिवस|उपभोक्ता दिवस|एड्स दिवस|विकलांग दिवस|मानवाधिकार|वीर बाल दिवस)/i;
+
+  if (/\(अवकाश\)|अवकाश|छुट्टी|holiday/i.test(s)) return true;
+  if (explicitHol.test(s) && !nonHolActivity.test(s)) return true;
+  if (explicitHol.test(s) && /(शीतकालीन|ग्रीष्मावकाश|मध्यावधि|दीपावली|होली|धुलंडी|दशहरा|रक्षाबंधन|जन्माष्टमी|क्रिसमस)/i.test(s)) return true;
+  return false;
+}
+
+function parseShiviraTextToEvents(rawText, defaultMonthObj) {
+  const cleanText = normalizeDevanagariDigits(maybeConvertKrutiDev(rawText || ''));
+  const lines = cleanText.split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(l => l.length >= 3);
+  const { y: baseY, m: baseM } = defaultMonthObj;
+  const allMonthWords = HI_MONTH_MAP.flatMap(x => x.pats).sort((a,b) => b.length - a.length).join('|');
+
+  const reRangeWord = new RegExp(`^(\\d{1,2})\\s*(${allMonthWords})?\\s*(?:से|to|-|–|—)\\s*(\\d{1,2})\\s*(${allMonthWords})?\\s*[:\\-|।]?\\s*(.*)$`, 'i');
+  const reSingleWord = new RegExp(`^(\\d{1,2})\\s*(${allMonthWords})\\s*[:\\-|।]?\\s*(.*)$`, 'i');
+  const reNumericDate = /^(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?\s*(?:से|to|-|–)?\s*(?:(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.](\d{2,4}))?)?\s*[:\-|।]?\s*(.*)$/i;
+  const rePlainDay = /^(\d{1,2})\s*[:\-|)]\s+(.{4,})$/;
+
+  const extracted = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    line = line.replace(/^\d{1,2}\s*[.)]\s*(?=\d{1,2}\s*(?:जनवरी|फरवरी|फ़रवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितम्बर|सितंबर|अक्टूबर|अक्तूबर|नवम्बर|नवंबर|दिसम्बर|दिसंबर|[\/\-.]))/i, '');
+
+    if (/^(रविवार|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|कार्यदिवस|शिविरा पंचांग|दिनांक\s+विवरण)/i.test(line)) continue;
+
+    let m1, m2, d1, d2, desc = '';
+    let matched = false;
+
+    const rRange = line.match(reRangeWord);
+    if (rRange && (rRange[2] || rRange[4])) {
+      d1 = parseInt(rRange[1], 10);
+      d2 = parseInt(rRange[3], 10);
+      m1 = rRange[2] ? detectMonthIndexFromToken(rRange[2]) : (rRange[4] ? detectMonthIndexFromToken(rRange[4]) : baseM);
+      m2 = rRange[4] ? detectMonthIndexFromToken(rRange[4]) : m1;
+      desc = (rRange[5] || '').trim();
+      if (d1 >= 1 && d1 <= 31 && d2 >= 1 && d2 <= 31 && m1 >= 0 && m2 >= 0) matched = true;
+    }
+
+    if (!matched) {
+      const rSingle = line.match(reSingleWord);
+      if (rSingle) {
+        d1 = d2 = parseInt(rSingle[1], 10);
+        m1 = m2 = detectMonthIndexFromToken(rSingle[2]);
+        desc = (rSingle[3] || '').trim();
+        if (d1 >= 1 && d1 <= 31 && m1 >= 0) matched = true;
+      }
+    }
+
+    if (!matched) {
+      const rNum = line.match(reNumericDate);
+      if (rNum) {
+        d1 = parseInt(rNum[1], 10);
+        m1 = parseInt(rNum[2], 10) - 1;
+        if (rNum[4] && rNum[5]) {
+          d2 = parseInt(rNum[4], 10);
+          m2 = parseInt(rNum[5], 10) - 1;
+        } else {
+          d2 = d1; m2 = m1;
+        }
+        desc = (rNum[7] || '').trim();
+        if (d1 >= 1 && d1 <= 31 && m1 >= 0 && m1 <= 11 && d2 >= 1 && d2 <= 31 && m2 >= 0 && m2 <= 11) matched = true;
+      }
+    }
+
+    if (!matched) {
+      const rPlain = line.match(rePlainDay);
+      if (rPlain) {
+        const dayCandidate = parseInt(rPlain[1], 10);
+        const maxD = new Date(baseY, baseM + 1, 0).getDate();
+        if (dayCandidate >= 1 && dayCandidate <= maxD) {
+          d1 = d2 = dayCandidate; m1 = m2 = baseM;
+          desc = rPlain[2].trim();
+          matched = true;
+        }
+      }
+    }
+
+    if (matched) {
+      if (!desc && i + 1 < lines.length && !/^\d{1,2}\s/.test(lines[i+1])) {
+        desc = lines[i+1].trim();
+        i++;
+      }
+      desc = desc.replace(/^[:\-–—|।,.\s]+/, '').trim();
+      if (desc.length < 2) continue;
+
+      const y1 = resolveYearForMonth(m1, baseY, baseM);
+      const y2 = resolveYearForMonth(m2, baseY, baseM);
+      const dt1 = new Date(y1, m1, d1);
+      const dt2 = new Date(y2, m2, d2);
+      if (isNaN(dt1.getTime()) || isNaN(dt2.getTime()) || dt2 < dt1) continue;
+      const daySpan = Math.round((dt2 - dt1) / 86400000);
+      if (daySpan > 50) continue;
+
+      extracted.push({
+        startKey: keyOf(y1, m1, d1),
+        endKey: keyOf(y2, m2, d2),
+        hol: classifyIsHoliday(desc),
+        text: desc.slice(0, 140)
+      });
+    }
+  }
+
+  return extracted;
+}
+
+/* ==================== PDF Text + OCR Extraction Pipeline ==================== */
+function setSyncProgress(show, msg, pct) {
+  const box = document.getElementById('syncProgressBox');
+  if (!show) { box.classList.remove('show'); return; }
+  box.classList.add('show');
+  document.getElementById('syncProgressMsg').textContent = msg || '⏳ प्रोसेसिंग...';
+  const p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  document.getElementById('syncProgressPct').textContent = p + '%';
+  document.getElementById('syncProgressFill').style.width = p + '%';
+}
+
+async function extractTextFromPdfBlob(blob) {
+  if (!window.pdfjsLib) throw new Error('PDF.js लोड नहीं हुआ — कृपया इंटरनेट जाँचें');
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const bytes = await blob.arrayBuffer();
+  const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+  const maxPages = Math.min(pdf.numPages, 4);
+  let allLines = [];
+
+  for (let p = 1; p <= maxPages; p++) {
+    setSyncProgress(true, `📄 PDF पेज ${p}/${maxPages} पढ़ा जा रहा है...`, (p / maxPages) * 40);
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    const rowMap = new Map();
+    for (const item of tc.items) {
+      const str = (item.str || '').trim();
+      if (!str) continue;
+      const y = Math.round(item.transform[5] / 6) * 6;
+      const x = item.transform[4];
+      if (!rowMap.has(y)) rowMap.set(y, []);
+      rowMap.get(y).push({ x, str });
+    }
+    const sortedYs = Array.from(rowMap.keys()).sort((a, b) => b - a);
+    for (const y of sortedYs) {
+      const lineStr = rowMap.get(y).sort((a, b) => a.x - b.x).map(o => o.str).join(' ');
+      allLines.push(lineStr);
+    }
+  }
+
+  const combined = allLines.join('\n').trim();
+  const devLen = (combined.match(/[\u0900-\u097F]/g) || []).length;
+  const digitLen = (combined.match(/[0-9०-९]/g) || []).length;
+
+  if (combined.length > 60 && (devLen > 12 || digitLen > 12)) {
+    return { text: combined, usedOcr: false };
+  }
+
+  if (!window.Tesseract) return { text: combined, usedOcr: false };
+  let ocrText = '';
+  const ocrPages = Math.min(pdf.numPages, 2);
+  for (let p = 1; p <= ocrPages; p++) {
+    setSyncProgress(true, `🔍 स्कैन्ड PDF पेज ${p}/${ocrPages} पर हिंदी OCR चल रहा है...`, 42 + ((p - 1) / ocrPages) * 50);
+    const page = await pdf.getPage(p);
+    const vp = page.getViewport({ scale: 2.0 });
+    const c = document.createElement('canvas');
+    c.width = vp.width; c.height = vp.height;
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    const res = await window.Tesseract.recognize(c, 'hin+eng', {
+      logger: m => {
+        if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+          setSyncProgress(true, `🔍 हिंदी OCR स्कैनिंग (पेज ${p}/${ocrPages})...`, 45 + m.progress * 50);
+        }
+      }
+    });
+    ocrText += '\n' + ((res && res.data && res.data.text) || '');
+  }
+  return { text: ocrText.trim(), usedOcr: true };
+}
+
+async function extractTextFromImageBlob(blob) {
+  if (!window.Tesseract) throw new Error('OCR लाइब्रेरी लोड नहीं हुई — कृपया इंटरनेट जाँचें');
+  setSyncProgress(true, '🖼️ फोटो पर हिंदी+अंग्रेज़ी OCR शुरू हो रहा है...', 15);
+  const res = await window.Tesseract.recognize(blob, 'hin+eng', {
+    logger: m => {
+      if (m.status === 'loading language traineddata') {
+        setSyncProgress(true, '📥 हिंदी OCR भाषा डेटा लोड हो रहा है (पहली बार)...', 25);
+      } else if (m.status === 'recognizing text' && typeof m.progress === 'number') {
+        setSyncProgress(true, '🔍 फोटो से तारीखें व अवकाश पढ़े जा रहे हैं...', 30 + m.progress * 65);
+      }
+    }
+  });
+  return { text: ((res && res.data && res.data.text) || '').trim(), usedOcr: true };
+}
+
+/* ==================== File Upload & Auto-Sync Handler ==================== */
+async function handleFileUpload(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const mo = currentMonthObj();
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  const isImg = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp)$/i.test(file.name);
+  if (!isPdf && !isImg) {
+    showToast('⚠️ कृपया केवल PDF या फोटो (JPG, PNG, WebP) ही चुनें');
+    ev.target.value = '';
+    return;
+  }
+
+  await idbPutFile(mo.key, { blob: file, mime: file.type || (isPdf ? 'application/pdf' : 'image/jpeg'), name: file.name });
+  shiviraStore.monthDocs[mo.key] = {
+    type: isPdf ? 'pdf' : 'image',
+    name: file.name,
+    url: (shiviraStore.monthDocs[mo.key] && shiviraStore.monthDocs[mo.key].url) || '',
+    localIdb: true,
+    updatedAt: new Date().toLocaleDateString('hi-IN')
+  };
+  persistLocalStore();
+  renderMonthPills();
+  await renderMonthDocPane();
+  showToast(`✅ ${mo.name} के लिए ${isPdf ? 'PDF' : 'फोटो'} अपलोड हो गई!`);
+
+  if (document.getElementById('chkAutoSyncOnUpload').checked) {
+    await runAutoSyncForBlob(file, isPdf ? 'pdf' : 'photo');
+  }
+  ev.target.value = '';
+}
+
+async function reRunAutoSyncOnCurrentDoc() {
+  const mo = currentMonthObj();
+  const localObj = await idbGetFile(mo.key);
+  if (localObj && localObj.blob) {
+    const src = (localObj.mime === 'application/pdf' || (localObj.name || '').toLowerCase().endsWith('.pdf')) ? 'pdf' : 'photo';
+    await runAutoSyncForBlob(localObj.blob, src);
+    return;
+  }
+  const meta = shiviraStore.monthDocs[mo.key];
+  if (meta && meta.url && !meta.url.includes('drive.google.com')) {
+    try {
+      setSyncProgress(true, '📥 अपलोडेड फाइल डाउनलोड कर सिंक हो रही है...', 12);
+      const r = await fetch(meta.url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const b = await r.blob();
+      await runAutoSyncForBlob(b, meta.type === 'image' ? 'photo' : 'pdf');
+    } catch (e) {
+      setSyncProgress(false);
+      showToast('⚠️ ऑनलाइन लिंक से सीधा OCR नहीं हो सका — टेक्स्ट पेस्ट या लोकल फाइल से सिंक करें');
+    }
+  } else {
+    showToast('ℹ️ Google Drive लिंक पर सुरक्षा (CORS) के कारण सीधा OCR नहीं चलता — ऊपर टेक्स्ट पेस्ट कर सिंक करें या PDF/फोटो सीधे चुनें');
+  }
+}
+
+async function runAutoSyncForBlob(blob, srcType) {
+  const mo = currentMonthObj();
+  try {
+    const out = (srcType === 'pdf') ? await extractTextFromPdfBlob(blob) : await extractTextFromImageBlob(blob);
+    setSyncProgress(true, '📅 तारीखें व अवकाश डिजिटल कैलेंडर से मिलाए जा रहे हैं...', 96);
+    const items = parseShiviraTextToEvents(out.text, mo);
+    setSyncProgress(false);
+
+    if (!items.length) {
+      document.getElementById('pasteSyncText').value = out.text.slice(0, 2000);
+      showToast('⚠️ फाइल से स्पष्ट तारीखें नहीं मिल सकीं — नीचे Extracted टेक्स्ट जांचकर सिंक करें');
+      renderSyncReviewBox([], out.text);
+      return;
+    }
+
+    lastDraftSyncItems = items;
+    applyExtractedItemsToCalendar(items, srcType, mo.key);
+    renderSyncReviewBox(items, out.text);
+    showToast(`🎉 ऑटो-सिंक सफल! ${items.length} प्रविष्टियाँ डिजिटल कैलेंडर में जुड़ गईं!`);
+  } catch (err) {
+    setSyncProgress(false);
+    showToast('❌ ऑटो-सिंक में त्रुटि: ' + (err.message || ''));
+  }
+}
+
+function runTextPasteAutoSync() {
+  const raw = document.getElementById('pasteSyncText').value.trim();
+  if (!raw) { showToast('कृपया पहले बॉक्स में शिविरा पंचांग का टेक्स्ट पेस्ट करें'); return; }
+  const mo = currentMonthObj();
+  const items = parseShiviraTextToEvents(raw, mo);
+  if (!items.length) {
+    showToast('⚠️ मान्य तिथि फॉर्मेट नहीं मिला (जैसे: 25 दिसम्बर क्रिसमस डे अवकाश)');
+    return;
+  }
+  lastDraftSyncItems = items;
+  applyExtractedItemsToCalendar(items, 'text', mo.key);
+  renderSyncReviewBox(items, raw);
+  showToast(`✅ ${items.length} प्रविष्टियाँ डिजिटल कैलेंडर में ऑटो-सिंक हो गईं!`);
+}
+
+function applyExtractedItemsToCalendar(items, srcType, monthKey) {
+  Object.keys(shiviraStore.syncedEvents).forEach(k => {
+    if (shiviraStore.syncedEvents[k] && shiviraStore.syncedEvents[k].monthOwner === monthKey && shiviraStore.syncedEvents[k].src !== 'manual') {
+      delete shiviraStore.syncedEvents[k];
+    }
+  });
+
+  let totalDaysSynced = 0;
+  for (const it of items) {
+    const d1 = new Date(it.startKey + 'T00:00:00');
+    const d2 = new Date(it.endKey + 'T00:00:00');
+    for (let dt = new Date(d1); dt <= d2; dt.setDate(dt.getDate() + 1)) {
+      const k = keyOf(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      const prev = shiviraStore.syncedEvents[k];
+      if (prev && prev.monthOwner === monthKey && prev.text !== it.text) {
+        shiviraStore.syncedEvents[k] = {
+          hol: Boolean(prev.hol || it.hol),
+          text: prev.text + ' | ' + it.text,
+          src: srcType,
+          monthOwner: monthKey
+        };
+      } else {
+        shiviraStore.syncedEvents[k] = {
+          hol: Boolean(it.hol),
+          text: it.text,
+          src: srcType,
+          monthOwner: monthKey
+        };
+      }
+      totalDaysSynced++;
+    }
+  }
+  if (shiviraStore.monthDocs[monthKey]) {
+    shiviraStore.monthDocs[monthKey].syncedCount = totalDaysSynced;
+  }
+  persistLocalStore();
+  renderMonthPills();
+  renderCal();
+}
+
+function renderSyncReviewBox(items, rawText) {
+  const wrap = document.getElementById('syncReviewWrap');
+  wrap.style.display = 'block';
+  const rowsHtml = items.length ? items.map((it, idx) => `
+    <tr>
+      <td style="white-space:nowrap;">${it.startKey}${it.endKey !== it.startKey ? ' → ' + it.endKey : ''}</td>
+      <td>
+        <select onchange="updateDraftSyncItem(${idx}, 'hol', this.value === 'true')" style="padding:4px 6px;font-size:12px;">
+          <option value="true" ${it.hol ? 'selected' : ''}>🟠 अवकाश</option>
+          <option value="false" ${!it.hol ? 'selected' : ''}>🟢 उत्सव / गतिविधि</option>
+        </select>
+      </td>
+      <td><input type="text" value="${safe(it.text)}" onchange="updateDraftSyncItem(${idx}, 'text', this.value)" style="padding:4px 7px;font-size:12px;"></td>
+      <td><button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="removeDraftSyncItem(${idx})">✕</button></td>
+    </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">कोई तिथि पंक्ति नहीं मिली — ऊपर टेक्स्ट सुधारकर फिर से "टेक्स्ट से ऑटो-सिंक करें" दबाएँ।</td></tr>';
+
+  wrap.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <strong style="color:var(--green);font-size:14px;">✅ ऑटो-सिंक समीक्षा (${items.length} प्रविष्टियाँ डिजिटल कैलेंडर में लागू)</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-navy btn-sm" onclick="switchMainTab('cal', document.getElementById('tabBtnCal'))">📅 सिंक्ड कैलेंडर देखें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('syncReviewWrap').style.display='none'">बंद करें</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>तिथि / अवधि</th><th>प्रकार</th><th>विवरण (सीधे एडिट करें)</th><th>हटाएँ</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    ${rawText ? `<details style="margin-top:8px;font-size:12px;"><summary style="cursor:pointer;font-weight:700;color:var(--muted);">🔍 पढ़ा गया कच्चा टेक्स्ट (Raw Extracted Text) देखें</summary><pre style="white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:8px;border-radius:8px;max-height:180px;overflow:auto;font-family:inherit;">${safe(rawText.slice(0, 3000))}</pre></details>` : ''}
+  `;
+}
+
+function updateDraftSyncItem(idx, field, val) {
+  if (!lastDraftSyncItems[idx]) return;
+  lastDraftSyncItems[idx][field] = val;
+  const mo = currentMonthObj();
+  const doc = shiviraStore.monthDocs[mo.key];
+  applyExtractedItemsToCalendar(lastDraftSyncItems, (doc && doc.type === 'image') ? 'photo' : 'pdf', mo.key);
+  showToast('✅ डिजिटल कैलेंडर अपडेट हो गया!');
+}
+function removeDraftSyncItem(idx) {
+  lastDraftSyncItems.splice(idx, 1);
+  const mo = currentMonthObj();
+  const doc = shiviraStore.monthDocs[mo.key];
+  applyExtractedItemsToCalendar(lastDraftSyncItems, (doc && doc.type === 'image') ? 'photo' : 'pdf', mo.key);
+  renderSyncReviewBox(lastDraftSyncItems, '');
+}
+
+/* ==================== Google Drive Link & Live Document Viewer ==================== */
+function normalizeDriveUrl(raw) {
+  const s = String(raw || '').trim();
+  const m = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return s;
+}
+
+function saveDriveLinkForMonth() {
+  const raw = document.getElementById('driveUrlInput').value.trim();
+  if (!raw || !raw.startsWith('http')) { showToast('कृपया मान्य Google Drive या PDF/फोटो लिंक पेस्ट करें'); return; }
+  const mo = currentMonthObj();
+  const previewUrl = normalizeDriveUrl(raw);
+  const isImg = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(previewUrl);
+  const isDrive = previewUrl.includes('drive.google.com');
+  shiviraStore.monthDocs[mo.key] = {
+    type: isDrive ? 'drive' : (isImg ? 'image' : 'pdf'),
+    name: isDrive ? `${mo.name} (Google Drive)` : previewUrl.split('/').pop().split('?')[0],
+    url: previewUrl,
+    localIdb: false,
+    updatedAt: new Date().toLocaleDateString('hi-IN')
+  };
+  persistLocalStore();
+  renderMonthPills();
+  renderCal();
+  renderMonthDocPane();
+  showToast('✅ लिंक इस माह के लिए सेव हो गया!');
+}
+
+async function removeMonthDoc() {
+  const mo = currentMonthObj();
+  if (!confirm(`${mo.name} की अपलोडेड PDF/फोटो हटाएँ?`)) return;
+  await idbDeleteFile(mo.key);
+  delete shiviraStore.monthDocs[mo.key];
+  persistLocalStore();
+  renderMonthPills();
+  renderCal();
+  renderMonthDocPane();
+  showToast('🗑️ इस माह की फाइल हटा दी गई');
+}
+
+async function renderPdfBlobOnCanvases(blob, container) {
+  if (!window.pdfjsLib) {
+    const objUrl = URL.createObjectURL(blob);
+    container.innerHTML = `<iframe class="iframe-viewer" src="${objUrl}"></iframe>`;
+    return;
+  }
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const bytes = await blob.arrayBuffer();
+  const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+  const stack = document.createElement('div');
+  stack.className = 'pdf-canvas-stack';
+  container.innerHTML = '';
+  container.appendChild(stack);
+
+  for (let p = 1; p <= Math.min(pdf.numPages, 6); p++) {
+    const page = await pdf.getPage(p);
+    const vp = page.getViewport({ scale: 1.5 });
+    const canvas = document.createElement('canvas');
+    canvas.width = vp.width; canvas.height = vp.height;
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+    stack.appendChild(canvas);
+  }
+}
+
+async function renderMonthDocPane() {
+  const mo = currentMonthObj();
+  document.getElementById('uploadHeading').textContent = `📤 ${mo.name} — शिविरा पंचांग PDF / फोटो अपलोड व ऑटो-सिंक`;
+  document.getElementById('viewerHeading').textContent = `📖 ${mo.name} का शिविरा पंचांग (लाइव व्यू)`;
+
+  const meta = shiviraStore.monthDocs[mo.key];
+  const localObj = await idbGetFile(mo.key);
+  const viewer = document.getElementById('docViewerWrap');
+  const tb = document.getElementById('viewerToolbar');
+  document.getElementById('driveUrlInput').value = (meta && meta.url) ? meta.url : '';
+  document.getElementById('btnReRunSync').style.display = (localObj || (meta && meta.url)) ? 'inline-flex' : 'none';
+  document.getElementById('btnPushGhDoc').style.display = (currentAdmin && localObj && localObj.blob) ? 'inline-flex' : 'none';
+
+  if (!meta && !localObj) {
+    tb.innerHTML = '';
+    viewer.innerHTML = `<div class="viewer-empty">
+      <div style="font-size:34px;margin-bottom:6px;">📂</div>
+      <strong>${safe(mo.name)} के लिए अभी कोई PDF या फोटो अपलोड नहीं है।</strong>
+      <div style="font-size:12.5px;margin-top:4px;">ऊपर से PDF या फोटो चुनें — फाइल यहाँ लाइव दिखेगी और उसकी तारीखें डिजिटल कैलेंडर में ऑटो-सिंक हो जाएँगी।</div>
+    </div>`;
+    return;
+  }
+
+  if (localObj && localObj.blob) {
+    const blobUrl = URL.createObjectURL(localObj.blob);
+    const isPdf = (localObj.mime === 'application/pdf') || (localObj.name || '').toLowerCase().endsWith('.pdf');
+    tb.innerHTML = `
+      <a href="${blobUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">🔍 फुल स्क्रीन</a>
+      <a href="${blobUrl}" download="${safe(localObj.name || (mo.key + (isPdf ? '.pdf' : '.jpg')))}" class="btn btn-green btn-sm">⬇️ डाउनलोड</a>
+      <button type="button" class="btn btn-orange btn-sm" onclick="reRunAutoSyncOnCurrentDoc()">🔄 ऑटो-सिंक</button>
+      <button type="button" class="btn btn-red btn-sm" onclick="removeMonthDoc()">🗑️</button>
+    `;
+    if (isPdf) {
+      viewer.innerHTML = '<div class="viewer-empty">⏳ PDF प्रीव्यू लोड हो रहा है...</div>';
+      try { await renderPdfBlobOnCanvases(localObj.blob, viewer); } catch (e) {
+        viewer.innerHTML = `<iframe class="iframe-viewer" src="${blobUrl}"></iframe>`;
+      }
+    } else {
+      viewer.innerHTML = `<div class="photo-preview-box"><img src="${blobUrl}" alt="${safe(mo.name)} शिविरा पंचांग"></div>`;
+    }
+    return;
+  }
+
+  if (meta && meta.url) {
+    const openUrl = meta.url.replace('/preview', '/view');
+    tb.innerHTML = `
+      <a href="${safe(openUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">🔍 फुल स्क्रीन में खोलें ↗</a>
+      <button type="button" class="btn btn-red btn-sm" onclick="removeMonthDoc()">🗑️</button>
+    `;
+    if (meta.type === 'image') {
+      viewer.innerHTML = `<div class="photo-preview-box"><img src="${safe(meta.url)}" alt="${safe(mo.name)} शिविरा पंचांग"></div>`;
+    } else if (meta.type === 'drive') {
+      viewer.innerHTML = `<iframe class="iframe-viewer" src="${safe(meta.url)}" allow="autoplay" title="${safe(mo.name)} शिविरा पंचांग"></iframe>`;
+    } else {
+      viewer.innerHTML = '<div class="viewer-empty">⏳ PDF प्रीव्यू लोड हो रहा है...</div>';
+      try {
+        const resp = await fetch(meta.url);
+        if (!resp.ok) throw new Error('fetch failed');
+        const b = await resp.blob();
+        await renderPdfBlobOnCanvases(b, viewer);
+      } catch (e) {
+        viewer.innerHTML = `<iframe class="iframe-viewer" src="https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(meta.url)}"></iframe>`;
+      }
+    }
+  }
+}
+
+/* ==================== WhatsApp Share ==================== */
 function shareMonthWa() {
-  const idx = Number(document.getElementById('monthSel').value) || 0;
-  const o = SESSION_MONTHS[idx];
-  const txt = `📅 *शिविरा पंचांग — ${o.name}*
-• कुल दिन: ${document.getElementById('stDays').textContent}
-• रविवार: ${document.getElementById('stSun').textContent}
-• अवकाश: ${document.getElementById('stHol').textContent}
-• अनुमानित MDM / कार्यदिवस: *${document.getElementById('stWork').textContent}*
-— Gyanora (https://gyanora.github.io/tools/shivira-panchang.html)`;
+  const o = currentMonthObj();
+  const txt = `📅 *शिविरा पंचांग — ${o.name}*\n• कुल दिन: ${document.getElementById('stDays').textContent}\n• रविवार: ${document.getElementById('stSun').textContent}\n• अवकाश: ${document.getElementById('stHol').textContent}\n• उत्सव/गतिविधियाँ: ${document.getElementById('stEvt').textContent}\n• अनुमानित MDM कार्यदिवस: *${document.getElementById('stWork').textContent}*\n— Gyanora (https://gyanora.github.io/tools/shivira-panchang.html)`;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 
-document.addEventListener('DOMContentLoaded', initMonths);
+/* ==================== Firebase Cloud Sync + Admin + GitHub Storage ==================== */
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    if (document.querySelector(`script[src="${src}"]`)) { res(); return; }
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = () => res(); s.onerror = () => rej(new Error('Load failed'));
+    document.head.appendChild(s);
+  });
+}
 
+async function initFirebase() {
+  if (fbApp && fbAuth && fbDb) return true;
+  try {
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+    if (!window.firebase) return false;
+    const name = 'gyanora_shivira_app';
+    fbApp = window.firebase.apps.find(a => a.name === name) || window.firebase.initializeApp(FIREBASE_CONFIG, name);
+    fbAuth = fbApp.auth();
+    fbDb = fbApp.firestore();
+    fbAuth.onAuthStateChanged(u => {
+      currentAdmin = u || null;
+      document.getElementById('adminBar').classList.toggle('open', Boolean(currentAdmin));
+      document.getElementById('adminLockBtn').textContent = currentAdmin ? '🔓 एडमिन' : '🔒 एडमिन';
+      if (currentAdmin) document.getElementById('adminEmailLbl').textContent = currentAdmin.email || '';
+      renderMonthDocPane();
+    });
+    return true;
+  } catch (e) { return false; }
+}
+
+async function loadCloudShiviraData() {
+  const ok = await initFirebase();
+  if (!ok || !fbDb) return;
+  try {
+    const snap = await fbDb.collection('gyanora_data').doc('shivira_panchang').get();
+    if (!snap.exists) return;
+    const d = snap.data();
+    const parsed = (d && typeof d.payload === 'string') ? JSON.parse(d.payload) : d;
+    if (!parsed) return;
+    if (parsed.syncedEvents) {
+      shiviraStore.syncedEvents = Object.assign({}, parsed.syncedEvents, shiviraStore.syncedEvents);
+    }
+    if (parsed.monthDocs) {
+      Object.keys(parsed.monthDocs).forEach(k => {
+        if (!shiviraStore.monthDocs[k] || !shiviraStore.monthDocs[k].localIdb) {
+          shiviraStore.monthDocs[k] = parsed.monthDocs[k];
+        } else if (parsed.monthDocs[k].url && !shiviraStore.monthDocs[k].url) {
+          shiviraStore.monthDocs[k].url = parsed.monthDocs[k].url;
+        }
+      });
+    }
+    renderMonthPills();
+    renderCal();
+    renderMonthDocPane();
+  } catch (e) {}
+}
+
+function openAdminAction() {
+  if (currentAdmin) {
+    document.getElementById('adminBar').classList.toggle('open');
+    return;
+  }
+  document.getElementById('admLoginErr').style.display = 'none';
+  document.getElementById('adminLoginModal').classList.add('open');
+  initFirebase();
+}
+
+async function handleAdminLogin(ev) {
+  ev.preventDefault();
+  const errEl = document.getElementById('admLoginErr');
+  const btn = document.getElementById('admLoginBtn');
+  errEl.style.display = 'none';
+  const ok = await initFirebase();
+  if (!ok || !fbAuth) { errEl.textContent = 'Firebase लोड नहीं हो सका।'; errEl.style.display = 'block'; return; }
+  btn.disabled = true; btn.textContent = '⏳ जाँच...';
+  try {
+    await fbAuth.signInWithEmailAndPassword(document.getElementById('admEmail').value.trim(), document.getElementById('admPass').value);
+    document.getElementById('admPass').value = '';
+    closeModal('adminLoginModal');
+    showToast('✅ एडमिन लॉगिन सफल!');
+  } catch (e) {
+    errEl.textContent = 'ईमेल या पासवर्ड गलत है।';
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = '🔐 लॉगिन करें';
+  }
+}
+
+async function adminLogout() {
+  if (fbAuth) { try { await fbAuth.signOut(); } catch (e) {} }
+  currentAdmin = null;
+  document.getElementById('adminBar').classList.remove('open');
+  showToast('🚪 लॉगआउट हो गया');
+}
+
+async function saveToCloudFirestore() {
+  if (!currentAdmin || !fbDb) { showToast('पहले एडमिन लॉगिन करें'); return; }
+  const btn = document.getElementById('btnCloudSave');
+  btn.disabled = true; btn.textContent = '⏳ सेव हो रहा है...';
+  try {
+    const cloudMonthDocs = {};
+    Object.keys(shiviraStore.monthDocs).forEach(k => {
+      const m = shiviraStore.monthDocs[k];
+      if (m && m.url) cloudMonthDocs[k] = { type: m.type, name: m.name, url: m.url, syncedCount: m.syncedCount || 0, updatedAt: m.updatedAt || '' };
+    });
+    const payloadObj = { syncedEvents: shiviraStore.syncedEvents, monthDocs: cloudMonthDocs };
+    await fbDb.collection('gyanora_data').doc('shivira_panchang').set({
+      payload: JSON.stringify(payloadObj),
+      updatedBy: currentAdmin.email || currentAdmin.uid,
+      updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+    });
+    showToast('✅ क्लाउड पर लाइव सेव हो गया! अब सभी यूज़र्स को दिखेगा।');
+  } catch (e) {
+    showToast('❌ क्लाउड सेव विफल: ' + (e.message || ''));
+  } finally {
+    btn.disabled = false; btn.textContent = '☁️ सभी यूज़र्स के लिए क्लाउड पर लाइव सेव';
+  }
+}
+
+function getGhCfg() {
+  try {
+    const c = JSON.parse(localStorage.getItem(LS_GH) || 'null');
+    if (c && c.token) return c;
+    for (const k of ['gyanora_circular_gh_cfg', 'gh_circular_cfg', 'circular_gh_config']) {
+      const alt = JSON.parse(localStorage.getItem(k) || 'null');
+      if (alt && alt.token) return alt;
+    }
+  } catch (e) {}
+  return { owner: 'gyanora', repo: 'gyanora.github.io', branch: 'main', token: '' };
+}
+function openGithubModal() {
+  const c = getGhCfg();
+  document.getElementById('ghOwner').value = c.owner || 'gyanora';
+  document.getElementById('ghRepo').value = c.repo || 'gyanora.github.io';
+  document.getElementById('ghBranch').value = c.branch || 'main';
+  document.getElementById('ghToken').value = c.token || '';
+  document.getElementById('ghModal').classList.add('open');
+}
+function saveGhCfg() {
+  const cfg = {
+    owner: document.getElementById('ghOwner').value.trim() || 'gyanora',
+    repo: document.getElementById('ghRepo').value.trim() || 'gyanora.github.io',
+    branch: document.getElementById('ghBranch').value.trim() || 'main',
+    token: document.getElementById('ghToken').value.trim()
+  };
+  try { localStorage.setItem(LS_GH, JSON.stringify(cfg)); } catch (e) {}
+  closeModal('ghModal');
+  showToast('🐙 GitHub स्टोरेज सेटिंग सेव हो गई ✓');
+}
+
+async function uploadCurrentDocToGitHub() {
+  const cfg = getGhCfg();
+  if (!cfg.token) { openGithubModal(); showToast('पहले GitHub Token सेव करें'); return; }
+  const mo = currentMonthObj();
+  const localObj = await idbGetFile(mo.key);
+  if (!localObj || !localObj.blob) { showToast('पहले इस माह की PDF/फोटो चुनें'); return; }
+
+  const ext = (localObj.name && localObj.name.includes('.')) ? localObj.name.split('.').pop().toLowerCase() : (localObj.mime === 'application/pdf' ? 'pdf' : 'jpg');
+  const ghPath = `shivira/${mo.key}.${ext}`;
+  const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${ghPath}`;
+
+  setSyncProgress(true, `🐙 GitHub (${ghPath}) पर लाइव अपलोड हो रहा है...`, 35);
+  try {
+    const b64 = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1]);
+      r.onerror = reject;
+      r.readAsDataURL(localObj.blob);
+    });
+    let sha;
+    const chk = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
+      headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' }
+    });
+    if (chk.ok) { const j = await chk.json(); sha = j.sha; }
+
+    setSyncProgress(true, '🐙 GitHub पर फाइल कमिट हो रही है...', 75);
+    const put = await fetch(apiUrl, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `Upload Shivira Panchang ${mo.key}`,
+        content: b64,
+        branch: cfg.branch,
+        ...(sha ? { sha } : {})
+      })
+    });
+    if (!put.ok) { const ej = await put.json().catch(() => ({})); throw new Error(ej.message || ('HTTP ' + put.status)); }
+
+    const liveUrl = `https://${cfg.owner}.github.io/${ghPath}`;
+    shiviraStore.monthDocs[mo.key].url = liveUrl;
+    persistLocalStore();
+    document.getElementById('driveUrlInput').value = liveUrl;
+    setSyncProgress(false);
+    await saveToCloudFirestore();
+    showToast(`✅ ${ghPath} GitHub और क्लाउड दोनों पर लाइव सेव हो गया!`);
+  } catch (e) {
+    setSyncProgress(false);
+    showToast('❌ GitHub अपलोड त्रुटि: ' + (e.message || ''));
+  }
+}
+
+function exportShiviraJson() {
+  const blob = new Blob([JSON.stringify({ shiviraStore, customHols }, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'gyanora-shivira-2026-27-backup.json';
+  a.click();
+  showToast('⬇️ बैकअप डाउनलोड हो गया ✓');
+}
+
+/* ==================== Drag & Drop Upload Binding ==================== */
+document.addEventListener('DOMContentLoaded', () => {
+  initMonths();
+  loadCloudShiviraData();
+
+  const dz = document.getElementById('dropZone');
+  if (dz) {
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault(); dz.classList.remove('dragover');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFileUpload({ target: { files: e.dataTransfer.files, value: '' } });
+      }
+    });
+  }
+});
 </script>
 </body>
 </html>
