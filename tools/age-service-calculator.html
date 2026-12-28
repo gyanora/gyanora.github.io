@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<title>आयु, RTE एवं सेवा अवधि कैलकुलेटर | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0F2B5B;
+  --royal: #123B80;
+  --blue: #2563EB;
+  --orange: #FF6B00;
+  --sky: #EAF1FF;
+  --bg: #F4F7FC;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --line: #DBE4F2;
+  --green: #15803D;
+  --red: #DC2626;
+  --shadow: 0 8px 26px rgba(15, 43, 91, .08);
+}
+body.dark {
+  --bg: #0B1324;
+  --card: #13203B;
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --line: #283A5E;
+  --sky: #1B2D52;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: inherit; text-decoration: none; }
+.topbar {
+  background: linear-gradient(90deg, #091A3A 0%, #0F2B5B 60%, #123B80 100%);
+  color: #fff;
+  padding: 10px 16px;
+  border-bottom: 3px solid var(--orange);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 4px 16px rgba(9, 26, 58, .22);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-ico {
+  width: 40px; height: 40px; border-radius: 11px;
+  background: linear-gradient(135deg, #FF6B00, #F59E0B);
+  display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+}
+.brand h1 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+.brand small { display: block; font-size: 11.5px; color: #FDE68A; font-weight: 600; }
+.nav-acts { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 9px; border: 1px solid transparent;
+  font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: .15s;
+}
+.btn:hover { opacity: .93; transform: translateY(-1px); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-orange { background: var(--orange); color: #fff; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.32); }
+.btn-outline { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+main { max-width: 1180px; width: 100%; margin: auto; padding: 18px 16px 46px; flex: 1; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn {
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+  padding: 9px 15px; border-radius: 11px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+}
+.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--orange); }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+  padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 10px; font-size: 17px; color: var(--royal);
+  border-bottom: 1.5px dashed var(--line); padding-bottom: 7px;
+}
+body.dark .card h2 { color: #FDE68A; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+input[type="text"], input[type="number"], input[type="date"], select, textarea {
+  width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 9px;
+  background: var(--card); color: var(--ink); font-family: inherit; font-size: 13.5px; outline: none;
+}
+input:focus, select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,0,.14); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin: 12px 0; }
+.stat-box { background: var(--sky); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 12px; padding: 12px 14px; }
+.stat-box small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.stat-box strong { display: block; font-size: 19px; color: var(--navy); margin-top: 2px; }
+body.dark .stat-box strong { color: #FDE68A; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+th { background: var(--navy); color: #fff; font-weight: 700; }
+.hint { background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 13px; border-radius: 9px; font-size: 12.5px; margin: 10px 0; }
+.toast {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; display: none; z-index: 999; border-left: 4px solid var(--orange);
+}
+.toast.show { display: block; }
+footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 14px; border-top: 3px solid var(--orange); font-size: 12.5px; }
+@media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+@media print {
+  .no-print, .topbar, .tabs, footer { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">🧮</div>
+      <div><h1>आयु, RTE एवं सेवा अवधि कैलकुलेटर</h1><small>सटीक आयु गणना, RTE प्रवेश पात्रता, RSR 60 वर्ष सेवानिवृत्ति एवं 9/18/27 ACP/MACP</small></div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ प्रिंट</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleToolTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="tabs no-print">
+  <button type="button" class="tab-btn active" onclick="switchAsTab('age', this)">🎂 आयु एवं RTE प्रवेश पात्रता</button>
+  <button type="button" class="tab-btn" onclick="switchAsTab('service', this)">🏛️ सेवा अवधि, सेवानिवृत्ति व ACP/MACP</button>
+</div>
+
+<section id="as-age" class="card">
+  <h2>🎂 सटीक आयु गणना एवं RTE / कक्षा-1 प्रवेश पात्रता जाँचक</h2>
+  <div class="grid-3">
+    <div class="field">
+      <label for="aDob">जन्म तिथि (Date of Birth)</label>
+      <input type="date" id="aDob" value="2020-05-15" onchange="calcAge()">
+    </div>
+    <div class="field">
+      <label for="aRef">आयु किस तारीख तक निकालें</label>
+      <input type="date" id="aRef" onchange="calcAge()">
+    </div>
+    <div class="field">
+      <label>त्वरित कट-ऑफ तिथि:</label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="setRefDate('today')">आज</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="setRefDate('2026-03-31')">31 मार्च 2026</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="setRefDate('2027-03-31')">31 मार्च 2027</button>
+      </div>
+    </div>
+  </div>
+  <div id="ageResult"></div>
+</section>
+
+<section id="as-service" class="card" style="display:none;">
+  <h2>🏛️ राजकीय सेवा अवधि, RSR 60 वर्ष सेवानिवृत्ति व 9/18/27 (ACP / MACP)</h2>
+  <div class="grid-3">
+    <div class="field">
+      <label for="sDob">कार्मिक की जन्म तिथि (DOB)</label>
+      <input type="date" id="sDob" value="1985-08-15" onchange="calcService()">
+    </div>
+    <div class="field">
+      <label for="sDoj">प्रथम नियुक्ति / कार्यग्रहण तिथि (DOJ)</label>
+      <input type="date" id="sDoj" value="2012-07-02" onchange="calcService()">
+    </div>
+    <div class="field">
+      <label for="sCadre">ACP / MACP स्लैब प्रकार</label>
+      <select id="sCadre" onchange="calcService()">
+        <option value="9-18-27">9 / 18 / 27 वर्ष (अधीनस्थ / तृतीय श्रेणी / सामान्य)</option>
+        <option value="10-20-30">10 / 20 / 30 वर्ष (राज्य सेवा / व्याख्याता आदि)</option>
+      </select>
+    </div>
+  </div>
+  <div id="serviceResult"></div>
+</section>
+</main>
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function toggleToolTheme() {
+  document.body.classList.toggle('dark');
+  const isD = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', isD ? 'dark' : 'light'); } catch (e) {}
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = isD ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function() {
+  try {
+    if (localStorage.getItem('gyanora_theme_v1') === 'dark') {
+      document.body.classList.add('dark');
+      const b = document.getElementById('themeBtn');
+      if (b) b.textContent = '☀️ लाइट';
+    }
+  } catch (e) {}
+})();
+
+function switchAsTab(name, btn) {
+  document.getElementById('as-age').style.display = name === 'age' ? 'block' : 'none';
+  document.getElementById('as-service').style.display = name === 'service' ? 'block' : 'none';
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (name === 'age') calcAge(); else calcService();
+}
+
+function fmtDateIN(d) {
+  return String(d.getDate()).padStart(2,'0') + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + d.getFullYear();
+}
+
+function diffYMD(fromDate, toDate) {
+  if (toDate < fromDate) return null;
+  let y = toDate.getFullYear() - fromDate.getFullYear();
+  let m = toDate.getMonth() - fromDate.getMonth();
+  let d = toDate.getDate() - fromDate.getDate();
+  if (d < 0) {
+    const prevMonthLast = new Date(toDate.getFullYear(), toDate.getMonth(), 0).getDate();
+    d += prevMonthLast;
+    m -= 1;
+  }
+  if (m < 0) { m += 12; y -= 1; }
+  const totalDays = Math.floor((toDate - fromDate) / 86400000);
+  return { y, m, d, totalDays };
+}
+
+function setRefDate(val) {
+  const el = document.getElementById('aRef');
+  el.value = val === 'today' ? new Date().toISOString().slice(0,10) : val;
+  calcAge();
+}
+
+function calcAge() {
+  const dobStr = document.getElementById('aDob').value;
+  const refStr = document.getElementById('aRef').value;
+  if (!dobStr || !refStr) return;
+  const dob = new Date(dobStr + 'T00:00:00');
+  const ref = new Date(refStr + 'T00:00:00');
+  const diff = diffYMD(dob, ref);
+  const out = document.getElementById('ageResult');
+  if (!diff) { out.innerHTML = '<div class="hint" style="border-left-color:var(--red);">⚠️ कट-ऑफ तिथि जन्म तिथि से बाद की होनी चाहिए।</div>'; return; }
+
+  let rteStatus = '';
+  if (diff.y >= 3 && diff.y < 4) rteStatus = '✅ प्री-प्राइमरी 3+ (PP3+) / बालवाटिका हेतु पात्र';
+  else if (diff.y >= 4 && diff.y < 5) rteStatus = '✅ प्री-प्राइमरी 4+ (PP4+) हेतु पात्र';
+  else if (diff.y >= 5 && diff.y < 6) rteStatus = '✅ प्री-प्राइमरी 5+ (PP5+) हेतु पात्र';
+  else if (diff.y >= 6 && diff.y < 7) rteStatus = '✅ कक्षा 1 (NEP 2020 / RTE 6+ नियम) हेतु पूर्णतः पात्र';
+  else if (diff.y < 3) rteStatus = '⏳ आयु 3 वर्ष से कम — अभी RTE/बालवाटिका के लिए अपात्र';
+  else rteStatus = 'ℹ️ आयु 7 वर्ष या अधिक — आयु अनुरूप कक्षा में प्रवेश (RTE धारा 4)';
+
+  out.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-box"><small>सटीक आयु</small><strong>${diff.y} वर्ष, ${diff.m} माह, ${diff.d} दिन</strong></div>
+      <div class="stat-box"><small>कुल महीने (लगभग)</small><strong>${diff.y * 12 + diff.m} माह</strong></div>
+      <div class="stat-box"><small>कुल दिन</small><strong>${diff.totalDays.toLocaleString('en-IN')} दिन</strong></div>
+    </div>
+    <div class="hint"><strong>🎒 RTE / विद्यालय प्रवेश स्थिति (${fmtDateIN(ref)} को):</strong> ${rteStatus}</div>
+  `;
+}
+
+function calcService() {
+  const dobStr = document.getElementById('sDob').value;
+  const dojStr = document.getElementById('sDoj').value;
+  if (!dobStr || !dojStr) return;
+  const dob = new Date(dobStr + 'T00:00:00');
+  const doj = new Date(dojStr + 'T00:00:00');
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  // RSR 60-year retirement rule: last day of 60th birthday month; if born on 1st of month, last day of previous month
+  let ry = dob.getFullYear() + 60;
+  let rm = dob.getMonth();
+  if (dob.getDate() === 1) {
+    rm -= 1;
+    if (rm < 0) { rm = 11; ry -= 1; }
+  }
+  const retDate = new Date(ry, rm + 1, 0);
+
+  const served = diffYMD(doj, today < retDate ? today : retDate);
+  const rem = today < retDate ? diffYMD(today, retDate) : { y:0, m:0, d:0, totalDays:0 };
+  const totalService = diffYMD(doj, retDate);
+
+  const slab = document.getElementById('sCadre').value.split('-').map(Number);
+  const acpRows = slab.map((yr, idx) => {
+    const dt = new Date(doj.getFullYear() + yr, doj.getMonth(), doj.getDate());
+    const done = today >= dt;
+    return `<tr>
+      <td>${idx + 1}st / ${yr} वर्षीय ACP/MACP</td>
+      <td><strong>${fmtDateIN(dt)}</strong></td>
+      <td style="color:${done ? 'var(--green)' : 'var(--orange)'};font-weight:700;">${done ? '✅ पूर्ण / देय' : '⏳ आगामी'}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('serviceResult').innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-box"><small>सेवानिवृत्ति तिथि (RSR 60 वर्ष)</small><strong style="color:var(--red);">${fmtDateIN(retDate)}</strong></div>
+      <div class="stat-box"><small>आज तक पूर्ण सेवा</small><strong>${served ? `${served.y} वर्ष, ${served.m} माह, ${served.d} दिन` : '-'}</strong></div>
+      <div class="stat-box"><small>शेष सेवा अवधि</small><strong style="color:var(--green);">${rem.y} वर्ष, ${rem.m} माह, ${rem.d} दिन</strong></div>
+      <div class="stat-box"><small>कुल अर्हकारी सेवा (पेंशन हेतु)</small><strong>${totalService ? `${totalService.y} वर्ष, ${totalService.m} माह` : '-'}</strong></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>चयनित वेतनमान (ACP / MACP)</th><th>देय तिथि</th><th>स्थिति</th></tr></thead>
+        <tbody>${acpRows}</tbody>
+      </table>
+    </div>
+    <div class="hint">📌 <strong>RSR नियम नोट:</strong> यदि जन्म तिथि किसी माह की <strong>1 तारीख</strong> को हो, तो सेवानिवृत्ति पिछले माह के अंतिम दिन मानी जाती है; अन्य सभी तिथियों पर उसी माह के अंतिम दिन सेवानिवृत्ति होती है।</div>
+  `;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('aRef').value = new Date().toISOString().slice(0,10);
+  calcAge();
+  calcService();
+});
+
+</script>
+</body>
+</html>

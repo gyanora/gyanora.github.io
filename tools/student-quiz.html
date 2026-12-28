@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<title>Student Corner Pro — RBSE क्विज़, सूत्र व छात्रवृत्ति जाँचक | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+.q-opt { display:block; width:100%; text-align:left; padding:11px 14px; margin-bottom:8px; border:1.5px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; transition:.15s; }
+.q-opt:hover:not(:disabled) { border-color:var(--blue); background:var(--sky); }
+.q-opt.correct { background:#DCFCE7; border-color:#15803D; color:#14532D; }
+.q-opt.wrong { background:#FEE2E2; border-color:#DC2626; color:#7F1D1D; }
+.sch-card { border:1px solid var(--line); border-left:5px solid var(--green); border-radius:12px; padding:13px 15px; background:var(--card); margin-bottom:10px; }
+.sch-card h4 { margin:0 0 4px; color:var(--royal); font-size:15.5px; }
+body.dark .sch-card h4 { color:#FDE68A; }
+.formula-card { border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--sky); }
+.formula-card h3 { margin:0 0 8px; color:var(--navy); font-size:15.5px; }
+body.dark .formula-card h3 { color:#FDE68A; }
+.formula-card ul { margin:0; padding-left:18px; font-size:13.3px; }
+.formula-card li { margin-bottom:4px; }
+</style>
+
+<style>
+:root {
+  --navy: #0F2B5B;
+  --royal: #123B80;
+  --blue: #2563EB;
+  --orange: #FF6B00;
+  --sky: #EAF1FF;
+  --bg: #F4F7FC;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --line: #DBE4F2;
+  --green: #15803D;
+  --red: #DC2626;
+  --shadow: 0 8px 26px rgba(15, 43, 91, .08);
+}
+body.dark {
+  --bg: #0B1324;
+  --card: #13203B;
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --line: #283A5E;
+  --sky: #1B2D52;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: inherit; text-decoration: none; }
+.topbar {
+  background: linear-gradient(90deg, #091A3A 0%, #0F2B5B 60%, #123B80 100%);
+  color: #fff; padding: 10px 16px; border-bottom: 3px solid var(--orange);
+  position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(9, 26, 58, .22);
+}
+.topbar-in { max-width: 1180px; margin: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-ico { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #FF6B00, #F59E0B); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+.brand h1 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+.brand small { display: block; font-size: 11.5px; color: #FDE68A; font-weight: 600; }
+.nav-acts { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 9px; border: 1px solid transparent; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: .15s; }
+.btn:hover { opacity: .93; transform: translateY(-1px); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-orange { background: var(--orange); color: #fff; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.32); }
+.btn-outline { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+main { max-width: 1180px; width: 100%; margin: auto; padding: 18px 16px 46px; flex: 1; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 9px 15px; border-radius: 11px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--orange); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h2 { margin: 0 0 10px; font-size: 17px; color: var(--royal); border-bottom: 1.5px dashed var(--line); padding-bottom: 7px; }
+body.dark .card h2 { color: #FDE68A; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+input[type="text"], input[type="number"], input[type="file"], select, textarea {
+  width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 9px;
+  background: var(--card); color: var(--ink); font-family: inherit; font-size: 13.5px; outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,0,.14); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
+.stat-box { background: var(--sky); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 12px; padding: 12px 14px; }
+.stat-box small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.stat-box strong { display: block; font-size: 19px; color: var(--navy); margin-top: 2px; }
+body.dark .stat-box strong { color: #FDE68A; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+th { background: var(--navy); color: #fff; font-weight: 700; }
+.hint { background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 13px; border-radius: 9px; font-size: 12.5px; margin: 10px 0; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; display: none; z-index: 999; border-left: 4px solid var(--orange); }
+.toast.show { display: block; }
+footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 14px; border-top: 3px solid var(--orange); font-size: 12.5px; }
+@media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+@media print { .no-print, .topbar, .tabs, footer { display: none !important; } body { background:#fff !important; color:#000 !important; } }
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">🎓</div>
+      <div><h1>Student Corner Pro — RBSE क्विज़, सूत्र व छात्रवृत्ति जाँचक</h1><small>कक्षा 5 व 8 अभ्यास क्विज़, महत्वपूर्ण सूत्र शीट और राजस्थान छात्रवृत्ति पात्रता जाँचक</small></div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ प्रिंट</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleToolTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="tabs no-print">
+  <button type="button" class="tab-btn active" onclick="switchStuTab('quiz', this)">🎯 RBSE अभ्यास क्विज़ (कक्षा 5 व 8)</button>
+  <button type="button" class="tab-btn" onclick="switchStuTab('formulas', this)">📘 महत्वपूर्ण सूत्र एवं नोट्स</button>
+  <button type="button" class="tab-btn" onclick="switchStuTab('elig', this)">🏅 छात्रवृत्ति पात्रता जाँचक</button>
+</div>
+
+<!-- TAB 1: QUIZ -->
+<section id="st-quiz" class="card">
+  <h2>🎯 RBSE बोर्ड अभ्यास क्विज़ (कक्षा 5 व 8)</h2>
+  <div id="quizSetup" class="grid-3">
+    <div class="field">
+      <label for="qClass">कक्षा चुनें</label>
+      <select id="qClass">
+        <option value="8">कक्षा 8 (बोर्ड परीक्षा)</option>
+        <option value="5">कक्षा 5 (बोर्ड परीक्षा)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="qSubject">विषय चुनें</label>
+      <select id="qSubject">
+        <option value="ALL">सभी विषय (मिश्रित अभ्यास)</option>
+        <option value="गणित">गणित (Maths)</option>
+        <option value="विज्ञान">विज्ञान / पर्यावरण (Science/EVS)</option>
+        <option value="हिंदी">हिंदी व्याकरण</option>
+        <option value="सामाजिक">सामाजिक विज्ञान / राजस्थान GK</option>
+        <option value="अंग्रेजी">अंग्रेजी (English Grammar)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="qStuName">विद्यार्थी का नाम (प्रमाण-पत्र हेतु)</label>
+      <input type="text" id="qStuName" placeholder="अपना नाम लिखें">
+    </div>
+  </div>
+  <div id="quizStartWrap" style="margin-top:8px;">
+    <button type="button" class="btn btn-orange" onclick="startQuiz()">▶️ क्विज़ शुरू करें</button>
+  </div>
+  <div id="quizPlayArea" style="display:none;margin-top:14px;"></div>
+</section>
+
+<!-- TAB 2: FORMULAS & QUICK NOTES -->
+<section id="st-formulas" class="card" style="display:none;">
+  <h2>📘 RBSE कक्षा 5 से 8 — महत्वपूर्ण सूत्र एवं परीक्षा सारणी (A4 प्रिंट योग्य)</h2>
+  <div class="grid-2">
+    <div class="formula-card">
+      <h3>📐 गणित — क्षेत्रफल व परिमाप</h3>
+      <ul>
+        <li><strong>आयत का क्षेत्रफल</strong> = लम्बाई × चौड़ाई; <strong>परिमाप</strong> = 2 × (लम्बाई + चौड़ाई)</li>
+        <li><strong>वर्ग का क्षेत्रफल</strong> = भुजा × भुजा; <strong>परिमाप</strong> = 4 × भुजा</li>
+        <li><strong>त्रिभुज का क्षेत्रफल</strong> = ½ × आधार × ऊँचाई</li>
+        <li><strong>वृत्त का क्षेत्रफल</strong> = πr²; <strong>परिधि</strong> = 2πr (π = 22/7)</li>
+        <li><strong>घन का आयतन</strong> = भुजा³; <strong>घनाभ का आयतन</strong> = l × b × h</li>
+      </ul>
+    </div>
+    <div class="formula-card">
+      <h3>📊 बीजगणित एवं प्रतिशत सूत्र</h3>
+      <ul>
+        <li>(a + b)² = a² + 2ab + b²</li>
+        <li>(a − b)² = a² − 2ab + b²</li>
+        <li>a² − b² = (a + b)(a − b)</li>
+        <li><strong>साधारण ब्याज</strong> = (मूलधन × दर × समय) / 100</li>
+        <li><strong>चक्रवृद्धि मिश्रधन</strong> = मूलधन × (1 + दर/100)<sup>समय</sup></li>
+        <li><strong>लाभ %</strong> = (लाभ / क्रय मूल्य) × 100</li>
+      </ul>
+    </div>
+    <div class="formula-card">
+      <h3>🔬 विज्ञान — परीक्षा के महत्वपूर्ण तथ्य</h3>
+      <ul>
+        <li><strong>प्रकाश संश्लेषण:</strong> पौधे सूर्य के प्रकाश, जल व CO₂ से भोजन व O₂ बनाते हैं।</li>
+        <li><strong>बल का मात्रक:</strong> न्यूटन (N); <strong>दाब का मात्रक:</strong> पास्कल (Pa = बल/क्षेत्रफल)</li>
+        <li><strong>रबी की फसलें:</strong> गेहूँ, चना, सरसों, जौ (अक्टूबर–मार्च)</li>
+        <li><strong>खरीफ की फसलें:</strong> बाजरा, मक्का, मूँग, कपास, धान (जून–अक्टूबर)</li>
+        <li><strong>मानव हृदय:</strong> 4 कोष्ठक; सामान्य शरीर तापमान: 37°C (98.6°F)</li>
+      </ul>
+    </div>
+    <div class="formula-card">
+      <h3>📖 हिंदी व्याकरण — त्वरित सार</h3>
+      <ul>
+        <li><strong>संज्ञा के भेद:</strong> व्यक्तिवाचक, जातिवाचक, भाववाचक</li>
+        <li><strong>संधि के 3 मुख्य भेद:</strong> स्वर संधि, व्यंजन संधि, विसर्ग संधि</li>
+        <li><strong>समास के 6 भेद:</strong> अव्ययीभाव, तत्पुरुष, कर्मधारय, द्विगु, द्वंद्व, बहुव्रीहि</li>
+        <li><strong>काल के 3 भेद:</strong> भूतकाल, वर्तमानकाल, भविष्यत्काल</li>
+        <li><strong>कारक:</strong> कुल 8 कारक (कर्ता ने, कर्म को, करण से...)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TAB 3: SCHOLARSHIP ELIGIBILITY CHECKER -->
+<section id="st-elig" class="card" style="display:none;">
+  <h2>🏅 राजस्थान विद्यार्थी छात्रवृत्ति एवं सरकारी योजना पात्रता जाँचक (2026-27)</h2>
+  <div class="grid-4">
+    <div class="field">
+      <label for="elClass">वर्तमान कक्षा</label>
+      <select id="elClass" onchange="checkScholarship()">
+        <option value="1-5">कक्षा 1 से 5</option>
+        <option value="6-8" selected>कक्षा 6 से 8</option>
+        <option value="9">कक्षा 9</option>
+        <option value="10">कक्षा 10 (बोर्ड)</option>
+        <option value="11-12">कक्षा 11–12</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="elGender">लिंग (Gender)</label>
+      <select id="elGender" onchange="checkScholarship()">
+        <option value="F">बालिका (Girl)</option>
+        <option value="M">बालक (Boy)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="elCat">श्रेणी (Category)</label>
+      <select id="elCat" onchange="checkScholarship()">
+        <option value="GEN">सामान्य (General / EWS)</option>
+        <option value="OBC">OBC / MBC</option>
+        <option value="SC">SC (अनुसूचित जाति)</option>
+        <option value="ST">ST (अनुसूचित जनजाति)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="elMarks">गत परीक्षा अंक (%)</label>
+      <input type="number" id="elMarks" value="78" min="0" max="100" oninput="checkScholarship()">
+    </div>
+  </div>
+  <div id="eligOut"></div>
+  <div style="margin-top:10px;">
+    <a href="./schemes.html" class="btn btn-navy btn-sm">🏛️ सभी 29 सरकारी योजनाओं का पूरा विवरण देखें ↗</a>
+  </div>
+</section>
+</main>
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function toggleToolTheme() {
+  document.body.classList.toggle('dark');
+  const isD = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', isD ? 'dark' : 'light'); } catch (e) {}
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = isD ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function() {
+  try {
+    if (localStorage.getItem('gyanora_theme_v1') === 'dark') {
+      document.body.classList.add('dark');
+      const b = document.getElementById('themeBtn');
+      if (b) b.textContent = '☀️ लाइट';
+    }
+  } catch (e) {}
+})();
+
+function switchStuTab(name, btn) {
+  ['quiz','formulas','elig'].forEach(t => {
+    document.getElementById('st-' + t).style.display = (t === name) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (name === 'elig') checkScholarship();
+}
+
+const Q_BANK = [
+  { c:8, s:'गणित', q:'परिमेय संख्या 5/7 का योज्य प्रतिलोम (Additive Inverse) क्या है?', o:['7/5','-5/7','-7/5','1'], a:1, e:'किसी संख्या a का योज्य प्रतिलोम -a होता है ताकि दोनों का योग 0 हो।' },
+  { c:8, s:'गणित', q:'चतुर्भुज के चारों अंतःकोणों का योग कितना होता है?', o:['180°','270°','360°','540°'], a:2, e:'किसी भी चतुर्भुज के चारों अंतःकोणों का योग सदैव 360° होता है।' },
+  { c:8, s:'गणित', q:'√625 का मान कितना होगा?', o:['15','25','35','20'], a:1, e:'25 × 25 = 625, अतः √625 = 25।' },
+  { c:8, s:'गणित', q:'यदि 3x + 5 = 20 हो, तो x का मान होगा:', o:['3','4','5','6'], a:2, e:'3x = 20 - 5 = 15, इसलिए x = 15/3 = 5।' },
+  { c:8, s:'गणित', q:'घन (Cube) में कुल कितने फलक (Faces) होते हैं?', o:['4','6','8','12'], a:1, e:'घन में 6 फलक, 8 शीर्ष और 12 किनारे होते हैं।' },
+  { c:8, s:'विज्ञान', q:'निम्न में से कौन-सी फसल रबी की फसल है?', o:['धान','मक्का','गेहूँ','बाजरा'], a:2, e:'गेहूँ, चना व सरसों शीत ऋतु (रबी) की फसलें हैं।' },
+  { c:8, s:'विज्ञान', q:'कोशिका का "शक्तिगृह" (Powerhouse) किसे कहा जाता है?', o:['केंद्रक','माइटोकॉन्ड्रिया','राइबोसोम','हरितलवक'], a:1, e:'माइटोकॉन्ड्रिया ATP के रूप में ऊर्जा उत्पन्न करता है।' },
+  { c:8, s:'विज्ञान', q:'ध्वनि किस माध्यम में संचरण (यात्रा) नहीं कर सकती?', o:['ठोस','द्रव','गैस','निर्वात (Vacuum)'], a:3, e:'ध्वनि को संचरण के लिए माध्यम की आवश्यकता होती है, निर्वात में यह नहीं चलती।' },
+  { c:8, s:'विज्ञान', q:'बल का अंतर्राष्ट्रीय (SI) मात्रक क्या है?', o:['जूल','पास्कल','न्यूटन','वाट'], a:2, e:'बल का SI मात्रक न्यूटन (N) है।' },
+  { c:8, s:'हिंदी', q:'"हिमालय" शब्द में कौन-सी संधि है?', o:['गुण संधि','दीर्घ स्वर संधि','यण संधि','विसर्ग संधि'], a:1, e:'हिम + आलय = हिमालय (अ + आ = आ, दीर्घ स्वर संधि)।' },
+  { c:8, s:'हिंदी', q:'"चौराहा" शब्द में कौन-सा समास है?', o:['द्वंद्व','द्विगु','बहुव्रीहि','अव्ययीभाव'], a:1, e:'प्रथम पद संख्यावाची (चार राहों का समूह) होने से द्विगु समास है।' },
+  { c:8, s:'सामाजिक', q:'राजस्थान का राज्य पक्षी कौन-सा है?', o:['मोर','गोडावण','सारस','कबूतर'], a:1, e:'गोडावण (Great Indian Bustard) राजस्थान का राज्य पक्षी है।' },
+  { c:8, s:'सामाजिक', q:'भारतीय संविधान कब लागू हुआ था?', o:['15 अगस्त 1947','26 नवम्बर 1949','26 जनवरी 1950','2 अक्टूबर 1950'], a:2, e:'भारत का संविधान 26 जनवरी 1950 को पूर्णतः लागू हुआ।' },
+  { c:8, s:'सामाजिक', q:'क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?', o:['मध्य प्रदेश','उत्तर प्रदेश','राजस्थान','महाराष्ट्र'], a:2, e:'राजस्थान (3,42,239 वर्ग किमी) भारत का सबसे बड़ा राज्य है।' },
+  { c:8, s:'अंग्रेजी', q:'Choose the correct article: "He is ___ honest man."', o:['a','an','the','none'], a:1, e:'"honest" begins with a silent "h" (vowel sound), so "an" is used.' },
+  { c:8, s:'अंग्रेजी', q:'What is the past tense of "Write"?', o:['Writed','Wrote','Written','Writing'], a:1, e:'Write – Wrote (Past) – Written (Past Participle).' },
+  { c:5, s:'गणित', q:'सबसे छोटी 4 अंकों की संख्या कौन-सी है?', o:['999','1000','1001','9999'], a:1, e:'1000 सबसे छोटी चार अंकों की संख्या है।' },
+  { c:5, s:'गणित', q:'1 किलोमीटर में कितने मीटर होते हैं?', o:['10','100','1000','10000'], a:2, e:'1 किलोमीटर = 1000 मीटर।' },
+  { c:5, s:'गणित', q:'एक समकोण (Right Angle) कितने डिग्री का होता है?', o:['45°','60°','90°','180°'], a:2, e:'समकोण सदैव 90° का होता है।' },
+  { c:5, s:'गणित', q:'12 × 15 का गुणनफल कितना होगा?', o:['150','170','180','190'], a:2, e:'12 × 15 = 180।' },
+  { c:5, s:'विज्ञान', q:'राजस्थान का राज्य वृक्ष कौन-सा है?', o:['नीम','खेजड़ी','बरगद','पीपल'], a:1, e:'खेजड़ी (प्रोसोपिस सिनेरेरिया) राजस्थान का राज्य वृक्ष है।' },
+  { c:5, s:'विज्ञान', q:'विटामिन C की कमी से कौन-सा रोग होता है?', o:['रतौंधी','बेरी-बेरी','स्कर्वी','रिकेट्स'], a:2, e:'विटामिन C की कमी से मसूड़ों का रोग स्कर्वी होता है।' },
+  { c:5, s:'हिंदी', q:'"सूर्य" का सही पर्यायवाची शब्द कौन-सा है?', o:['चंद्रमा','दिनकर','जलज','पवन'], a:1, e:'दिनकर, भास्कर, रवि और दिवाकर सूर्य के पर्यायवाची हैं।' },
+  { c:5, s:'हिंदी', q:'"वीर" शब्द का विलोम शब्द क्या है?', o:['साहसी','कायर','बलवान','महान'], a:1, e:'वीर का विलोम शब्द कायर होता है।' },
+  { c:5, s:'सामाजिक', q:'राजस्थान की राजधानी कौन-सी है?', o:['जोधपुर','उदयपुर','जयपुर','अजमेर'], a:2, e:'जयपुर (गुलाबी नगरी) राजस्थान की राजधानी है।' },
+  { c:5, s:'अंग्रेजी', q:'Plural of "Child" is:', o:['Childs','Childes','Children','Childrens'], a:2, e:'The plural of Child is Children.' }
+];
+
+let curQuiz = [], qIdx = 0, qScore = 0, qAnswered = false;
+
+function startQuiz() {
+  const cls = Number(document.getElementById('qClass').value);
+  const sub = document.getElementById('qSubject').value;
+  let pool = Q_BANK.filter(x => x.c === cls && (sub === 'ALL' || x.s === sub));
+  if (pool.length < 3) pool = Q_BANK.filter(x => sub === 'ALL' || x.s === sub);
+  curQuiz = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+  qIdx = 0; qScore = 0;
+  document.getElementById('quizStartWrap').style.display = 'none';
+  document.getElementById('quizPlayArea').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const area = document.getElementById('quizPlayArea');
+  if (qIdx >= curQuiz.length) {
+    const stu = (document.getElementById('qStuName').value || 'प्रिय विद्यार्थी').trim();
+    const pct = Math.round((qScore / curQuiz.length) * 100);
+    area.innerHTML = `
+      <div style="border:3px double var(--navy);border-radius:16px;padding:22px;text-align:center;background:var(--sky);">
+        <div style="font-size:38px;">🏆</div>
+        <h3 style="margin:6px 0;color:var(--navy);font-size:21px;">बधाई हो, ${stu}!</h3>
+        <p style="font-size:16px;font-weight:800;">आपका स्कोर: <span style="color:var(--green);">${qScore} / ${curQuiz.length} (${pct}%)</span></p>
+        <p style="color:var(--muted);font-size:13px;">${pct >= 80 ? 'उत्कृष्ट प्रदर्शन! इसी तरह अभ्यास जारी रखें।' : 'अच्छा प्रयास! सूत्र शीट पढ़कर फिर अभ्यास करें।'}</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;" class="no-print">
+          <button type="button" class="btn btn-orange" onclick="startQuiz()">🔄 पुनः अभ्यास करें</button>
+          <button type="button" class="btn btn-navy" onclick="window.print()">🖨️ परिणाम प्रिंट करें</button>
+        </div>
+      </div>`;
+    return;
+  }
+  qAnswered = false;
+  const item = curQuiz[qIdx];
+  area.innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px;">
+      <span>प्रश्न ${qIdx+1} / ${curQuiz.length} (${item.s})</span>
+      <span style="color:var(--green);">स्कोर: ${qScore}</span>
+    </div>
+    <h3 style="margin:0 0 12px;font-size:16.5px;color:var(--royal);">${item.q}</h3>
+    <div>${item.o.map((opt, oi) => `<button type="button" class="q-opt" id="qopt-${oi}" onclick="answerQ(${oi})">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')}</div>
+    <div id="qExp" class="hint" style="display:none;"></div>
+    <div id="qNextWrap" style="display:none;margin-top:10px;">
+      <button type="button" class="btn btn-navy" onclick="nextQ()">अगला प्रश्न ▶</button>
+    </div>`;
+}
+
+function answerQ(oi) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const item = curQuiz[qIdx];
+  document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
+  if (oi === item.a) {
+    qScore++;
+    document.getElementById('qopt-' + oi).classList.add('correct');
+  } else {
+    document.getElementById('qopt-' + oi).classList.add('wrong');
+    document.getElementById('qopt-' + item.a).classList.add('correct');
+  }
+  const exp = document.getElementById('qExp');
+  exp.style.display = 'block';
+  exp.innerHTML = `<strong>${oi === item.a ? '✅ सही उत्तर!' : '❌ गलत उत्तर!'}</strong> ${item.e}`;
+  document.getElementById('qNextWrap').style.display = 'block';
+}
+
+function nextQ() { qIdx++; renderQuestion(); }
+
+function checkScholarship() {
+  const cls = document.getElementById('elClass').value;
+  const gen = document.getElementById('elGender').value;
+  const cat = document.getElementById('elCat').value;
+  const marks = Number(document.getElementById('elMarks').value) || 0;
+  const list = [];
+
+  if (cls === '1-5' || cls === '6-8') {
+    list.push({ n:'🍲 PM POSHAN (मिड-डे मील) व बाल गोपाल दूध', d:'कक्षा 1 से 8 के सभी राजकीय विद्यालय विद्यार्थियों के लिए निःशुल्क पौष्टिक भोजन व दूध।' });
+    list.push({ n:'👔 विद्यार्थी गणवेश सहायता एवं निःशुल्क पाठ्यपुस्तक', d:'राजकीय विद्यालय में अध्ययनरत पात्र विद्यार्थियों के लिए निःशुल्क पुस्तकें व यूनिफॉर्म सहायता।' });
+  }
+  if (gen === 'F') {
+    list.push({ n:'👧 लाडो प्रोत्साहन योजना (कुल ₹1.5 लाख)', d:'कक्षा 1, 6, 10, 12 प्रवेश तथा स्नातक पूर्ण करने पर चरणबद्ध आर्थिक सहायता (पात्र बालिकाएँ)।' });
+  }
+  if (cls === '9' && gen === 'F') {
+    list.push({ n:'🚲 निःशुल्क साइकिल वितरण योजना', d:'राजकीय विद्यालय की कक्षा 9 में अध्ययनरत छात्राओं के लिए निःशुल्क साइकिल।' });
+  }
+  if (cls === '6-8' && marks >= 55) {
+    list.push({ n:'🏆 NMMS राष्ट्रीय छात्रवृत्ति (₹12,000 प्रतिवर्ष)', d:'कक्षा 8 में अध्ययनरत (आर्थिक सीमा व चयन परीक्षा उत्तीर्ण करने पर कक्षा 9 से 12 तक ₹12,000/वर्ष)।' });
+  }
+  if ((cls === '10' || cls === '11-12') && gen === 'F' && marks >= 75) {
+    list.push({ n:'🏅 गार्गी पुरस्कार / बालिका प्रोत्साहन पुरस्कार', d:'RBSE कक्षा 10 या 12 में 75% या अधिक अंक प्राप्त करने वाली छात्राओं को पुरस्कार राशि।' });
+  }
+  if ((cls === '6-8' || cls === '10' || cls === '11-12') && marks >= 75) {
+    list.push({ n:'💻 मेधावी विद्यार्थी टैबलेट / लैपटॉप सहायता (₹20,000 तक e-Voucher)', d:'बजट 2026-27 घोषणा अनुसार कक्षा 8, 10 व 12 के चयनित मेधावी विद्यार्थियों हेतु (नवीनतम विभागीय आदेश देखें)।' });
+  }
+  if (cat === 'SC' || cat === 'ST' || cat === 'OBC') {
+    list.push({ n:'🎓 प्री-मैट्रिक / पोस्ट-मैट्रिक छात्रवृत्ति (SJMS / NSP)', d:'पात्र SC, ST एवं OBC विद्यार्थियों हेतु राज्य व केंद्र सरकार की छात्रवृत्तियाँ।' });
+  }
+  list.push({ n:'🚌 ट्रांसपोर्ट वाउचर योजना', d:'निर्धारित दूरी से अधिक दूर से विद्यालय आने वाले पात्र विद्यार्थियों हेतु परिवहन सहायता।' });
+
+  document.getElementById('eligOut').innerHTML = list.map(s =>
+    `<div class="sch-card"><h4>${s.n}</h4><div style="font-size:13px;color:var(--muted);">${s.d}</div></div>`
+  ).join('');
+}
+
+</script>
+</body>
+</html>

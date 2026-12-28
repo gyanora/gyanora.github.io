@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<title>शिविरा पंचांग 2026-27 — डिजिटल कैलेंडर व MDM कार्यदिवस | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+.cal-grid { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px; margin-top:10px; }
+.cal-dow { text-align:center; font-size:12px; font-weight:800; padding:7px 4px; background:var(--navy); color:#fff; border-radius:8px; }
+.cal-cell { min-height:76px; border:1px solid var(--line); border-radius:10px; padding:6px; background:var(--card); cursor:pointer; display:flex; flex-direction:column; gap:3px; transition:.14s; }
+.cal-cell:hover { border-color:var(--orange); transform:translateY(-1px); }
+.cal-cell.empty { background:transparent; border:none; cursor:default; }
+.cal-cell.sun { background:rgba(220,38,38,.08); border-color:rgba(220,38,38,.3); }
+.cal-cell.hol { background:rgba(255,107,0,.13); border-color:rgba(255,107,0,.45); }
+.cal-cell.custom-hol { background:rgba(124,58,237,.14); border-color:#7C3AED; }
+.cal-cell.sat { background:rgba(37,99,235,.07); border-color:rgba(37,99,235,.25); }
+.cal-num { font-size:14px; font-weight:800; display:flex; justify-content:space-between; align-items:center; }
+.cal-tag { font-size:10px; font-weight:700; line-height:1.25; color:var(--royal); }
+body.dark .cal-tag { color:#FDE68A; }
+.cal-cell.sun .cal-num, .cal-cell.hol .cal-num { color:#DC2626; }
+.legend { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; font-weight:700; margin-top:10px; }
+.lg-dot { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:middle; }
+@media(max-width:650px) { .cal-cell { min-height:58px; padding:4px; } .cal-tag { font-size:9px; } }
+</style>
+
+<style>
+:root {
+  --navy: #0F2B5B;
+  --royal: #123B80;
+  --blue: #2563EB;
+  --orange: #FF6B00;
+  --sky: #EAF1FF;
+  --bg: #F4F7FC;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --line: #DBE4F2;
+  --green: #15803D;
+  --red: #DC2626;
+  --shadow: 0 8px 26px rgba(15, 43, 91, .08);
+}
+body.dark {
+  --bg: #0B1324;
+  --card: #13203B;
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --line: #283A5E;
+  --sky: #1B2D52;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: inherit; text-decoration: none; }
+.topbar {
+  background: linear-gradient(90deg, #091A3A 0%, #0F2B5B 60%, #123B80 100%);
+  color: #fff;
+  padding: 10px 16px;
+  border-bottom: 3px solid var(--orange);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 4px 16px rgba(9, 26, 58, .22);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-ico {
+  width: 40px; height: 40px; border-radius: 11px;
+  background: linear-gradient(135deg, #FF6B00, #F59E0B);
+  display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+}
+.brand h1 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
+.brand small { display: block; font-size: 11.5px; color: #FDE68A; font-weight: 600; }
+.nav-acts { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 9px; border: 1px solid transparent;
+  font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: .15s;
+}
+.btn:hover { opacity: .93; transform: translateY(-1px); }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-orange { background: var(--orange); color: #fff; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.32); }
+.btn-outline { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+main { max-width: 1180px; width: 100%; margin: auto; padding: 18px 16px 46px; flex: 1; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tab-btn {
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+  padding: 9px 15px; border-radius: 11px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+}
+.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--orange); }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+  padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 10px; font-size: 17px; color: var(--royal);
+  border-bottom: 1.5px dashed var(--line); padding-bottom: 7px;
+}
+body.dark .card h2 { color: #FDE68A; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+input[type="text"], input[type="number"], input[type="date"], select, textarea {
+  width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 9px;
+  background: var(--card); color: var(--ink); font-family: inherit; font-size: 13.5px; outline: none;
+}
+input:focus, select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,0,.14); }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin: 12px 0; }
+.stat-box { background: var(--sky); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 12px; padding: 12px 14px; }
+.stat-box small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.stat-box strong { display: block; font-size: 19px; color: var(--navy); margin-top: 2px; }
+body.dark .stat-box strong { color: #FDE68A; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+th { background: var(--navy); color: #fff; font-weight: 700; }
+.hint { background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 13px; border-radius: 9px; font-size: 12.5px; margin: 10px 0; }
+.toast {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; display: none; z-index: 999; border-left: 4px solid var(--orange);
+}
+.toast.show { display: block; }
+footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 14px; border-top: 3px solid var(--orange); font-size: 12.5px; }
+@media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+@media print {
+  .no-print, .topbar, .tabs, footer { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">📅</div>
+      <div><h1>शिविरा पंचांग 2026-27 — डिजिटल कैलेंडर व MDM कार्यदिवस</h1><small>माहवार अवकाश, नो-बैग-डे, स्थानीय अवकाश व MDM कार्यदिवस गणक</small></div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ प्रिंट</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleToolTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+<main>
+<div class="card">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+    <h2 style="margin:0;border:none;padding:0;">📅 शिविरा पंचांग 2026-27 (माहवार कैलेंडर व MDM कार्यदिवस)</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+      <button type="button" class="btn btn-outline btn-sm" onclick="stepMonth(-1)">◀ पिछला माह</button>
+      <select id="monthSel" style="width:auto;padding:6px 10px;" onchange="renderCal()"></select>
+      <button type="button" class="btn btn-outline btn-sm" onclick="stepMonth(1)">अगला माह ▶</button>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-box"><small>माह के कुल दिन</small><strong id="stDays">0</strong></div>
+    <div class="stat-box"><small>रविवार</small><strong id="stSun" style="color:var(--red);">0</strong></div>
+    <div class="stat-box"><small>राजकीय / स्थानीय अवकाश</small><strong id="stHol" style="color:var(--orange);">0</strong></div>
+    <div class="stat-box"><small>अनुमानित विद्यालय / MDM कार्यदिवस</small><strong id="stWork" style="color:var(--green);">0</strong></div>
+  </div>
+
+  <div class="cal-grid" id="calGrid"></div>
+
+  <div class="legend">
+    <span><span class="lg-dot" style="background:rgba(220,38,38,.35);"></span>रविवार</span>
+    <span><span class="lg-dot" style="background:rgba(255,107,0,.45);"></span>राजकीय/शिविरा अवकाश</span>
+    <span><span class="lg-dot" style="background:rgba(124,58,237,.45);"></span>कलेक्टर/स्थानीय अवकाश (तिथि पर क्लिक कर जोड़ें/हटाएँ)</span>
+    <span><span class="lg-dot" style="background:rgba(37,99,235,.28);"></span>शनिवार (नो-बैग-डे)</span>
+  </div>
+  <div class="hint no-print">💡 किसी भी तारीख पर क्लिक करके आप <strong>स्थानीय / जिला कलेक्टर अवकाश</strong> जोड़ या हटा सकते हैं — MDM कार्यदिवस अपने आप अपडेट हो जाएँगे। (अंतिम पुष्टि हेतु विभागीय शिविरा पंचांग आदेश देखें।)</div>
+</div>
+
+<div class="card">
+  <h2>📋 इस माह के प्रमुख अवकाश एवं शैक्षणिक गतिविधियाँ</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>दिनांक</th><th>वार</th><th>प्रकार</th><th>विवरण</th></tr></thead>
+      <tbody id="eventRows"></tbody>
+    </table>
+  </div>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+    <button type="button" class="btn btn-green btn-sm" onclick="shareMonthWa()">📲 इस माह का विवरण WhatsApp करें</button>
+    <button type="button" class="btn btn-outline btn-sm" onclick="resetCustomHolidays()">↺ स्थानीय अवकाश रीसेट</button>
+  </div>
+</div>
+</main>
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function toggleToolTheme() {
+  document.body.classList.toggle('dark');
+  const isD = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', isD ? 'dark' : 'light'); } catch (e) {}
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = isD ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function() {
+  try {
+    if (localStorage.getItem('gyanora_theme_v1') === 'dark') {
+      document.body.classList.add('dark');
+      const b = document.getElementById('themeBtn');
+      if (b) b.textContent = '☀️ लाइट';
+    }
+  } catch (e) {}
+})();
+
+const SESSION_MONTHS = [
+  { y:2026, m:6,  name:'जुलाई 2026 (सत्र प्रारंभ)' },
+  { y:2026, m:7,  name:'अगस्त 2026' },
+  { y:2026, m:8,  name:'सितम्बर 2026' },
+  { y:2026, m:9,  name:'अक्टूबर 2026' },
+  { y:2026, m:10, name:'नवम्बर 2026' },
+  { y:2026, m:11, name:'दिसम्बर 2026' },
+  { y:2027, m:0,  name:'जनवरी 2027' },
+  { y:2027, m:1,  name:'फरवरी 2027' },
+  { y:2027, m:2,  name:'मार्च 2027' },
+  { y:2027, m:3,  name:'अप्रैल 2027' },
+  { y:2027, m:4,  name:'मई 2027' },
+  { y:2027, m:5,  name:'जून 2027 (ग्रीष्मावकाश)' }
+];
+
+/* Tentative 2026-27 Rajasthan school calendar dates (holiday:true deducts working day; note:false keeps working day) */
+const BASE_EVENTS = {
+  '2026-07-01': { hol:false, text:'नवीन सत्र प्रारंभ / प्रवेशोत्सव' },
+  '2026-07-29': { hol:false, text:'गुरु पूर्णिमा उत्सव' },
+  '2026-08-09': { hol:true,  text:'विश्व आदिवासी दिवस (रविवार)' },
+  '2026-08-15': { hol:false, text:'स्वतंत्रता दिवस उत्सव (विद्यालय में)' },
+  '2026-08-21': { hol:false, text:'प्रथम परख (संभावित)' },
+  '2026-08-28': { hol:true,  text:'रक्षाबंधन अवकाश' },
+  '2026-09-04': { hol:true,  text:'श्री कृष्ण जन्माष्टमी' },
+  '2026-09-05': { hol:false, text:'शिक्षक दिवस उत्सव' },
+  '2026-09-21': { hol:true,  text:'रामदेव जयंती / तेजा दशमी' },
+  '2026-10-01': { hol:false, text:'शीतकालीन समय प्रारंभ (10 AM - 4 PM)' },
+  '2026-10-02': { hol:true,  text:'गांधी एवं शास्त्री जयंती' },
+  '2026-10-15': { hol:false, text:'द्वितीय परख (संभावित)' },
+  '2026-10-20': { hol:true,  text:'विजयादशमी (दशहरा)' },
+  '2026-11-02': { hol:true,  text:'मध्यावधि (दीपावली) अवकाश' },
+  '2026-11-03': { hol:true,  text:'मध्यावधि अवकाश' },
+  '2026-11-04': { hol:true,  text:'मध्यावधि अवकाश' },
+  '2026-11-05': { hol:true,  text:'मध्यावधि अवकाश' },
+  '2026-11-06': { hol:true,  text:'मध्यावधि अवकाश' },
+  '2026-11-07': { hol:true,  text:'मध्यावधि अवकाश' },
+  '2026-11-08': { hol:true,  text:'दीपावली' },
+  '2026-11-09': { hol:true,  text:'गोवर्धन पूजा (मध्यावधि)' },
+  '2026-11-10': { hol:true,  text:'भाई दूज (मध्यावधि)' },
+  '2026-11-11': { hol:true,  text:'मध्यावधि अवकाश' },
+  '2026-11-12': { hol:true,  text:'मध्यावधि अवकाश' },
+  '2026-11-13': { hol:true,  text:'मध्यावधि अवकाश' },
+  '2026-11-14': { hol:false, text:'बाल दिवस उत्सव' },
+  '2026-11-24': { hol:true,  text:'गुरु नानक जयंती' },
+  '2026-12-14': { hol:false, text:'अर्धवार्षिक परीक्षा (संभावित)' },
+  '2026-12-25': { hol:true,  text:'शीतकालीन अवकाश प्रारंभ' },
+  '2026-12-26': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2026-12-27': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2026-12-28': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2026-12-29': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2026-12-30': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2026-12-31': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2027-01-01': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2027-01-02': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2027-01-03': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2027-01-04': { hol:true,  text:'शीतकालीन अवकाश' },
+  '2027-01-05': { hol:true,  text:'शीतकालीन अवकाश समाप्त' },
+  '2027-01-12': { hol:false, text:'स्वामी विवेकानंद जयंती (करियर डे)' },
+  '2027-01-26': { hol:false, text:'गणतंत्र दिवस उत्सव (विद्यालय में)' },
+  '2027-02-11': { hol:false, text:'बसंत पंचमी / गार्गी पुरस्कार' },
+  '2027-02-18': { hol:false, text:'तृतीय परख (संभावित)' },
+  '2027-03-06': { hol:true,  text:'महाशिवरात्रि अवकाश' },
+  '2027-03-22': { hol:true,  text:'होलिका दहन' },
+  '2027-03-23': { hol:true,  text:'धुलंडी (होली अवकाश)' },
+  '2027-03-30': { hol:false, text:'राजस्थान दिवस उत्सव' },
+  '2027-04-01': { hol:false, text:'ग्रीष्मकालीन समय (7:30 AM - 1:00 PM)' },
+  '2027-04-14': { hol:true,  text:'डॉ. अम्बेडकर जयंती' },
+  '2027-04-15': { hol:true,  text:'राम नवमी' },
+  '2027-04-19': { hol:true,  text:'महावीर जयंती' },
+  '2027-05-16': { hol:false, text:'सत्र समापन / परिणाम वितरण' }
+};
+
+// Fill May 17 - June 30 summer vacation
+for (let d = 17; d <= 31; d++) BASE_EVENTS['2027-05-' + String(d).padStart(2,'0')] = { hol:true, text:'ग्रीष्मावकाश' };
+for (let d = 1; d <= 30; d++) BASE_EVENTS['2027-06-' + String(d).padStart(2,'0')] = { hol:true, text:'ग्रीष्मावकाश' };
+
+const DOW = ['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
+const LS_CUST = 'gyanora_shivira_custom_hols_v1';
+let customHols = {};
+try { customHols = JSON.parse(localStorage.getItem(LS_CUST) || '{}') || {}; } catch (e) {}
+
+function keyOf(y, m, d) {
+  return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
+
+function initMonths() {
+  const sel = document.getElementById('monthSel');
+  sel.innerHTML = SESSION_MONTHS.map((o, i) => `<option value="${i}">${o.name}</option>`).join('');
+  const now = new Date();
+  const idx = SESSION_MONTHS.findIndex(o => o.y === now.getFullYear() && o.m === now.getMonth());
+  sel.value = idx >= 0 ? idx : 5;
+  renderCal();
+}
+
+function stepMonth(delta) {
+  const sel = document.getElementById('monthSel');
+  const next = Math.max(0, Math.min(SESSION_MONTHS.length - 1, Number(sel.value) + delta));
+  sel.value = next;
+  renderCal();
+}
+
+function toggleCustomHol(dateKey) {
+  if (customHols[dateKey]) {
+    delete customHols[dateKey];
+    showToast('स्थानीय अवकाश हटाया गया');
+  } else {
+    customHols[dateKey] = 'स्थानीय / कलेक्टर अवकाश';
+    showToast('स्थानीय अवकाश जोड़ा गया ✓');
+  }
+  try { localStorage.setItem(LS_CUST, JSON.stringify(customHols)); } catch (e) {}
+  renderCal();
+}
+
+function resetCustomHolidays() {
+  customHols = {};
+  try { localStorage.removeItem(LS_CUST); } catch (e) {}
+  renderCal();
+  showToast('स्थानीय अवकाश रीसेट हो गए');
+}
+
+function renderCal() {
+  const idx = Number(document.getElementById('monthSel').value) || 0;
+  const { y, m, name } = SESSION_MONTHS[idx];
+  const firstDow = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+  let html = DOW.map(d => `<div class="cal-dow">${d}</div>`).join('');
+  for (let i = 0; i < firstDow; i++) html += '<div class="cal-cell empty"></div>';
+
+  let sunCount = 0, holCount = 0, workCount = 0;
+  const eventsList = [];
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dow = new Date(y, m, d).getDay();
+    const k = keyOf(y, m, d);
+    const baseEv = BASE_EVENTS[k];
+    const custEv = customHols[k];
+    const isSun = dow === 0;
+    const isSat = dow === 6;
+    const isHol = Boolean((baseEv && baseEv.hol) || custEv);
+
+    if (isSun) sunCount++;
+    else if (isHol) holCount++;
+    else workCount++;
+
+    let cls = 'cal-cell';
+    if (isSun) cls += ' sun';
+    else if (custEv) cls += ' custom-hol';
+    else if (isHol) cls += ' hol';
+    else if (isSat) cls += ' sat';
+
+    const tagText = custEv ? custEv : (baseEv ? baseEv.text : (isSat ? 'नो-बैग-डे' : ''));
+    if (baseEv || custEv) {
+      eventsList.push({
+        date: String(d).padStart(2,'0') + '-' + String(m+1).padStart(2,'0') + '-' + y,
+        dow: DOW[dow],
+        type: custEv ? 'स्थानीय अवकाश' : (baseEv.hol ? 'अवकाश' : 'शैक्षणिक गतिविधि'),
+        text: custEv || baseEv.text
+      });
+    }
+
+    html += `<div class="${cls}" onclick="toggleCustomHol('${k}')" title="स्थानीय अवकाश बदलने के लिए क्लिक करें">
+      <div class="cal-num"><span>${d}</span><span style="font-size:10px;opacity:.7;">${isSun ? '🔴' : (isHol ? '🟠' : '')}</span></div>
+      ${tagText ? `<div class="cal-tag">${tagText}</div>` : ''}
+    </div>`;
+  }
+
+  document.getElementById('calGrid').innerHTML = html;
+  document.getElementById('stDays').textContent = daysInMonth;
+  document.getElementById('stSun').textContent = sunCount;
+  document.getElementById('stHol').textContent = holCount;
+  document.getElementById('stWork').textContent = workCount + ' दिन';
+
+  document.getElementById('eventRows').innerHTML = eventsList.length
+    ? eventsList.map(e => `<tr><td>${e.date}</td><td>${e.dow}</td><td><strong>${e.type}</strong></td><td>${e.text}</td></tr>`).join('')
+    : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">इस माह कोई विशेष अवकाश दर्ज नहीं है।</td></tr>';
+}
+
+function shareMonthWa() {
+  const idx = Number(document.getElementById('monthSel').value) || 0;
+  const o = SESSION_MONTHS[idx];
+  const txt = `📅 *शिविरा पंचांग — ${o.name}*
+• कुल दिन: ${document.getElementById('stDays').textContent}
+• रविवार: ${document.getElementById('stSun').textContent}
+• अवकाश: ${document.getElementById('stHol').textContent}
+• अनुमानित MDM / कार्यदिवस: *${document.getElementById('stWork').textContent}*
+— Gyanora (https://gyanora.github.io/tools/shivira-panchang.html)`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+document.addEventListener('DOMContentLoaded', initMonths);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<title>हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev 010 ↔ Unicode) | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #0F2B5B;
+  --royal: #123B80;
+  --blue: #2563EB;
+  --orange: #FF6B00;
+  --sky: #EAF1FF;
+  --bg: #F4F7FC;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --muted: #64748B;
+  --line: #DBE4F2;
+  --green: #15803D;
+  --red: #DC2626;
+  --shadow: 0 8px 26px rgba(15, 43, 91, .08);
+}
+body.dark {
+  --bg: #0B1324;
+  --card: #13203B;
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --line: #283A5E;
+  --sky: #1B2D52;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+a { color: inherit; text-decoration: none; }
+.topbar {
+  background: linear-gradient(90deg, #091A3A 0%, #0F2B5B 60%, #123B80 100%);
+  color: #fff;
+  padding: 10px 16px;
+  border-bottom: 3px solid var(--orange);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 4px 16px rgba(9, 26, 58, .22);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #FF6B00, #F59E0B);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.brand small {
+  display: block;
+  font-size: 11.5px;
+  color: #FDE68A;
+  font-weight: 600;
+}
+.nav-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .15s;
+}
+.btn:hover { opacity: .93; transform: translateY(-1px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn-navy { background: var(--navy); color: #fff; }
+.btn-blue { background: var(--blue); color: #fff; }
+.btn-orange { background: var(--orange); color: #fff; }
+.btn-green { background: var(--green); color: #fff; }
+.btn-red { background: var(--red); color: #fff; }
+.btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.32); }
+.btn-outline { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+main {
+  max-width: 1180px;
+  width: 100%;
+  margin: auto;
+  padding: 18px 16px 46px;
+  flex: 1;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.tab-btn {
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 9px 15px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .16s;
+}
+.tab-btn:hover { border-color: var(--orange); }
+.tab-btn.active {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--orange);
+  box-shadow: 0 5px 14px rgba(15, 43, 91, .2);
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  color: var(--royal);
+  border-bottom: 1.5px dashed var(--line);
+  padding-bottom: 7px;
+}
+body.dark .card h2 { color: #FDE68A; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.field { margin-bottom: 10px; }
+.field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+input[type="text"], input[type="number"], input[type="date"], input[type="file"], select, textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, .14);
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.stat-box {
+  background: var(--sky);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat-box small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+.stat-box strong { display: block; font-size: 19px; color: var(--navy); margin-top: 2px; }
+body.dark .stat-box strong { color: #FDE68A; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+th { background: var(--navy); color: #fff; font-weight: 700; }
+tr:nth-child(even) td { background: rgba(15, 43, 91, .03); }
+.hint {
+  background: var(--sky);
+  border-left: 4px solid var(--blue);
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  color: var(--ink);
+  margin: 10px 0;
+}
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0F172A;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  display: none;
+  z-index: 999;
+  box-shadow: 0 10px 26px rgba(0,0,0,.3);
+  border-left: 4px solid var(--orange);
+}
+.toast.show { display: block; }
+footer {
+  background: #091A3A;
+  color: #DBE8FF;
+  text-align: center;
+  padding: 15px 14px;
+  border-top: 3px solid var(--orange);
+  font-size: 12.5px;
+}
+@media (max-width: 820px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}
+@media print {
+  .no-print, .topbar, .tabs, footer { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">🔤</div>
+      <div>
+        <h1>हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev 010 ↔ Unicode)</h1>
+        <small>Kruti Dev 010 / DevLys 010 से Unicode (Mangal) व MS Word कन्वर्टर — 100% ऑफलाइन</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleToolTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+<main>
+
+<div class="card">
+  <h2>🔤 हिंदी फ़ॉन्ट कन्वर्टर — Kruti Dev 010 / DevLys 010 ↔ Unicode (Mangal)</h2>
+  <div class="hint">100% ऑफलाइन चलता है। राजकीय कार्यालय आदेश, MS Word डॉक्यूमेंट और ऑनलाइन पोर्टल (शाला दर्पण / SSO / WhatsApp) के बीच 1 क्लिक में हिंदी टेक्स्ट बदलें।</div>
+  <div class="grid-2">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong style="color:var(--royal);">📝 Kruti Dev 010 / DevLys 010</strong>
+        <span id="kdCount" style="font-size:12px;color:var(--muted);">0 शब्द</span>
+      </div>
+      <textarea id="kdBox" rows="11" placeholder="यहाँ Kruti Dev 010 / DevLys टेक्स्ट पेस्ट करें... (जैसे: jktLFkku ljdkj)" oninput="updateCounts()"></textarea>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn btn-navy btn-sm" onclick="doKdToUni()">Kruti Dev → Unicode ▶</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyBox('kdBox')">📋 कॉपी</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="downloadDoc('kdBox', 'Kruti Dev 010', 'kruti-dev-doc.doc')">📄 Word (.doc)</button>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong style="color:var(--royal);">🌐 Unicode (Mangal / WhatsApp / Web)</strong>
+        <span id="uniCount" style="font-size:12px;color:var(--muted);">0 शब्द</span>
+      </div>
+      <textarea id="uniBox" rows="11" placeholder="यहाँ Unicode हिंदी टेक्स्ट लिखें या पेस्ट करें... (जैसे: राजस्थान सरकार)" oninput="updateCounts()"></textarea>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn btn-orange btn-sm" onclick="doUniToKd()">◀ Unicode → Kruti Dev</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="copyBox('uniBox')">📋 कॉपी</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="downloadDoc('uniBox', 'Mangal', 'unicode-hindi.doc')">📄 Word (.doc)</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="shareUniWa()">📲 WhatsApp</button>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;border-top:1px dashed var(--line);padding-top:10px;">
+    <button type="button" class="btn btn-outline btn-sm" onclick="loadSampleHindi()">✨ सैंपल टेस्ट करें</button>
+    <button type="button" class="btn btn-red btn-sm" onclick="clearHindiBoxes()">🗑️ दोनों बॉक्स साफ़ करें</button>
+  </div>
+</div>
+
+</main>
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function toggleToolTheme() {
+  document.body.classList.toggle('dark');
+  const isD = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', isD ? 'dark' : 'light'); } catch (e) {}
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = isD ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function() {
+  try {
+    if (localStorage.getItem('gyanora_theme_v1') === 'dark') {
+      document.body.classList.add('dark');
+      const b = document.getElementById('themeBtn');
+      if (b) b.textContent = '☀️ लाइट';
+    }
+  } catch (e) {}
+})();
+
+/* Standard bidirectional Kruti Dev 010 <-> Unicode Devanagari conversion tables */
+const KD_TO_UNI_1 = [
+  "ñ","Q+Z","sas","aa",")Z","ZZ","‘","’","“","”",
+  "å","ƒ","„","…","†","‡","ˆ","‰","Š","‹",
+  "¶+","d+","[+k","[+","x+","T+","t+","M+","<+","Q+",";+","j+","u+",
+  "Ùk","Ù","ä","–","—","é","™","=kk","f=k",
+  "à","á","â","ã","ºz","º","í","{k","{","=","«",
+  "Nî","Vî","Bî","Mî","<î","|","K","}",
+  "J","Vª","Mª","<ªª","Nª","Ø","Ý","nzZ","æ","ç","Á","xz","#",":",
+  "v‚","vks","vkS","vk","v","b±","Ã","bZ","b","m","Å",",s",",","_",
+  "ô","d","Dk","D","[k","[","x","Xk","X","Ä","?k","?","³",
+  "pkS","p","Pk","P","N","t","Tk","T",">","÷","¥",
+  "ê","ë","V","B","ì","ï","M+","<+","M","<",".k",".",
+  "r","Rk","R","Fk","F",")","n","/k","èk","/","Ë","è","u","Uk","U",
+  "i","Ik","I","Q","¶","c","Ck","C","Hk","H","e","Ek","E",
+  ";",";","j","y","Yk","Y","G","o","Ok","O",
+  "'k","'","\"k","\"","l","Lk","L","g",
+  "È","z","Ì","Í","Î","Ï","Ñ","Ò","Ó","Ô","Ö","Ø","Ù","Ük","Ü",
+  "‚","ks","kS","k","h","q","w","`","s","S","a","¡","%","W","•","·","∙","·","~j","~","\\",
+  "+"," ः","^","*","Þ","ß","(","¼","½","¿","À","¾","A","-","&","&","Œ","]","~ ","@"
+];
+
+const KD_TO_UNI_2 = [
+  "॰","QZ+","sa","a","र्द्ध","Z","\"","\"","'","'",
+  "०","१","२","३","४","५","६","७","८","९",
+  "फ़्","क़","ख़","ख़्","ग़","ज़्","ज़","ड़","ढ़","फ़","य़","ऱ","ऩ",
+  "त्त","त्त्","क्त","दृ","कृ","न्न","न्न्","=k","f=",
+  "ह्न","ह्य","हृ","ह्म","ह्र","ह्","द्द","क्ष","क्ष्","त्र","त्र्",
+  "छ्य","ट्य","ठ्य","ड्य","ढ्य","द्य","ज्ञ","द्व",
+  "श्र","ट्र","ड्र","ढ्र","छ्र","क्र","फ्र","र्द्र","द्र","प्र","प्र","ग्र","रु","रू",
+  "ऑ","ओ","औ","आ","अ","ईं","ई","ई","इ","उ","ऊ","ऐ","ए","ऋ",
+  "क्क","क","क","क्","ख","ख्","ग","ग","ग्","घ","घ","घ्","ङ",
+  "चै","च","च","च्","छ","ज","ज","ज्","झ","झ्","ञ",
+  "ट्ट","ट्ठ","ट","ठ","ड्ड","ड्ढ","ड़","ढ़","ड","ढ","ण","ण्",
+  "त","त","त्","थ","थ्","द्ध","द","ध","ध","ध्","ध्","ध्","न","न","न्",
+  "प","प","प्","फ","फ्","ब","ब","ब्","भ","भ्","म","म","म्",
+  "य","य","र","ल","ल","ल्","ळ","व","व","व्",
+  "श","श्","ष","ष्","स","स","स्","ह",
+  "ीं","्र","द्द","ट्ट","ट्ठ","ड्ड","कृ","भ","्य","ड्ढ","झ्","क्र","त्त्","श","श्",
+  "ॉ","ो","ौ","ा","ी","ु","ू","ृ","े","ै","ं","ँ","ः","ॅ","ऽ","ऽ","ऽ","ऽ","्र","्","?",
+  "़",":","‘","’","“","”",";","(",")","{","}","=","।",".","-","µ","॰",",","् ","/"
+];
+
+function krutiDevToUnicode(input) {
+  let s = String(input || '');
+  if (!s) return '';
+  for (let i = 0; i < KD_TO_UNI_1.length; i++) {
+    if (KD_TO_UNI_1[i]) s = s.split(KD_TO_UNI_1[i]).join(KD_TO_UNI_2[i]);
+  }
+  s = s.replace(/±/g, "Zं");
+  s = s.replace(/Æ/g, "र्f");
+
+  // Reorder short 'i' matra (f)
+  let pos = s.indexOf("f");
+  while (pos !== -1) {
+    const chNext = s.charAt(pos + 1);
+    s = s.slice(0, pos) + chNext + "ि" + s.slice(pos + 2);
+    pos = s.indexOf("f", pos + 1);
+  }
+  s = s.replace(/Ç/g, "fa").replace(/É/g, "र्fa");
+  let pos2 = s.indexOf("fa");
+  while (pos2 !== -1) {
+    const chNext = s.charAt(pos2 + 2);
+    s = s.slice(0, pos2) + chNext + "िं" + s.slice(pos2 + 3);
+    pos2 = s.indexOf("fa", pos2 + 1);
+  }
+  s = s.replace(/Ê/g, "ीZ");
+
+  // Move 'ि' across preceding half-consonant (halant + consonant)
+  const wrongHalant = /([\u0915-\u0939]्)([\u0915-\u0939])ि/g;
+  // Wait: in Unicode, half-consonant + consonant + ि IS the right order!
+  // Fix case where 'ि' ended up right after '्':
+  s = s.replace(/्ि([\u0915-\u0939])/g, "्$1ि");
+  s = s.replace(/्िं([\u0915-\u0939])/g, "्$1िं");
+
+  // Reorder Reph ('Z' -> 'र्' before syllable)
+  let rPos = s.indexOf("Z");
+  const matras = "ािीुूृेैोौंँःॅॉ्";
+  while (rPos > 0) {
+    let j = rPos - 1;
+    while (j > 0 && matras.includes(s.charAt(j))) j--;
+    while (j >= 2 && s.charAt(j - 1) === "्") j -= 2;
+    s = s.slice(0, j) + "र्" + s.slice(j, rPos) + s.slice(rPos + 1);
+    rPos = s.indexOf("Z", rPos + 1);
+  }
+
+  s = s.replace(/([ंँ])([ािीुूृेैोौ])/g, "$2$1");
+  return s;
+}
+
+const UNI_TO_KD_1 = [
+  "‘","’","“","”","(",")","{","}","=","।","?","-","µ","॰",",",".",
+  "०","१","२","३","४","५","६","७","८","९",
+  "क्ष्","क्ष","त्र्","त्र","ज्ञ","श्र","द्य","द्व","त्त","क्त","क्र","प्र","द्र","ग्र","फ्र","ट्र","ड्र","ढ्र","छ्र",
+  "रु","रू","कृ","दृ","न्न","द्द","ट्ट","ट्ठ","ड्ड","ड्ढ","क्क","ह्न","ह्य","हृ","ह्म","ह्र","ह्",
+  "क़","ख़","ग़","ज़","ड़","ढ़","फ़","य़",
+  "ऑ","ओ","औ","आ","अ","ई","इ","ऊ","उ","ऐ","ए","ऋ",
+  "क्","क","ख्","ख","ग्","ग","घ्","घ","ङ",
+  "च्","च","छ","ज्","ज","झ्","झ","ञ",
+  "ट","ठ","ड","ढ","ण्","ण",
+  "त्","त","थ्","थ","द्ध","द","ध्","ध","न्","न",
+  "प्","प","फ्","फ","ब्","ब","भ्","भ","म्","म",
+  "य","र","ल्","ल","ळ","व्","व",
+  "श्","श","ष्","ष","स्","स","ह",
+  "ॉ","ो","ौ","ा","ी","ु","ू","ृ","े","ै","ं","ँ","ः","ॅ","्"
+];
+
+const UNI_TO_KD_2 = [
+  "^","*","Þ","ß","¼","½","¿","À","¾","A","\\","&","&","Œ","]","-",
+  "å","ƒ","„","…","†","‡","ˆ","‰","Š","‹",
+  "{","{k","«","=","K","J","|","}","Ùk","ä","Ø","ç","æ","xz","Ý","Vª","Mª","<ªª","Nª",
+  "#",":","Ñ","—","é","í","ê","ë","ì","ï","ô","à","á","â","ã","ºz","º",
+  "d+","[+k","x+","t+","M+","<+","Q+",";+",
+  "v‚","vks","vkS","vk","v","bZ","b","Å","m",",s",",","_",
+  "D","d","[","[k","X","x","?","?k","³",
+  "P","p","N","T","t","÷",">","¥",
+  "V","B","M","<",".",".k",
+  "R","r","F","Fk",")","n","/","/k","U","u",
+  "I","i","¶","Q","C","c","H","Hk","E","e",
+  ";","j","Y","y","G","O","o",
+  "'","'k","\"","\"k","L","l","g",
+  "‚","ks","kS","k","h","q","w","`","s","S","a","¡","%","W","~"
+];
+
+function unicodeToKrutiDev(input) {
+  let s = String(input || '');
+  if (!s) return '';
+
+  // Handle short 'i' matra (ि) before consonant cluster
+  s = s.replace(/((?:[\u0915-\u0939]्)*[\u0915-\u0939])ि/g, "f$1");
+
+  // Handle Reph (र् + syllable -> syllable + Z)
+  s = s.replace(/र्((?:f)?(?:[\u0915-\u0939]्)*[\u0915-\u0939][ाीुूृेैोौॉॅ]*)/g, "$1Z");
+
+  // Handle '्र' (rakar)
+  s = s.replace(/([\u0915-\u0939])्र/g, "$1z");
+
+  // Main replacements
+  for (let i = 0; i < UNI_TO_KD_1.length; i++) {
+    s = s.split(UNI_TO_KD_1[i]).join(UNI_TO_KD_2[i]);
+  }
+  return s;
+}
+
+function doKdToUni() {
+  const src = document.getElementById('kdBox').value;
+  if (!src.trim()) { showToast('कृपया पहले Kruti Dev टेक्स्ट लिखें'); return; }
+  document.getElementById('uniBox').value = krutiDevToUnicode(src);
+  updateCounts();
+  showToast('✅ Unicode में कन्वर्ट हो गया!');
+}
+
+function doUniToKd() {
+  const src = document.getElementById('uniBox').value;
+  if (!src.trim()) { showToast('कृपया पहले Unicode टेक्स्ट लिखें'); return; }
+  document.getElementById('kdBox').value = unicodeToKrutiDev(src);
+  updateCounts();
+  showToast('✅ Kruti Dev 010 में कन्वर्ट हो गया!');
+}
+
+function updateCounts() {
+  const w = (id) => (document.getElementById(id).value.trim().split(/\s+/).filter(Boolean).length);
+  document.getElementById('kdCount').textContent = w('kdBox') + ' शब्द';
+  document.getElementById('uniCount').textContent = w('uniBox') + ' शब्द';
+}
+
+function copyBox(id) {
+  const val = document.getElementById(id).value;
+  if (!val) { showToast('बॉक्स खाली है'); return; }
+  navigator.clipboard.writeText(val).then(() => showToast('📋 टेक्स्ट कॉपी हो गया ✓'));
+}
+
+function downloadDoc(id, fontName, fileName) {
+  const val = document.getElementById(id).value;
+  if (!val.trim()) { showToast('बॉक्स खाली है'); return; }
+  const html = `<html><head><meta charset="utf-8"><style>body{font-family:'${fontName}',sans-serif;font-size:16pt;line-height:1.6;white-space:pre-wrap;}</style></head><body>${val.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + html], { type: 'application/msword' }));
+  a.download = fileName;
+  a.click();
+  showToast('📄 Word फाइल डाउनलोड हो गई ✓');
+}
+
+function shareUniWa() {
+  const val = document.getElementById('uniBox').value.trim();
+  if (!val) { showToast('पहले Unicode टेक्स्ट कन्वर्ट करें'); return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(val), '_blank');
+}
+
+function loadSampleHindi() {
+  document.getElementById('uniBox').value = 'कार्यालय प्रधानाध्यापक, राजकीय उच्च प्राथमिक विद्यालय\nआदेश क्रमांक: 2026-27/101\nविषय: विद्यालय के वार्षिक उत्सव एवं पुरस्कार वितरण समारोह के आयोजन बाबत।';
+  doUniToKd();
+}
+
+function clearHindiBoxes() {
+  document.getElementById('kdBox').value = '';
+  document.getElementById('uniBox').value = '';
+  updateCounts();
+}
+
+</script>
+</body>
+</html>
