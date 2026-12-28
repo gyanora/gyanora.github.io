@@ -1,4 +1,4 @@
-/* Gyanora - site interactions, live data.json loader, auto Useful Links binding & fallback */
+/* Gyanora - site interactions, live data.json loader & bulletproof Useful Links */
 (function () {
   "use strict";
 
@@ -15,6 +15,40 @@
     } catch (e) {
       return url || "";
     }
+  }
+
+  function injectUsefulLinksStyles() {
+    if (byId("gyanora-ul-styles")) return;
+    const style = document.createElement("style");
+    style.id = "gyanora-ul-styles";
+    style.textContent = [
+      ".ul-section{scroll-margin-top:84px}",
+      ".ul-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}",
+      ".ul-tab{border:1px solid #e3eaf5;background:#fff;color:#334155;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.16s}",
+      ".ul-tab:hover{border-color:#2563eb;color:#123b80;background:#eaf1ff}",
+      ".ul-tab.active{background:#123b80;color:#fff;border-color:#123b80;box-shadow:0 6px 16px rgba(18,59,128,.2)}",
+      ".ul-cat-block{margin-bottom:26px}",
+      ".ul-cat-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px;padding:12px 16px;background:linear-gradient(110deg,#eaf1ff,#ffffff);border:1px solid #d5e4fb;border-left:5px solid #123b80;border-radius:14px}",
+      ".ul-cat-head h3{margin:0;font-size:18px;color:#123b80;display:flex;align-items:center;gap:8px}",
+      ".ul-cat-head p{margin:2px 0 0;font-size:12.5px;color:#64748b}",
+      ".ul-count{font-size:12px;font-weight:800;color:#123b80;background:#fff;border:1px solid #cfe0fc;padding:4px 10px;border-radius:999px;white-space:nowrap}",
+      ".ul-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
+      ".ul-card{background:#fff;border:1px solid #e3eaf5;border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(18,59,128,.05);transition:.18s}",
+      ".ul-card:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(18,59,128,.09);border-color:#b8d0f6}",
+      ".ul-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}",
+      ".ul-ico{width:38px;height:38px;border-radius:11px;background:#eaf1ff;display:grid;place-items:center;font-size:19px;flex-shrink:0}",
+      ".ul-cat-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:#123b80;white-space:nowrap}",
+      ".ul-card h3{margin:2px 0 0;font-size:15.5px;color:#123b80;line-height:1.35}",
+      ".ul-card p{margin:0;font-size:12.8px;color:#64748b;line-height:1.45}",
+      ".ul-card-foot{margin-top:auto;padding-top:10px;border-top:1px dashed #e3eaf5;display:flex;justify-content:space-between;align-items:center;gap:8px}",
+      ".ul-host{font-size:11.5px;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".ul-open-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:9px;background:#eaf1ff;color:#123b80;border:1px solid #c9ddfb;font-size:12px;font-weight:800;white-space:nowrap;transition:.15s}",
+      ".ul-open-btn:hover{background:#123b80;color:#fff;border-color:#123b80}",
+      ".ul-note{margin-top:10px;padding:12px 15px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;border-radius:12px;font-size:12.5px;color:#78350f}",
+      "@media(max-width:960px){.ul-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+      "@media(max-width:650px){.ul-grid{grid-template-columns:1fr}.ul-cat-head{flex-direction:column;align-items:flex-start}}"
+    ].join("");
+    document.head.appendChild(style);
   }
 
   function renderTools(items) {
@@ -57,7 +91,7 @@
     const target = byId("useful-links");
     if (!target) return;
     if (event) event.preventDefault();
-    const nav = byId("navLinks");
+    const nav = byId("navLinks") || document.querySelector("header nav");
     const menuBtn = byId("menuBtn");
     if (nav) nav.classList.remove("open");
     if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
@@ -109,15 +143,24 @@
   function ensureUsefulLinksSection() {
     let section = byId("useful-links");
     if (!section) {
-      const container = document.querySelector("main") || document.body;
       section = document.createElement("section");
       section.className = "section ul-section";
       section.id = "useful-links";
-      const notice = container.querySelector(".notice");
-      const footer = container.querySelector("footer");
-      if (notice) container.insertBefore(section, notice);
-      else if (footer) container.insertBefore(section, footer);
-      else container.appendChild(section);
+
+      const main = document.querySelector("main");
+      const notice = (main || document).querySelector(".notice");
+      const noticeAnchor = notice ? (notice.closest("section") || notice) : null;
+      const footer = document.querySelector("footer");
+
+      if (noticeAnchor && noticeAnchor.parentNode) {
+        noticeAnchor.parentNode.insertBefore(section, noticeAnchor);
+      } else if (main) {
+        main.appendChild(section);
+      } else if (footer && footer.parentNode) {
+        footer.parentNode.insertBefore(section, footer);
+      } else {
+        document.body.appendChild(section);
+      }
     }
     bindUsefulLinkTriggers();
     return section;
@@ -125,6 +168,7 @@
 
   function renderUsefulLinks(categories) {
     if (!Array.isArray(categories) || !categories.length) return;
+    injectUsefulLinksStyles();
     const section = ensureUsefulLinksSection();
     if (!section) return;
 
@@ -293,12 +337,16 @@
     if (year) year.textContent = new Date().getFullYear();
 
     const data = await loadSiteData();
-    renderTools(Array.isArray(data.tools) ? data.tools : FALLBACK_DATA.tools);
-    renderQuickLinks("teacherLinks", Array.isArray(data.teacherLinks) ? data.teacherLinks : FALLBACK_DATA.teacherLinks);
-    renderQuickLinks("studentLinks", Array.isArray(data.studentLinks) ? data.studentLinks : FALLBACK_DATA.studentLinks);
-    renderUsefulLinks(Array.isArray(data.usefulLinks) ? data.usefulLinks : FALLBACK_DATA.usefulLinks);
+    try { renderTools(Array.isArray(data.tools) ? data.tools : FALLBACK_DATA.tools); } catch (e) { console.error(e); }
+    try { renderQuickLinks("teacherLinks", Array.isArray(data.teacherLinks) ? data.teacherLinks : FALLBACK_DATA.teacherLinks); } catch (e) { console.error(e); }
+    try { renderQuickLinks("studentLinks", Array.isArray(data.studentLinks) ? data.studentLinks : FALLBACK_DATA.studentLinks); } catch (e) { console.error(e); }
+    try { renderUsefulLinks(Array.isArray(data.usefulLinks) ? data.usefulLinks : FALLBACK_DATA.usefulLinks); } catch (e) { console.error(e); }
     setupSearch();
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
