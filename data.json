@@ -9,9 +9,19 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "28 दिसंबर 2026, 07:15 AM IST",
+    "lastUpdated": "28 दिसंबर 2026, 08:15 AM IST",
     "githubRepo": "gyanora/gyanora.github.io",
-    "firebaseDatabaseURL": ""
+    "firebaseDatabaseURL": "",
+    "firestoreCollection": "gyanora_data",
+    "firestoreDoc": "main",
+    "firebaseConfig": {
+      "apiKey": "AIzaSyA5Mn41dFu9GHb7MUhVNbIuSBjfemrddUs",
+      "authDomain": "gups-thinglon-ki-dhani-6f41e.firebaseapp.com",
+      "projectId": "gups-thinglon-ki-dhani-6f41e",
+      "storageBucket": "gups-thinglon-ki-dhani-6f41e.firebasestorage.app",
+      "messagingSenderId": "1028820395437",
+      "appId": "1:1028820395437:web:b0d57c275454da2ef0ed24"
+    }
   },
   "tools": [
     {

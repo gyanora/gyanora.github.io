@@ -1,13 +1,27 @@
-/* Gyanora - site interactions, live users, auto last-updated timestamp & Useful Links */
+/* Gyanora - Live Site Engine, Firebase Email/Password Admin Mode, Cloud Sync, Live Users & Useful Links */
 (function () {
   "use strict";
 
   const FALLBACK_DATA = {"site": {"name": "Gyanora", "tagline": "ज्ञान का आधुनिक संसार", "description": "शिक्षा, तकनीक और उपयोगी संसाधन — सब कुछ एक ही जगह", "theme": {"royalBlue": "#123B80", "blue": "#2563EB", "white": "#FFFFFF", "lightBlue": "#EAF1FF"}, "lastUpdated": "28 दिसंबर 2026, 07:15 AM IST", "githubRepo": "gyanora/gyanora.github.io", "firebaseDatabaseURL": ""}, "tools": [{"id": "mdm-calculator", "icon": "🍲", "title": "MDM Calculator", "description": "दैनिक व बल्क एंट्री, स्टॉक रजिस्टर, मासिक UC, CBEO दूध सूचना, ADCF और 9-शीट लिंक्ड A4 Excel/PDF टूल।", "search": "mdm calculator mid day meal posahar uc cbeo adcf पोषाहार एमडीएम", "url": "./tools/mdm/", "status": "खोलें", "live": true}, {"id": "income-tax", "icon": "🧾", "title": "आयकर गणना (GA-55A + Form 124)", "description": "IFMS 3.0 GA-55A PDF ऑटो-सिंक, Old vs New टैक्स तुलना, A4 Landscape GA-55A व Form 124 PDF।", "search": "income tax ga55 ga-55a form 124 ifms आयकर टैक्स गणना", "url": "./tools/incometax.html", "status": "खोलें", "live": true}, {"id": "seniority-search", "icon": "🏅", "title": "Seniority Search (वरिष्ठता खोज)", "description": "Principal, Vice Principal, Lecturer, 2nd Grade व 3rd Grade मण्डलवार वरिष्ठता खोज, सीनियर गणना व आपत्ति पत्र।", "search": "seniority search principal vice principal lecturer 2nd 3rd grade वरिष्ठता", "url": "./tools/seniority-search.html", "status": "खोलें", "live": true}, {"id": "apar-acr", "icon": "📋", "title": "ACR / APAR फॉर्म मेकर (+ IPR)", "description": "वार्षिक कार्य मूल्यांकन प्रतिवेदन (भाग I से IV), स्थावर सम्पत्ति विवरण (IPR), सत्रवार वॉल्ट, Batch Print, Word व Excel।", "search": "apar acr ipr annual performance appraisal report वार्षिक कार्य मूल्यांकन प्रतिवेदन स्थावर सम्पत्ति", "url": "./tools/apar-acr.html", "status": "खोलें", "live": true}, {"id": "govt-schemes", "icon": "🏛️", "title": "सरकारी शिक्षा योजनाएँ (2026-27)", "description": "लाडो प्रोत्साहन (₹1.5 लाख), साइकिल, गार्गी, PM POSHAN, टैबलेट सहायता सहित 29 योजनाएँ — JSON से कभी भी अपडेट करें।", "search": "sarkari yojana schemes lado protsahan gargi bicycle textbook uniform tablet pm poshan सरकारी योजनाएं छात्रवृत्ति", "url": "./tools/schemes.html", "status": "खोलें", "live": true}, {"id": "sessional-marks", "icon": "📊", "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)", "description": "कक्षा 5 व 8 के विषयवार सत्रांक, समेकित शीट, विद्यालय स्तरीय विषय (100 अंक/ग्रेड) व Excel बल्क अपलोड।", "search": "sessional marks board class 5 8 सत्रांक मूल्यांकन परीक्षा", "url": "./tools/sessional-marks.html", "status": "खोलें", "live": true}, {"id": "question-paper", "icon": "📄", "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)", "description": "अर्द्धवार्षिक व वार्षिक परीक्षा के ऑटो रैंडम प्रश्न पत्र, सभी 7 विषय (उर्दू सहित), उत्तर कुंजी व A4 PDF।", "search": "question paper maker rbse class 6 7 8 exam answer key प्रश्न पत्र परीक्षा", "url": "./tools/question-paper.html", "status": "खोलें", "live": true}, {"id": "pl-order", "icon": "📝", "title": "PL आदेश मेकर (4-in-1)", "description": "उपार्जित अवकाश (PL) जमा आवेदन, कार्यालय आदेश, 15 दिन समर्पण व नकद भुगतान आदेश (PDF/Word/Excel)।", "search": "pl order surrender earned leave application उपार्जित अवकाश समर्पण आदेश", "url": "./tools/pl-order.html", "status": "खोलें", "live": true}, {"id": "arrear-maker", "icon": "💰", "title": "एरियर मेकर (Auto & Manual)", "description": "DA एरियर, ACP/MACP, फिक्सेशन, वेतन वृद्धि व बकाया वेतन अंतर गणना शीट (A4 Landscape PDF व Excel)।", "search": "arrear maker da acp macp fixation increment salary एरियर वेतन अंतर", "url": "./tools/arrear.html", "status": "खोलें", "live": true}, {"id": "si-emi-calculator", "icon": "🏦", "title": "SI Loan Interest & EMI कैलकुलेटर", "description": "राज्य बीमा (SI) लोन ब्याज गणना (DoD स्लैब), 60+ माह कटौती, बैंक EMI व तुलनात्मक रिपोर्ट।", "search": "si loan interest emi calculator sipf राज्य बीमा लोन ब्याज ईएमआई", "url": "./tools/si-emi-calculator.html", "status": "खोलें", "live": true}, {"id": "staffing-elementary", "icon": "🏫", "title": "प्रारम्भिक शिक्षा स्टाफिंग पैटर्न 2026", "description": "PS/UPS स्वीकृत पद गणना, विषय आवंटन, अधिशेष (Surplus) विश्लेषण व 41 जिला/संभाग कोटा।", "search": "staffing pattern elementary ps ups surplus पद गणना स्टाफिंग प्रारम्भिक", "url": "./tools/staffing-tool.html", "status": "खोलें", "live": true}, {"id": "staffing-secondary", "icon": "🏛️", "title": "माध्यमिक शिक्षा स्टाफिंग पैटर्न", "description": "उ.मा.वि. (1–4 संकाय), संकायवार व्याख्याता विषय, MGGS, नवक्रमोन्नत, लैब, मंत्रालयिक व PEEO पद गणना।", "search": "secondary staffing pattern gsss mggs peeo माध्यमिक स्टाफिंग पैटर्न", "url": "./tools/secondary-staffing-tool.html", "status": "खोलें", "live": true}, {"id": "circulars", "icon": "📢", "title": "आदेश एवं परिपत्र (Circulars)", "description": "विभागीय आदेश, परिपत्र एवं नवीनतम शिक्षा सूचनाएँ — लाइव PDF प्रीव्यू व डाउनलोड।", "search": "circulars orders notification pdf आदेश परिपत्र सूचना", "url": "./tools/circular.html", "status": "खोलें", "live": true}, {"id": "pdf-tools", "icon": "📑", "title": "PDF Tools", "description": "PDF से जुड़े उपयोगी कार्यों के लिए डिजिटल टूल्स।", "search": "pdf tools पीडीएफ", "status": "जल्द उपलब्ध", "url": "#", "live": false}, {"id": "json-tools", "icon": "🧩", "title": "JSON Tools", "description": "JSON डेटा को व्यवस्थित करने और उपयोग करने की सुविधा।", "search": "json data upload download", "status": "जल्द उपलब्ध", "url": "#", "live": false}, {"id": "excel-tools", "icon": "📈", "title": "Excel Tools", "description": "डेटा और स्प्रेडशीट से जुड़े उपयोगी संसाधन।", "search": "excel spreadsheet", "status": "जल्द उपलब्ध", "url": "#", "live": false}, {"id": "image-tools", "icon": "🖼️", "title": "Image Tools", "description": "फोटो का आकार बदलने और इमेज उपयोग के टूल्स।", "search": "image photo resize compress", "status": "जल्द उपलब्ध", "url": "#", "live": false}], "teacherLinks": [{"icon": "🏛️", "title": "राजस्थान शिक्षा विभाग की योजनाएँ (2026-27)", "url": "./tools/schemes.html", "status": "खोलें"}, {"icon": "🍲", "title": "MDM कैलकुलेटर (पोषाहार व UC)", "url": "./tools/mdm/", "status": "खोलें"}, {"icon": "🧾", "title": "आयकर गणना (GA-55A + Form 124)", "url": "./tools/incometax.html", "status": "खोलें"}, {"icon": "🏅", "title": "वरिष्ठता एवं कर्मचारी खोज (Seniority)", "url": "./tools/seniority-search.html", "status": "खोलें"}, {"icon": "📋", "title": "ACR / APAR फॉर्म मेकर (IPR सहित)", "url": "./tools/apar-acr.html", "status": "खोलें"}, {"icon": "🏫", "title": "स्टाफिंग पैटर्न (प्रारम्भिक 2026)", "url": "./tools/staffing-tool.html", "status": "खोलें"}, {"icon": "🏛️", "title": "स्टाफिंग पैटर्न (माध्यमिक शिक्षा)", "url": "./tools/secondary-staffing-tool.html", "status": "खोलें"}, {"icon": "📢", "title": "विभागीय आदेश एवं परिपत्र (Circulars)", "url": "./tools/circular.html", "status": "खोलें"}], "studentLinks": [{"icon": "📄", "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)", "url": "./tools/question-paper.html", "status": "खोलें"}, {"icon": "📊", "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)", "url": "./tools/sessional-marks.html", "status": "खोलें"}, {"icon": "🏅", "title": "छात्रवृत्ति एवं सरकारी योजनाएँ (2026-27)", "url": "./tools/schemes.html", "status": "खोलें"}], "usefulLinks": [{"id": "school-portals", "icon": "🏫", "title": "विद्यालय पोर्टल", "subtitle": "शाला दर्पण, PSP, UDISE+, RTE एवं विद्यालय प्रबंधन", "links": [{"icon": "🏛️", "title": "एकीकृत शाला दर्पण", "description": "विद्यालय, विद्यार्थी एवं स्टाफ संबंधी सभी प्रमुख कार्य।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "shala darpan integrated school portal शाला दर्पण"}, {"icon": "🔍", "title": "Schools in Rajasthan", "description": "राजस्थान के राजकीय एवं निजी विद्यालयों की खोज व जानकारी।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "schools in rajasthan school search विद्यालय जानकारी"}, {"icon": "📊", "title": "UDISE+", "description": "विद्यालय की वार्षिक जानकारी, नामांकन एवं डेटा प्रविष्टि।", "url": "https://udiseplus.gov.in/", "keywords": "udise plus annual data यूडाइस"}, {"icon": "📑", "title": "UDISE+ Report Module", "description": "UDISE रिपोर्ट, स्कूल रिपोर्ट कार्ड एवं स्कूल प्रोफाइल।", "url": "https://src.udiseplus.gov.in/", "keywords": "udise report module school profile report card"}, {"icon": "📈", "title": "Performance Grading Index (PGI)", "description": "विद्यालयी शिक्षा की गुणवत्ता एवं प्रदर्शन का राष्ट्रीय मूल्यांकन।", "url": "https://pgi.udiseplus.gov.in/", "keywords": "pgi performance grading index गुणवत्ता मूल्यांकन"}, {"icon": "🏢", "title": "राजस्थान प्राइवेट स्कूल पोर्टल (PSP)", "description": "निजी विद्यालय मान्यता, RTE एवं अन्य प्रशासनिक कार्य।", "url": "https://rajpsp.nic.in/", "keywords": "psp private school portal मान्यता"}, {"icon": "🎒", "title": "RTE Admission Portal", "description": "निःशुल्क एवं अनिवार्य बाल शिक्षा (RTE) प्रवेश आवेदन व जानकारी।", "url": "https://rajpsp.nic.in/", "keywords": "rte admission portal आरटीई प्रवेश"}, {"icon": "🤝", "title": "ज्ञान संकल्प पोर्टल", "description": "विद्यालयों की आधारभूत सुविधाओं व विकास हेतु CSR एवं दानदाता सहयोग।", "url": "https://gyansankalp.rajasthan.gov.in/", "keywords": "gyan sankalp csr donation ज्ञान संकल्प"}, {"icon": "📡", "title": "विद्या समीक्षा केंद्र (VSK)", "description": "शिक्षा संबंधी डिजिटल निगरानी एवं डेटा आधारित समीक्षा।", "url": "https://rajshiksha.gov.in/", "keywords": "vidya samiksha kendra vsk विद्या समीक्षा केंद्र"}, {"icon": "🌱", "title": "समग्र शिक्षा राजस्थान", "description": "विद्यालय विकास, प्रशिक्षण एवं समग्र शिक्षा कार्यक्रम।", "url": "https://rajsmsa.nic.in/", "keywords": "samagra shiksha smsa समग्र शिक्षा"}]}, {"id": "teacher-employee", "icon": "👨‍🏫", "title": "शिक्षक एवं कर्मचारी", "subtitle": "Staff Window, PayManager, IFMS, SIPF एवं Treasury", "links": [{"icon": "🪟", "title": "शाला दर्पण Staff Window", "description": "शिक्षक लॉगिन, प्रोफाइल, ट्रांसफर एवं स्टाफ संबंधी प्रमुख कार्य।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx", "keywords": "staff window shala darpan स्टाफ विंडो"}, {"icon": "🔐", "title": "Staff Login", "description": "शिक्षक एवं कार्मिक व्यक्तिगत लॉगिन (अवकाश, APAR, प्रपत्र-10)।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx", "keywords": "staff login teacher login शिक्षक लॉगिन"}, {"icon": "🪪", "title": "Staff Profile", "description": "कर्मचारी प्रोफाइल, सेवा विवरण एवं व्यक्तिगत जानकारी अपडेट।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx", "keywords": "staff profile prapatra 10 कर्मचारी प्रोफाइल"}, {"icon": "🔄", "title": "Teacher Transfer Orders", "description": "शिक्षक स्थानांतरण आदेश, कार्यग्रहण एवं कार्यक्रम संबंधी सूचनाएँ।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "teacher transfer orders स्थानांतरण आदेश"}, {"icon": "📢", "title": "Staff Circulars", "description": "शाला दर्पण एवं शिक्षा विभाग के विभागीय परिपत्र व आदेश।", "url": "https://rajshiksha.gov.in/", "keywords": "staff circulars orders परिपत्र आदेश"}, {"icon": "💼", "title": "IFMS 3.0 Rajasthan", "description": "एकीकृत वित्तीय प्रबंधन, वेतन एवं GA-55 संबंधी सेवाएँ।", "url": "https://ifms.rajasthan.gov.in/", "keywords": "ifms 3.0 rajasthan ga55 वित्तीय प्रबंधन"}, {"icon": "💵", "title": "PayManager (कर्मचारी)", "description": "कर्मचारी वेतन पर्ची (Pay Slip), GA-55 एवं वेतन संबंधी कार्य।", "url": "https://paymanager.rajasthan.gov.in/", "keywords": "paymanager salary slip पेमैनेजर वेतन पर्ची"}, {"icon": "🧾", "title": "PayManager DDO", "description": "DDO द्वारा वेतन बिल, एरियर एवं अन्य कार्यालयी बिल तैयार करना।", "url": "https://paymanager.rajasthan.gov.in/", "keywords": "paymanager ddo salary bill वेतन बिल"}, {"icon": "🛡️", "title": "SIPF Rajasthan", "description": "GPF, राज्य बीमा (SI) एवं कर्मचारी बीमा संबंधी सेवाएँ।", "url": "https://sipf.rajasthan.gov.in/", "keywords": "sipf gpf si loan राज्य बीमा"}, {"icon": "📋", "title": "SIPF Employee Portal", "description": "कर्मचारियों हेतु GPF लेजर, SI पॉलिसी एवं लोन ऑनलाइन पोर्टल।", "url": "https://sipfportal.rajasthan.gov.in/", "keywords": "sipf employee portal gpf ledger si policy"}, {"icon": "🏦", "title": "Rajasthan Treasury (राजकोष)", "description": "कोष एवं लेखा, ई-ग्रास एवं विभागीय कोषागार संबंधी जानकारी।", "url": "https://rajkosh.rajasthan.gov.in/", "keywords": "rajasthan treasury rajkosh कोष एवं लेखा"}]}, {"id": "student-scholarship", "icon": "🎓", "title": "विद्यार्थी एवं छात्रवृत्ति", "subtitle": "Beneficiary Portal, लाडो, गार्गी, पालनहार, NMMS एवं छात्रवृत्ति", "links": [{"icon": "🎁", "title": "Beneficiary Scheme Portal (शाला दर्पण)", "description": "छात्रवृत्ति, गार्गी पुरस्कार, आपकी बेटी एवं विद्यालय स्तर की छात्र योजनाएँ।", "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/BSP/Home/ApplyForScheme.aspx", "keywords": "beneficiary scheme portal bsp gargi apki beti छात्र लाभार्थी योजनाएं"}, {"icon": "💳", "title": "DBT Beneficiary Login", "description": "विद्यार्थी कल्याण योजनाओं के प्रत्यक्ष लाभ अंतरण (DBT) संबंधी कार्य।", "url": "https://dbt.rajasthan.gov.in/", "keywords": "dbt beneficiary login डीबीटी"}, {"icon": "⚖️", "title": "सामाजिक न्याय एवं अधिकारिता विभाग (SJMS)", "description": "SC, ST, OBC, EWS एवं अन्य सामाजिक सुरक्षा व छात्रवृत्ति योजनाएँ।", "url": "https://sje.rajasthan.gov.in/", "keywords": "sje sjms sc st obc scholarship सामाजिक न्याय"}, {"icon": "🏅", "title": "राजस्थान छात्रवृत्ति पोर्टल", "description": "उत्तर मैट्रिक एवं अन्य राज्य छात्रवृत्ति आवेदन व स्थिति जाँच।", "url": "https://sjmsnew.rajasthan.gov.in/scholarship/", "keywords": "rajasthan scholarship portal छात्रवृत्ति आवेदन"}, {"icon": "🇮🇳", "title": "National Scholarship Portal (NSP)", "description": "केंद्र सरकार की प्री-मैट्रिक, पोस्ट-मैट्रिक एवं मेरिट छात्रवृत्तियाँ।", "url": "https://scholarships.gov.in/", "keywords": "nsp national scholarship portal केंद्र सरकार छात्रवृत्ति"}, {"icon": "👧", "title": "लाडो प्रोत्साहन योजना", "description": "बालिका के जन्म से स्नातक शिक्षा तक ₹1.5 लाख की चरणबद्ध आर्थिक सहायता।", "url": "https://lado.rajasthan.gov.in/", "keywords": "lado protsahan yojana लाडो प्रोत्साहन योजना"}, {"icon": "🤲", "title": "पालनहार योजना", "description": "पात्र अनाथ एवं जरूरतमंद बच्चों के पालन-पोषण व शिक्षा हेतु मासिक सहायता।", "url": "https://sje.rajasthan.gov.in/", "keywords": "palanhar yojana पालनहार योजना"}, {"icon": "🎯", "title": "मुख्यमंत्री अनुप्रति कोचिंग योजना", "description": "पात्र विद्यार्थियों को प्रतियोगी परीक्षाओं की निःशुल्क कोचिंग हेतु सहायता।", "url": "https://sje.rajasthan.gov.in/", "keywords": "anuprati coaching yojana अनुप्रति कोचिंग"}, {"icon": "🏆", "title": "NMMS Scholarship", "description": "कक्षा 8 के मेधावी विद्यार्थियों हेतु राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति।", "url": "https://scholarships.gov.in/", "keywords": "nmms scholarship राष्ट्रीय साधन सह योग्यता छात्रवृत्ति"}]}, {"id": "learning-content", "icon": "📚", "title": "शिक्षण सामग्री", "subtitle": "DIKSHA, NCERT, ePathshala, RSCERT, शाला संवाद एवं ई-लर्निंग", "links": [{"icon": "📱", "title": "DIKSHA राजस्थान", "description": "राजस्थान के शिक्षकों व विद्यार्थियों के लिए डिजिटल पाठ्य सामग्री व प्रशिक्षण।", "url": "https://diksha.gov.in/rj/", "keywords": "diksha rajasthan दीक्षा राजस्थान"}, {"icon": "🌐", "title": "DIKSHA राष्ट्रीय पोर्टल", "description": "QR कोड आधारित पाठ्यपुस्तक सामग्री, वीडियो एवं ई-लर्निंग संसाधन।", "url": "https://diksha.gov.in/", "keywords": "diksha national qr code e-learning"}, {"icon": "📖", "title": "ePathshala", "description": "NCERT की कक्षा 1 से 12 तक की निःशुल्क डिजिटल पुस्तकें एवं ऑडियो-वीडियो।", "url": "https://epathshala.nic.in/", "keywords": "epathshala ncert digital books ई-पाठशाला"}, {"icon": "📘", "title": "NCERT", "description": "राष्ट्रीय पाठ्यक्रम, पाठ्यपुस्तकें, शिक्षक सामग्री एवं शैक्षणिक संसाधन।", "url": "https://ncert.nic.in/", "keywords": "ncert syllabus textbooks एनसीईआरटी"}, {"icon": "🏫", "title": "RSCERT उदयपुर", "description": "राज्य शैक्षणिक अनुसंधान, शिक्षक प्रशिक्षण, पाठ्यक्रम एवं शैक्षणिक सामग्री।", "url": "https://rscert.rajasthan.gov.in/", "keywords": "rscert udaipur training आरएससीईआरटी उदयपुर"}, {"icon": "📚", "title": "राजस्थान राज्य पाठ्यपुस्तक मंडल (RSTB)", "description": "राजकीय विद्यालयों हेतु पाठ्यपुस्तक मुद्रण एवं पुस्तक वितरण संबंधी जानकारी।", "url": "https://rstb.rajasthan.gov.in/", "keywords": "rstb textbook board पाठ्यपुस्तक मंडल"}, {"icon": "💬", "title": "शाला संवाद", "description": "SMILE, ई-कंटेंट, PRAYAS एवं विद्यार्थी अध्ययन सामग्री।", "url": "https://rajshaladarpan.rajasthan.gov.in/", "keywords": "shala samvad smile prayas शाला संवाद"}, {"icon": "🎬", "title": "शाला संवाद ई-लर्निंग", "description": "SMILE, e-Kaksha, PRAYAS, शैक्षणिक वीडियो एवं प्रश्न बैंक।", "url": "https://rajshiksha.gov.in/", "keywords": "shala samvad e-learning e-kaksha question bank"}, {"icon": "📺", "title": "PM e-Vidya", "description": "ऑनलाइन शिक्षा, टीवी चैनल एवं राष्ट्रीय डिजिटल अध्ययन सामग्री।", "url": "https://pmevidya.education.gov.in/", "keywords": "pm evidya digital learning पीएम ई-विद्या"}, {"icon": "💻", "title": "SWAYAM", "description": "भारत सरकार के निःशुल्क ऑनलाइन पाठ्यक्रम एवं प्रमाणित शिक्षा।", "url": "https://swayam.gov.in/", "keywords": "swayam online courses स्वयं"}, {"icon": "🕊️", "title": "NIOS", "description": "राष्ट्रीय मुक्त विद्यालयी शिक्षा संस्थान एवं ओपन परीक्षा संबंधी जानकारी।", "url": "https://nios.ac.in/", "keywords": "nios open schooling एनआईओएस"}]}, {"id": "exams-results", "icon": "📝", "title": "परीक्षा एवं परिणाम", "subtitle": "RBSE अजमेर (कक्षा 5, 8, 10, 12), NTA एवं CBSE", "links": [{"icon": "🏛️", "title": "RBSE अजमेर", "description": "राजस्थान माध्यमिक शिक्षा बोर्ड की आधिकारिक सूचनाएँ, आदेश एवं सेवाएँ।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse ajmer bser board आरबीएसई अजमेर"}, {"icon": "🎉", "title": "RBSE Result", "description": "कक्षा 10, 12 एवं अन्य राजस्थान बोर्ड परीक्षा परिणाम पोर्टल।", "url": "https://rajresults.nic.in/", "keywords": "rbse result board parinam परीक्षा परिणाम"}, {"icon": "🗓️", "title": "RBSE Time Table", "description": "माध्यमिक एवं उच्च माध्यमिक बोर्ड परीक्षा समय सारणी।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse time table exam schedule समय सारणी"}, {"icon": "📄", "title": "RBSE Model Papers", "description": "बोर्ड परीक्षा के आधिकारिक मॉडल प्रश्न पत्र एवं अभ्यास सामग्री।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse model papers sample paper मॉडल पेपर"}, {"icon": "📑", "title": "RBSE Syllabus", "description": "कक्षा 9 से 12 तक का नवीनतम पाठ्यक्रम एवं परीक्षा योजना।", "url": "https://rajeduboard.rajasthan.gov.in/", "keywords": "rbse syllabus curriculum पाठ्यक्रम"}, {"icon": "🧪", "title": "NTA (राष्ट्रीय परीक्षा एजेंसी)", "description": "JEE, NEET, CUET सहित राष्ट्रीय स्तर की प्रतियोगी परीक्षाएँ।", "url": "https://nta.ac.in/", "keywords": "nta national testing agency jee neet cuet"}, {"icon": "🖥️", "title": "NTA Examination Portal", "description": "विभिन्न राष्ट्रीय परीक्षाओं के ऑनलाइन आवेदन, एडमिट कार्ड व परिणाम।", "url": "https://exams.nta.ac.in/", "keywords": "nta examination portal admit card application"}, {"icon": "🎓", "title": "CBSE", "description": "केंद्रीय माध्यमिक शिक्षा बोर्ड की परीक्षा, परिणाम एवं शैक्षणिक सूचनाएँ।", "url": "https://www.cbse.gov.in/", "keywords": "cbse central board सीबीएसई"}, {"icon": "📣", "title": "राष्ट्रीय परीक्षा सूचनाएँ", "description": "भारत सरकार के शिक्षा मंत्रालय की प्रवेश एवं प्रतियोगी परीक्षा अपडेट।", "url": "https://www.education.gov.in/", "keywords": "national exam updates ministry of education परीक्षा सूचनाएं"}]}, {"id": "govt-portals", "icon": "🏛️", "title": "सरकारी पोर्टल", "subtitle": "राजस्थान सरकार, SSO, जन आधार, RajKaj एवं वित्त विभाग", "links": [{"icon": "🔑", "title": "राजस्थान SSO", "description": "राजस्थान सरकार की सभी ऑनलाइन एवं विभागीय सेवाओं का एकीकृत लॉगिन।", "url": "https://sso.rajasthan.gov.in/signin", "keywords": "rajasthan sso single sign on एसएसओ"}, {"icon": "👨‍👩‍👧‍👦", "title": "जन आधार पोर्टल", "description": "जन आधार कार्ड, परिवार विवरण एवं सरकारी योजनाओं की पात्रता सेवाएँ।", "url": "https://janaadhaar.rajasthan.gov.in/", "keywords": "jan aadhaar janaadhaar जन आधार"}, {"icon": "📂", "title": "RajKaj", "description": "सरकारी कार्यालयों की ई-ऑफिस, IPR, APAR एवं फाइल ट्रैकिंग सेवाएँ।", "url": "https://rajkaj.rajasthan.gov.in/", "keywords": "rajkaj e-office ipr apar राजकाज"}, {"icon": "💰", "title": "वित्त विभाग राजस्थान", "description": "राज्य बजट, DA आदेश, वेतन नियम, वित्तीय आदेश एवं परिपत्र।", "url": "https://finance.rajasthan.gov.in/", "keywords": "finance department rajasthan budget da वित्त विभाग"}, {"icon": "🏰", "title": "राजस्थान सरकार", "description": "राजस्थान राज्य सरकार की मुख्य आधिकारिक वेबसाइट एवं विभाग निर्देशिका।", "url": "https://rajasthan.gov.in/", "keywords": "rajasthan government official portal राजस्थान सरकार"}, {"icon": "🎓", "title": "राजस्थान शिक्षा सेक्टर पोर्टल", "description": "राजस्थान शिक्षा विभाग के विभिन्न निदेशालयों एवं सेवाओं के एकीकृत लिंक।", "url": "https://education.rajasthan.gov.in/", "keywords": "rajasthan education sector portal शिक्षा सेक्टर"}, {"icon": "🏫", "title": "माध्यमिक शिक्षा विभाग", "description": "निदेशालय माध्यमिक शिक्षा बीकानेर के आधिकारिक आदेश, पदस्थापन एवं सूचनाएँ।", "url": "https://rajshiksha.gov.in/", "keywords": "secondary education department bikaner माध्यमिक शिक्षा विभाग"}]}]};
 
+  let siteData = null;
+  let fbApp = null;
+  let fbAuth = null;
+  let fbDb = null;
+  let currentAdmin = null;
+  let hasUnsavedChanges = false;
+  let adminActiveTab = "tools";
+  let adminUlCatFilter = "ALL";
+  let editItemCtx = null;
+
   const byId = (id) => document.getElementById(id);
   const safe = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[ch]));
+
+  function cloneObj(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
 
   function formatHost(url) {
     try {
@@ -20,11 +34,7 @@
   function formatIndianNumber(n) {
     const num = Number(n);
     if (!Number.isFinite(num) || num < 0) return "1";
-    try {
-      return num.toLocaleString("en-IN");
-    } catch (e) {
-      return String(num);
-    }
+    try { return num.toLocaleString("en-IN"); } catch (e) { return String(num); }
   }
 
   function formatISTDateTime(dateInput) {
@@ -32,16 +42,10 @@
     if (!dt || isNaN(dt.getTime())) return null;
     try {
       const dateStr = new Intl.DateTimeFormat("hi-IN", {
-        timeZone: "Asia/Kolkata",
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
+        timeZone: "Asia/Kolkata", day: "2-digit", month: "long", year: "numeric"
       }).format(dt);
       const timeStr = new Intl.DateTimeFormat("en-IN", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
+        timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: true
       }).format(dt).toUpperCase();
       return `${dateStr}, ${timeStr} IST`;
     } catch (e) {
@@ -49,12 +53,26 @@
     }
   }
 
+  function showToast(msg, isError) {
+    let t = byId("gyToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "gyToast";
+      t.className = "gy-toast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.className = "gy-toast show" + (isError ? " is-err" : "");
+    clearTimeout(window._gyToastTimer);
+    window._gyToastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+
   function injectEnhancedStyles() {
     if (byId("gyanora-enhanced-styles")) return;
     const style = document.createElement("style");
     style.id = "gyanora-enhanced-styles";
     style.textContent = [
-      /* Useful Links styles */
+      /* Useful Links */
       ".ul-section{scroll-margin-top:84px}",
       ".ul-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}",
       ".ul-tab{border:1px solid #e3eaf5;background:#fff;color:#334155;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.16s}",
@@ -78,7 +96,7 @@
       ".ul-open-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:9px;background:#eaf1ff;color:#123b80;border:1px solid #c9ddfb;font-size:12px;font-weight:800;white-space:nowrap;transition:.15s}",
       ".ul-open-btn:hover{background:#123b80;color:#fff;border-color:#123b80}",
       ".ul-note{margin-top:10px;padding:12px 15px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;border-radius:12px;font-size:12.5px;color:#78350f}",
-      /* Live Users & Last Updated Footer Bar */
+      /* Live Status & Footer Bar */
       ".gy-top-live{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:2px 9px;border-radius:999px;background:rgba(34,197,94,.18);border:1px solid rgba(74,222,128,.45);color:#bbf7d0;font-size:11.5px;font-weight:700;vertical-align:middle}",
       ".gy-pulse{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;position:relative;flex-shrink:0}",
       ".gy-pulse:after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid #4ade80;animation:gyPulse 1.8s ease-out infinite}",
@@ -92,13 +110,63 @@
       ".gy-pill-live strong{color:#86efac}",
       ".gy-pill-update{background:rgba(37,99,235,.22);border-color:rgba(147,197,253,.38)}",
       ".gy-pill-update strong{color:#fde68a}",
+      ".gy-right-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}",
       ".gy-clock-text{font-size:12px;color:#b9ccec}",
+      ".gy-admin-lock{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#cbd5e1;border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer;opacity:.65;transition:.16s;font-family:inherit}",
+      ".gy-admin-lock:hover{opacity:1;background:rgba(255,255,255,.18);color:#fff}",
+      /* Admin Dock Bar (Visible ONLY after Firebase Auth Login) */
+      ".gy-admin-bar{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:990;width:min(96vw,1060px);background:#0f172a;color:#f8fafc;border:1.5px solid #38bdf8;border-radius:16px;padding:10px 14px;box-shadow:0 18px 46px rgba(2,6,23,.45);align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
+      ".gy-admin-bar.open{display:flex}",
+      ".gy-admin-info{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;flex-wrap:wrap}",
+      ".gy-admin-badge{background:#16a34a;color:#fff;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}",
+      ".gy-unsaved-tag{display:none;background:#f59e0b;color:#111827;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}",
+      ".gy-unsaved-tag.show{display:inline-block}",
+      ".gy-admin-btns{display:flex;flex-wrap:wrap;gap:7px;align-items:center}",
+      ".gy-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:.15s}",
+      ".gy-btn:hover{opacity:.92;transform:translateY(-1px)}",
+      ".gy-btn-primary{background:#2563eb;color:#fff}",
+      ".gy-btn-green{background:#16a34a;color:#fff}",
+      ".gy-btn-amber{background:#d97706;color:#fff}",
+      ".gy-btn-red{background:#dc2626;color:#fff}",
+      ".gy-btn-ghost{background:#fff;color:#0f172a;border-color:#cbd5e1}",
+      ".gy-btn-dark{background:#1e293b;color:#e2e8f0;border-color:#334155}",
+      ".gy-btn-sm{padding:5px 9px;font-size:11.8px;border-radius:7px}",
+      /* Modals */
+      ".gy-modal-bg{display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.68);padding:14px;overflow-y:auto;align-items:flex-start;justify-content:center}",
+      ".gy-modal-bg.open{display:flex}",
+      ".gy-modal{background:#fff;color:#0f172a;width:min(100%,440px);border-radius:18px;padding:20px;margin:28px auto;box-shadow:0 24px 60px rgba(0,0,0,.32)}",
+      ".gy-modal.gy-modal-lg{width:min(100%,920px)}",
+      ".gy-modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:11px;margin-bottom:14px}",
+      ".gy-modal-head h3{margin:0;font-size:18px;color:#123b80}",
+      ".gy-close{width:34px;height:34px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:16px;cursor:pointer}",
+      ".gy-field{margin-bottom:11px}",
+      ".gy-field label{display:block;font-size:12.5px;font-weight:700;color:#123b80;margin-bottom:4px}",
+      ".gy-field input,.gy-field textarea,.gy-field select{width:100%;padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:13.5px;outline:none;background:#fff;color:#0f172a}",
+      ".gy-field input:focus,.gy-field textarea:focus,.gy-field select:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.14)}",
+      ".gy-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}",
+      ".gy-err-box{display:none;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:700;margin-bottom:10px}",
+      ".gy-err-box.show{display:block}",
+      ".gy-adm-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}",
+      ".gy-adm-tab{padding:8px 13px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}",
+      ".gy-adm-tab.active{background:#123b80;color:#fff;border-color:#123b80}",
+      ".gy-adm-list{display:flex;flex-direction:column;gap:8px;max-height:54vh;overflow-y:auto;padding-right:4px}",
+      ".gy-adm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}",
+      ".gy-adm-row-main{min-width:0;flex:1}",
+      ".gy-adm-row-title{font-weight:800;font-size:13.5px;color:#123b80}",
+      ".gy-adm-row-sub{font-size:12px;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      ".gy-adm-row-act{display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0}",
+      ".gy-uid-box{background:#eff6ff;border:1.5px solid #93c5fd;border-radius:12px;padding:11px 13px;font-size:12.5px;color:#1e3a8a;margin-bottom:12px}",
+      ".gy-uid-code{display:inline-block;background:#fff;border:1px solid #bfdbfe;padding:3px 8px;border-radius:6px;font-family:monospace;font-size:12px;word-break:break-all;margin:4px 0}",
+      ".gy-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1200;background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;box-shadow:0 10px 28px rgba(0,0,0,.3)}",
+      ".gy-toast.show{display:block}",
+      ".gy-toast.is-err{background:#b91c1c}",
       "@media(max-width:960px){.ul-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-      "@media(max-width:650px){.ul-grid{grid-template-columns:1fr}.ul-cat-head{flex-direction:column;align-items:flex-start}.gy-status-bar{padding:12px 14px}.gy-status-inner{flex-direction:column;align-items:flex-start}.gy-pill{font-size:11.8px;padding:6px 11px}.gy-top-live{margin-left:6px;font-size:10.5px}}"
+      "@media(max-width:650px){.ul-grid,.gy-grid-2{grid-template-columns:1fr}.ul-cat-head{flex-direction:column;align-items:flex-start}.gy-status-bar{padding:12px 14px}.gy-status-inner{flex-direction:column;align-items:flex-start}.gy-pill{font-size:11.8px;padding:6px 11px}.gy-top-live{margin-left:6px;font-size:10.5px}.gy-adm-row{flex-direction:column;align-items:flex-start}.gy-admin-bar{bottom:8px;padding:9px 10px}}"
     ].join("");
     document.head.appendChild(style);
   }
 
+  /* ===== Renderers ===== */
   function renderTools(items) {
     const grid = byId("toolGrid");
     if (!grid) return;
@@ -151,18 +219,12 @@
   function bindUsefulLinkTriggers() {
     let foundInNav = false;
     const nav = byId("navLinks") || document.querySelector("header nav");
-    const allTriggers = document.querySelectorAll("a, button");
-
-    allTriggers.forEach((el) => {
+    document.querySelectorAll("a, button").forEach((el) => {
       const txt = (el.textContent || "").trim().toLowerCase();
       const href = (el.getAttribute("href") || "").trim().toLowerCase();
       const isUsefulTrigger =
-        txt.includes("useful link") ||
-        txt.includes("उपयोगी लिंक") ||
-        href === "#useful-links" ||
-        href === "#useful" ||
-        href === "#usefullinks";
-
+        txt.includes("useful link") || txt.includes("उपयोगी लिंक") ||
+        href === "#useful-links" || href === "#useful" || href === "#usefullinks";
       if (isUsefulTrigger && !el.closest("#useful-links")) {
         if (el.tagName === "A") {
           el.setAttribute("href", "#useful-links");
@@ -177,7 +239,6 @@
         if (nav && nav.contains(el)) foundInNav = true;
       }
     });
-
     if (nav && !foundInNav) {
       const link = document.createElement("a");
       link.href = "#useful-links";
@@ -194,21 +255,14 @@
       section = document.createElement("section");
       section.className = "section ul-section";
       section.id = "useful-links";
-
       const main = document.querySelector("main");
       const notice = (main || document).querySelector(".notice");
       const noticeAnchor = notice ? (notice.closest("section") || notice) : null;
       const footer = document.querySelector("footer");
-
-      if (noticeAnchor && noticeAnchor.parentNode) {
-        noticeAnchor.parentNode.insertBefore(section, noticeAnchor);
-      } else if (main) {
-        main.appendChild(section);
-      } else if (footer && footer.parentNode) {
-        footer.parentNode.insertBefore(section, footer);
-      } else {
-        document.body.appendChild(section);
-      }
+      if (noticeAnchor && noticeAnchor.parentNode) noticeAnchor.parentNode.insertBefore(section, noticeAnchor);
+      else if (main) main.appendChild(section);
+      else if (footer && footer.parentNode) footer.parentNode.insertBefore(section, footer);
+      else document.body.appendChild(section);
     }
     bindUsefulLinkTriggers();
     return section;
@@ -228,14 +282,14 @@
         <div>
           <div class="kicker">Useful Links • राजस्थान शिक्षा विभाग</div>
           <h2>महत्वपूर्ण सरकारी पोर्टल एवं Useful Links</h2>
-          <p class="sub">शिक्षकों, विद्यार्थियों, प्रधानाध्यापकों एवं अभिभावकों के दैनिक कार्यों के लिए ${totalCount} आधिकारिक सरकारी पोर्टल — 6 व्यवस्थित श्रेणियों में।</p>
+          <p class="sub">शिक्षकों, विद्यार्थियों, प्रधानाध्यापकों एवं अभिभावकों के दैनिक कार्यों के लिए ${totalCount} आधिकारिक सरकारी पोर्टल — ${categories.length} व्यवस्थित श्रेणियों में।</p>
         </div>
         <input type="search" id="usefulSearch" class="search" placeholder="पोर्टल खोजें... (शाला दर्पण, PayManager, RBSE, DIKSHA)" aria-label="Useful Links खोजें">
       </div>
       <div class="ul-tabs" id="usefulTabs" role="tablist" aria-label="Useful Links श्रेणियाँ"></div>
       <div id="usefulContent" aria-live="polite"></div>
       <div class="ul-note">
-        <strong>ℹ️ नोट:</strong> कुछ विभागीय एवं कर्मचारी पोर्टल केवल अधिकृत लॉगिन से ही उपयोग किए जा सकते हैं। सरकारी पोर्टल के लॉगिन पेज समय के साथ बदल सकते हैं — किसी भी लिंक को <code>data.json</code> से आसानी से अपडेट किया जा सकता है।
+        <strong>ℹ️ नोट:</strong> कुछ विभागीय एवं कर्मचारी पोर्टल केवल अधिकृत लॉगिन से ही उपयोग किए जा सकते हैं। किसी भी लिंक में बदलाव Admin Mode से सुरक्षित रूप से किया जाता है।
       </div>
     `;
 
@@ -251,7 +305,6 @@
         return `<button type="button" class="ul-tab ${isActive ? "active" : ""}" data-cat="${safe(cat.id)}">${safe(cat.icon)} ${safe(cat.title)} (${count})</button>`;
       }).join("");
       tabsEl.innerHTML = allBtn + catBtns;
-
       tabsEl.querySelectorAll(".ul-tab").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeCat = btn.dataset.cat;
@@ -315,12 +368,20 @@
         renderBody();
       });
     }
-
     renderTabs();
     renderBody();
   }
 
-  /* ===== Real-Time Live Users & Bottom Page Last-Updated Bar ===== */
+  function renderAllSiteSections() {
+    if (!siteData) return;
+    try { renderTools(Array.isArray(siteData.tools) ? siteData.tools : FALLBACK_DATA.tools); } catch (e) { console.error(e); }
+    try { renderQuickLinks("teacherLinks", Array.isArray(siteData.teacherLinks) ? siteData.teacherLinks : FALLBACK_DATA.teacherLinks); } catch (e) { console.error(e); }
+    try { renderQuickLinks("studentLinks", Array.isArray(siteData.studentLinks) ? siteData.studentLinks : FALLBACK_DATA.studentLinks); } catch (e) { console.error(e); }
+    try { renderUsefulLinks(Array.isArray(siteData.usefulLinks) ? siteData.usefulLinks : FALLBACK_DATA.usefulLinks); } catch (e) { console.error(e); }
+    setupSearch();
+  }
+
+  /* ===== Live Users, Visits, Last Updated & Hidden Admin Lock ===== */
   function mountLiveFooterBar() {
     const topbar = document.querySelector(".topbar");
     if (topbar && !byId("gyTopLivePill")) {
@@ -349,21 +410,28 @@
             <span>🕒 अंतिम अपडेट: <strong id="gyLastUpdated">लोड हो रहा है...</strong></span>
           </span>
         </div>
-        <div class="gy-clock-text" id="gyLiveClock"></div>
+        <div class="gy-right-meta">
+          <span class="gy-clock-text" id="gyLiveClock"></span>
+          <button type="button" id="gyAdminLockBtn" class="gy-admin-lock" title="Admin Login">🔒</button>
+        </div>
       </div>
     `;
 
     const footer = document.querySelector("footer");
-    if (footer) {
-      footer.appendChild(bar);
-    } else {
-      document.body.appendChild(bar);
+    if (footer) footer.appendChild(bar);
+    else document.body.appendChild(bar);
+
+    const lockBtn = byId("gyAdminLockBtn");
+    if (lockBtn) {
+      lockBtn.addEventListener("click", () => {
+        if (currentAdmin) openAdminPanel();
+        else openAdminLoginModal();
+      });
     }
   }
 
   function setLiveUserDisplay(count, modeLabel) {
-    const safeCount = Math.max(1, Number(count) || 1);
-    const formatted = formatIndianNumber(safeCount);
+    const formatted = formatIndianNumber(Math.max(1, Number(count) || 1));
     const mainEl = byId("gyLiveUsersCount");
     const topEl = byId("gyTopLiveCount");
     const pillEl = byId("gyLiveUsersPill");
@@ -384,18 +452,10 @@
       try {
         const now = new Date();
         const dStr = new Intl.DateTimeFormat("hi-IN", {
-          timeZone: "Asia/Kolkata",
-          weekday: "short",
-          day: "2-digit",
-          month: "short",
-          year: "numeric"
+          timeZone: "Asia/Kolkata", weekday: "short", day: "2-digit", month: "short", year: "numeric"
         }).format(now);
         const tStr = new Intl.DateTimeFormat("en-IN", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true
+          timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
         }).format(now).toUpperCase();
         clockEl.textContent = `📅 ${dStr} • ${tStr}`;
       } catch (e) {
@@ -407,9 +467,7 @@
   }
 
   function detectGitHubRepo(siteMeta) {
-    if (siteMeta && siteMeta.githubRepo && siteMeta.githubRepo.includes("/")) {
-      return siteMeta.githubRepo.trim();
-    }
+    if (siteMeta && siteMeta.githubRepo && siteMeta.githubRepo.includes("/")) return siteMeta.githubRepo.trim();
     const host = (window.location.hostname || "").toLowerCase();
     if (host.endsWith(".github.io")) {
       const owner = host.replace(".github.io", "");
@@ -420,9 +478,13 @@
     return "gyanora/gyanora.github.io";
   }
 
-  async function updateLastUpdatedTimestamp(siteMeta) {
+  async function updateLastUpdatedTimestamp(siteMeta, cloudTimestampText) {
     const target = byId("gyLastUpdated");
     if (!target) return;
+    if (cloudTimestampText) {
+      target.textContent = cloudTimestampText;
+      return;
+    }
 
     const CACHE_KEY = "gyanora_last_updated_cache_v1";
     try {
@@ -453,26 +515,13 @@
       }
     } catch (e) {}
 
-    try {
-      const headResp = await fetch("./data.json", { method: "HEAD", cache: "no-store" });
-      const lm = headResp.ok ? headResp.headers.get("Last-Modified") : null;
-      const formatted = lm ? formatISTDateTime(lm) : null;
-      if (formatted) {
-        target.textContent = formatted;
-        return;
-      }
-    } catch (e) {}
-
     const docLm = document.lastModified ? formatISTDateTime(document.lastModified) : null;
-    target.textContent = docLm || (siteMeta && siteMeta.lastUpdated) || FALLBACK_DATA.site.lastUpdated;
+    target.textContent = (siteMeta && siteMeta.lastUpdated) || docLm || FALLBACK_DATA.site.lastUpdated;
   }
 
   function loadExternalScript(src) {
     return new Promise((resolve, reject) => {
-      if (document.querySelector(`script[src="${src}"]`)) {
-        resolve();
-        return;
-      }
+      if (document.querySelector(`script[src="${src}"]`)) { resolve(); return; }
       const s = document.createElement("script");
       s.src = src;
       s.async = true;
@@ -491,22 +540,17 @@
       const now = Date.now();
       let map = {};
       try { map = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (e) { map = {}; }
-      Object.keys(map).forEach((k) => {
-        if (!map[k] || (now - map[k]) > 15000) delete map[k];
-      });
+      Object.keys(map).forEach((k) => { if (!map[k] || (now - map[k]) > 15000) delete map[k]; });
       if (removeSelf) delete map[tabId];
       else map[tabId] = now;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch (e) {}
       const activeCount = Math.max(1, Object.keys(map).length);
-      if (!removeSelf) {
-        setLiveUserDisplay(activeCount, "वर्तमान में सक्रिय सत्र (सभी डिवाइस के रियल-टाइम लाइव यूजर के लिए data.json में firebaseDatabaseURL जोड़ें)");
-      }
+      if (!removeSelf) setLiveUserDisplay(activeCount, "सक्रिय सत्र (Firebase Realtime Database URL जोड़कर सभी डिवाइस लाइव करें)");
       return activeCount;
     }
 
     pruneAndSave(false);
     const intervalId = setInterval(() => pruneAndSave(false), 5000);
-
     try {
       if ("BroadcastChannel" in window) {
         bc = new BroadcastChannel("gyanora_presence_ch");
@@ -514,16 +558,11 @@
         bc.postMessage({ type: "ping", tabId });
       }
     } catch (e) {}
-
-    window.addEventListener("storage", (ev) => {
-      if (ev.key === STORAGE_KEY) pruneAndSave(false);
-    });
+    window.addEventListener("storage", (ev) => { if (ev.key === STORAGE_KEY) pruneAndSave(false); });
     window.addEventListener("beforeunload", () => {
       clearInterval(intervalId);
       pruneAndSave(true);
-      if (bc) {
-        try { bc.postMessage({ type: "bye", tabId }); bc.close(); } catch (e) {}
-      }
+      if (bc) { try { bc.postMessage({ type: "bye", tabId }); bc.close(); } catch (e) {} }
     });
   }
 
@@ -562,8 +601,7 @@
 
   async function startRealTimeLiveTracking(siteMeta) {
     const dbUrl = siteMeta && typeof siteMeta.firebaseDatabaseURL === "string"
-      ? siteMeta.firebaseDatabaseURL.trim().replace(/\/+$/, "")
-      : "";
+      ? siteMeta.firebaseDatabaseURL.trim().replace(/\/+$/, "") : "";
 
     if (!dbUrl || !dbUrl.startsWith("https://")) {
       startLocalPresenceFallback();
@@ -574,13 +612,10 @@
     try {
       await loadExternalScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
       await loadExternalScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js");
-
       if (!window.firebase) throw new Error("Firebase SDK unavailable");
-      const appName = "gyanora_live_app";
+      const appName = "gyanora_rtdb_app";
       let app = window.firebase.apps.find((a) => a.name === appName);
-      if (!app) {
-        app = window.firebase.initializeApp({ databaseURL: dbUrl }, appName);
-      }
+      if (!app) app = window.firebase.initializeApp({ databaseURL: dbUrl }, appName);
       const db = app.database();
       const sessionId = "u_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now();
       const onlineRef = db.ref("gyanora_live/online");
@@ -606,7 +641,7 @@
           const item = val[k];
           if (item && (!item.ts || (now - item.ts) < 300000)) active += 1;
         });
-        setLiveUserDisplay(Math.max(1, active), "रियल-टाइम लाइव यूजर (Firebase Realtime Database से सिंक्ड)");
+        setLiveUserDisplay(Math.max(1, active), "रियल-टाइम लाइव यूजर (Firebase से सिंक्ड)");
       });
 
       const visitsRef = db.ref("gyanora_live/totalVisits");
@@ -626,12 +661,681 @@
         myRef.remove().catch(() => {});
       });
     } catch (err) {
-      console.warn("Firebase live tracking fallback:", err);
       startLocalPresenceFallback();
       initCounterApiVisits();
     }
   }
 
+  /* ===== Firebase Auth + Firestore Cloud Engine ===== */
+  function getFirebaseConfig() {
+    const cfg = (siteData && siteData.site && siteData.site.firebaseConfig) ||
+      (FALLBACK_DATA.site && FALLBACK_DATA.site.firebaseConfig) || null;
+    if (!cfg || !cfg.apiKey || !cfg.projectId) return null;
+    return cfg;
+  }
+
+  function getFirestoreTarget() {
+    const siteMeta = (siteData && siteData.site) || FALLBACK_DATA.site || {};
+    return {
+      col: siteMeta.firestoreCollection || "gyanora_data",
+      doc: siteMeta.firestoreDoc || "main"
+    };
+  }
+
+  async function initFirebaseAdminSDK() {
+    if (fbApp && fbAuth && fbDb) return true;
+    const cfg = getFirebaseConfig();
+    if (!cfg) return false;
+    try {
+      await loadExternalScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+      await loadExternalScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
+      await loadExternalScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
+      if (!window.firebase) return false;
+
+      const appName = "gyanora_admin_app";
+      fbApp = window.firebase.apps.find((a) => a.name === appName);
+      if (!fbApp) fbApp = window.firebase.initializeApp(cfg, appName);
+      fbAuth = fbApp.auth();
+      fbDb = fbApp.firestore();
+
+      try {
+        await fbAuth.setPersistence(window.firebase.auth.Auth.Persistence.SESSION);
+      } catch (e) {}
+
+      fbAuth.onAuthStateChanged((user) => {
+        currentAdmin = user || null;
+        updateAdminBarUI();
+      });
+      return true;
+    } catch (e) {
+      console.warn("Firebase Admin SDK init failed:", e);
+      return false;
+    }
+  }
+
+  async function loadCloudDataIfAvailable() {
+    const ok = await initFirebaseAdminSDK();
+    if (!ok || !fbDb) return null;
+    try {
+      const target = getFirestoreTarget();
+      const snap = await fbDb.collection(target.col).doc(target.doc).get();
+      if (!snap.exists) return null;
+      const docData = snap.data();
+      if (!docData) return null;
+      let parsed = null;
+      if (typeof docData.payload === "string") {
+        parsed = JSON.parse(docData.payload);
+      } else if (Array.isArray(docData.tools)) {
+        parsed = docData;
+      }
+      if (!parsed || !Array.isArray(parsed.tools)) return null;
+      if (docData.lastUpdated) {
+        parsed.site = Object.assign({}, parsed.site || {}, { lastUpdated: docData.lastUpdated });
+      }
+      return parsed;
+    } catch (e) {
+      console.warn("Firestore read skipped:", e.message || e);
+      return null;
+    }
+  }
+
+  async function saveCloudData() {
+    if (!currentAdmin) {
+      showToast("कृपया पहले Admin लॉगिन करें।", true);
+      openAdminLoginModal();
+      return;
+    }
+    const ok = await initFirebaseAdminSDK();
+    if (!ok || !fbDb) {
+      showToast("Firebase कनेक्ट नहीं हो सका।", true);
+      return;
+    }
+
+    const saveBtn = byId("gyAdmSaveCloudBtn");
+    const modalSaveBtn = byId("gyAdmModalSaveBtn");
+    [saveBtn, modalSaveBtn].forEach((b) => { if (b) { b.disabled = true; b.textContent = "⏳ सेव हो रहा है..."; } });
+
+    try {
+      const nowText = formatISTDateTime(new Date()) || FALLBACK_DATA.site.lastUpdated;
+      siteData.site = Object.assign({}, FALLBACK_DATA.site, siteData.site || {}, { lastUpdated: nowText });
+      const target = getFirestoreTarget();
+
+      await fbDb.collection(target.col).doc(target.doc).set({
+        payload: JSON.stringify(siteData),
+        lastUpdated: nowText,
+        updatedBy: currentAdmin.email || currentAdmin.uid,
+        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      hasUnsavedChanges = false;
+      updateAdminBarUI();
+      updateLastUpdatedTimestamp(siteData.site, nowText);
+      showToast("✅ बदलाव क्लाउड पर लाइव सेव हो गए! सभी यूज़र्स को तुरंत दिखेंगे।");
+    } catch (err) {
+      console.error("Firestore save error:", err);
+      const code = err && err.code ? err.code : "";
+      if (code.includes("permission-denied")) {
+        showToast("⛔ Permission Denied: कृपया Firebase Firestore Rules में अपनी Admin UID जोड़ें।", true);
+      } else {
+        showToast("❌ क्लाउड सेव विफल: " + (err.message || "त्रुटि"), true);
+      }
+    } finally {
+      [saveBtn, modalSaveBtn].forEach((b) => { if (b) { b.disabled = false; b.textContent = "☁️ क्लाउड पर लाइव सेव"; } });
+    }
+  }
+
+  function downloadBackupJson() {
+    const nowText = formatISTDateTime(new Date()) || FALLBACK_DATA.site.lastUpdated;
+    siteData.site = Object.assign({}, FALLBACK_DATA.site, siteData.site || {}, { lastUpdated: nowText });
+    const blob = new Blob([JSON.stringify(siteData, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "data.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast("⬇️ data.json बैकअप डाउनलोड हो गया ✓");
+  }
+
+  /* ===== Admin Modals & Visual Editor UI ===== */
+  function mountAdminUI() {
+    if (byId("gyAdminBar")) return;
+
+    const dock = document.createElement("div");
+    dock.id = "gyAdminBar";
+    dock.className = "gy-admin-bar";
+    dock.innerHTML = `
+      <div class="gy-admin-info">
+        <span class="gy-admin-badge">🔐 ADMIN MODE</span>
+        <span id="gyAdminEmailLabel"></span>
+        <span id="gyUnsavedTag" class="gy-unsaved-tag">● सेव नहीं किया गया</span>
+      </div>
+      <div class="gy-admin-btns">
+        <button type="button" class="gy-btn gy-btn-primary gy-btn-sm" id="gyAdmOpenPanelBtn">🛠️ एडमिन पैनल</button>
+        <button type="button" class="gy-btn gy-btn-green gy-btn-sm" id="gyAdmSaveCloudBtn">☁️ क्लाउड पर लाइव सेव</button>
+        <button type="button" class="gy-btn gy-btn-dark gy-btn-sm" id="gyAdmBackupBtn">⬇️ data.json</button>
+        <button type="button" class="gy-btn gy-btn-red gy-btn-sm" id="gyAdmLogoutBtn">🚪 लॉगआउट</button>
+      </div>
+    `;
+    document.body.appendChild(dock);
+
+    /* Login Modal */
+    const loginWrap = document.createElement("div");
+    loginWrap.id = "gyLoginModal";
+    loginWrap.className = "gy-modal-bg";
+    loginWrap.innerHTML = `
+      <div class="gy-modal">
+        <div class="gy-modal-head">
+          <h3>🔐 Gyanora Admin Login</h3>
+          <button type="button" class="gy-close" id="gyLoginCloseBtn">✕</button>
+        </div>
+        <p style="margin:0 0 12px;font-size:12.5px;color:#475569;">केवल अधिकृत एडमिन ईमेल व पासवर्ड से लॉगिन करें। सुरक्षा हेतु टैब बंद करने पर सेशन स्वतः लॉगआउट हो जाएगा।</p>
+        <div id="gyLoginErr" class="gy-err-box"></div>
+        <form id="gyLoginForm">
+          <div class="gy-field">
+            <label for="gyAdmEmail">Admin Email</label>
+            <input type="email" id="gyAdmEmail" required autocomplete="username" placeholder="admin@example.com">
+          </div>
+          <div class="gy-field">
+            <label for="gyAdmPass">Password</label>
+            <input type="password" id="gyAdmPass" required autocomplete="current-password" placeholder="अपना मजबूत पासवर्ड लिखें">
+          </div>
+          <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;">
+            <button type="button" class="gy-btn gy-btn-ghost gy-btn-sm" id="gyResetPassBtn">पासवर्ड भूल गए?</button>
+            <button type="submit" class="gy-btn gy-btn-primary" id="gyLoginSubmitBtn">🔐 सुरक्षित लॉगिन करें</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(loginWrap);
+
+    /* Main Admin Panel Modal */
+    const panelWrap = document.createElement("div");
+    panelWrap.id = "gyAdminPanelModal";
+    panelWrap.className = "gy-modal-bg";
+    panelWrap.innerHTML = `
+      <div class="gy-modal gy-modal-lg">
+        <div class="gy-modal-head">
+          <div>
+            <h3>🛠️ Gyanora सुरक्षित Admin Panel</h3>
+            <div style="font-size:12px;color:#64748b;margin-top:2px;">बदलाव करने के बाद ऊपर/नीचे <strong>“☁️ क्लाउड पर लाइव सेव”</strong> दबाएँ।</div>
+          </div>
+          <button type="button" class="gy-close" id="gyPanelCloseBtn">✕</button>
+        </div>
+        <div class="gy-adm-tabs" id="gyAdmTabs">
+          <button type="button" class="gy-adm-tab active" data-tab="tools">🧰 टूल्स</button>
+          <button type="button" class="gy-adm-tab" data-tab="useful">🔗 Useful Links</button>
+          <button type="button" class="gy-adm-tab" data-tab="corners">⚡ Teacher / Student</button>
+          <button type="button" class="gy-adm-tab" data-tab="settings">⚙️ सेटिंग्स व Security UID</button>
+        </div>
+        <div id="gyAdmTabBody"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid #e2e8f0;">
+          <button type="button" class="gy-btn gy-btn-ghost gy-btn-sm" id="gyAdmModalBackupBtn">⬇️ data.json बैकअप</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="gy-btn gy-btn-ghost" id="gyAdmModalClose2">बंद करें</button>
+            <button type="button" class="gy-btn gy-btn-green" id="gyAdmModalSaveBtn">☁️ क्लाउड पर लाइव सेव</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(panelWrap);
+
+    /* Item Add/Edit Sub-Modal */
+    const itemWrap = document.createElement("div");
+    itemWrap.id = "gyItemEditModal";
+    itemWrap.className = "gy-modal-bg";
+    itemWrap.innerHTML = `
+      <div class="gy-modal" style="width:min(100%,560px);">
+        <div class="gy-modal-head">
+          <h3 id="gyItemModalTitle">✏️ संपादित करें</h3>
+          <button type="button" class="gy-close" id="gyItemCloseBtn">✕</button>
+        </div>
+        <form id="gyItemForm">
+          <div id="gyItemFormFields"></div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+            <button type="button" class="gy-btn gy-btn-ghost" id="gyItemCancelBtn">रद्द करें</button>
+            <button type="submit" class="gy-btn gy-btn-primary">✓ लागू करें</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(itemWrap);
+
+    /* Event bindings */
+    byId("gyAdmOpenPanelBtn").onclick = openAdminPanel;
+    byId("gyAdmSaveCloudBtn").onclick = saveCloudData;
+    byId("gyAdmModalSaveBtn").onclick = saveCloudData;
+    byId("gyAdmBackupBtn").onclick = downloadBackupJson;
+    byId("gyAdmModalBackupBtn").onclick = downloadBackupJson;
+    byId("gyAdmLogoutBtn").onclick = async () => {
+      if (fbAuth) { try { await fbAuth.signOut(); } catch (e) {} }
+      currentAdmin = null;
+      hasUnsavedChanges = false;
+      closeGyModal("gyAdminPanelModal");
+      closeGyModal("gyItemEditModal");
+      updateAdminBarUI();
+      showToast("🚪 सुरक्षित लॉगआउट हो गया।");
+    };
+
+    byId("gyLoginCloseBtn").onclick = () => closeGyModal("gyLoginModal");
+    byId("gyPanelCloseBtn").onclick = () => closeGyModal("gyAdminPanelModal");
+    byId("gyAdmModalClose2").onclick = () => closeGyModal("gyAdminPanelModal");
+    byId("gyItemCloseBtn").onclick = () => closeGyModal("gyItemEditModal");
+    byId("gyItemCancelBtn").onclick = () => closeGyModal("gyItemEditModal");
+
+    [loginWrap, panelWrap, itemWrap].forEach((m) => {
+      m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
+    });
+
+    byId("gyLoginForm").addEventListener("submit", handleAdminLogin);
+    byId("gyResetPassBtn").addEventListener("click", handlePasswordReset);
+    byId("gyItemForm").addEventListener("submit", handleItemFormSubmit);
+
+    byId("gyAdmTabs").querySelectorAll(".gy-adm-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        adminActiveTab = btn.dataset.tab;
+        byId("gyAdmTabs").querySelectorAll(".gy-adm-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        renderAdminTabBody();
+      });
+    });
+  }
+
+  function closeGyModal(id) {
+    const el = byId(id);
+    if (el) el.classList.remove("open");
+  }
+
+  function updateAdminBarUI() {
+    const bar = byId("gyAdminBar");
+    const emailLbl = byId("gyAdminEmailLabel");
+    const unsaved = byId("gyUnsavedTag");
+    const lockBtn = byId("gyAdminLockBtn");
+    if (bar) bar.classList.toggle("open", Boolean(currentAdmin));
+    if (emailLbl && currentAdmin) emailLbl.textContent = currentAdmin.email || "Admin";
+    if (unsaved) unsaved.classList.toggle("show", hasUnsavedChanges);
+    if (lockBtn) {
+      lockBtn.textContent = currentAdmin ? "🔓 Admin" : "🔒";
+      lockBtn.title = currentAdmin ? "Admin Panel खोलें" : "Admin Login";
+    }
+  }
+
+  function markModified() {
+    hasUnsavedChanges = true;
+    updateAdminBarUI();
+    renderAllSiteSections();
+    renderAdminTabBody();
+  }
+
+  async function openAdminLoginModal() {
+    mountAdminUI();
+    const errBox = byId("gyLoginErr");
+    if (errBox) { errBox.textContent = ""; errBox.classList.remove("show"); }
+    byId("gyLoginModal").classList.add("open");
+    await initFirebaseAdminSDK();
+    const emailIn = byId("gyAdmEmail");
+    if (emailIn) setTimeout(() => emailIn.focus(), 60);
+  }
+
+  async function handleAdminLogin(ev) {
+    ev.preventDefault();
+    const errBox = byId("gyLoginErr");
+    const btn = byId("gyLoginSubmitBtn");
+    const email = (byId("gyAdmEmail").value || "").trim();
+    const pass = byId("gyAdmPass").value || "";
+    errBox.classList.remove("show");
+
+    const ok = await initFirebaseAdminSDK();
+    if (!ok || !fbAuth) {
+      errBox.textContent = "Firebase कॉन्फ़िगरेशन लोड नहीं हो सका। इंटरनेट जाँचें।";
+      errBox.classList.add("show");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "⏳ जाँच हो रही है...";
+    try {
+      const cred = await fbAuth.signInWithEmailAndPassword(email, pass);
+      currentAdmin = cred.user;
+      byId("gyAdmPass").value = "";
+      closeGyModal("gyLoginModal");
+      updateAdminBarUI();
+      openAdminPanel();
+      showToast("✅ Admin लॉगिन सफल!");
+    } catch (err) {
+      const code = err && err.code ? err.code : "";
+      let msg = "लॉगिन विफल: ईमेल या पासवर्ड गलत है।";
+      if (code.includes("too-many-requests")) msg = "बहुत अधिक गलत प्रयास! कृपया कुछ मिनट बाद प्रयास करें।";
+      else if (code.includes("network-request-failed")) msg = "नेटवर्क त्रुटि: इंटरनेट कनेक्शन जाँचें।";
+      else if (code.includes("operation-not-allowed")) msg = "Firebase Console में Email/Password Sign-in चालू करें।";
+      errBox.textContent = msg;
+      errBox.classList.add("show");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🔐 सुरक्षित लॉगिन करें";
+    }
+  }
+
+  async function handlePasswordReset() {
+    const email = (byId("gyAdmEmail").value || "").trim();
+    const errBox = byId("gyLoginErr");
+    if (!email) {
+      errBox.textContent = "पासवर्ड रीसेट लिंक पाने के लिए ऊपर अपना Admin Email लिखें।";
+      errBox.classList.add("show");
+      return;
+    }
+    const ok = await initFirebaseAdminSDK();
+    if (!ok || !fbAuth) return;
+    try {
+      await fbAuth.sendPasswordResetEmail(email);
+      showToast("📧 पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है।");
+    } catch (e) {
+      errBox.textContent = "रीसेट ईमेल नहीं भेजा जा सका: " + (e.message || "");
+      errBox.classList.add("show");
+    }
+  }
+
+  function openAdminPanel() {
+    if (!currentAdmin) { openAdminLoginModal(); return; }
+    mountAdminUI();
+    byId("gyAdminPanelModal").classList.add("open");
+    renderAdminTabBody();
+  }
+
+  function renderAdminTabBody() {
+    const body = byId("gyAdmTabBody");
+    if (!body || !siteData) return;
+
+    if (adminActiveTab === "tools") {
+      const tools = Array.isArray(siteData.tools) ? siteData.tools : [];
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <strong>कुल टूल्स: ${tools.length}</strong>
+          <button type="button" class="gy-btn gy-btn-primary gy-btn-sm" id="gyAddToolBtn">➕ नया टूल जोड़ें</button>
+        </div>
+        <div class="gy-adm-list">
+          ${tools.map((t, i) => `
+            <div class="gy-adm-row">
+              <div class="gy-adm-row-main">
+                <div class="gy-adm-row-title">${safe(t.icon)} ${safe(t.title)} <span style="font-size:11px;color:${t.live !== false ? "#16a34a" : "#64748b"};">(${t.live !== false ? "लाइव" : "जल्द"})</span></div>
+                <div class="gy-adm-row-sub">${safe(t.url)} • ${safe(t.description)}</div>
+              </div>
+              <div class="gy-adm-row-act">
+                <button type="button" class="gy-btn gy-btn-amber gy-btn-sm" data-act="edit-tool" data-i="${i}">✏️</button>
+                <button type="button" class="gy-btn gy-btn-ghost gy-btn-sm" data-act="move-tool" data-i="${i}" data-d="-1">⬆️</button>
+                <button type="button" class="gy-btn gy-btn-ghost gy-btn-sm" data-act="move-tool" data-i="${i}" data-d="1">⬇️</button>
+                <button type="button" class="gy-btn gy-btn-red gy-btn-sm" data-act="del-tool" data-i="${i}">🗑️</button>
+              </div>
+            </div>`).join("")}
+        </div>
+      `;
+      byId("gyAddToolBtn").onclick = () => openItemModal("tool", -1);
+    } else if (adminActiveTab === "useful") {
+      const cats = Array.isArray(siteData.usefulLinks) ? siteData.usefulLinks : [];
+      const catOptions = `<option value="ALL" ${adminUlCatFilter === "ALL" ? "selected" : ""}>सभी श्रेणियाँ</option>` +
+        cats.map((c, ci) => `<option value="${ci}" ${String(adminUlCatFilter) === String(ci) ? "selected" : ""}>${safe(c.icon)} ${safe(c.title)} (${(c.links || []).length})</option>`).join("");
+
+      const rows = [];
+      cats.forEach((cat, ci) => {
+        if (adminUlCatFilter !== "ALL" && String(adminUlCatFilter) !== String(ci)) return;
+        (cat.links || []).forEach((lk, li) => {
+          rows.push(`
+            <div class="gy-adm-row">
+              <div class="gy-adm-row-main">
+                <div class="gy-adm-row-title">${safe(lk.icon || "🔗")} ${safe(lk.title)} <span style="font-size:11px;color:#2563eb;">[${safe(cat.title)}]</span></div>
+                <div class="gy-adm-row-sub">${safe(lk.url)} • ${safe(lk.description)}</div>
+              </div>
+              <div class="gy-adm-row-act">
+                <button type="button" class="gy-btn gy-btn-amber gy-btn-sm" data-act="edit-ul" data-ci="${ci}" data-li="${li}">✏️</button>
+                <button type="button" class="gy-btn gy-btn-ghost gy-btn-sm" data-act="move-ul" data-ci="${ci}" data-li="${li}" data-d="-1">⬆️</button>
+                <button type="button" class="gy-btn gy-btn-ghost gy-btn-sm" data-act="move-ul" data-ci="${ci}" data-li="${li}" data-d="1">⬇️</button>
+                <button type="button" class="gy-btn gy-btn-red gy-btn-sm" data-act="del-ul" data-ci="${ci}" data-li="${li}">🗑️</button>
+              </div>
+            </div>`);
+        });
+      });
+
+      body.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <select id="gyUlCatSelect" style="padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:13px;">${catOptions}</select>
+          <button type="button" class="gy-btn gy-btn-primary gy-btn-sm" id="gyAddUlBtn">➕ नया सरकारी पोर्टल जोड़ें</button>
+        </div>
+        <div class="gy-adm-list">${rows.join("") || '<div style="padding:16px;text-align:center;color:#64748b;">कोई लिंक नहीं।</div>'}</div>
+      `;
+      byId("gyUlCatSelect").onchange = (e) => { adminUlCatFilter = e.target.value; renderAdminTabBody(); };
+      byId("gyAddUlBtn").onclick = () => openItemModal("ul", -1, adminUlCatFilter === "ALL" ? 0 : Number(adminUlCatFilter));
+    } else if (adminActiveTab === "corners") {
+      const tLinks = Array.isArray(siteData.teacherLinks) ? siteData.teacherLinks : [];
+      const sLinks = Array.isArray(siteData.studentLinks) ? siteData.studentLinks : [];
+      body.innerHTML = `
+        <div class="gy-grid-2">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>👨‍🏫 Teacher Corner (${tLinks.length})</strong>
+              <button type="button" class="gy-btn gy-btn-primary gy-btn-sm" id="gyAddTLink">➕ जोड़ें</button>
+            </div>
+            <div class="gy-adm-list" style="max-height:46vh;">
+              ${tLinks.map((lk, i) => `
+                <div class="gy-adm-row">
+                  <div class="gy-adm-row-main">
+                    <div class="gy-adm-row-title">${safe(lk.icon)} ${safe(lk.title)}</div>
+                    <div class="gy-adm-row-sub">${safe(lk.url)}</div>
+                  </div>
+                  <div class="gy-adm-row-act">
+                    <button type="button" class="gy-btn gy-btn-amber gy-btn-sm" data-act="edit-tlink" data-i="${i}">✏️</button>
+                    <button type="button" class="gy-btn gy-btn-red gy-btn-sm" data-act="del-tlink" data-i="${i}">🗑️</button>
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>🎓 Student Corner (${sLinks.length})</strong>
+              <button type="button" class="gy-btn gy-btn-primary gy-btn-sm" id="gyAddSLink">➕ जोड़ें</button>
+            </div>
+            <div class="gy-adm-list" style="max-height:46vh;">
+              ${sLinks.map((lk, i) => `
+                <div class="gy-adm-row">
+                  <div class="gy-adm-row-main">
+                    <div class="gy-adm-row-title">${safe(lk.icon)} ${safe(lk.title)}</div>
+                    <div class="gy-adm-row-sub">${safe(lk.url)}</div>
+                  </div>
+                  <div class="gy-adm-row-act">
+                    <button type="button" class="gy-btn gy-btn-amber gy-btn-sm" data-act="edit-slink" data-i="${i}">✏️</button>
+                    <button type="button" class="gy-btn gy-btn-red gy-btn-sm" data-act="del-slink" data-i="${i}">🗑️</button>
+                  </div>
+                </div>`).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+      byId("gyAddTLink").onclick = () => openItemModal("tlink", -1);
+      byId("gyAddSLink").onclick = () => openItemModal("slink", -1);
+    } else if (adminActiveTab === "settings") {
+      const s = siteData.site || {};
+      const uid = currentAdmin ? currentAdmin.uid : "";
+      body.innerHTML = `
+        <div class="gy-uid-box">
+          <strong>🔐 आपकी सुरक्षित Admin UID (Firestore Security Rules के लिए):</strong><br>
+          <span class="gy-uid-code" id="gyUidText">${safe(uid)}</span>
+          <button type="button" class="gy-btn gy-btn-primary gy-btn-sm" id="gyCopyUidBtn" style="margin-left:6px;">📋 UID कॉपी करें</button>
+          <div style="margin-top:5px;font-size:11.8px;">इस UID को Firebase Firestore Rules में लगाने से आपके अलावा कोई भी डेटा नहीं बदल सकेगा।</div>
+        </div>
+        <div class="gy-grid-2">
+          <div class="gy-field">
+            <label for="gySetRepo">GitHub Repository (ऑटो अपडेट टाइम के लिए)</label>
+            <input type="text" id="gySetRepo" value="${safe(s.githubRepo || "gyanora/gyanora.github.io")}">
+          </div>
+          <div class="gy-field">
+            <label for="gySetRtdb">Firebase Realtime Database URL (लाइव यूजर के लिए, वैकल्पिक)</label>
+            <input type="url" id="gySetRtdb" value="${safe(s.firebaseDatabaseURL || "")}" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button type="button" class="gy-btn gy-btn-primary gy-btn-sm" id="gyApplySettingsBtn">✓ सेटिंग्स लागू करें</button>
+          <a href="./tools/schemes.html?admin=1" target="_blank" rel="noopener noreferrer" class="gy-btn gy-btn-amber gy-btn-sm" style="text-decoration:none;">🏛️ सरकारी योजनाएँ (Admin Mode) खोलें ↗</a>
+        </div>
+      `;
+      byId("gyCopyUidBtn").onclick = () => {
+        if (navigator.clipboard && uid) {
+          navigator.clipboard.writeText(uid).then(() => showToast("📋 Admin UID कॉपी हो गई ✓"));
+        }
+      };
+      byId("gyApplySettingsBtn").onclick = () => {
+        siteData.site = Object.assign({}, siteData.site || {}, {
+          githubRepo: byId("gySetRepo").value.trim(),
+          firebaseDatabaseURL: byId("gySetRtdb").value.trim()
+        });
+        markModified();
+        showToast("✓ सेटिंग्स लागू हो गईं — लाइव करने हेतु क्लाउड पर सेव करें।");
+      };
+    }
+
+    /* Delegate list actions */
+    body.querySelectorAll("[data-act]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const act = btn.dataset.act;
+        const i = Number(btn.dataset.i);
+        const d = Number(btn.dataset.d);
+        const ci = Number(btn.dataset.ci);
+        const li = Number(btn.dataset.li);
+
+        if (act === "edit-tool") openItemModal("tool", i);
+        else if (act === "move-tool") moveInArray(siteData.tools, i, d);
+        else if (act === "del-tool" && confirm("क्या आप इस टूल को हटाना चाहते हैं?")) { siteData.tools.splice(i, 1); markModified(); }
+        else if (act === "edit-ul") openItemModal("ul", li, ci);
+        else if (act === "move-ul") moveInArray(siteData.usefulLinks[ci].links, li, d);
+        else if (act === "del-ul" && confirm("क्या आप इस पोर्टल लिंक को हटाना चाहते हैं?")) { siteData.usefulLinks[ci].links.splice(li, 1); markModified(); }
+        else if (act === "edit-tlink") openItemModal("tlink", i);
+        else if (act === "del-tlink" && confirm("लिंक हटाएँ?")) { siteData.teacherLinks.splice(i, 1); markModified(); }
+        else if (act === "edit-slink") openItemModal("slink", i);
+        else if (act === "del-slink" && confirm("लिंक हटाएँ?")) { siteData.studentLinks.splice(i, 1); markModified(); }
+      });
+    });
+  }
+
+  function moveInArray(arr, idx, dir) {
+    if (!Array.isArray(arr)) return;
+    const t = idx + dir;
+    if (t < 0 || t >= arr.length) return;
+    const tmp = arr[idx];
+    arr[idx] = arr[t];
+    arr[t] = tmp;
+    markModified();
+  }
+
+  function openItemModal(type, idx, catIdx) {
+    editItemCtx = { type, idx, catIdx: catIdx || 0 };
+    const titleEl = byId("gyItemModalTitle");
+    const box = byId("gyItemFormFields");
+
+    if (type === "tool") {
+      const it = idx >= 0 ? siteData.tools[idx] : { icon: "🛠️", title: "", description: "", url: "./tools/", status: "खोलें", search: "", live: true };
+      titleEl.textContent = idx >= 0 ? "✏️ टूल संपादित करें" : "➕ नया टूल जोड़ें";
+      box.innerHTML = `
+        <div class="gy-grid-2">
+          <div class="gy-field"><label>आइकन (Emoji)</label><input type="text" id="ifIcon" value="${safe(it.icon)}" required></div>
+          <div class="gy-field"><label>स्थिति (Status)</label>
+            <select id="ifLive">
+              <option value="true" ${it.live !== false ? "selected" : ""}>लाइव (खोलें)</option>
+              <option value="false" ${it.live === false ? "selected" : ""}>जल्द उपलब्ध</option>
+            </select>
+          </div>
+        </div>
+        <div class="gy-field"><label>टूल का नाम *</label><input type="text" id="ifTitle" value="${safe(it.title)}" required></div>
+        <div class="gy-field"><label>विवरण *</label><textarea id="ifDesc" rows="2" required>${safe(it.description)}</textarea></div>
+        <div class="gy-field"><label>URL (जैसे ./tools/mytool.html या https://...)</label><input type="text" id="ifUrl" value="${safe(it.url)}" required></div>
+        <div class="gy-field"><label>खोज कीवर्ड (Search Tags)</label><input type="text" id="ifSearch" value="${safe(it.search || "")}"></div>
+      `;
+    } else if (type === "ul") {
+      const cats = siteData.usefulLinks || [];
+      const it = idx >= 0 ? cats[catIdx].links[idx] : { icon: "🌐", title: "", description: "", url: "https://", keywords: "" };
+      titleEl.textContent = idx >= 0 ? "✏️ Useful Link संपादित करें" : "➕ नया सरकारी पोर्टल जोड़ें";
+      box.innerHTML = `
+        <div class="gy-grid-2">
+          <div class="gy-field"><label>श्रेणी (Category)</label>
+            <select id="ifCat">${cats.map((c, ci) => `<option value="${ci}" ${ci === catIdx ? "selected" : ""}>${safe(c.icon)} ${safe(c.title)}</option>`).join("")}</select>
+          </div>
+          <div class="gy-field"><label>आइकन (Emoji)</label><input type="text" id="ifIcon" value="${safe(it.icon || "🌐")}" required></div>
+        </div>
+        <div class="gy-field"><label>पोर्टल का नाम *</label><input type="text" id="ifTitle" value="${safe(it.title)}" required></div>
+        <div class="gy-field"><label>उपयोग / विवरण *</label><textarea id="ifDesc" rows="2" required>${safe(it.description)}</textarea></div>
+        <div class="gy-field"><label>आधिकारिक URL *</label><input type="url" id="ifUrl" value="${safe(it.url)}" required placeholder="https://..."></div>
+        <div class="gy-field"><label>खोज कीवर्ड</label><input type="text" id="ifSearch" value="${safe(it.keywords || "")}"></div>
+      `;
+    } else {
+      const arr = type === "tlink" ? siteData.teacherLinks : siteData.studentLinks;
+      const it = idx >= 0 ? arr[idx] : { icon: "🔗", title: "", url: "./tools/", status: "खोलें" };
+      titleEl.textContent = idx >= 0 ? "✏️ लिंक संपादित करें" : "➕ नया क्विक लिंक जोड़ें";
+      box.innerHTML = `
+        <div class="gy-grid-2">
+          <div class="gy-field"><label>आइकन</label><input type="text" id="ifIcon" value="${safe(it.icon)}" required></div>
+          <div class="gy-field"><label>बटन टेक्स्ट</label><input type="text" id="ifStatus" value="${safe(it.status || "खोलें")}"></div>
+        </div>
+        <div class="gy-field"><label>शीर्षक *</label><input type="text" id="ifTitle" value="${safe(it.title)}" required></div>
+        <div class="gy-field"><label>URL *</label><input type="text" id="ifUrl" value="${safe(it.url)}" required></div>
+      `;
+    }
+    byId("gyItemEditModal").classList.add("open");
+  }
+
+  function handleItemFormSubmit(ev) {
+    ev.preventDefault();
+    if (!editItemCtx) return;
+    const { type, idx, catIdx } = editItemCtx;
+
+    if (type === "tool") {
+      const isLive = byId("ifLive").value === "true";
+      const obj = {
+        id: idx >= 0 && siteData.tools[idx].id ? siteData.tools[idx].id : ("tool_" + Date.now()),
+        icon: byId("ifIcon").value.trim() || "🛠️",
+        title: byId("ifTitle").value.trim(),
+        description: byId("ifDesc").value.trim(),
+        search: byId("ifSearch").value.trim(),
+        url: byId("ifUrl").value.trim() || "#",
+        status: isLive ? "खोलें" : "जल्द उपलब्ध",
+        live: isLive
+      };
+      if (idx >= 0) siteData.tools[idx] = obj;
+      else siteData.tools.unshift(obj);
+    } else if (type === "ul") {
+      const newCatIdx = Number(byId("ifCat").value);
+      const obj = {
+        icon: byId("ifIcon").value.trim() || "🌐",
+        title: byId("ifTitle").value.trim(),
+        description: byId("ifDesc").value.trim(),
+        url: byId("ifUrl").value.trim(),
+        keywords: byId("ifSearch").value.trim()
+      };
+      if (idx >= 0) {
+        if (newCatIdx === catIdx) {
+          siteData.usefulLinks[catIdx].links[idx] = obj;
+        } else {
+          siteData.usefulLinks[catIdx].links.splice(idx, 1);
+          siteData.usefulLinks[newCatIdx].links.unshift(obj);
+        }
+      } else {
+        siteData.usefulLinks[newCatIdx].links.unshift(obj);
+      }
+    } else {
+      const arr = type === "tlink" ? siteData.teacherLinks : siteData.studentLinks;
+      const obj = {
+        icon: byId("ifIcon").value.trim() || "🔗",
+        title: byId("ifTitle").value.trim(),
+        url: byId("ifUrl").value.trim() || "#",
+        status: byId("ifStatus").value.trim() || "खोलें"
+      };
+      if (idx >= 0) arr[idx] = obj;
+      else arr.unshift(obj);
+    }
+
+    closeGyModal("gyItemEditModal");
+    markModified();
+    showToast("✓ बदलाव लागू — अब '☁️ क्लाउड पर लाइव सेव' दबाएँ।");
+  }
+
+  /* ===== Standard Site Helpers ===== */
   function blockDisabledLinks() {
     document.addEventListener("click", (event) => {
       const disabledLink = event.target.closest('a[data-disabled="true"]');
@@ -642,7 +1346,8 @@
   function setupSearch() {
     const search = byId("toolSearch");
     const grid = byId("toolGrid");
-    if (!search || !grid) return;
+    if (!search || !grid || search.dataset.gyBound) return;
+    search.dataset.gyBound = "1";
     search.addEventListener("input", () => {
       const query = search.value.trim().toLocaleLowerCase("hi");
       const cards = [...grid.querySelectorAll(".card")];
@@ -673,19 +1378,19 @@
     }
   }
 
-  async function loadSiteData() {
+  async function loadLocalDataJson() {
     try {
       const response = await fetch("./data.json?v=" + Date.now(), { cache: "no-store" });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const liveData = await response.json();
       if (!liveData || !Array.isArray(liveData.tools)) throw new Error("Invalid data.json structure");
       if (!Array.isArray(liveData.usefulLinks) || !liveData.usefulLinks.length) {
-        liveData.usefulLinks = FALLBACK_DATA.usefulLinks;
+        liveData.usefulLinks = cloneObj(FALLBACK_DATA.usefulLinks);
       }
+      liveData.site = Object.assign({}, FALLBACK_DATA.site, liveData.site || {});
       return liveData;
     } catch (err) {
-      console.warn("data.json load fallback active:", err);
-      return FALLBACK_DATA;
+      return cloneObj(FALLBACK_DATA);
     }
   }
 
@@ -697,19 +1402,35 @@
     if (year) year.textContent = new Date().getFullYear();
 
     mountLiveFooterBar();
+    mountAdminUI();
     startLiveClock();
 
-    const data = await loadSiteData();
-    const siteMeta = Object.assign({}, FALLBACK_DATA.site, data.site || {});
+    siteData = await loadLocalDataJson();
+    renderAllSiteSections();
 
-    try { renderTools(Array.isArray(data.tools) ? data.tools : FALLBACK_DATA.tools); } catch (e) { console.error(e); }
-    try { renderQuickLinks("teacherLinks", Array.isArray(data.teacherLinks) ? data.teacherLinks : FALLBACK_DATA.teacherLinks); } catch (e) { console.error(e); }
-    try { renderQuickLinks("studentLinks", Array.isArray(data.studentLinks) ? data.studentLinks : FALLBACK_DATA.studentLinks); } catch (e) { console.error(e); }
-    try { renderUsefulLinks(Array.isArray(data.usefulLinks) ? data.usefulLinks : FALLBACK_DATA.usefulLinks); } catch (e) { console.error(e); }
-    setupSearch();
+    const cloudData = await loadCloudDataIfAvailable();
+    if (cloudData) {
+      siteData = Object.assign({}, siteData, cloudData, {
+        site: Object.assign({}, FALLBACK_DATA.site, siteData.site || {}, cloudData.site || {})
+      });
+      renderAllSiteSections();
+      updateLastUpdatedTimestamp(siteData.site, cloudData.site && cloudData.site.lastUpdated);
+    } else {
+      updateLastUpdatedTimestamp(siteData.site, null);
+    }
 
-    updateLastUpdatedTimestamp(siteMeta);
-    startRealTimeLiveTracking(siteMeta);
+    startRealTimeLiveTracking(siteData.site);
+
+    /* Open Admin Login automatically if URL contains ?admin=1 */
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "1") {
+        setTimeout(() => {
+          if (currentAdmin) openAdminPanel();
+          else openAdminLoginModal();
+        }, 350);
+      }
+    } catch (e) {}
   }
 
   if (document.readyState === "loading") {
