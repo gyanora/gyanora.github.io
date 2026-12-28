@@ -498,7 +498,7 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
 <header class="topbar no-print">
     <div class="topbar-inner">
         <div style="display:flex;align-items:center;gap:12px;">
-            <img src="./icon.png" alt="APAR / ACR Logo" style="width:48px;height:48px;border-radius:10px;background:#fff;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,0.2);object-fit:contain;flex-shrink:0;">
+            <img src="./icon.png" alt="APAR / ACR Logo" onerror="this.onerror=null;this.src='../icon-192.png'" style="width:48px;height:48px;border-radius:10px;background:#fff;padding:2px;box-shadow:0 2px 8px rgba(0,0,0,0.2);object-fit:contain;flex-shrink:0;">
             <div>
             <h1>ACR / APAR फॉर्म मेकर (वार्षिक कार्य मूल्यांकन प्रतिवेदन + IPR)</h1>
             <p>भाग-I, II, III, IV (A4 Portrait) + स्थावर सम्पत्ति विवरण IPR (A4 Landscape) • ऑटो हिंदी जन्म तिथि • PDF, Word, Excel व प्रिंट</p>
@@ -1727,42 +1727,7 @@ table.edit-tbl th { background: #1e3a8a; color: #fff; text-align: center; }
             '.wbox { border: 1pt solid #000; padding: 4pt 6pt; min-height: 24pt; margin: 3pt 0 5pt; }' +
             '.wfoot { margin-top: 8pt; border-top: 1pt solid #475569; padding-top: 3pt; font-size: 8.5pt; font-weight: bold; color: #1e293b; }' +
             'p { margin: 3pt 0; }' +
-            '</style></head><body><div class="Section1">' + masterPage + p1Html + p2Html + p3Html + '</div>' + (p4Html ? '<br clear="all" style="page-break-before:always;mso-break-type:section-break">' + p4Html : '') + '
-<footer class="no-print" style="background:#0c2d63;color:#dbe8ff;text-align:center;padding:16px 14px;margin-top:24px;font-size:12.5px;">
-    <strong style="color:#fff;font-size:14px;">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
-    ACR / APAR एवं IPR ऑफलाइन फॉर्म मेकर • Developed &amp; Managed by <strong style="color:#fde047;">FD Sir</strong>
-</footer>
-
-<script>
-(function () {
-    function sanitizeMob(el) {
-        if (!el) return;
-        var d = String(el.value || '').replace(/\D/g, '');
-        if (d.length === 12 && d.indexOf('91') === 0 && /^[6-9]/.test(d.slice(2))) d = d.slice(2);
-        else if (d.length === 11 && d.indexOf('0') === 0 && /^[6-9]/.test(d.slice(1))) d = d.slice(1);
-        d = d.replace(/^[0-5]+/, '').slice(0, 10);
-        if (el.value !== d) el.value = d;
-        if (d.length === 10 && /^[6-9]\d{9}$/.test(d)) {
-            el.style.borderColor = '#16a34a';
-            el.setCustomValidity('');
-        } else if (d.length > 0) {
-            el.style.borderColor = '#e11d48';
-            el.setCustomValidity('मोबाइल नंबर 6, 7, 8 या 9 से शुरू होने वाले 10 अंकों का होना चाहिए');
-        } else {
-            el.style.borderColor = '';
-            el.setCustomValidity('');
-        }
-    }
-    var mainMob = document.getElementById('f-mobile');
-    var syncMob = document.querySelector('[data-sync="f-mobile"]');
-    [mainMob, syncMob].forEach(function (el) {
-        if (!el) return;
-        el.addEventListener('input', function () { sanitizeMob(el); });
-        sanitizeMob(el);
-    });
-})();
-</script>
-</body></html>';
+            '</style></head><body><div class="Section1">' + masterPage + p1Html + p2Html + p3Html + '</div>' + (p4Html ? '<br clear="all" style="page-break-before:always;mso-break-type:section-break">' + p4Html : '') + '</body></html>';
     }
 
     $('btn-word').onclick = function () {
