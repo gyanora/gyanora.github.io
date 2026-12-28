@@ -596,7 +596,7 @@ footer {
     <div class="nav-actions">
       <a class="btn btn-soft btn-sm" href="../index.html">🏠 Gyanora होम</a>
       <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ प्रिंट / PDF</button>
-      <button type="button" class="btn btn-amber btn-sm" id="toggleEditBtn" onclick="toggleEditMode()">✏️ योजना बदलें / जोड़ें</button>
+      <button type="button" class="btn btn-amber btn-sm" id="toggleEditBtn" onclick="toggleEditMode()" style="display:none;">✏️ एडमिन एडिट</button>
     </div>
   </div>
 </header>
@@ -627,21 +627,25 @@ footer {
 
   <section class="editor-bar no-print" id="editorBar">
     <div class="editor-bar-head">
-      <h3>🛠️ योजना मैनेजर (बिना कोडिंग के समय-समय पर योजनाएँ बदलें)</h3>
-      <button type="button" class="btn btn-outline btn-sm" onclick="toggleEditMode()">✖ एडिट मोड बंद करें</button>
+      <h3>🔐 सुरक्षित एडमिन योजना मैनेजर <span id="admUserTag" style="font-size:12px;color:#15803d;font-weight:700;"></span></h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-red btn-sm" onclick="adminLogout()">🚪 लॉगआउट</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleEditMode()">✖ एडिट बंद</button>
+      </div>
     </div>
     <p class="editor-hint">
-      यहाँ से नई योजना जोड़ें, किसी भी योजना की राशि/पात्रता बदलें या सत्र अपडेट करें। बदलाव के बाद <strong>“⬇️ नया schemes.json डाउनलोड करें”</strong> पर क्लिक करें और उस फाइल को GitHub की <code>tools/</code> में अपलोड कर दें — वेबसाइट अपने आप अपडेट हो जाएगी।
+      आप सुरक्षित Firebase Admin Mode में लॉगिन हैं। बदलाव करने के बाद <strong>“☁️ क्लाउड पर लाइव सेव करें”</strong> दबाएँ — सभी यूज़र्स को 1 सेकंड में नई योजनाएँ दिखने लगेंगी (आप चाहें तो <code>schemes.json</code> बैकअप भी डाउनलोड कर सकते हैं)।
     </p>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button type="button" class="btn btn-green btn-sm" id="btnCloudSaveSchemes" onclick="saveSchemesToCloud()">☁️ क्लाउड पर लाइव सेव करें</button>
       <button type="button" class="btn btn-primary btn-sm" onclick="openSchemeEditor(-1)">➕ नई योजना जोड़ें</button>
       <button type="button" class="btn btn-blue btn-sm" onclick="openMetaEditor()">⚙️ सत्र / शीर्षक / नोट बदलें</button>
       <label class="btn btn-soft btn-sm" style="cursor:pointer;">
         📤 JSON फाइल अपलोड करें
         <input type="file" accept=".json,application/json" style="display:none;" onchange="importSchemesJson(event)">
       </label>
-      <button type="button" class="btn btn-green btn-sm" onclick="downloadSchemesJson()">⬇️ नया schemes.json डाउनलोड करें</button>
-      <button type="button" class="btn btn-outline btn-sm" onclick="resetToLiveJson()">↺ मूल लाइव फाइल रीलोड करें</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="downloadSchemesJson()">⬇️ schemes.json बैकअप</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="resetToLiveJson()">↺ मूल लाइव डेटा रीलोड</button>
     </div>
   </section>
 
@@ -666,9 +670,37 @@ footer {
 <footer class="no-print">
   <div class="foot">
     <div><strong>Gyanora</strong><br><small>ज्ञान का आधुनिक संसार</small></div>
-    <div>Developed &amp; Managed by: <strong style="font-size:13px;">FD Sir</strong><br><small>© <span id="yearNow"></span> Gyanora. सभी अधिकार सुरक्षित।</small></div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div>Developed &amp; Managed by: <strong style="font-size:13px;">FD Sir</strong><br><small>© <span id="yearNow"></span> Gyanora. सभी अधिकार सुरक्षित।</small></div>
+      <button type="button" id="schemesAdminLock" onclick="openAdminLogin()" title="Admin Login" style="border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#dbe8ff;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer;">🔒</button>
+    </div>
   </div>
 </footer>
+
+<div class="modal-backdrop no-print" id="adminLoginModal" onclick="if(event.target===this) closeModal('adminLoginModal')">
+  <div class="modal" style="max-width:430px;">
+    <div class="modal-head">
+      <h2>🔐 सुरक्षित Admin Login (योजनाएँ)</h2>
+      <button type="button" class="close-btn" onclick="closeModal('adminLoginModal')">✕</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:#475569;">केवल अधिकृत एडमिन ईमेल व पासवर्ड से लॉगिन करें।</p>
+    <div id="admLoginErr" style="display:none;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:700;margin-bottom:10px;"></div>
+    <form onsubmit="submitAdminLogin(event)">
+      <div class="field" style="margin-bottom:10px;">
+        <label for="admEmail">Admin Email</label>
+        <input type="email" id="admEmail" required autocomplete="username" placeholder="admin@example.com">
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label for="admPass">Password</label>
+        <input type="password" id="admPass" required autocomplete="current-password" placeholder="अपना पासवर्ड लिखें">
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('adminLoginModal')">रद्द करें</button>
+        <button type="submit" class="btn btn-primary btn-sm" id="admLoginBtn">🔐 लॉगिन करें</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <div class="modal-backdrop no-print" id="detailModal" onclick="if(event.target===this) closeModal('detailModal')">
   <div class="modal">
@@ -1409,11 +1441,150 @@ footer {
     $(id).classList.remove("open");
   };
 
+  const FB_CONFIG = {
+    apiKey: "AIzaSyA5Mn41dFu9GHb7MUhVNbIuSBjfemrddUs",
+    authDomain: "gups-thinglon-ki-dhani-6f41e.firebaseapp.com",
+    projectId: "gups-thinglon-ki-dhani-6f41e",
+    storageBucket: "gups-thinglon-ki-dhani-6f41e.firebasestorage.app",
+    messagingSenderId: "1028820395437",
+    appId: "1:1028820395437:web:b0d57c275454da2ef0ed24"
+  };
+  let fbApp = null, fbAuth = null, fbDb = null, currentAdmin = null;
+
+  function loadSdk(src) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector('script[src="' + src + '"]')) { resolve(); return; }
+      const s = document.createElement("script");
+      s.src = src; s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error("SDK load failed"));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function initFirebase() {
+    if (fbApp && fbAuth && fbDb) return true;
+    try {
+      await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+      await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
+      await loadSdk("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
+      if (!window.firebase) return false;
+      const appName = "gyanora_schemes_admin";
+      fbApp = window.firebase.apps.find((a) => a.name === appName) || window.firebase.initializeApp(FB_CONFIG, appName);
+      fbAuth = fbApp.auth();
+      fbDb = fbApp.firestore();
+      try { await fbAuth.setPersistence(window.firebase.auth.Auth.Persistence.SESSION); } catch (e) {}
+      fbAuth.onAuthStateChanged((user) => {
+        currentAdmin = user || null;
+        const btn = $("toggleEditBtn");
+        const lock = $("schemesAdminLock");
+        const tag = $("admUserTag");
+        if (btn) btn.style.display = currentAdmin ? "inline-flex" : "none";
+        if (lock) lock.textContent = currentAdmin ? "🔓 Admin" : "🔒";
+        if (tag) tag.textContent = currentAdmin ? ("(" + (currentAdmin.email || "Admin") + ")") : "";
+        if (!currentAdmin && editMode) {
+          editMode = false;
+          document.body.classList.remove("edit-mode");
+          $("editorBar").classList.remove("open");
+        }
+      });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  window.openAdminLogin = async function () {
+    if (currentAdmin) {
+      if (!editMode) window.toggleEditMode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const err = $("admLoginErr");
+    if (err) { err.style.display = "none"; err.textContent = ""; }
+    $("adminLoginModal").classList.add("open");
+    await initFirebase();
+    setTimeout(() => { if ($("admEmail")) $("admEmail").focus(); }, 60);
+  };
+
+  window.submitAdminLogin = async function (ev) {
+    ev.preventDefault();
+    const err = $("admLoginErr");
+    const btn = $("admLoginBtn");
+    err.style.display = "none";
+    const ok = await initFirebase();
+    if (!ok || !fbAuth) {
+      err.textContent = "Firebase कनेक्ट नहीं हो सका।";
+      err.style.display = "block";
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "⏳ जाँच हो रही है...";
+    try {
+      const cred = await fbAuth.signInWithEmailAndPassword($("admEmail").value.trim(), $("admPass").value);
+      currentAdmin = cred.user;
+      $("admPass").value = "";
+      closeModal("adminLoginModal");
+      editMode = true;
+      document.body.classList.add("edit-mode");
+      $("editorBar").classList.add("open");
+      $("toggleEditBtn").style.display = "inline-flex";
+      $("toggleEditBtn").textContent = "✅ एडिट मोड चालू";
+      showToast("✅ सुरक्षित Admin लॉगिन सफल!");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (e) {
+      err.textContent = "ईमेल या पासवर्ड गलत है।";
+      err.style.display = "block";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🔐 लॉगिन करें";
+    }
+  };
+
+  window.adminLogout = async function () {
+    if (fbAuth) { try { await fbAuth.signOut(); } catch (e) {} }
+    currentAdmin = null;
+    editMode = false;
+    document.body.classList.remove("edit-mode");
+    $("editorBar").classList.remove("open");
+    $("toggleEditBtn").style.display = "none";
+    showToast("🚪 सुरक्षित लॉगआउट हो गया।");
+  };
+
+  window.saveSchemesToCloud = async function () {
+    if (!currentAdmin) { window.openAdminLogin(); return; }
+    const ok = await initFirebase();
+    if (!ok || !fbDb) { showToast("Firebase लोड नहीं हुआ"); return; }
+    const btn = $("btnCloudSaveSchemes");
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ क्लाउड पर सेव हो रहा है..."; }
+    try {
+      data.last_updated = todayIN();
+      await fbDb.collection("gyanora_data").doc("schemes").set({
+        payload: JSON.stringify(data),
+        last_updated: data.last_updated,
+        updatedBy: currentAdmin.email || currentAdmin.uid,
+        updatedAt: window.firebase.firestore.FieldValue.serverTimestamp()
+      });
+      liveData = JSON.parse(JSON.stringify(data));
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      $("draftPill").classList.remove("show");
+      renderAll();
+      showToast("✅ सभी योजनाएँ क्लाउड पर लाइव सेव हो गईं!");
+    } catch (e) {
+      if (e && e.code && e.code.includes("permission-denied")) {
+        showToast("⛔ Permission Denied: Firestore Rules में अपनी Admin UID जोड़ें।");
+      } else {
+        showToast("❌ सेव विफल: " + (e.message || ""));
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "☁️ क्लाउड पर लाइव सेव करें"; }
+    }
+  };
+
   window.toggleEditMode = function () {
+    if (!currentAdmin) { window.openAdminLogin(); return; }
     editMode = !editMode;
     document.body.classList.toggle("edit-mode", editMode);
     $("editorBar").classList.toggle("open", editMode);
-    $("toggleEditBtn").textContent = editMode ? "✅ एडिट मोड चालू" : "✏️ योजना बदलें / जोड़ें";
+    $("toggleEditBtn").textContent = editMode ? "✅ एडिट मोड चालू" : "✏️ एडमिन एडिट";
   };
 
   window.addInstallmentRow = function (stage = "", amount = "", dept = "") {
@@ -1616,6 +1787,30 @@ footer {
 
     if (!data) data = JSON.parse(JSON.stringify(liveData));
     renderAll();
+
+    const fbOk = await initFirebase();
+    if (fbOk && fbDb) {
+      try {
+        const snap = await fbDb.collection("gyanora_data").doc("schemes").get();
+        if (snap.exists && snap.data() && typeof snap.data().payload === "string") {
+          const cloudParsed = JSON.parse(snap.data().payload);
+          if (cloudParsed && Array.isArray(cloudParsed.schemes)) {
+            liveData = cloudParsed;
+            if (!localStorage.getItem(DRAFT_KEY)) {
+              data = JSON.parse(JSON.stringify(liveData));
+              renderAll();
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get("admin") === "1") {
+        setTimeout(() => window.openAdminLogin(), 350);
+      }
+    } catch (e) {}
   }
 
   document.addEventListener("DOMContentLoaded", init);
