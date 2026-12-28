@@ -1,4 +1,4 @@
-/* Gyanora - Live Site Engine, Firebase Email/Password Admin Mode, Cloud Sync, Live Users & Useful Links */
+/* Gyanora - Tabbed Home Portal, Firebase Admin Mode (gyanora5), Cloud Sync, Live Users & Useful Links */
 (function () {
   "use strict";
 
@@ -13,6 +13,17 @@
   let adminActiveTab = "tools";
   let adminUlCatFilter = "ALL";
   let editItemCtx = null;
+  let activeMainTab = "home";
+  let toolsFilterMode = "live"; // "live" | "all"
+
+  const TAB_META = {
+    home:      { hash: "home",         icon: "🏠", label: "होम",            title: "होम डैशबोर्ड" },
+    tools:     { hash: "tools",        icon: "🧰", label: "Education Tools", title: "Education Tools" },
+    teachers:  { hash: "teachers",     icon: "👨‍🏫", label: "Teacher Corner",  title: "Teacher Corner" },
+    students:  { hash: "students",     icon: "🎓", label: "Student Corner",  title: "Student Corner" },
+    resources: { hash: "resources",    icon: "📦", label: "Resources",       title: "Resources एवं जानकारी" },
+    useful:    { hash: "useful-links", icon: "🔗", label: "Useful Links",    title: "Useful Links (सरकारी पोर्टल)" }
+  };
 
   const byId = (id) => document.getElementById(id);
   const safe = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -72,6 +83,70 @@
     const style = document.createElement("style");
     style.id = "gyanora-enhanced-styles";
     style.textContent = [
+      /* Clean Tabbed Portal Layout & Typography Refinements */
+      "header nav a{padding:7px 12px;border-radius:10px;transition:.16s;white-space:nowrap}",
+      "header nav a:hover{background:#eaf1ff;color:#123b80}",
+      "header nav a.gy-nav-active{background:#123b80;color:#ffffff !important;box-shadow:0 4px 12px rgba(18,59,128,.22)}",
+      ".hero-inner{padding:36px 22px 42px !important;gap:26px !important}",
+      ".hero h1{font-size:clamp(28px,4.2vw,44px) !important;margin:12px 0 10px !important}",
+      ".hero p{font-size:15.5px !important;margin-bottom:18px !important}",
+      ".hero-art{min-height:200px !important}",
+      ".orbit{width:210px !important;height:210px !important}",
+      ".bookmark{width:116px !important;height:116px !important;border-radius:30px !important}",
+      ".bookmark svg{width:76px !important;height:76px !important}",
+      /* Spacious 3-Column Tool Grid (Fixes cramped 4-column cards) */
+      ".grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important}",
+      ".card{padding:20px !important;border-radius:16px !important;min-height:178px !important}",
+      ".card h3{font-size:16.5px !important;line-height:1.35 !important}",
+      ".card p{font-size:13.3px !important;line-height:1.5 !important}",
+      /* Mobile & Quick Tab Strip */
+      ".gy-tab-strip{display:none;background:#ffffff;border-bottom:1px solid #e3eaf5;position:sticky;top:63px;z-index:19;box-shadow:0 4px 12px rgba(18,59,128,.05)}",
+      ".gy-tab-strip-inner{max-width:1180px;margin:auto;padding:8px 14px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}",
+      ".gy-tab-strip-inner::-webkit-scrollbar{display:none}",
+      ".gy-strip-btn{flex:0 0 auto;border:1px solid #dbe4f2;background:#f8fafc;color:#334155;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;transition:.15s}",
+      ".gy-strip-btn.active{background:#123b80;color:#ffffff;border-color:#123b80;box-shadow:0 4px 12px rgba(18,59,128,.22)}",
+      /* Breadcrumb bar on non-Home tabs */
+      ".gy-tab-crumb{display:none;margin-top:22px;padding:11px 16px;background:linear-gradient(110deg,#eaf1ff,#ffffff);border:1px solid #cfe0fc;border-radius:14px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
+      ".gy-tab-crumb.show{display:flex}",
+      ".gy-crumb-back{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;background:#123b80;color:#fff;font-size:12.8px;font-weight:700;border:none;cursor:pointer;font-family:inherit;transition:.15s}",
+      ".gy-crumb-back:hover{background:#2563eb}",
+      ".gy-crumb-title{font-size:14px;font-weight:800;color:#123b80;display:flex;align-items:center;gap:7px}",
+      /* Home Dashboard Layout */
+      ".gy-home-dash{padding-top:30px}",
+      ".gy-hub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:34px}",
+      ".gy-hub-card{background:#ffffff;border:1px solid #dbe4f2;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(18,59,128,.06);transition:.18s;position:relative;overflow:hidden}",
+      ".gy-hub-card:before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#123b80,#2563eb)}",
+      ".gy-hub-card.accent-green:before{background:linear-gradient(90deg,#15803d,#22c55e)}",
+      ".gy-hub-card.accent-orange:before{background:linear-gradient(90deg,#ea580c,#ff6b00)}",
+      ".gy-hub-card.accent-purple:before{background:linear-gradient(90deg,#4f46e5,#2563eb)}",
+      ".gy-hub-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(18,59,128,.12);border-color:#93c5fd}",
+      ".gy-hub-top{display:flex;justify-content:space-between;align-items:center;gap:8px}",
+      ".gy-hub-ico{width:44px;height:44px;border-radius:13px;background:#eaf1ff;display:grid;place-items:center;font-size:22px}",
+      ".gy-hub-cnt{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:#eaf1ff;color:#123b80}",
+      ".gy-hub-card h3{margin:2px 0 0;font-size:16.5px;color:#123b80;font-weight:800}",
+      ".gy-hub-card p{margin:0;font-size:12.8px;color:#64748b;line-height:1.45}",
+      ".gy-hub-go{margin-top:auto;padding-top:8px;font-size:12.5px;font-weight:800;color:#2563eb}",
+      ".gy-dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:16px;flex-wrap:wrap}",
+      ".gy-dash-head h2{margin:3px 0 0;font-size:24px;color:#123b80}",
+      ".gy-dash-all-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:11px;background:#eaf1ff;color:#123b80;border:1px solid #c9ddfb;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;transition:.16s}",
+      ".gy-dash-all-btn:hover{background:#123b80;color:#fff;border-color:#123b80}",
+      ".gy-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:34px}",
+      ".gy-quick-portals-box{background:#ffffff;border:1px solid #dbe4f2;border-radius:18px;padding:20px;box-shadow:0 4px 18px rgba(18,59,128,.05);margin-bottom:16px}",
+      ".gy-qp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:14px}",
+      ".gy-qp-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-weight:700;font-size:13.3px;color:#123b80;transition:.15s}",
+      ".gy-qp-link:hover{background:#eaf1ff;border-color:#93c5fd;transform:translateY(-1px)}",
+      ".gy-qp-left{display:flex;align-items:center;gap:9px;min-width:0}",
+      ".gy-qp-left span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+      /* Tools Live/All Filter Bar */
+      ".gy-tools-filter-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}",
+      ".gy-tf-pills{display:flex;gap:8px;flex-wrap:wrap}",
+      ".gy-tf-pill{border:1px solid #dbe4f2;background:#fff;color:#334155;padding:7px 14px;border-radius:999px;font-size:12.8px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}",
+      ".gy-tf-pill.active{background:#123b80;color:#fff;border-color:#123b80}",
+      /* Resources Extra Grid */
+      ".gy-res-extras{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}",
+      ".gy-res-card{background:#fff;border:1px solid #dbe4f2;border-radius:15px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 14px rgba(18,59,128,.05)}",
+      ".gy-res-card h4{margin:0;font-size:15.5px;color:#123b80}",
+      ".gy-res-card p{margin:0;font-size:13px;color:#64748b}",
       /* Useful Links */
       ".ul-section{scroll-margin-top:84px}",
       ".ul-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}",
@@ -114,7 +189,7 @@
       ".gy-clock-text{font-size:12px;color:#b9ccec}",
       ".gy-admin-lock{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#cbd5e1;border-radius:8px;padding:4px 8px;font-size:12px;cursor:pointer;opacity:.65;transition:.16s;font-family:inherit}",
       ".gy-admin-lock:hover{opacity:1;background:rgba(255,255,255,.18);color:#fff}",
-      /* Admin Dock Bar (Visible ONLY after Firebase Auth Login) */
+      /* Admin Dock Bar */
       ".gy-admin-bar{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:990;width:min(96vw,1060px);background:#0f172a;color:#f8fafc;border:1.5px solid #38bdf8;border-radius:16px;padding:10px 14px;box-shadow:0 18px 46px rgba(2,6,23,.45);align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
       ".gy-admin-bar.open{display:flex}",
       ".gy-admin-info{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;flex-wrap:wrap}",
@@ -160,17 +235,417 @@
       ".gy-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1200;background:#0f172a;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;box-shadow:0 10px 28px rgba(0,0,0,.3)}",
       ".gy-toast.show{display:block}",
       ".gy-toast.is-err{background:#b91c1c}",
-      "@media(max-width:960px){.ul-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-      "@media(max-width:650px){.ul-grid,.gy-grid-2{grid-template-columns:1fr}.ul-cat-head{flex-direction:column;align-items:flex-start}.gy-status-bar{padding:12px 14px}.gy-status-inner{flex-direction:column;align-items:flex-start}.gy-pill{font-size:11.8px;padding:6px 11px}.gy-top-live{margin-left:6px;font-size:10.5px}.gy-adm-row{flex-direction:column;align-items:flex-start}.gy-admin-bar{bottom:8px;padding:9px 10px}}"
+      "@media(max-width:960px){.grid,.ul-grid,.gy-featured-grid,.gy-qp-grid,.gy-res-extras{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.gy-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+      "@media(max-width:760px){.gy-tab-strip{display:block}}",
+      "@media(max-width:650px){.grid,.ul-grid,.gy-featured-grid,.gy-qp-grid,.gy-res-extras,.gy-grid-2{grid-template-columns:1fr !important}.gy-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gy-hub-card{padding:14px}.gy-hub-card h3{font-size:14.5px}.gy-hub-card p{font-size:11.8px}.ul-cat-head{flex-direction:column;align-items:flex-start}.gy-status-bar{padding:12px 14px}.gy-status-inner{flex-direction:column;align-items:flex-start}.gy-pill{font-size:11.8px;padding:6px 11px}.gy-top-live{margin-left:6px;font-size:10.5px}.gy-adm-row{flex-direction:column;align-items:flex-start}.gy-admin-bar{bottom:8px;padding:9px 10px}.hero-inner{padding:26px 16px 28px !important}.hero-art{display:none !important}}"
     ].join("");
     document.head.appendChild(style);
   }
 
+  /* ===== Tab Discovery & Single-View Switching Engine ===== */
+  function detectTabFromElement(el) {
+    if (!el) return null;
+    if (el.dataset && el.dataset.gyTab) return el.dataset.gyTab;
+    const href = (el.getAttribute("href") || "").trim().toLowerCase();
+    const txt = (el.textContent || "").trim().toLowerCase();
+
+    if (href === "#useful-links" || href === "#useful" || txt.includes("useful") || txt.includes("उपयोगी लिंक")) return "useful";
+    if (href.includes("teacher") || txt.includes("teacher") || txt.includes("शिक्षक")) return "teachers";
+    if (href.includes("student") || txt.includes("student") || txt.includes("विद्यार्थी")) return "students";
+    if (href.includes("resource") || href.includes("notice") || txt.includes("resource") || txt.includes("संसाधन")) return "resources";
+    if (href.includes("tool") || txt.includes("education tool") || txt.includes("टूल")) return "tools";
+    if (href === "#home" || href === "#top" || href === "#" || href === "./" || href === "index.html" || txt === "होम" || txt === "home") return "home";
+    return null;
+  }
+
+  function detectTabFromHash() {
+    const h = (window.location.hash || "").replace(/^#/, "").trim().toLowerCase();
+    if (!h || h === "home" || h === "top") return "home";
+    if (h.includes("useful")) return "useful";
+    if (h.includes("teacher")) return "teachers";
+    if (h.includes("student")) return "students";
+    if (h.includes("resource") || h.includes("notice")) return "resources";
+    if (h.includes("tool")) return "tools";
+    return "home";
+  }
+
+  function getTabContainers() {
+    const main = document.querySelector("main");
+    const hero = document.querySelector(".hero");
+    const toolsSec = byId("toolGrid") ? (byId("toolGrid").closest("section") || byId("toolGrid").parentElement) : null;
+    const teachersSec = byId("teacherLinks") ? (byId("teacherLinks").closest("section") || byId("teacherLinks").parentElement) : null;
+    const studentsSec = byId("studentLinks") ? (byId("studentLinks").closest("section") || byId("studentLinks").parentElement) : null;
+    const usefulSec = byId("useful-links");
+    const homeDash = byId("gyHomeDashboard");
+    const crumb = byId("gyTabBreadcrumb");
+
+    const resourcesSections = [];
+    if (main) {
+      Array.from(main.children).forEach((child) => {
+        if (child === homeDash || child === crumb || child === toolsSec || child === teachersSec || child === studentsSec || child === usefulSec) return;
+        resourcesSections.push(child);
+      });
+    }
+    return { main, hero, homeDash, crumb, toolsSec, teachersSec, studentsSec, usefulSec, resourcesSections };
+  }
+
+  function mountTabControls() {
+    /* 1. Ensure Useful Links nav link exists in header nav */
+    const nav = byId("navLinks") || document.querySelector("header nav");
+    if (nav) {
+      let hasUseful = false;
+      nav.querySelectorAll("a").forEach((a) => {
+        const t = detectTabFromElement(a);
+        if (t === "useful") hasUseful = true;
+      });
+      if (!hasUseful) {
+        const ulLink = document.createElement("a");
+        ulLink.href = "#useful-links";
+        ulLink.textContent = "Useful Links";
+        ulLink.dataset.gyTab = "useful";
+        nav.appendChild(ulLink);
+      }
+
+      /* Bind ALL header nav links to clean tab switching */
+      nav.querySelectorAll("a").forEach((a) => {
+        const tabId = detectTabFromElement(a);
+        if (tabId && !a.dataset.gyTabBound) {
+          a.dataset.gyTab = tabId;
+          a.dataset.gyTabBound = "1";
+          a.setAttribute("href", "#" + TAB_META[tabId].hash);
+          a.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            switchMainTab(tabId, true);
+          });
+        }
+      });
+    }
+
+    /* Brand logo click returns to Home tab */
+    const brand = document.querySelector("header .brand");
+    if (brand && !brand.dataset.gyTabBound) {
+      brand.dataset.gyTabBound = "1";
+      brand.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        switchMainTab("home", true);
+      });
+    }
+
+    /* Bind Hero CTA buttons to smooth tab switching */
+    const hero = document.querySelector(".hero");
+    if (hero) {
+      hero.querySelectorAll("a").forEach((a) => {
+        const tabId = detectTabFromElement(a);
+        if (tabId && !a.dataset.gyTabBound) {
+          a.dataset.gyTab = tabId;
+          a.dataset.gyTabBound = "1";
+          a.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            switchMainTab(tabId, true);
+          });
+        }
+      });
+    }
+
+    /* 2. Mount Mobile Quick Tab Strip right below <header> */
+    if (!byId("gyTabStrip")) {
+      const header = document.querySelector("header");
+      const strip = document.createElement("div");
+      strip.id = "gyTabStrip";
+      strip.className = "gy-tab-strip";
+      strip.innerHTML = `<div class="gy-tab-strip-inner" id="gyTabStripInner"></div>`;
+      if (header && header.parentNode) {
+        header.parentNode.insertBefore(strip, header.nextSibling);
+      }
+    }
+
+    /* 3. Mount Breadcrumb Bar & Home Dashboard inside <main> */
+    const main = document.querySelector("main");
+    if (main) {
+      if (!byId("gyTabBreadcrumb")) {
+        const crumb = document.createElement("div");
+        crumb.id = "gyTabBreadcrumb";
+        crumb.className = "gy-tab-crumb";
+        crumb.innerHTML = `
+          <div class="gy-crumb-title" id="gyCrumbTitle"></div>
+          <button type="button" class="gy-crumb-back" id="gyCrumbBackBtn">← होम पर वापस</button>
+        `;
+        main.insertBefore(crumb, main.firstChild);
+        byId("gyCrumbBackBtn").addEventListener("click", () => switchMainTab("home", true));
+      }
+
+      if (!byId("gyHomeDashboard")) {
+        const dash = document.createElement("section");
+        dash.id = "gyHomeDashboard";
+        dash.className = "gy-home-dash";
+        const crumb = byId("gyTabBreadcrumb");
+        if (crumb && crumb.nextSibling) main.insertBefore(dash, crumb.nextSibling);
+        else main.appendChild(dash);
+      }
+    }
+  }
+
+  function renderQuickTabStrip() {
+    const inner = byId("gyTabStripInner");
+    if (!inner || !siteData) return;
+    const liveToolsCnt = (siteData.tools || []).filter((t) => t.live !== false && t.url && t.url !== "#").length;
+    const usefulCnt = (siteData.usefulLinks || []).reduce((acc, c) => acc + (Array.isArray(c.links) ? c.links.length : 0), 0);
+
+    const order = ["home", "tools", "teachers", "students", "resources", "useful"];
+    inner.innerHTML = order.map((id) => {
+      const m = TAB_META[id];
+      const suffix = id === "tools" ? ` (${liveToolsCnt})` : (id === "useful" ? ` (${usefulCnt})` : "");
+      return `<button type="button" class="gy-strip-btn ${activeMainTab === id ? "active" : ""}" data-gy-tab="${id}">${m.icon} ${m.label}${suffix}</button>`;
+    }).join("");
+
+    inner.querySelectorAll(".gy-strip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchMainTab(btn.dataset.gyTab, true));
+    });
+  }
+
+  function renderHomeDashboard() {
+    const dash = byId("gyHomeDashboard");
+    if (!dash || !siteData) return;
+
+    const allTools = Array.isArray(siteData.tools) ? siteData.tools : [];
+    const liveTools = allTools.filter((t) => t.live !== false && t.url && t.url !== "#");
+    const featuredTools = liveTools.slice(0, 6);
+    const teacherCnt = (siteData.teacherLinks || []).length;
+    const studentCnt = (siteData.studentLinks || []).length;
+    const usefulCats = Array.isArray(siteData.usefulLinks) ? siteData.usefulLinks : [];
+    const usefulTotal = usefulCats.reduce((acc, c) => acc + (Array.isArray(c.links) ? c.links.length : 0), 0);
+
+    /* Top 6 essential portals for instant 1-click access on Home */
+    const quickPortals = [
+      { icon: "🏛️", title: "एकीकृत शाला दर्पण", url: "https://rajshaladarpan.rajasthan.gov.in/" },
+      { icon: "🪟", title: "शाला दर्पण Staff Window", url: "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx" },
+      { icon: "💵", title: "PayManager", url: "https://paymanager.rajasthan.gov.in/" },
+      { icon: "💼", title: "IFMS 3.0 Rajasthan", url: "https://ifms.rajasthan.gov.in/" },
+      { icon: "📝", title: "RBSE अजमेर", url: "https://rajeduboard.rajasthan.gov.in/" },
+      { icon: "🔑", title: "राजस्थान SSO", url: "https://sso.rajasthan.gov.in/signin" }
+    ];
+
+    dash.innerHTML = `
+      <div class="gy-hub-grid">
+        <button type="button" class="gy-hub-card" data-jump="tools">
+          <div class="gy-hub-top">
+            <span class="gy-hub-ico">🧰</span>
+            <span class="gy-hub-cnt">${liveTools.length} लाइव</span>
+          </div>
+          <h3>Education Tools</h3>
+          <p>MDM, आयकर, वरिष्ठता, APAR, स्टाफिंग पैटर्न व शिक्षा योजनाएँ।</p>
+          <span class="gy-hub-go">सभी टूल्स खोलें →</span>
+        </button>
+
+        <button type="button" class="gy-hub-card accent-orange" data-jump="teachers">
+          <div class="gy-hub-top">
+            <span class="gy-hub-ico">👨‍🏫</span>
+            <span class="gy-hub-cnt">${teacherCnt} लिंक</span>
+          </div>
+          <h3>Teacher Corner</h3>
+          <p>शिक्षकों के विभागीय, वित्तीय और दैनिक विद्यालयी कार्यों के त्वरित लिंक।</p>
+          <span class="gy-hub-go">Teacher Corner →</span>
+        </button>
+
+        <button type="button" class="gy-hub-card accent-green" data-jump="students">
+          <div class="gy-hub-top">
+            <span class="gy-hub-ico">🎓</span>
+            <span class="gy-hub-cnt">${studentCnt} संसाधन</span>
+          </div>
+          <h3>Student Corner</h3>
+          <p>RBSE प्रश्न पत्र मेकर, बोर्ड सत्रांक गणना एवं सरकारी छात्रवृत्ति योजनाएँ।</p>
+          <span class="gy-hub-go">Student Corner →</span>
+        </button>
+
+        <button type="button" class="gy-hub-card accent-purple" data-jump="useful">
+          <div class="gy-hub-top">
+            <span class="gy-hub-ico">🔗</span>
+            <span class="gy-hub-cnt">${usefulTotal} पोर्टल</span>
+          </div>
+          <h3>Useful Links</h3>
+          <p>शाला दर्पण, PayManager, IFMS, RBSE, DIKSHA व SSO — 6 श्रेणियों में।</p>
+          <span class="gy-hub-go">सभी पोर्टल देखें →</span>
+        </button>
+      </div>
+
+      <div class="gy-dash-head">
+        <div>
+          <div class="kicker">Featured • प्रमुख टूल्स</div>
+          <h2>सबसे लोकप्रिय Education Tools</h2>
+        </div>
+        <button type="button" class="gy-dash-all-btn" data-jump="tools">सभी ${liveTools.length} लाइव टूल्स देखें →</button>
+      </div>
+
+      <div class="gy-featured-grid">
+        ${featuredTools.map((item) => `
+          <a class="card is-live" href="${safe(item.url)}" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <div class="ico">${safe(item.icon)}</div>
+              <span class="badge badge-live">लाइव</span>
+            </div>
+            <h3>${safe(item.title)}</h3>
+            <p>${safe(item.description)}</p>
+            <span class="go">${safe(item.status || "खोलें")} →</span>
+          </a>
+        `).join("")}
+      </div>
+
+      <div class="gy-quick-portals-box">
+        <div class="gy-dash-head" style="margin-bottom:0;">
+          <div>
+            <div class="kicker">Quick Portals • एक क्लिक में खोलें</div>
+            <h2 style="font-size:20px;">प्रमुख राजस्थान सरकारी पोर्टल</h2>
+          </div>
+          <button type="button" class="gy-dash-all-btn" data-jump="useful">सभी ${usefulTotal} Useful Links देखें →</button>
+        </div>
+        <div class="gy-qp-grid">
+          ${quickPortals.map((p) => `
+            <a class="gy-qp-link" href="${safe(p.url)}" target="_blank" rel="noopener noreferrer">
+              <span class="gy-qp-left"><span>${safe(p.icon)}</span><span>${safe(p.title)}</span></span>
+              <span>↗</span>
+            </a>
+          `).join("")}
+        </div>
+      </div>
+    `;
+
+    dash.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => switchMainTab(btn.dataset.jump, true));
+    });
+  }
+
+  function enhanceResourcesTab(resourcesSections) {
+    if (!resourcesSections || !resourcesSections.length) return;
+    if (byId("gyResExtras")) return;
+    const host = resourcesSections[0];
+    const extra = document.createElement("div");
+    extra.id = "gyResExtras";
+    extra.className = "gy-res-extras";
+    extra.innerHTML = `
+      <div class="gy-res-card">
+        <h4>🏛️ राजस्थान सरकारी शिक्षा योजनाएँ</h4>
+        <p>लाडो प्रोत्साहन (₹1.5 लाख), साइकिल, गार्गी पुरस्कार, टैबलेट सहायता और PM POSHAN की पूरी सूची।</p>
+        <a class="ul-open-btn" style="align-self:flex-start;margin-top:auto;" href="./tools/schemes.html" target="_blank" rel="noopener noreferrer">योजनाएँ खोलें ↗</a>
+      </div>
+      <div class="gy-res-card">
+        <h4>📢 विभागीय आदेश एवं परिपत्र</h4>
+        <p>शिक्षा विभाग के नवीनतम आदेश, समय-सारणी और PDF परिपत्र एक ही जगह डाउनलोड करें।</p>
+        <a class="ul-open-btn" style="align-self:flex-start;margin-top:auto;" href="./tools/circular.html" target="_blank" rel="noopener noreferrer">Circulars खोलें ↗</a>
+      </div>
+      <div class="gy-res-card">
+        <h4>🔗 57 महत्वपूर्ण सरकारी पोर्टल</h4>
+        <p>शाला दर्पण, PayManager, IFMS 3.0, UDISE+, RBSE और DIKSHA के सीधे आधिकारिक लिंक।</p>
+        <button type="button" class="ul-open-btn" style="align-self:flex-start;margin-top:auto;cursor:pointer;" id="gyResToUsefulBtn">Useful Links खोलें →</button>
+      </div>
+    `;
+    host.appendChild(extra);
+    byId("gyResToUsefulBtn").addEventListener("click", () => switchMainTab("useful", true));
+  }
+
+  function switchMainTab(tabId, updateHistory) {
+    if (!TAB_META[tabId]) tabId = "home";
+    activeMainTab = tabId;
+
+    const c = getTabContainers();
+    const isHome = tabId === "home";
+
+    /* Toggle Hero & Home Dashboard */
+    if (c.hero) c.hero.style.display = isHome ? "" : "none";
+    if (c.homeDash) c.homeDash.style.display = isHome ? "block" : "none";
+
+    /* Toggle Breadcrumb on sub-tabs */
+    if (c.crumb) {
+      c.crumb.classList.toggle("show", !isHome);
+      const tEl = byId("gyCrumbTitle");
+      if (tEl && !isHome) tEl.textContent = `${TAB_META[tabId].icon} ${TAB_META[tabId].title}`;
+    }
+
+    /* Show ONLY the active tab's section */
+    if (c.toolsSec) c.toolsSec.style.display = tabId === "tools" ? "block" : "none";
+    if (c.teachersSec) c.teachersSec.style.display = tabId === "teachers" ? "block" : "none";
+    if (c.studentsSec) c.studentsSec.style.display = tabId === "students" ? "block" : "none";
+    if (c.usefulSec) c.usefulSec.style.display = tabId === "useful" ? "block" : "none";
+    if (c.resourcesSections && c.resourcesSections.length) {
+      c.resourcesSections.forEach((el) => {
+        el.style.display = tabId === "resources" ? "" : "none";
+      });
+      if (tabId === "resources") enhanceResourcesTab(c.resourcesSections);
+    }
+
+    /* Highlight active link in top navbar */
+    const nav = byId("navLinks") || document.querySelector("header nav");
+    if (nav) {
+      nav.querySelectorAll("a").forEach((a) => {
+        a.classList.toggle("gy-nav-active", a.dataset.gyTab === tabId);
+      });
+      nav.classList.remove("open");
+      const menuBtn = byId("menuBtn");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    /* Update Mobile Quick Tab Strip active state */
+    renderQuickTabStrip();
+    const activeStripBtn = byId("gyTabStripInner") && byId("gyTabStripInner").querySelector(".gy-strip-btn.active");
+    if (activeStripBtn && activeStripBtn.scrollIntoView) {
+      try { activeStripBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (e) {}
+    }
+
+    /* Update URL hash without triggering page jump */
+    if (updateHistory) {
+      try {
+        const targetHash = "#" + TAB_META[tabId].hash;
+        if (window.location.hash !== targetHash) {
+          history.replaceState(null, "", targetHash);
+        }
+      } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
   /* ===== Renderers ===== */
+  function ensureToolsFilterBar(items) {
+    const grid = byId("toolGrid");
+    if (!grid || !grid.parentNode) return;
+    let bar = byId("gyToolsFilterBar");
+    if (!bar) {
+      bar = document.createElement("div");
+      bar.id = "gyToolsFilterBar";
+      bar.className = "gy-tools-filter-bar";
+      grid.parentNode.insertBefore(bar, grid);
+    }
+    const liveCnt = items.filter((t) => t.live !== false && t.url && t.url !== "#").length;
+    const soonCnt = items.length - liveCnt;
+    bar.innerHTML = `
+      <div class="gy-tf-pills">
+        <button type="button" class="gy-tf-pill ${toolsFilterMode === "live" ? "active" : ""}" data-tmode="live">✅ लाइव टूल्स (${liveCnt})</button>
+        ${soonCnt > 0 ? `<button type="button" class="gy-tf-pill ${toolsFilterMode === "all" ? "active" : ""}" data-tmode="all">✨ सभी टूल्स (${items.length})</button>` : ""}
+      </div>
+      <span style="font-size:12.5px;color:#64748b;font-weight:600;">किसी भी टूल कार्ड पर क्लिक करके सीधे उपयोग करें</span>
+    `;
+    bar.querySelectorAll(".gy-tf-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        toolsFilterMode = btn.dataset.tmode;
+        renderTools(siteData ? siteData.tools : FALLBACK_DATA.tools);
+      });
+    });
+  }
+
   function renderTools(items) {
     const grid = byId("toolGrid");
     if (!grid) return;
-    grid.innerHTML = items.map((item) => {
+    ensureToolsFilterBar(items);
+
+    const searchEl = byId("toolSearch");
+    const query = searchEl ? searchEl.value.trim().toLocaleLowerCase("hi") : "";
+
+    const visibleItems = items.filter((item) => {
+      const hasUrl = Boolean(item.url && item.url !== "#");
+      const isLive = item.live !== false && hasUrl;
+      if (toolsFilterMode === "live" && !isLive) return false;
+      return true;
+    });
+
+    grid.innerHTML = visibleItems.map((item) => {
       const hasUrl = Boolean(item.url && item.url !== "#");
       const isLive = item.live !== false && hasUrl;
       const attrs = isLive
@@ -188,6 +663,18 @@
         <span class="go">${safe(item.status || (isLive ? "खोलें" : "जल्द उपलब्ध"))} →</span>
       </a>`;
     }).join("") + '<div class="empty" id="emptyState">कोई मिलान वाला टूल नहीं मिला।</div>';
+
+    if (query) {
+      let shown = 0;
+      grid.querySelectorAll(".card").forEach((card) => {
+        const haystack = (card.innerText + " " + (card.dataset.search || "")).toLocaleLowerCase("hi");
+        const match = haystack.includes(query);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      const empty = byId("emptyState");
+      if (empty) empty.style.display = shown ? "none" : "block";
+    }
   }
 
   function renderQuickLinks(targetId, items) {
@@ -203,52 +690,6 @@
     }).join("");
   }
 
-  function scrollToUsefulLinks(event) {
-    const target = byId("useful-links");
-    if (!target) return;
-    if (event) event.preventDefault();
-    const nav = byId("navLinks") || document.querySelector("header nav");
-    const menuBtn = byId("menuBtn");
-    if (nav) nav.classList.remove("open");
-    if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-    target.hidden = false;
-    target.style.display = "block";
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function bindUsefulLinkTriggers() {
-    let foundInNav = false;
-    const nav = byId("navLinks") || document.querySelector("header nav");
-    document.querySelectorAll("a, button").forEach((el) => {
-      const txt = (el.textContent || "").trim().toLowerCase();
-      const href = (el.getAttribute("href") || "").trim().toLowerCase();
-      const isUsefulTrigger =
-        txt.includes("useful link") || txt.includes("उपयोगी लिंक") ||
-        href === "#useful-links" || href === "#useful" || href === "#usefullinks";
-      if (isUsefulTrigger && !el.closest("#useful-links")) {
-        if (el.tagName === "A") {
-          el.setAttribute("href", "#useful-links");
-          el.removeAttribute("target");
-        }
-        el.removeAttribute("aria-disabled");
-        el.removeAttribute("data-disabled");
-        if (!el.dataset.ulBound) {
-          el.dataset.ulBound = "1";
-          el.addEventListener("click", scrollToUsefulLinks);
-        }
-        if (nav && nav.contains(el)) foundInNav = true;
-      }
-    });
-    if (nav && !foundInNav) {
-      const link = document.createElement("a");
-      link.href = "#useful-links";
-      link.textContent = "Useful Links";
-      link.dataset.ulBound = "1";
-      link.addEventListener("click", scrollToUsefulLinks);
-      nav.appendChild(link);
-    }
-  }
-
   function ensureUsefulLinksSection() {
     let section = byId("useful-links");
     if (!section) {
@@ -256,15 +697,9 @@
       section.className = "section ul-section";
       section.id = "useful-links";
       const main = document.querySelector("main");
-      const notice = (main || document).querySelector(".notice");
-      const noticeAnchor = notice ? (notice.closest("section") || notice) : null;
-      const footer = document.querySelector("footer");
-      if (noticeAnchor && noticeAnchor.parentNode) noticeAnchor.parentNode.insertBefore(section, noticeAnchor);
-      else if (main) main.appendChild(section);
-      else if (footer && footer.parentNode) footer.parentNode.insertBefore(section, footer);
+      if (main) main.appendChild(section);
       else document.body.appendChild(section);
     }
-    bindUsefulLinkTriggers();
     return section;
   }
 
@@ -374,11 +809,14 @@
 
   function renderAllSiteSections() {
     if (!siteData) return;
+    mountTabControls();
+    try { renderHomeDashboard(); } catch (e) { console.error(e); }
     try { renderTools(Array.isArray(siteData.tools) ? siteData.tools : FALLBACK_DATA.tools); } catch (e) { console.error(e); }
     try { renderQuickLinks("teacherLinks", Array.isArray(siteData.teacherLinks) ? siteData.teacherLinks : FALLBACK_DATA.teacherLinks); } catch (e) { console.error(e); }
     try { renderQuickLinks("studentLinks", Array.isArray(siteData.studentLinks) ? siteData.studentLinks : FALLBACK_DATA.studentLinks); } catch (e) { console.error(e); }
     try { renderUsefulLinks(Array.isArray(siteData.usefulLinks) ? siteData.usefulLinks : FALLBACK_DATA.usefulLinks); } catch (e) { console.error(e); }
     setupSearch();
+    switchMainTab(activeMainTab, false);
   }
 
   /* ===== Live Users, Visits, Last Updated & Hidden Admin Lock ===== */
@@ -1404,6 +1842,12 @@
     mountLiveFooterBar();
     mountAdminUI();
     startLiveClock();
+
+    activeMainTab = detectTabFromHash();
+    window.addEventListener("hashchange", () => {
+      const hTab = detectTabFromHash();
+      if (hTab !== activeMainTab) switchMainTab(hTab, false);
+    });
 
     siteData = await loadLocalDataJson();
     renderAllSiteSections();

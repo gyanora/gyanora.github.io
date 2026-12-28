@@ -74,3 +74,13 @@ footer{background:#0c2d63;color:#dbe8ff;margin-top:25px}.foot{max-width:1180px;m
 .ul-note{margin-top:10px;padding:12px 15px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;border-radius:12px;font-size:12.5px;color:#78350f}
 @media(max-width:960px){.ul-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.ul-grid{grid-template-columns:1fr}.ul-cat-head{flex-direction:column;align-items:flex-start}}
+
+/* Gyanora Modern Tabbed Home Layout */
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hero-inner{padding:36px 22px 42px;gap:26px}
+nav{gap:8px}
+nav a{padding:7px 12px;border-radius:10px;transition:.16s}
+nav a:hover{background:var(--sky);color:var(--royal)}
+nav a.gy-nav-active{background:var(--royal);color:#fff}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.hero-inner{padding:26px 16px 28px}}
