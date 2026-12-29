@@ -207,6 +207,53 @@ body.dark .sp-pill{color:#FDE68A;}
 .sp-pill-grp{font-size:10.3px;font-weight:800;color:var(--muted);width:100%;margin:4px 0 1px;letter-spacing:.2px;}
 .sp-pill-grp:first-child{margin-top:0;}
 
+
+/* Shivira Panchang Monthly Calendar Box & Grid */
+.sh-box{background:var(--sky);border:1.5px solid var(--err);border-radius:12px;padding:10px;margin-bottom:11px;display:none;}
+.sh-box.show{display:block;}
+.sh-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--sky);border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:11px;}
+.sh-legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11.6px;font-weight:700;margin-bottom:11px;padding:7px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px;}
+.sh-leg-item{display:inline-flex;align-items:center;gap:5px;}
+.sh-dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex-shrink:0;}
+.sh-dot-red{background:#DC2626;border:1px solid #991B1B;}
+.sh-dot-conf{background:#B91C1C;border:1.5px dashed #F97316;}
+.sh-dot-vac{background:#EF4444;border:1px solid #B91C1C;}
+.sh-dot-work{background:#FFFFFF;border:1.5px solid #94A3B8;}
+.sh-months-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;}
+@media(max-width:780px){.sh-months-grid{grid-template-columns:1fr;}}
+.sh-mcard{background:var(--card);border:1.5px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 4px 14px rgba(15,43,91,0.06);display:flex;flex-direction:column;}
+.sh-mhead{background:linear-gradient(90deg,var(--navy),var(--royal));color:#fff;padding:8px 11px;border-bottom:2.5px solid var(--orange);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}
+.sh-mhead h3{margin:0;font-size:14.2px;font-weight:800;letter-spacing:.2px;}
+.sh-mbadges{display:flex;gap:4px;flex-wrap:wrap;font-size:10.3px;font-weight:800;}
+.sh-mbadges span{background:rgba(255,255,255,0.16);padding:2px 6px;border-radius:999px;}
+.sh-mbadges span.hol-b{background:rgba(220,38,38,0.88);color:#fff;}
+table.sh-cal-tbl{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;}
+table.sh-cal-tbl th{padding:6px 2px;font-size:11.4px;font-weight:800;background:#F1F5F9;color:var(--navy);border-bottom:1.5px solid var(--line);letter-spacing:.3px;}
+body.dark table.sh-cal-tbl th{background:#182848;color:#E2E8F0;}
+table.sh-cal-tbl th.sun-h{color:#DC2626;background:#FEF2F2;}
+body.dark table.sh-cal-tbl th.sun-h{background:#3B1218;color:#FCA5A5;}
+table.sh-cal-tbl td{height:46px;padding:3px 2px;border:1px solid #E2E8F0;vertical-align:top;cursor:pointer;position:relative;transition:background .12s;}
+body.dark table.sh-cal-tbl td{border-color:#26385C;}
+table.sh-cal-tbl td.empty{background:rgba(148,163,184,0.06);cursor:default;}
+table.sh-cal-tbl td:not(.empty):hover{outline:2px solid var(--orange);outline-offset:-2px;z-index:1;}
+table.sh-cal-tbl td .dnum{font-size:13.2px;font-weight:800;line-height:1.2;display:block;}
+table.sh-cal-tbl td .dtag{font-size:8.6px;font-weight:800;line-height:1.1;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;}
+table.sh-cal-tbl td.is-hol{background:#FEF2F2;color:#DC2626;}
+table.sh-cal-tbl td.is-hol .dnum{color:#DC2626;}
+table.sh-cal-tbl td.is-hol-gaz{background:#FEE2E2;color:#B91C1C;border-color:#FECACA;}
+table.sh-cal-tbl td.is-hol-conf{background:#FEE2E2;color:#B91C1C;box-shadow:inset 0 0 0 1.5px #DC2626;}
+table.sh-cal-tbl td.is-hol-vac{background:#FFF1F2;color:#DC2626;}
+body.dark table.sh-cal-tbl td.is-hol,body.dark table.sh-cal-tbl td.is-hol-gaz,body.dark table.sh-cal-tbl td.is-hol-conf,body.dark table.sh-cal-tbl td.is-hol-vac{background:#3A1219;color:#FCA5A5;}
+body.dark table.sh-cal-tbl td.is-hol .dnum{color:#FCA5A5;}
+table.sh-cal-tbl td.has-ev .ev-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);position:absolute;top:3px;right:3px;}
+.sh-hlist{padding:8px 10px;background:#FFFBFB;border-top:1px dashed #FECACA;font-size:11.3px;line-height:1.48;flex:1;}
+body.dark .sh-hlist{background:#181424;border-top-color:#5C2630;}
+.sh-hitem{color:#B91C1C;font-weight:700;margin-bottom:2px;}
+body.dark .sh-hitem{color:#FCA5A5;}
+.sh-hitem .sh-badge{display:inline-block;font-size:9.8px;padding:1px 5px;border-radius:4px;margin-right:4px;font-weight:800;background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5;}
+.sh-hitem .sh-badge-conf{background:#DC2626;color:#fff;border-color:#991B1B;}
+.sh-hitem .sh-badge-vac{background:#FFF1F2;color:#BE123C;border-color:#FDA4AF;}
+
 </style>
 </head>
 <body>
@@ -284,6 +331,10 @@ body.dark .sp-pill{color:#FDE68A;}
           <button type="button" class="mode-btn" data-mode="kv" onclick="setMode('kv')">
             <strong>🔑 Key : Value / फॉर्म</strong>
             <span>आदेश, रसीद, फॉर्म व नोटिस से JSON</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="shivira" onclick="setMode('shivira')" style="grid-column:1 / -1;border-color:#DC2626;background:linear-gradient(135deg,var(--card),#FEF2F2);">
+            <strong style="color:#B91C1C;">📅 शिविरा पंचांग → माहवार कैलेंडर (अवकाश लाल रंग में)</strong>
+            <span>Sun–Sat कैलेंडर • रविवारीय, राजपत्रित व शैक्षिक अधिवेशन अवकाश लाल रंग में + JSON &amp; A4 प्रिंट</span>
           </button>
           <button type="button" class="mode-btn" data-mode="custom" onclick="setMode('custom')" style="grid-column:1 / -1;border-style:dashed;border-color:var(--orange);">
             <strong>✨ अपने कॉलम बनाएँ (Custom Column Builder)</strong>
@@ -445,6 +496,46 @@ body.dark .sp-pill{color:#FDE68A;}
           <div id="spPresetHint" class="gap-tip" style="color:var(--navy);font-weight:700;">💡 उप प्राचार्य प्रीसेट: 10-कॉलम compact_v1 (vice-principal.json) — 11,836+ रिकॉर्ड व RajKaj मेटाडेटा ऑटो-पार्स।</div>
         </div>
 
+        <!-- Shivira Panchang Monthly Calendar Settings (Visible when 'shivira' mode is active) -->
+        <div class="sh-box" id="shiviraCalBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+            <strong style="font-size:12.8px;color:#B91C1C;">📅 शिविरा पंचांग माहवार कैलेंडर सेटिंग्स</strong>
+            <button type="button" class="btn btn-red btn-sm" style="padding:3px 8px;font-size:11px;" onclick="loadShiviraDemoSample()">🧪 शिविरा 2026-27 डेमो</button>
+          </div>
+
+          <div class="grid2">
+            <div class="field" style="margin-bottom:7px;">
+              <label for="shSession">सत्र (ऑटो-पहचान)</label>
+              <input type="text" id="shSession" value="2026-27" placeholder="जैसे: 2026-27">
+            </div>
+            <div class="field" style="margin-bottom:7px;">
+              <label for="shFormat">JSON आउटपुट फ़ॉर्मेट</label>
+              <select id="shFormat" onchange="renderJsonView()">
+                <option value="calendar_v1" selected>📅 माहवार कैलेंडर JSON (months + Sun-Sat + holidays)</option>
+                <option value="flat_holidays">📋 सरल अवकाश सूची (Flat Array)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="chk-list" style="margin-bottom:8px;background:var(--card);">
+            <div style="font-size:11.3px;font-weight:800;color:#B91C1C;margin-bottom:2px;">🔴 लाल रंग में दिखने वाले अवकाश चुनें:</div>
+            <label class="chk-item"><input type="checkbox" id="chkShSunday" checked onchange="refreshShiviraView()"> 🔴 रविवारीय अवकाश (Sunday)</label>
+            <label class="chk-item"><input type="checkbox" id="chkShGazetted" checked onchange="refreshShiviraView()"> 🔴 राजपत्रित अवकाश (Gazetted Holidays)</label>
+            <label class="chk-item"><input type="checkbox" id="chkShConference" checked onchange="refreshShiviraView()"> 🔴 शैक्षिक अधिवेशन अवकाश (जिला / राज्य शिक्षक सम्मेलन)</label>
+            <label class="chk-item"><input type="checkbox" id="chkShVacation" checked onchange="refreshShiviraView()"> 🔴 दीर्घ अवकाश (ग्रीष्म / मध्यावधि / शीतकालीन)</label>
+          </div>
+
+          <div style="background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 8px;">
+            <div style="font-size:11.3px;font-weight:800;color:var(--navy);margin-bottom:5px;">➕ अतिरिक्त स्थानीय / जिला कलक्टर अवकाश जोड़ें (वैकल्पिक)</div>
+            <div style="display:grid;grid-template-columns:125px minmax(0,1fr) auto;gap:5px;align-items:center;">
+              <input type="date" id="shLocalDate" style="padding:5px 6px;font-size:11.5px;">
+              <input type="text" id="shLocalTitle" placeholder="अवकाश का नाम (जैसे: स्थानीय मेला)" style="padding:5px 7px;font-size:11.5px;">
+              <button type="button" class="btn btn-red btn-sm" style="padding:5px 8px;font-size:11.5px;" onclick="addCustomShiviraHoliday()">➕</button>
+            </div>
+          </div>
+          <div class="gap-tip" style="margin-top:6px;color:var(--navy);font-weight:700;">💡 राजस्थान शिविरा पंचांग PDF (Kruti Dev या Unicode) सीधे अपलोड करें — सभी 12 माह का Sun–Sat कैलेंडर व JSON ऑटो तैयार होगा।</div>
+        </div>
+
         <div class="grid2">
           <div class="field">
             <label for="pageRange">पेज रेंज (जैसे: all या 1-5, 8)</label>
@@ -532,6 +623,7 @@ body.dark .sp-pill{color:#FDE68A;}
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <div class="out-tabs" style="margin:0;">
             <button type="button" class="out-tab active" id="ot-json" onclick="switchOutTab('json')">{ } JSON व्यू</button>
+            <button type="button" class="out-tab" id="ot-calendar" onclick="switchOutTab('calendar')">📅 माहवार कैलेंडर</button>
             <button type="button" class="out-tab" id="ot-table" onclick="switchOutTab('table')">📊 लाइव टेबल व Key एडिटर</button>
             <button type="button" class="out-tab" id="ot-raw" onclick="switchOutTab('raw')">📝 कच्चा टेक्स्ट (Raw)</button>
           </div>
@@ -565,6 +657,42 @@ body.dark .sp-pill{color:#FDE68A;}
               </div>
             </div>
             <pre class="json-pre" id="jsonPre"></pre>
+          </div>
+        </div>
+
+        <!-- Panel 1.5: Monthly Calendar View (Shivira Panchang) -->
+        <div id="pane-calendar" style="display:none;">
+          <div class="sh-toolbar" id="shCalToolbar">
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <strong style="font-size:13px;color:var(--navy);" id="shCalHeading">📅 शिविरा माहवार कैलेंडर</strong>
+              <select id="shMonthFilter" onchange="renderShiviraCalendarView()" style="width:auto;padding:5px 9px;font-size:12px;font-weight:700;">
+                <option value="all">सभी माह (All Months)</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-red btn-sm" id="btnPrintCal" onclick="printShiviraCalendar()">🖨️ A4 कैलेंडर प्रिंट / PDF</button>
+              <button type="button" class="btn btn-navy btn-sm" id="btnDlCalHtml" onclick="downloadShiviraCalendarHtml()">🌐 कैलेंडर .HTML</button>
+            </div>
+          </div>
+
+          <div class="sh-legend">
+            <span class="sh-leg-item"><span class="sh-dot sh-dot-red"></span> <span style="color:#DC2626;">रविवारीय अवकाश (लाल)</span></span>
+            <span class="sh-leg-item"><span class="sh-dot sh-dot-red"></span> <span style="color:#B91C1C;">राजपत्रित अवकाश (लाल)</span></span>
+            <span class="sh-leg-item"><span class="sh-dot sh-dot-conf"></span> <span style="color:#B91C1C;">शैक्षिक अधिवेशन अवकाश (लाल)</span></span>
+            <span class="sh-leg-item"><span class="sh-dot sh-dot-vac"></span> <span style="color:#DC2626;">दीर्घ अवकाश (लाल)</span></span>
+            <span class="sh-leg-item"><span class="sh-dot sh-dot-work"></span> <span>कार्यदिवस (क्लिक कर अवकाश जोड़ें/बदलें)</span></span>
+          </div>
+
+          <div id="shCalSummaryBar" class="sp-report"></div>
+          <div id="shCalGrid">
+            <div class="empty-state">
+              <div class="e-ico">📅</div>
+              <strong style="font-size:14.5px;color:var(--navy);">शिविरा पंचांग PDF अपलोड करें या "🧪 शिविरा 2026-27 डेमो" दबाएँ</strong>
+              <div style="font-size:12.2px;margin-top:5px;">यहाँ सभी 12 माह का <b>Sun–Sat</b> कैलेंडर दिखेगा जिसमें सभी अवकाश <b>लाल रंग</b> में होंगे।</div>
+              <div style="margin-top:11px;">
+                <button type="button" class="btn btn-red btn-sm" onclick="loadShiviraDemoSample()">🧪 शिविरा 2026-27 कैलेंडर अभी देखें</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -852,7 +980,8 @@ let resultState = {
   meta: {},
   seniorityMeta: null,
   seniorityStats: null,
-  columns: [],     // for tabular modes (table, seniority, kv, custom)
+  shiviraData: null, // { session, months: [...], eventsByDate: { 'YYYY-MM-DD': [...] } }
+  columns: [],     // for tabular modes (table, seniority, kv, custom, shivira)
   rows: [],        // array of objects
   pagesData: null, // for pages mode
   rawText: ''
@@ -1018,6 +1147,10 @@ window.setMode = function(mode){
   if(sBox){
     sBox.classList.toggle('show', mode === 'seniority');
   }
+  const shBox = document.getElementById('shiviraCalBox');
+  if(shBox){
+    shBox.classList.toggle('show', mode === 'shivira');
+  }
 };
 
 window.applySeniorityPreset = function(cadre){
@@ -1053,9 +1186,11 @@ window.onSpSubjectModeChange = function(){
 
 window.switchOutTab = function(tab){
   currentOutTab = tab;
-  ['json','table','raw'].forEach(t => {
-    document.getElementById('pane-' + t).style.display = (t === tab) ? 'block' : 'none';
-    document.getElementById('ot-' + t).classList.toggle('active', t === tab);
+  ['json','calendar','table','raw'].forEach(t => {
+    const p = document.getElementById('pane-' + t);
+    const b = document.getElementById('ot-' + t);
+    if(p) p.style.display = (t === tab) ? 'block' : 'none';
+    if(b) b.classList.toggle('active', t === tab);
   });
   if(tab === 'raw' && !rawTextPopulated){
     const raw = resultState.rawText || '';
@@ -1064,6 +1199,7 @@ window.switchOutTab = function(tab){
       : raw;
     rawTextPopulated = true;
   }
+  if(tab === 'calendar') renderShiviraCalendarView();
   if(tab === 'table') renderTableEditor();
   if(tab === 'json') renderJsonView();
 };
@@ -1075,6 +1211,10 @@ window.handlePdfFiles = function(ev){
   selectedFiles = selectedFiles.concat(files);
   renderFileChips();
   ev.target.value = '';
+  if(/shivira|शिविरा|panchang|पंचांग/i.test(files[0].name)){
+    setMode('shivira');
+    showToast('📅 ऑटो-पहचान: शिविरा पंचांग माहवार कैलेंडर मोड लागू!');
+  }
   const guessedCadre = detectCadreFromFileName(files[0].name);
   if(guessedCadre && currentMode === 'seniority'){
     applySeniorityPreset(guessedCadre);
@@ -1682,6 +1822,781 @@ window.runConversion = async function(){
   }
 };
 
+
+/* ==================== SHIVIRA PANCHANG MONTHLY CALENDAR ENGINE ==================== */
+const SH_MONTH_NAMES_HI = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
+const SH_MONTH_NAMES_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SH_WEEKDAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const SH_WEEKDAYS_HI = ['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
+
+const SH_MONTH_PATTERNS = [
+  [0,  'जनवरी|january|\\bjan\\b'],
+  [1,  'फरवरी|february|\\bfeb\\b'],
+  [2,  'मार्च|march|\\bmar\\b'],
+  [3,  'अप्रैल|अप्रेल|अपै्रेल|अपै्रल|april|\\bapr\\b'],
+  [4,  'मई|may'],
+  [5,  'जून|june|\\bjun\\b'],
+  [6,  'जुलाई|जूलाई|जुलाइ्र*|july|\\bjul\\b'],
+  [7,  'अगस्त|august|\\baug\\b'],
+  [8,  'सितम्बर|सितंबर|september|\\bsep\\b'],
+  [9,  'अक्टूबर|अक्तूबर|october|\\boct\\b'],
+  [10, 'नवम्बर|नवंबर|november|\\bnov\\b'],
+  [11, 'दिसम्बर|दिसंबर|december|\\bdec\\b']
+];
+const SH_ANY_MONTH_SRC = '(?:' + SH_MONTH_PATTERNS.map(x => x[1]).join('|') + ')';
+
+function shMatchMonth(txt){
+  const t = String(txt || '').toLowerCase();
+  for(const [idx, pat] of SH_MONTH_PATTERNS){
+    if(new RegExp(pat, 'i').test(t)) return idx;
+  }
+  return -1;
+}
+
+function shDateKey(y, m, d){
+  return `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+function shCleanHolidayTitle(desc, type){
+  let s = String(desc || '').replace(/\s+/g, ' ').trim();
+  if(type === 'vacation'){
+    if(/ग्रीष्म/.test(s)) return 'ग्रीष्मावकाश';
+    if(/मध्यावधि/.test(s)) return 'मध्यावधि अवकाश';
+    if(/शीतकालीन/.test(s)) return 'शीतकालीन अवकाश';
+  }
+  if(type === 'conference'){
+    if(/जिला/.test(s)) return 'शैक्षिक अधिवेशन (जिला स्तर)';
+    if(/राज्य/.test(s)) return 'शैक्षिक अधिवेशन (राज्य स्तर)';
+    return 'शैक्षिक अधिवेशन अवकाश';
+  }
+  if(type === 'gazetted'){
+    // Keep only holiday-relevant portion when multiple slash-separated items appear
+    const parts = s.split('/').map(p => p.trim()).filter(Boolean);
+    const holParts = parts.filter(p => /अवकाश|जयन्ती|जयंती|जन्मोत्सव|ईद|मोहर्रम|दीपावली|गोवर्धन|भाई\s*दूज|क्रिसमस|महाशिवरात्रि|होली|होलिका|धुलेण्डी|गुड\s*फ्र|स्वतंत्रता|गणतंत्र|दुर्गाष्टमी|विजयदशमी|रक्षा|बाराबफात|जन्माष्टमी|तेजा|रामदेव|आदिवासी|अग्रसेन|नवरात्रा|देवनारायण/.test(p) && !/मतदाता\s*शपथ|निर्वाचन/.test(p));
+    if(holParts.length) s = holParts.join(' / ');
+    s = s.replace(/\(\s*अवकाश[^)]*\)/g, '').replace(/\)\s*$/g, '').replace(/\s+/g, ' ').trim();
+    if(s.length > 72) s = s.slice(0, 72).trim();
+    return s || 'राजपत्रित अवकाश';
+  }
+  if(s.length > 75) s = s.slice(0, 75).trim();
+  return s;
+}
+
+function parseShiviraPanchangPages(pagesData){
+  const monthsBlocks = [];
+  let curBlock = null;
+  let detectedSession = '';
+
+  const headerRe = new RegExp('(?:शिविरा\\s*पंच[\\u0900-\\u097F]*\\s*[:ः\\-]*\\s*)?(' + SH_ANY_MONTH_SRC + ')\\s*[\\-–—,\\s]+(20\\d{2})', 'i');
+  const weekdayRe = /^(रविवार|सोमवार|मंगलवार|बुधवार|गु+रुवार|शुक्रवार|शनिवार)\b/;
+
+  for(const pg of pagesData){
+    const rawLines = (pg.text || '').split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    if(!detectedSession){
+      const sm = (pg.text || '').match(/20\s*(\d{2})\s*[&\-–]\s*(?:20)?(\d{2})/);
+      if(sm) detectedSession = `20${sm[1]}-${sm[2]}`;
+    }
+
+    const pageFull = rawLines.join('\n');
+    const hasWeekdayGrid = /रविवार/.test(pageFull) && /सोमवार/.test(pageFull);
+    const hasSummaryRow = /कार्यदिवस\s*\d+/.test(pageFull);
+
+    let headerFound = null;
+    for(let i = 0; i < Math.min(6, rawLines.length); i++){
+      const ln = rawLines[i];
+      const m = ln.match(headerRe);
+      if(m && (/शिविरा\s*पंच/.test(ln) || hasWeekdayGrid || hasSummaryRow)){
+        const mi = shMatchMonth(m[1]);
+        const yr = parseInt(m[2], 10);
+        if(mi >= 0 && yr >= 2000 && yr <= 2099){
+          headerFound = { year: yr, month: mi, line: ln };
+          break;
+        }
+      }
+    }
+
+    if(headerFound){
+      if(curBlock) monthsBlocks.push(curBlock);
+      curBlock = { year: headerFound.year, month: headerFound.month, lines: [], pdfSummary: null };
+    }
+
+    if(curBlock){
+      let inNote = false;
+      for(const ln of rawLines){
+        if(/^नोट\s*[:ः\-]?/.test(ln)){ inNote = true; continue; }
+        if(/RajKaj|त्ंरज्ञंर|^\d{6,10}$|^1$/.test(ln)) continue;
+        if(inNote) continue;
+        if(weekdayRe.test(ln)) continue;
+        const sm = ln.match(/कार्यदिवस\s*(\d+).*?रविवार\s*(\d+).*?अवकाश\s*(\d+)(?:.*?उत्सव\s*(\d+))?/);
+        if(sm){
+          curBlock.pdfSummary = {
+            work: parseInt(sm[1], 10),
+            sun: parseInt(sm[2], 10),
+            hol: parseInt(sm[3], 10),
+            utsav: sm[4] ? parseInt(sm[4], 10) : 0
+          };
+          continue;
+        }
+        if(headerFound && ln === headerFound.line) continue;
+        curBlock.lines.push(ln);
+      }
+    }
+  }
+  if(curBlock) monthsBlocks.push(curBlock);
+
+  // Dedupe month blocks by year-month (preserve chronological order)
+  const uniqueBlocksMap = new Map();
+  for(const b of monthsBlocks){
+    const k = `${b.year}-${String(b.month + 1).padStart(2, '0')}`;
+    if(!uniqueBlocksMap.has(k)){
+      uniqueBlocksMap.set(k, b);
+    } else {
+      const ex = uniqueBlocksMap.get(k);
+      ex.lines = ex.lines.concat(b.lines);
+      if(!ex.pdfSummary && b.pdfSummary) ex.pdfSummary = b.pdfSummary;
+    }
+  }
+  const finalBlocks = Array.from(uniqueBlocksMap.values());
+
+  const eventsByDate = {};
+  const addEv = (y, m, d, type, title) => {
+    const dt = new Date(y, m, d);
+    if(dt.getFullYear() !== y || dt.getMonth() !== m || dt.getDate() !== d) return;
+    const key = shDateKey(y, m, d);
+    if(!eventsByDate[key]) eventsByDate[key] = [];
+    // Prevent duplicate vacation or duplicate same-type entry
+    if(type === 'vacation' && eventsByDate[key].some(e => e.type === 'vacation')) return;
+    if(eventsByDate[key].some(e => e.type === type && e.title === title)) return;
+    eventsByDate[key].push({ type, title });
+  };
+
+  const expandRange = (y1, m1, d1, y2, m2, d2, type, title) => {
+    const s = new Date(y1, m1, d1);
+    const e = new Date(y2, m2, d2);
+    const diffDays = Math.round((e - s) / 86400000);
+    if(isNaN(diffDays) || diffDays < 0 || diffDays > 65) return;
+    for(let i = 0; i <= diffDays; i++){
+      const cur = new Date(y1, m1, d1 + i);
+      addEv(cur.getFullYear(), cur.getMonth(), cur.getDate(), type, title);
+    }
+  };
+
+  const contDateRe = new RegExp('^[े\\s]*(\\d{1,2})\\s*' + SH_ANY_MONTH_SRC, 'i');
+  const startDateRe = new RegExp('^(0?[1-9]|[12]\\d|3[01])\\s+(?:' + SH_ANY_MONTH_SRC + '|(?:से|व|एवं|तथा|,)\\s*(?:0?[1-9]|[12]\\d|3[01])\\s+' + SH_ANY_MONTH_SRC + ')', 'i');
+  const rngRe = new RegExp('^(\\d{1,2})\\s*(?:(' + SH_ANY_MONTH_SRC + ')\\s*)?से\\s*(\\d{1,2})\\s*(?:(' + SH_ANY_MONTH_SRC + ')\\s*)?(?:तक\\s*)?(.*)$', 'i');
+  const twoRe = new RegExp('^(\\d{1,2})\\s*(?:व|एवं|तथा|,)\\s*(\\d{1,2})\\s*(' + SH_ANY_MONTH_SRC + ')\\s*(.*)$', 'i');
+  const oneRe = new RegExp('^(\\d{1,2})\\s*(' + SH_ANY_MONTH_SRC + ')\\s*(.*)$', 'i');
+
+  for(const mb of finalBlocks){
+    const y = mb.year, m = mb.month;
+    const stitched = [];
+    for(const ln of mb.lines){
+      if(stitched.length && /\bसे\s*$/.test(stitched[stitched.length - 1]) && contDateRe.test(ln)){
+        stitched[stitched.length - 1] += ' ' + ln.replace(/^[े\s]+/, '');
+        continue;
+      }
+      if(startDateRe.test(ln)){
+        stitched.push(ln);
+      } else if(stitched.length){
+        stitched[stitched.length - 1] += ' ' + ln;
+      }
+    }
+
+    for(const ent of stitched){
+      let desc = '';
+      let spec = null;
+      let mr = ent.match(rngRe);
+      if(mr){
+        const d1 = parseInt(mr[1], 10);
+        const m1 = mr[2] ? shMatchMonth(mr[2]) : (mr[4] ? shMatchMonth(mr[4]) : m);
+        const d2 = parseInt(mr[3], 10);
+        const m2 = mr[4] ? shMatchMonth(mr[4]) : m1;
+        desc = (mr[5] || '').trim();
+        const y2 = (m2 < m1) ? (y + 1) : y;
+        spec = { kind: 'range', y1: y, m1, d1, y2, m2, d2 };
+      } else {
+        let mt = ent.match(twoRe);
+        if(mt){
+          const d1 = parseInt(mt[1], 10), d2 = parseInt(mt[2], 10);
+          const m1 = shMatchMonth(mt[3]);
+          desc = (mt[4] || '').trim();
+          spec = { kind: 'two', y, m: m1, d1, d2 };
+        } else {
+          let mo = ent.match(oneRe);
+          if(mo){
+            const d1 = parseInt(mo[1], 10);
+            const m1 = shMatchMonth(mo[2]);
+            desc = (mo[3] || '').trim();
+            spec = { kind: 'one', y, m: m1, d1 };
+          }
+        }
+      }
+      if(!spec || !desc) continue;
+
+      let type = 'event';
+      if(/शिक्षक\s*सम्मेलन|शैक्षिक\s*(?:अधिवेशन|सम्मेलन)/.test(desc)){
+        type = 'conference';
+      } else if(/ग्रीष्मावकाश|ग्रीष्मकालीन\s*अवकाश|मध्यावधि\s*अवकाश|शीतकालीन\s*अवकाश/.test(desc)){
+        type = 'vacation';
+      } else if(/\(\s*अवकाश|अवकाश\s*\)|अवकाश\s*-\s*उत्सव|राजपत्रित\s*अवकाश|सार्वजनिक\s*अवकाश/.test(desc)){
+        type = 'gazetted';
+      }
+      const cleanTitle = shCleanHolidayTitle(desc, type);
+
+      if(spec.kind === 'range'){
+        expandRange(spec.y1, spec.m1, spec.d1, spec.y2, spec.m2, spec.d2, type, cleanTitle);
+      } else if(spec.kind === 'two'){
+        addEv(spec.y, spec.m, spec.d1, type, cleanTitle);
+        addEv(spec.y, spec.m, spec.d2, type, cleanTitle);
+      } else {
+        addEv(spec.y, spec.m, spec.d1, type, cleanTitle);
+      }
+    }
+  }
+
+  // Fallback: if no month headers were found in PDF, generate default 12 months from session input
+  if(!finalBlocks.length){
+    const sessVal = (document.getElementById('shSession') && document.getElementById('shSession').value.trim()) || '2026-27';
+    const sm = sessVal.match(/(20\d{2})/);
+    const yStart = sm ? parseInt(sm[1], 10) : 2026;
+    for(let i = 0; i < 12; i++){
+      const mIdx = (3 + i) % 12;
+      const yr = mIdx >= 3 ? yStart : yStart + 1;
+      finalBlocks.push({ year: yr, month: mIdx, lines: [], pdfSummary: null });
+    }
+  }
+
+  const sessInp = document.getElementById('shSession');
+  const finalSession = detectedSession || (sessInp && sessInp.value.trim()) || `${finalBlocks[0].year}-${String(finalBlocks[finalBlocks.length - 1].year).slice(-2)}`;
+  if(sessInp && detectedSession) sessInp.value = detectedSession;
+
+  return {
+    session: finalSession,
+    monthsMeta: finalBlocks.map(b => ({ year: b.year, month: b.month, pdfSummary: b.pdfSummary })),
+    eventsByDate
+  };
+}
+
+function getShiviraHolidayFlags(){
+  return {
+    sunday:     !document.getElementById('chkShSunday')     || document.getElementById('chkShSunday').checked,
+    gazetted:   !document.getElementById('chkShGazetted')   || document.getElementById('chkShGazetted').checked,
+    conference: !document.getElementById('chkShConference') || document.getElementById('chkShConference').checked,
+    vacation:   !document.getElementById('chkShVacation')   || document.getElementById('chkShVacation').checked
+  };
+}
+
+function buildShiviraCalendarPayload(){
+  const sd = resultState.shiviraData;
+  if(!sd || !sd.monthsMeta || !sd.monthsMeta.length) return null;
+  const flags = getShiviraHolidayFlags();
+  const monthsOut = [];
+  const flatHolidays = [];
+
+  let totDays = 0, totSundays = 0, totGazetted = 0, totConference = 0, totVacation = 0, totLocal = 0, totWorking = 0;
+
+  for(const mm of sd.monthsMeta){
+    const y = mm.year, m = mm.month;
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const firstDow = new Date(y, m, 1).getDay(); // 0=Sun..6=Sat
+    const weeks = [];
+    let curWeek = new Array(firstDow).fill(null);
+
+    const monthHolidays = [];
+    let mSun = 0, mGaz = 0, mConf = 0, mVac = 0, mLoc = 0, mRedDays = 0;
+
+    for(let d = 1; d <= daysInMonth; d++){
+      const dow = new Date(y, m, d).getDay();
+      const key = shDateKey(y, m, d);
+      const evs = sd.eventsByDate[key] || [];
+
+      const isSun = (dow === 0);
+      const gazEvs  = evs.filter(e => e.type === 'gazetted');
+      const confEvs = evs.filter(e => e.type === 'conference');
+      const vacEvs  = evs.filter(e => e.type === 'vacation');
+      const locEvs  = evs.filter(e => e.type === 'local');
+      const othEvs  = evs.filter(e => e.type === 'event');
+
+      const types = [];
+      const titles = [];
+      if(isSun && flags.sunday){ types.push('sunday'); titles.push('रविवारीय अवकाश'); }
+      if(gazEvs.length && flags.gazetted){ types.push('gazetted'); gazEvs.forEach(e => titles.push(e.title)); }
+      if(confEvs.length && flags.conference){ types.push('conference'); confEvs.forEach(e => titles.push(e.title)); }
+      if(vacEvs.length && flags.vacation){ types.push('vacation'); vacEvs.forEach(e => titles.push(e.title)); }
+      if(locEvs.length){ types.push('local'); locEvs.forEach(e => titles.push(e.title)); }
+
+      const isHoliday = types.length > 0;
+      if(isSun) mSun++;
+      if(gazEvs.length) mGaz++;
+      if(confEvs.length) mConf++;
+      if(vacEvs.length) mVac++;
+      if(locEvs.length) mLoc++;
+      if(isHoliday) mRedDays++;
+
+      const primaryType = confEvs.length && flags.conference ? 'conference'
+                        : gazEvs.length && flags.gazetted ? 'gazetted'
+                        : locEvs.length ? 'local'
+                        : vacEvs.length && flags.vacation ? 'vacation'
+                        : (isSun && flags.sunday ? 'sunday' : 'working');
+
+      const cellObj = {
+        day: d,
+        date: key,
+        weekday: SH_WEEKDAYS[dow],
+        isHoliday,
+        color: isHoliday ? 'red' : 'normal',
+        type: primaryType,
+        types,
+        holidayTitle: titles.join(' • '),
+        events: othEvs.map(e => e.title)
+      };
+      curWeek.push(cellObj);
+      if(curWeek.length === 7){
+        weeks.push(curWeek);
+        curWeek = [];
+      }
+
+      if(isHoliday){
+        const catHi = primaryType === 'conference' ? 'शैक्षिक अधिवेशन अवकाश'
+                    : primaryType === 'gazetted'   ? 'राजपत्रित अवकाश'
+                    : primaryType === 'local'      ? 'स्थानीय अवकाश'
+                    : primaryType === 'vacation'   ? 'दीर्घ अवकाश'
+                    : 'रविवारीय अवकाश';
+        monthHolidays.push({
+          date: key,
+          day: d,
+          dayName: SH_WEEKDAYS[dow],
+          dayNameHi: SH_WEEKDAYS_HI[dow],
+          type: primaryType,
+          category: catHi,
+          title: titles.join(' • '),
+          color: 'red'
+        });
+        flatHolidays.push({
+          date: key,
+          month: `${SH_MONTH_NAMES_HI[m]} ${y}`,
+          dayName: SH_WEEKDAYS[dow],
+          category: catHi,
+          title: titles.join(' • '),
+          color: 'red'
+        });
+      }
+    }
+    if(curWeek.length){
+      while(curWeek.length < 7) curWeek.push(null);
+      weeks.push(curWeek);
+    }
+
+    const workDays = daysInMonth - mRedDays;
+    totDays += daysInMonth;
+    totSundays += mSun;
+    totGazetted += mGaz;
+    totConference += mConf;
+    totVacation += mVac;
+    totLocal += mLoc;
+    totWorking += workDays;
+
+    monthsOut.push({
+      key: `${y}-${String(m + 1).padStart(2, '0')}`,
+      year: y,
+      month: m + 1,
+      monthName: `${SH_MONTH_NAMES_HI[m]} ${y}`,
+      monthNameEn: `${SH_MONTH_NAMES_EN[m]} ${y}`,
+      weekdays: SH_WEEKDAYS,
+      stats: {
+        totalDays: daysInMonth,
+        workingDays: workDays,
+        totalRedHolidays: mRedDays,
+        sundays: mSun,
+        gazetted: mGaz,
+        conference: mConf,
+        vacation: mVac,
+        local: mLoc
+      },
+      weeks,
+      holidays: monthHolidays
+    });
+  }
+
+  return {
+    format: 'shivira_calendar_v1',
+    session: sd.session,
+    title: `शिविरा पंचांग माहवार कैलेंडर ${sd.session}`,
+    weekdays: SH_WEEKDAYS,
+    holidayColor: '#DC2626',
+    summary: {
+      totalMonths: monthsOut.length,
+      totalDays: totDays,
+      workingDays: totWorking,
+      sundays: totSundays,
+      gazettedHolidays: totGazetted,
+      conferenceHolidays: totConference,
+      vacationDays: totVacation,
+      localHolidays: totLocal
+    },
+    months: monthsOut,
+    flatHolidays
+  };
+}
+
+function syncShiviraRowsFromState(){
+  const cal = buildShiviraCalendarPayload();
+  if(!cal) return;
+  resultState.columns = ['date', 'month', 'dayName', 'category', 'title', 'color'];
+  resultState.rows = cal.flatHolidays;
+}
+
+window.refreshShiviraView = function(){
+  if(resultState.mode !== 'shivira' || !resultState.shiviraData) return;
+  syncShiviraRowsFromState();
+  renderJsonView();
+  if(currentOutTab === 'calendar') renderShiviraCalendarView();
+  if(currentOutTab === 'table') renderTableEditor();
+};
+
+window.addCustomShiviraHoliday = function(){
+  const dVal = (document.getElementById('shLocalDate') && document.getElementById('shLocalDate').value) || '';
+  const tVal = (document.getElementById('shLocalTitle') && document.getElementById('shLocalTitle').value.trim()) || '';
+  if(!dVal || !tVal){ showToast('⚠️ कृपया दिनांक और अवकाश का नाम दोनों भरें'); return; }
+  if(!resultState.shiviraData){
+    loadShiviraDemoSample();
+  }
+  const evs = resultState.shiviraData.eventsByDate[dVal] || [];
+  evs.push({ type: 'local', title: tVal });
+  resultState.shiviraData.eventsByDate[dVal] = evs;
+  document.getElementById('shLocalTitle').value = '';
+  refreshShiviraView();
+  showToast(`🔴 ${dVal}: "${tVal}" लाल रंग में जुड़ गया!`);
+};
+
+window.toggleShiviraDateHoliday = function(dateKey){
+  if(!resultState.shiviraData) return;
+  const evs = resultState.shiviraData.eventsByDate[dateKey] || [];
+  const existingHol = evs.find(e => e.type !== 'event');
+  const curName = existingHol ? existingHol.title : '';
+  const res = prompt(
+    `📅 दिनांक ${dateKey} — अवकाश सेट/बदलें\n• नया अवकाश नाम लिखें (लाल रंग में दिखेगा)\n• हटाने के लिए खाली छोड़कर OK दबाएँ:`,
+    curName
+  );
+  if(res === null) return;
+  const clean = res.trim();
+  const nonHol = evs.filter(e => e.type === 'event');
+  if(clean){
+    let t = 'gazetted';
+    if(/अधिवेशन|सम्मेलन/.test(clean)) t = 'conference';
+    else if(/ग्रीष्म|मध्यावधि|शीतकालीन/.test(clean)) t = 'vacation';
+    else if(/स्थानीय|कलक्टर|मेला/.test(clean)) t = 'local';
+    nonHol.push({ type: t, title: clean });
+    resultState.shiviraData.eventsByDate[dateKey] = nonHol;
+    showToast(`🔴 ${dateKey} → "${clean}" अपडेट हुआ`);
+  } else {
+    resultState.shiviraData.eventsByDate[dateKey] = nonHol;
+    showToast(`✅ ${dateKey} से कस्टम अवकाश हटाया गया`);
+  }
+  refreshShiviraView();
+};
+
+function renderShiviraMonthCardHtml(mObj, interactive){
+  const clickAttr = (cell) => interactive ? ` onclick="toggleShiviraDateHoliday('${cell.date}')"` : '';
+  const rowsHtml = mObj.weeks.map(wk => {
+    const tds = wk.map(cell => {
+      if(!cell) return '<td class="empty"></td>';
+      let cls = '';
+      if(cell.isHoliday){
+        cls = 'is-hol';
+        if(cell.type === 'conference') cls += ' is-hol-conf';
+        else if(cell.type === 'gazetted' || cell.type === 'local') cls += ' is-hol-gaz';
+        else if(cell.type === 'vacation') cls += ' is-hol-vac';
+      }
+      if(cell.events && cell.events.length) cls += (cls ? ' ' : '') + 'has-ev';
+
+      const shortTag = !cell.isHoliday ? ''
+        : cell.type === 'conference' ? 'अधिवेशन'
+        : cell.type === 'gazetted'   ? 'राज.'
+        : cell.type === 'local'      ? 'स्थानीय'
+        : cell.type === 'vacation'   ? 'अवकाश'
+        : 'रवि';
+      const tip = [cell.holidayTitle].concat(cell.events || []).filter(Boolean).join(' | ');
+      return `<td class="${cls}" title="${esc(tip || 'कार्यदिवस')}"${clickAttr(cell)}>
+        <span class="dnum">${cell.day}</span>
+        ${shortTag ? `<span class="dtag">${shortTag}</span>` : ''}
+        ${(cell.events && cell.events.length && !cell.isHoliday) ? '<span class="ev-dot"></span>' : ''}
+      </td>`;
+    }).join('');
+    return `<tr>${tds}</tr>`;
+  }).join('');
+
+  // Compact holiday notes beneath each month (group continuous vacations cleanly)
+  const nonSunHols = mObj.holidays.filter(h => h.type !== 'sunday');
+  const noteItems = [];
+  let vacRun = null;
+  const flushVac = () => {
+    if(!vacRun) return;
+    const rng = vacRun.start === vacRun.end ? `${vacRun.start}` : `${vacRun.start}–${vacRun.end}`;
+    noteItems.push(`<div class="sh-hitem"><span class="sh-badge sh-badge-vac">दीर्घ अवकाश</span>${rng}: ${esc(vacRun.title)}</div>`);
+    vacRun = null;
+  };
+  for(const h of nonSunHols){
+    if(h.type === 'vacation'){
+      if(vacRun && vacRun.title === h.title && h.day === vacRun.end + 1){
+        vacRun.end = h.day;
+      } else {
+        flushVac();
+        vacRun = { start: h.day, end: h.day, title: h.title };
+      }
+    } else {
+      flushVac();
+      const bCls = h.type === 'conference' ? 'sh-badge sh-badge-conf' : 'sh-badge';
+      const bTxt = h.type === 'conference' ? 'शैक्षिक अधिवेशन' : (h.type === 'local' ? 'स्थानीय' : 'राजपत्रित');
+      noteItems.push(`<div class="sh-hitem"><span class="${bCls}">${bTxt}</span>${h.day} (${h.dayName}): ${esc(h.title.replace(/रविवारीय अवकाश\s*•\s*/g, ''))}</div>`);
+    }
+  }
+  flushVac();
+  if(!noteItems.length){
+    noteItems.push(`<div style="color:var(--muted);font-size:11px;">इस माह केवल रविवारीय अवकाश (${mObj.stats.sundays} दिन) हैं।</div>`);
+  }
+
+  return `<div class="sh-mcard">
+    <div class="sh-mhead">
+      <h3>📅 ${esc(mObj.monthName)}</h3>
+      <div class="sh-mbadges">
+        <span>कार्य: ${mObj.stats.workingDays}</span>
+        <span class="hol-b">अवकाश: ${mObj.stats.totalRedHolidays}</span>
+      </div>
+    </div>
+    <table class="sh-cal-tbl">
+      <thead>
+        <tr>
+          <th class="sun-h">Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="sh-hlist">${noteItems.join('')}</div>
+  </div>`;
+}
+
+window.renderShiviraCalendarView = function(){
+  const grid = document.getElementById('shCalGrid');
+  const sumBar = document.getElementById('shCalSummaryBar');
+  const sel = document.getElementById('shMonthFilter');
+  const hdg = document.getElementById('shCalHeading');
+  if(!grid) return;
+
+  const cal = buildShiviraCalendarPayload();
+  if(!cal){
+    if(sumBar) sumBar.classList.remove('show');
+    return;
+  }
+
+  if(hdg) hdg.textContent = `📅 शिविरा माहवार कैलेंडर (${cal.session})`;
+
+  // Refresh month selector options while keeping current selection
+  if(sel){
+    const prevVal = sel.value || 'all';
+    sel.innerHTML = `<option value="all">सभी ${cal.months.length} माह</option>` +
+      cal.months.map(m => `<option value="${esc(m.key)}">${esc(m.monthName)}</option>`).join('');
+    if(Array.from(sel.options).some(o => o.value === prevVal)) sel.value = prevVal;
+  }
+
+  const filterKey = (sel && sel.value) || 'all';
+  const q = (document.getElementById('searchOut').value || '').trim().toLowerCase();
+  const visibleMonths = cal.months.filter(m => {
+    if(filterKey !== 'all' && m.key !== filterKey) return false;
+    if(q && !JSON.stringify(m).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if(sumBar){
+    const s = cal.summary;
+    sumBar.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <strong style="color:var(--navy);font-size:13px;">📅 शिविरा पंचांग सत्र ${esc(cal.session)} — कुल ${s.totalMonths} माह (${s.totalDays} दिन)</strong>
+        <span class="badge b-ok">✓ कुल कार्यदिवस: ${s.workingDays}</span>
+      </div>
+      <div style="margin-top:4px;color:#B91C1C;font-weight:700;">
+        🔴 <b>रविवारीय अवकाश:</b> ${s.sundays} &nbsp;•&nbsp;
+        <b>राजपत्रित अवकाश:</b> ${s.gazettedHolidays} &nbsp;•&nbsp;
+        <b>शैक्षिक अधिवेशन:</b> ${s.conferenceHolidays} &nbsp;•&nbsp;
+        <b>दीर्घ अवकाश:</b> ${s.vacationDays} दिन${s.localHolidays ? ` &nbsp;•&nbsp; <b>स्थानीय:</b> ${s.localHolidays}` : ''}
+      </div>
+    `;
+    sumBar.classList.add('show');
+  }
+
+  grid.innerHTML = `<div class="sh-months-grid">${visibleMonths.map(m => renderShiviraMonthCardHtml(m, true)).join('')}</div>`;
+};
+
+function buildStandaloneCalendarHtml(cal, autoPrint){
+  const cards = cal.months.map(m => renderShiviraMonthCardHtml(m, false)).join('');
+  return `<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>${esc(cal.title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body{margin:0;padding:12px;font-family:'Noto Sans Devanagari','Segoe UI',sans-serif;background:#F4F7FC;color:#0F172A;}
+.hdr{background:#0F2B5B;color:#fff;padding:11px 16px;border-radius:11px;border-bottom:3px solid #FF6B00;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.hdr h1{margin:0;font-size:17px;}
+.hdr small{color:#FDE68A;font-size:11.5px;}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;font-weight:700;margin-bottom:11px;background:#fff;padding:7px 12px;border-radius:9px;border:1px solid #CBD5E1;}
+.sh-months-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+@media(max-width:900px){.sh-months-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.sh-months-grid{grid-template-columns:1fr;}}
+.sh-mcard{background:#fff;border:1.4px solid #CBD5E1;border-radius:10px;overflow:hidden;break-inside:avoid;page-break-inside:avoid;}
+.sh-mhead{background:#0F2B5B;color:#fff;padding:6px 9px;border-bottom:2.5px solid #FF6B00;display:flex;justify-content:space-between;align-items:center;}
+.sh-mhead h3{margin:0;font-size:13px;}
+.sh-mbadges{display:flex;gap:4px;font-size:9.8px;font-weight:800;}
+.sh-mbadges span{background:rgba(255,255,255,0.18);padding:1px 5px;border-radius:999px;}
+.sh-mbadges span.hol-b{background:#DC2626;}
+table.sh-cal-tbl{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;}
+table.sh-cal-tbl th{padding:4px 1px;font-size:10.4px;font-weight:800;background:#F1F5F9;color:#0F2B5B;border-bottom:1px solid #CBD5E1;}
+table.sh-cal-tbl th.sun-h{color:#DC2626;background:#FEF2F2;}
+table.sh-cal-tbl td{height:34px;padding:2px 1px;border:1px solid #E2E8F0;vertical-align:top;}
+table.sh-cal-tbl td.empty{background:#F8FAFC;}
+table.sh-cal-tbl td .dnum{font-size:11.6px;font-weight:800;display:block;line-height:1.15;}
+table.sh-cal-tbl td .dtag{font-size:7.6px;font-weight:800;display:block;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+table.sh-cal-tbl td.is-hol,table.sh-cal-tbl td.is-hol-gaz,table.sh-cal-tbl td.is-hol-vac{background:#FEE2E2 !important;color:#DC2626 !important;}
+table.sh-cal-tbl td.is-hol-conf{background:#FECACA !important;color:#991B1B !important;box-shadow:inset 0 0 0 1.4px #DC2626;}
+table.sh-cal-tbl td.is-hol .dnum{color:#DC2626 !important;}
+.sh-hlist{padding:6px 8px;background:#FFFBFB;border-top:1px dashed #FECACA;font-size:9.8px;line-height:1.4;}
+.sh-hitem{color:#B91C1C;font-weight:700;margin-bottom:2px;}
+.sh-badge{display:inline-block;font-size:8.6px;padding:0.5px 4px;border-radius:3px;margin-right:3px;background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5;}
+.sh-badge-conf{background:#DC2626;color:#fff;border-color:#991B1B;}
+.sh-badge-vac{background:#FFF1F2;color:#BE123C;border-color:#FDA4AF;}
+@media print{
+  @page{size:A4 landscape;margin:7mm;}
+  body{background:#fff;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .no-print{display:none !important;}
+  .sh-months-grid{grid-template-columns:repeat(3,1fr);gap:7px;}
+}
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <h1>📅 ${esc(cal.title)}</h1>
+      <small>रविवारीय अवकाश (${cal.summary.sundays}) • राजपत्रित अवकाश (${cal.summary.gazettedHolidays}) • शैक्षिक अधिवेशन (${cal.summary.conferenceHolidays}) • कार्यदिवस (${cal.summary.workingDays})</small>
+    </div>
+    <button class="no-print" onclick="window.print()" style="background:#FF6B00;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:800;cursor:pointer;">🖨️ प्रिंट / PDF सेव</button>
+  </div>
+  <div class="leg">
+    <span style="color:#DC2626;">🔴 लाल रंग = रविवारीय अवकाश, राजपत्रित अवकाश, शैक्षिक अधिवेशन अवकाश व दीर्घ अवकाश</span>
+    <span style="color:#0F2B5B;">⬜ सामान्य रंग = विद्यालय कार्यदिवस</span>
+  </div>
+  <div class="sh-months-grid">${cards}</div>
+  ${autoPrint ? '<script>window.onload=function(){setTimeout(function(){window.print();},400);};<\/script>' : ''}
+</body>
+</html>`;
+}
+
+window.printShiviraCalendar = function(){
+  const cal = buildShiviraCalendarPayload();
+  if(!cal){ showToast('⚠️ पहले शिविरा पंचांग कन्वर्ट करें या डेमो चलाएँ'); return; }
+  const w = window.open('', '_blank');
+  if(!w){ showToast('⚠️ पॉप-अप ब्लॉक है — कृपया अनुमति दें या HTML डाउनलोड करें'); return; }
+  w.document.open();
+  w.document.write(buildStandaloneCalendarHtml(cal, true));
+  w.document.close();
+};
+
+window.downloadShiviraCalendarHtml = function(){
+  const cal = buildShiviraCalendarPayload();
+  if(!cal){ showToast('⚠️ पहले शिविरा पंचांग कन्वर्ट करें या डेमो चलाएँ'); return; }
+  const doc = buildStandaloneCalendarHtml(cal, false);
+  const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `shivira-calendar-${cal.session || '2026-27'}.html`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast(`🌐 ${a.download} डाउनलोड हो गया ✓`);
+};
+
+window.loadShiviraDemoSample = function(){
+  const demoMonths = [
+    { year:2026, month:3,  pdfSummary:{work:23,sun:4,hol:4,utsav:1} },
+    { year:2026, month:4,  pdfSummary:{work:14,sun:5,hol:15,utsav:1} },
+    { year:2026, month:5,  pdfSummary:{work:7,sun:4,hol:21,utsav:1} },
+    { year:2026, month:6,  pdfSummary:{work:27,sun:4,hol:0,utsav:3} },
+    { year:2026, month:7,  pdfSummary:{work:23,sun:5,hol:4,utsav:4} },
+    { year:2026, month:8,  pdfSummary:{work:24,sun:4,hol:2,utsav:3} },
+    { year:2026, month:9,  pdfSummary:{work:24,sun:4,hol:4,utsav:2} },
+    { year:2026, month:10, pdfSummary:{work:14,sun:5,hol:13,utsav:2} },
+    { year:2026, month:11, pdfSummary:{work:25,sun:4,hol:2,utsav:2} },
+    { year:2027, month:0,  pdfSummary:{work:17,sun:5,hol:11,utsav:8} },
+    { year:2027, month:1,  pdfSummary:{work:23,sun:4,hol:1,utsav:3} },
+    { year:2027, month:2,  pdfSummary:{work:23,sun:4,hol:5,utsav:2} }
+  ];
+  const ev = {};
+  const add = (k, type, title) => { if(!ev[k]) ev[k] = []; ev[k].push({ type, title }); };
+  // April 2026
+  add('2026-04-03', 'gazetted', 'गुड फ्राईडे');
+  add('2026-04-11', 'gazetted', 'महात्मा ज्योतिबा फुले जयन्ती');
+  add('2026-04-14', 'gazetted', 'डॉ. भीमराव अम्बेडकर जयन्ती');
+  add('2026-04-19', 'gazetted', 'श्री परशुराम जन्मोत्सव');
+  // May-June 2026 Summer Vacation + Gazetted
+  for(let d = 17; d <= 31; d++) add(shDateKey(2026, 4, d), 'vacation', 'ग्रीष्मावकाश');
+  add('2026-05-28', 'gazetted', 'वीर सावरकर जयन्ती / ईद उल जुहा');
+  for(let d = 1; d <= 20; d++) add(shDateKey(2026, 5, d), 'vacation', 'ग्रीष्मावकाश');
+  add('2026-06-17', 'gazetted', 'महाराणा प्रताप जयन्ती');
+  add('2026-06-26', 'gazetted', 'मोहर्रम');
+  // August 2026
+  add('2026-08-09', 'gazetted', 'विश्व आदिवासी दिवस');
+  add('2026-08-15', 'gazetted', 'स्वतंत्रता दिवस (अवकाश-उत्सव)');
+  add('2026-08-26', 'gazetted', 'बाराबफात');
+  add('2026-08-28', 'gazetted', 'रक्षा बंधन');
+  // September 2026
+  add('2026-09-04', 'gazetted', 'श्री कृष्ण जन्माष्टमी');
+  add('2026-09-18', 'conference', 'शैक्षिक अधिवेशन (जिला स्तर)');
+  add('2026-09-19', 'conference', 'शैक्षिक अधिवेशन (जिला स्तर)');
+  add('2026-09-21', 'gazetted', 'श्री रामदेव जयन्ती / तेजा दशमी / खेजड़ली शहीद दिवस');
+  // October 2026
+  add('2026-10-02', 'gazetted', 'महात्मा गाँधी जयन्ती');
+  add('2026-10-11', 'gazetted', 'नवरात्रा स्थापना एवं अग्रसेन जयन्ती');
+  add('2026-10-19', 'gazetted', 'दुर्गाष्टमी');
+  add('2026-10-20', 'gazetted', 'विजयदशमी');
+  // November 2026
+  for(let d = 4; d <= 15; d++) add(shDateKey(2026, 10, d), 'vacation', 'मध्यावधि अवकाश');
+  add('2026-11-08', 'gazetted', 'दीपावली');
+  add('2026-11-09', 'gazetted', 'गोवर्धन पूजा');
+  add('2026-11-11', 'gazetted', 'भाई दूज');
+  add('2026-11-24', 'gazetted', 'गुरुनानक जयन्ती');
+  add('2026-11-27', 'conference', 'शैक्षिक अधिवेशन (राज्य स्तर)');
+  add('2026-11-28', 'conference', 'शैक्षिक अधिवेशन (राज्य स्तर)');
+  // December 2026 - January 2027
+  add('2026-12-25', 'gazetted', 'क्रिसमस डे');
+  add('2026-12-31', 'vacation', 'शीतकालीन अवकाश');
+  for(let d = 1; d <= 10; d++) add(shDateKey(2027, 0, d), 'vacation', 'शीतकालीन अवकाश');
+  add('2027-01-15', 'gazetted', 'गुरु गोविन्द सिंह जयन्ती');
+  add('2027-01-26', 'gazetted', 'गणतंत्र दिवस (अवकाश-उत्सव)');
+  // February 2027
+  add('2027-02-13', 'gazetted', 'देवनारायण जयन्ती');
+  // March 2027
+  add('2027-03-06', 'gazetted', 'महाशिवरात्रि');
+  add('2027-03-10', 'gazetted', 'ईदुलफितर');
+  add('2027-03-21', 'gazetted', 'होलिका दहन');
+  add('2027-03-22', 'gazetted', 'धुलेण्डी');
+  add('2027-03-26', 'gazetted', 'गुड फ्राईडे');
+
+  setMode('shivira');
+  selectedFiles = [];
+  renderFileChips();
+  document.getElementById('shSession').value = '2026-27';
+  resultState.mode = 'shivira';
+  resultState.meta = { source: 'shivira-2026-27-demo', totalProcessedPages: 33, extractedAt: new Date().toISOString() };
+  resultState.shiviraData = { session: '2026-27', monthsMeta: demoMonths, eventsByDate: ev };
+  syncShiviraRowsFromState();
+  resultState.rawText = 'शिविरा पंचांग 2026-27 माहवार कैलेंडर डेमो डेटा लोड किया गया।';
+  rawTextPopulated = false;
+  refreshAllOutputs();
+  switchOutTab('calendar');
+  showToast('📅 शिविरा पंचांग 2026-27 माहवार कैलेंडर (अवकाश लाल रंग में) तैयार!');
+};
+
 function sanitizeKey(raw, idx){
   let k = cleanString(raw).replace(/[:।|]+$/g, '').trim();
   if(!k) k = 'col_' + (idx + 1);
@@ -1762,6 +2677,9 @@ function buildStructuredOutput(visualRows, pagesData){
       lineCount: p.lineCount,
       text: p.text
     }));
+  } else if(currentMode === 'shivira'){
+    resultState.shiviraData = parseShiviraPanchangPages(pagesData);
+    syncShiviraRowsFromState();
   } else if(currentMode === 'kv'){
     const kvRows = [];
     const seen = new Set();
@@ -2110,6 +3028,9 @@ function buildStructuredOutput(visualRows, pagesData){
   }
 
   refreshAllOutputs();
+  if(currentMode === 'shivira'){
+    switchOutTab('calendar');
+  }
 }
 
 window.reparseFromRawText = function(){
@@ -2146,6 +3067,23 @@ function isCompactSeniorityActive(){
 
 function getActivePayloadObject(){
   const q = (document.getElementById('searchOut').value || '').trim().toLowerCase();
+  if(resultState.mode === 'shivira' && resultState.shiviraData){
+    const cal = buildShiviraCalendarPayload();
+    const fmt = (document.getElementById('shFormat') && document.getElementById('shFormat').value) || 'calendar_v1';
+    if(fmt === 'flat_holidays'){
+      return cal.flatHolidays.filter(h => !q || JSON.stringify(h).toLowerCase().includes(q));
+    }
+    const filteredMonths = cal.months.filter(m => !q || JSON.stringify(m).toLowerCase().includes(q));
+    return {
+      format: cal.format,
+      session: cal.session,
+      title: cal.title,
+      weekdays: cal.weekdays,
+      holidayColor: cal.holidayColor,
+      summary: cal.summary,
+      months: filteredMonths
+    };
+  }
   if(resultState.mode === 'pages'){
     const pages = (resultState.pagesData || []).filter(p => !q || JSON.stringify(p).toLowerCase().includes(q));
     return { meta: resultState.meta, pages };
@@ -2211,7 +3149,7 @@ window.renderJsonView = function(){
   const bytes = new Blob([str]).size;
   const kb = bytes < 1024 ? `${bytes} B` : (bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1048576).toFixed(2)} MB`);
   const payload = getActivePayloadObject();
-  const recCount = Array.isArray(payload) ? payload.length : (payload.rows ? payload.rows.length : (payload.pages ? payload.pages.length : 0));
+  const recCount = Array.isArray(payload) ? payload.length : (payload.rows ? payload.rows.length : (payload.months ? payload.months.length : (payload.pages ? payload.pages.length : 0)));
 
   document.getElementById('stPages').textContent = resultState.meta.totalProcessedPages || 0;
   document.getElementById('stRecords').textContent = recCount;
@@ -2267,6 +3205,7 @@ window.onSearchFilter = function(){
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
     renderJsonView();
+    if(currentOutTab === 'calendar') renderShiviraCalendarView();
     if(currentOutTab === 'table') renderTableEditor();
   }, 180);
 };
@@ -2381,6 +3320,9 @@ window.addEmptyRow = function(){
 
 /* ==================== DOWNLOAD & COPY EXPORTS ==================== */
 function getBaseFileName(){
+  if(resultState.mode === 'shivira' && resultState.shiviraData){
+    return 'shivira-calendar-' + (resultState.shiviraData.session || '2026-27');
+  }
   if(isCompactSeniorityActive()){
     return (document.getElementById('spCadre') && document.getElementById('spCadre').value) || 'vice-principal';
   }
