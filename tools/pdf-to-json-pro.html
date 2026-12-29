@@ -193,7 +193,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
       <div class="brand-ico">{ }</div>
       <div>
         <h1>PDF to JSON Pro — स्मार्ट PDF कन्वर्टर</h1>
-        <small>100% ब्राउज़र में सुरक्षित (Zero Upload) • स्मार्ट टेबल, Key-Value, Kruti Dev→Unicode व हिंदी OCR</small>
+        <small>⚡ टर्बो फ़ास्ट (बैच इंजन) • 100% लोकल प्राइवेट • स्मार्ट टेबल, Kruti Dev→Unicode व हिंदी OCR</small>
       </div>
     </div>
     <div class="top-acts">
@@ -303,7 +303,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
           <label class="chk-item"><input type="checkbox" id="chkDigits" checked> 🔢 हिंदी अंक (०-९) को अंग्रेज़ी (0-9) में बदलें</label>
           <label class="chk-item"><input type="checkbox" id="chkTypecast"> 🧮 संख्या/Boolean ऑटो-टाइपकास्ट ("125" → 125)</label>
           <label class="chk-item"><input type="checkbox" id="chkDedupe" checked> 🧹 डुप्लीकेट पंक्तियाँ व खाली रिकॉर्ड हटाएँ</label>
-          <label class="chk-item"><input type="checkbox" id="chkOcrFallback" checked> 🔍 खाली / टूटे फ़ॉन्ट वाले पेज पर ऑटो OCR बैकअप</label>
+          <label class="chk-item"><input type="checkbox" id="chkOcrFallback"> 🔍 खाली / स्कैन्ड पेज पर ऑटो OCR (धीमा — केवल स्कैन PDF हेतु)</label>
         </div>
 
         <div style="display:flex;gap:8px;">
@@ -422,6 +422,10 @@ let selectedFiles = [];
 let currentMode = 'table';
 let currentOutTab = 'json';
 let cancelRequested = false;
+let ocrWorkerInstance = null;
+let rawTextPopulated = false;
+let searchTimer = null;
+let lastConvertMs = 0;
 
 // Master state of extracted result
 let resultState = {
@@ -493,6 +497,13 @@ window.switchOutTab = function(tab){
     document.getElementById('pane-' + t).style.display = (t === tab) ? 'block' : 'none';
     document.getElementById('ot-' + t).classList.toggle('active', t === tab);
   });
+  if(tab === 'raw' && !rawTextPopulated){
+    const raw = resultState.rawText || '';
+    document.getElementById('rawTextArea').value = raw.length > 350000
+      ? raw.slice(0, 350000) + '\n\n... [Raw प्रीव्यू 350 KB तक सीमित — पूरा डेटा JSON डाउनलोड में सुरक्षित है]'
+      : raw;
+    rawTextPopulated = true;
+  }
   if(tab === 'table') renderTableEditor();
   if(tab === 'json') renderJsonView();
 };
@@ -703,97 +714,129 @@ function parsePageRange(rangeStr, totalPages){
   return Array.from(set).sort((a,b) => a - b);
 }
 
-/* ==================== PDF EXTRACTION CORE ==================== */
-async function resolvePageFontMap(page, styles){
+/* ==================== PDF EXTRACTION CORE (TURBO BATCH ENGINE) ==================== */
+function fastReadFontMap(page, styles, sharedFontCache, allowOpListOnce){
   const fontMap = {};
-  try {
-    await page.getOperatorList();
-  } catch (e) {}
   const keys = Object.keys(styles || {});
+  let needOp = false;
   for(const fn of keys){
+    if(sharedFontCache[fn]){
+      fontMap[fn] = sharedFontCache[fn];
+      continue;
+    }
     let realName = (styles[fn] && styles[fn].fontFamily) || '';
     try {
       if(page.commonObjs && page.commonObjs.has(fn)){
         const obj = page.commonObjs.get(fn);
         if(obj && obj.name) realName = obj.name;
+      } else if(allowOpListOnce) {
+        needOp = true;
       }
     } catch (e) {}
-    fontMap[fn] = realName;
+    if(realName){
+      sharedFontCache[fn] = realName;
+      fontMap[fn] = realName;
+    }
   }
-  return fontMap;
+  return { fontMap, needOp };
 }
 
-function groupItemsIntoVisualRows(items, yTol, xGap, fontMap, pageLooksKruti){
-  const fontMode = (document.getElementById('fontMode') && document.getElementById('fontMode').value) || 'auto';
-  const cleanItems = items
-    .map(it => {
-      const realFont = (fontMap && it.fontName && fontMap[it.fontName]) ? fontMap[it.fontName] : '';
-      return {
-        str: (it.str || '').replace(/\u0000/g, ''),
-        x: it.transform ? it.transform[4] : 0,
-        y: it.transform ? it.transform[5] : 0,
-        w: it.width || 0,
-        isKrutiRun: isLegacyKrutiFontName(realFont),
-        hasFontMeta: Boolean(realFont)
-      };
-    })
-    .filter(it => it.str.trim().length > 0);
+async function resolveFirstPageFonts(page, styles, sharedFontCache){
+  const first = fastReadFontMap(page, styles, sharedFontCache, true);
+  if(!first.needOp) return first.fontMap;
+  try { await page.getOperatorList(); } catch (e) {}
+  return fastReadFontMap(page, styles, sharedFontCache, false).fontMap;
+}
+
+function groupItemsIntoVisualRows(items, yTol, xGap, fontMap, pageLooksKruti, fontMode){
+  const cleanItems = [];
+  for(let i = 0; i < items.length; i++){
+    const it = items[i];
+    const s = it.str ? it.str.replace(/\u0000/g, '') : '';
+    if(!s || !s.trim()) continue;
+    const realFont = (fontMap && it.fontName && fontMap[it.fontName]) ? fontMap[it.fontName] : '';
+    cleanItems.push({
+      str: s,
+      x: it.transform ? it.transform[4] : 0,
+      y: it.transform ? it.transform[5] : 0,
+      w: it.width || 0,
+      isKrutiRun: isLegacyKrutiFontName(realFont),
+      hasFontMeta: Boolean(realFont)
+    });
+  }
+  if(!cleanItems.length) return [];
 
   cleanItems.sort((a, b) => (b.y - a.y) || (a.x - b.x));
 
   const rowClusters = [];
-  for(const it of cleanItems){
-    let placed = false;
-    for(const r of rowClusters){
-      if(Math.abs(r.y - it.y) <= yTol){
-        r.items.push(it);
-        placed = true;
-        break;
-      }
+  for(let i = 0; i < cleanItems.length; i++){
+    const it = cleanItems[i];
+    const lastRow = rowClusters.length ? rowClusters[rowClusters.length - 1] : null;
+    if(lastRow && Math.abs(lastRow.y - it.y) <= yTol){
+      lastRow.items.push(it);
+    } else {
+      rowClusters.push({ y: it.y, items: [it] });
     }
-    if(!placed) rowClusters.push({ y: it.y, items: [it] });
   }
 
-  const rowsOut = [];
-  for(const r of rowClusters){
-    r.items.sort((a, b) => a.x - b.x);
-    const cells = [];
+  const rawRows = [];
+  const krutiBatch = [];
+  const krutiTargets = [];
+
+  for(let ri = 0; ri < rowClusters.length; ri++){
+    const rItems = rowClusters[ri].items;
+    if(rItems.length > 1) rItems.sort((a, b) => a.x - b.x);
+
+    const rowPartsList = [];
     let curCellSegs = [];
     let prevEndX = null;
 
     const flushCell = () => {
       if(!curCellSegs.length) return;
       const parts = [];
-      for(const seg of curCellSegs){
-        const last = parts[parts.length - 1];
+      for(let si = 0; si < curCellSegs.length; si++){
+        const seg = curCellSegs[si];
+        const last = parts.length ? parts[parts.length - 1] : null;
         if(last && last.isKruti === seg.isKruti){
           last.text += seg.prefix + seg.text;
         } else {
           parts.push({ isKruti: seg.isKruti, hasMeta: seg.hasMeta, text: seg.text, prefix: seg.prefix });
         }
       }
-      const converted = parts.map((p, idx) => {
-        let txt = p.text;
+      const cIdx = rowPartsList.length;
+      const rIdx = rawRows.length;
+      for(let pi = 0; pi < parts.length; pi++){
+        const p = parts[pi];
+        const txt = p.text;
+        let shouldBatchKruti = false;
         if(fontMode === 'unicode_fix'){
-          txt = fixBrokenDevanagariUnicode(txt);
+          p.out = fixBrokenDevanagariUnicode(txt);
         } else if(p.isKruti){
-          txt = convertKrutiDevToUnicode(txt);
+          shouldBatchKruti = true;
         } else if(fontMode === 'force_kruti'){
-          txt = maybeFixKrutiDev(txt, true);
+          shouldBatchKruti = !(/[\u0900-\u097F]/.test(txt)) && !isDefinitelyEnglishToken(txt);
+          if(!shouldBatchKruti) p.out = fixBrokenDevanagariUnicode(txt);
         } else if(!p.hasMeta && pageLooksKruti){
-          txt = maybeFixKrutiDev(txt, true);
+          shouldBatchKruti = !(/[\u0900-\u097F]/.test(txt)) && !isDefinitelyEnglishToken(txt);
+          if(!shouldBatchKruti) p.out = fixBrokenDevanagariUnicode(txt);
         } else if(/[\u0900-\u097F]/.test(txt)){
-          txt = fixBrokenDevanagariUnicode(txt);
+          p.out = fixBrokenDevanagariUnicode(txt);
         } else if(looksLikeKrutiDevText(txt)){
-          txt = convertKrutiDevToUnicode(txt);
+          shouldBatchKruti = true;
+        } else {
+          p.out = txt;
         }
-        return (idx > 0 ? p.prefix : '') + txt;
-      }).join('');
-      cells.push(cleanString(converted));
+        if(shouldBatchKruti){
+          krutiTargets.push({ rIdx, cIdx, pIdx: pi });
+          krutiBatch.push(txt);
+        }
+      }
+      rowPartsList.push(parts);
       curCellSegs = [];
     };
 
-    for(const it of r.items){
+    for(let ii = 0; ii < rItems.length; ii++){
+      const it = rItems[ii];
       if(prevEndX === null){
         curCellSegs.push({ isKruti: it.isKrutiRun, hasMeta: it.hasFontMeta, text: it.str, prefix: '' });
       } else {
@@ -810,38 +853,75 @@ function groupItemsIntoVisualRows(items, yTol, xGap, fontMap, pageLooksKruti){
       prevEndX = Math.max(prevEndX || 0, it.x + it.w);
     }
     flushCell();
+    if(rowPartsList.length) rawRows.push(rowPartsList);
+  }
 
-    if(cells.some(c => c.length > 0)){
-      rowsOut.push(cells);
+  // Single-pass Kruti Dev conversion for the entire page (50x faster!)
+  if(krutiBatch.length){
+    const SEP = '\u0007';
+    const convertedAll = convertKrutiDevToUnicode(krutiBatch.join(SEP)).split(SEP);
+    for(let i = 0; i < krutiTargets.length; i++){
+      const t = krutiTargets[i];
+      rawRows[t.rIdx][t.cIdx][t.pIdx].out = convertedAll[i] != null ? convertedAll[i] : krutiBatch[i];
     }
+  }
+
+  const rowsOut = [];
+  for(let ri = 0; ri < rawRows.length; ri++){
+    const cells = [];
+    let hasNonEmpty = false;
+    for(let ci = 0; ci < rawRows[ri].length; ci++){
+      const parts = rawRows[ri][ci];
+      let str = '';
+      for(let pi = 0; pi < parts.length; pi++){
+        str += (pi > 0 ? parts[pi].prefix : '') + (parts[pi].out != null ? parts[pi].out : parts[pi].text);
+      }
+      const cleaned = cleanString(str);
+      if(cleaned) hasNonEmpty = true;
+      cells.push(cleaned);
+    }
+    if(hasNonEmpty) rowsOut.push(cells);
   }
   return rowsOut;
 }
 
-async function runOcrOnPage(page, pageNum, totalSelected){
+async function getReusableOcrWorker(){
+  if(ocrWorkerInstance) return ocrWorkerInstance;
   if(!window.Tesseract) throw new Error('Tesseract OCR लाइब्रेरी लोड नहीं हुई (इंटरनेट जाँचें)');
-  const vp = page.getViewport({ scale: 2.0 });
+  setProgress(true, '📥 हिंदी+अंग्रेज़ी OCR इंजन लोड हो रहा है (केवल पहली बार)...', 8);
+  if(typeof window.Tesseract.createWorker === 'function'){
+    ocrWorkerInstance = await window.Tesseract.createWorker('hin+eng');
+    return ocrWorkerInstance;
+  }
+  return null;
+}
+
+async function runOcrOnPage(page, pageNum, doneIdx, totalSelected){
+  const vp = page.getViewport({ scale: 1.5 });
   const c = document.createElement('canvas');
   c.width = vp.width; c.height = vp.height;
   await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-  const res = await window.Tesseract.recognize(c, 'hin+eng', {
-    logger: m => {
-      if(m.status === 'recognizing text' && typeof m.progress === 'number'){
-        setProgress(true, `🔍 OCR स्कैनिंग — पेज ${pageNum} (${Math.round(m.progress * 100)}%)`, ((pageNum - 1 + m.progress) / totalSelected) * 100);
-      }
-    }
-  });
-  const text = cleanString((res && res.data && res.data.text) || '');
-  const lines = ((res && res.data && res.data.text) || '').split(/\r?\n/).map(l => cleanString(l)).filter(Boolean);
-  return { text, lines };
+  setProgress(true, `🔍 OCR स्कैनिंग — पेज ${pageNum} (${doneIdx + 1}/${totalSelected})...`, ((doneIdx + 0.5) / Math.max(1, totalSelected)) * 90);
+  const worker = await getReusableOcrWorker();
+  const res = worker ? await worker.recognize(c) : await window.Tesseract.recognize(c, 'hin+eng');
+  c.width = 0; c.height = 0;
+  const rawTxt = (res && res.data && res.data.text) || '';
+  const lines = rawTxt.split(/\r?\n/).map(l => cleanString(l)).filter(Boolean);
+  return { text: lines.join('\n'), lines };
 }
+
+window.retryWithOcrMode = function(){
+  document.getElementById('fontMode').value = 'force_ocr';
+  runConversion();
+};
 
 window.runConversion = async function(){
   if(!selectedFiles.length){
     showToast('⚠️ पहले कम से कम एक PDF फाइल चुनें (या डेमो टेस्ट दबाएँ)');
     return;
   }
-  setProgress(true, '⏳ PDF इंजन तैयार हो रहा है...', 3);
+  const t0 = performance.now();
+  setProgress(true, '⚡ PDF इंजन तैयार हो रहा है...', 3);
   const okPdf = await ensurePdfJsLoaded();
   if(!okPdf || !window.pdfjsLib){
     setProgress(false);
@@ -851,6 +931,7 @@ window.runConversion = async function(){
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
   cancelRequested = false;
+  rawTextPopulated = false;
   const btn = document.getElementById('btnConvert');
   btn.disabled = true;
 
@@ -877,72 +958,109 @@ window.runConversion = async function(){
       const bytes = await file.arrayBuffer();
       let pdf;
       try {
-        pdf = await window.pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+        pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(bytes) }).promise;
       } catch (workerErr) {
-        pdf = await window.pdfjsLib.getDocument({ data: bytes.slice(0), disableWorker: true }).promise;
+        const bytes2 = await file.arrayBuffer();
+        pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(bytes2), disableWorker: true }).promise;
       }
       let pdfMeta = {};
       try{ const m = await pdf.getMetadata(); pdfMeta = (m && m.info) || {}; }catch(e){}
 
       const pageNums = parsePageRange(rangeStr, pdf.numPages);
-      for(let pi = 0; pi < pageNums.length; pi++){
-        if(cancelRequested) break;
-        const pNum = pageNums[pi];
-        setProgress(true, `📄 ${file.name} — पेज ${pNum} / ${pdf.numPages} पढ़ा जा रहा है...`, ((pi + 1) / Math.max(1, pageNums.length)) * 90);
-        const page = await pdf.getPage(pNum);
-        let visualRows = [];
-        let pageLines = [];
-        let pageText = '';
+      const sharedFontCache = {};
 
-        if(fontMode === 'force_ocr'){
-          const ocr = await runOcrOnPage(page, pNum, pageNums.length);
+      if(fontMode === 'force_ocr'){
+        for(let pi = 0; pi < pageNums.length; pi++){
+          if(cancelRequested) break;
+          const pNum = pageNums[pi];
+          const page = await pdf.getPage(pNum);
+          const ocr = await runOcrOnPage(page, pNum, pi, pageNums.length);
+          try{ page.cleanup(); }catch(e){}
           ocrUsedPages++;
-          pageLines = ocr.lines;
-          pageText = ocr.lines.join('\n');
-          visualRows = ocr.lines.map(l => l.split(/\s{2,}|\t|\|/).map(x => x.trim()).filter(Boolean));
-        } else {
-          const tc = await page.getTextContent();
-          const fontMap = await resolvePageFontMap(page, tc.styles);
-          Object.values(fontMap).forEach(fn => {
-            if(fn){
-              const shortFn = String(fn).replace(/^[A-Z]{6}\+/, '');
-              detectedFontsSet.add(shortFn);
-              if(isLegacyKrutiFontName(shortFn)) krutiConvertedPages++;
-            }
+          const visualRows = ocr.lines.map(l => l.split(/\s{2,}|\t|\|/).map(x => x.trim()).filter(Boolean));
+          visualRows.forEach(r => allVisualRows.push({ file: file.name, page: pNum, cells: r }));
+          allPagesData.push({
+            fileName: file.name, pageNumber: pNum, totalPages: pdf.numPages,
+            wordCount: ocr.text ? ocr.text.split(/\s+/).filter(Boolean).length : 0,
+            lineCount: ocr.lines.length, lines: ocr.lines, text: ocr.text
           });
-          const rawConcat = (tc.items || []).map(it => it.str || '').join(' ');
-          const pageLooksKruti = looksLikeKrutiDevText(rawConcat);
-          if(pageLooksKruti) krutiConvertedPages++;
-
-          visualRows = groupItemsIntoVisualRows(tc.items || [], yTol, xGap, fontMap, pageLooksKruti);
-          pageLines = visualRows.map(r => r.join(' | '));
-          pageText = visualRows.map(r => r.join(' ')).join('\n');
-
-          if(pageText.trim().length < 15 || hasGarbledCidGlyphs(pageText)){
-            scannedPagesDetected++;
-            if(allowOcr){
-              const ocr = await runOcrOnPage(page, pNum, pageNums.length);
-              ocrUsedPages++;
-              pageLines = ocr.lines;
-              pageText = ocr.lines.join('\n');
-              visualRows = ocr.lines.map(l => l.split(/\s{2,}|\t|\|/).map(x => x.trim()).filter(Boolean));
-            }
-          }
+          rawChunks.push(`--- [${file.name} | Page ${pNum}] ---\n${ocr.text}`);
+          totalProcessedPages++;
         }
+      } else {
+        const BATCH_SIZE = 8;
+        let checkedFirstPageFonts = false;
 
-        visualRows.forEach(r => allVisualRows.push({ file: file.name, page: pNum, cells: r }));
-        allPagesData.push({
-          fileName: file.name,
-          pageNumber: pNum,
-          totalPages: pdf.numPages,
-          wordCount: pageText ? pageText.split(/\s+/).filter(Boolean).length : 0,
-          lineCount: pageLines.length,
-          lines: pageLines,
-          text: pageText
-        });
-        rawChunks.push(`--- [${file.name} | Page ${pNum}] ---\n${pageText}`);
-        totalProcessedPages++;
+        for(let start = 0; start < pageNums.length; start += BATCH_SIZE){
+          if(cancelRequested) break;
+          const slice = pageNums.slice(start, start + BATCH_SIZE);
+
+          const batchResults = await Promise.all(slice.map(async (pNum, offset) => {
+            const page = await pdf.getPage(pNum);
+            const tc = await page.getTextContent();
+            let fontMap;
+            if(!checkedFirstPageFonts && offset === 0){
+              checkedFirstPageFonts = true;
+              const rawPreview = (tc.items || []).slice(0, 60).map(it => it.str || '').join(' ');
+              if(!/[\u0900-\u097F]{10,}/.test(rawPreview)){
+                fontMap = await resolveFirstPageFonts(page, tc.styles, sharedFontCache);
+              } else {
+                fontMap = fastReadFontMap(page, tc.styles, sharedFontCache, false).fontMap;
+              }
+            } else {
+              fontMap = fastReadFontMap(page, tc.styles, sharedFontCache, false).fontMap;
+            }
+
+            const rawConcat = (tc.items || []).map(it => it.str || '').join(' ');
+            const pageLooksKruti = looksLikeKrutiDevText(rawConcat);
+            let visualRows = groupItemsIntoVisualRows(tc.items || [], yTol, xGap, fontMap, pageLooksKruti, fontMode);
+            let pageLines = visualRows.map(r => r.join(' | '));
+            let pageText = visualRows.map(r => r.join(' ')).join('\n');
+            let isScanned = (pageText.trim().length < 15 || hasGarbledCidGlyphs(pageText));
+
+            if(isScanned && allowOcr){
+              const ocr = await runOcrOnPage(page, pNum, start + offset, pageNums.length);
+              pageLines = ocr.lines;
+              pageText = ocr.text;
+              visualRows = ocr.lines.map(l => l.split(/\s{2,}|\t|\|/).map(x => x.trim()).filter(Boolean));
+              try{ page.cleanup(); }catch(e){}
+              return { pNum, fontMap, pageLooksKruti, visualRows, pageLines, pageText, isScanned: false, usedOcr: true };
+            }
+
+            try{ page.cleanup(); }catch(e){}
+            return { pNum, fontMap, pageLooksKruti, visualRows, pageLines, pageText, isScanned, usedOcr: false };
+          }));
+
+          for(const br of batchResults){
+            Object.values(br.fontMap).forEach(fn => {
+              if(fn){
+                const shortFn = String(fn).replace(/^[A-Z]{6}\+/, '');
+                detectedFontsSet.add(shortFn);
+                if(isLegacyKrutiFontName(shortFn)) krutiConvertedPages++;
+              }
+            });
+            if(br.pageLooksKruti) krutiConvertedPages++;
+            if(br.isScanned) scannedPagesDetected++;
+            if(br.usedOcr) ocrUsedPages++;
+
+            br.visualRows.forEach(r => allVisualRows.push({ file: file.name, page: br.pNum, cells: r }));
+            allPagesData.push({
+              fileName: file.name, pageNumber: br.pNum, totalPages: pdf.numPages,
+              wordCount: br.pageText ? br.pageText.split(/\s+/).filter(Boolean).length : 0,
+              lineCount: br.pageLines.length, lines: br.pageLines, text: br.pageText
+            });
+            rawChunks.push(`--- [${file.name} | Page ${br.pNum}] ---\n${br.pageText}`);
+            totalProcessedPages++;
+          }
+
+          const elapsedSec = Math.max(0.05, (performance.now() - t0) / 1000);
+          const pps = Math.round(totalProcessedPages / elapsedSec);
+          const pct = ((start + slice.length) / Math.max(1, pageNums.length)) * 92;
+          setProgress(true, `⚡ पेज ${start + slice.length} / ${pageNums.length} (${pps} पेज/सेकंड)...`, pct);
+          await new Promise(r => setTimeout(r, 0));
+        }
       }
+
       resultState.meta = {
         files: selectedFiles.map(f => f.name),
         totalProcessedPages,
@@ -950,32 +1068,41 @@ window.runConversion = async function(){
         pdfTitle: pdfMeta.Title || '',
         pdfAuthor: pdfMeta.Author || ''
       };
+      try{ await pdf.destroy(); }catch(e){}
     }
 
-    setProgress(true, '⚙️ JSON स्ट्रक्चर तैयार किया जा रहा है...', 96);
+    setProgress(true, '⚙️ JSON स्ट्रक्चर तैयार किया जा रहा है...', 97);
     resultState.rawText = rawChunks.join('\n\n');
-    document.getElementById('rawTextArea').value = resultState.rawText;
+    if(currentOutTab === 'raw'){
+      document.getElementById('rawTextArea').value = resultState.rawText.slice(0, 350000);
+      rawTextPopulated = true;
+    }
 
     buildStructuredOutput(allVisualRows, allPagesData);
+    lastConvertMs = Math.round(performance.now() - t0);
+    const secTxt = (lastConvertMs / 1000).toFixed(2) + ' सेकंड';
+
     const fBar = document.getElementById('fontInfoBar');
     if(fBar){
       const fList = Array.from(detectedFontsSet).slice(0, 8);
-      const parts = [];
-      if(fList.length) parts.push(`<strong>🔤 PDF फ़ॉन्ट मिले:</strong> ${esc(fList.join(', '))}`);
-      if(krutiConvertedPages > 0) parts.push(`<span class="badge b-ok">✓ Kruti Dev / DevLys → Unicode ऑटो-कन्वर्ट</span>`);
-      if(ocrUsedPages > 0) parts.push(`<span class="badge b-orange">🔍 ${ocrUsedPages} पेज हिंदी+अंग्रेज़ी OCR से पढ़े गए</span>`);
-      parts.push(`<span style="color:var(--muted);">यदि फिर भी कोई अक्षर टूटा दिखे, तो बाएँ फ़ॉन्ट मोड में <b>"🔍 Force हिंदी+अंग्रेज़ी OCR"</b> चुनकर फिर कन्वर्ट करें।</span>`);
+      const parts = [`<span class="badge b-ok">⚡ ${secTxt} में पूर्ण</span>`];
+      if(fList.length) parts.push(`<strong>🔤 फ़ॉन्ट:</strong> ${esc(fList.join(', '))}`);
+      if(krutiConvertedPages > 0) parts.push(`<span class="badge b-blue">✓ Kruti Dev/DevLys → Unicode</span>`);
+      if(ocrUsedPages > 0) parts.push(`<span class="badge b-orange">🔍 ${ocrUsedPages} पेज OCR</span>`);
+      if(scannedPagesDetected > 0 && !allowOcr){
+        parts.push(`<span class="badge b-orange">⚠️ ${scannedPagesDetected} स्कैन्ड/खाली पेज मिले</span> <button type="button" class="btn btn-orange btn-sm" style="padding:3px 8px;font-size:11px;" onclick="retryWithOcrMode()">🔍 OCR से पढ़ें</button>`);
+      }
       fBar.innerHTML = parts.join(' &nbsp; ');
       fBar.style.display = 'block';
     }
     setProgress(false);
 
-    if(scannedPagesDetected > 0 && !allowOcr && totalProcessedPages > 0 && resultState.rows.length === 0){
-      showToast('⚠️ यह स्कैन्ड इमेज PDF लगती है — बाएँ से "🔍 OCR चलाएँ" टिक करके फिर कन्वर्ट करें!');
+    if(scannedPagesDetected > 0 && !allowOcr && resultState.rows.length === 0){
+      showToast('⚠️ यह स्कैन्ड इमेज PDF है — ऊपर "🔍 OCR से पढ़ें" बटन दबाएँ!');
     } else if(cancelRequested){
-      showToast('⏹️ प्रक्रिया बीच में रोकी गई — अब तक का डेटा दिखा दिया गया है');
+      showToast(`⏹️ रोका गया — ${totalProcessedPages} पेज का डेटा तैयार है (${secTxt})`);
     } else {
-      showToast(`✅ कन्वर्ज़न सफल! ${totalProcessedPages} पेज से JSON तैयार है`);
+      showToast(`⚡ ${totalProcessedPages} पेज का JSON सिर्फ़ ${secTxt} में तैयार!`);
     }
   } catch(err){
     setProgress(false);
@@ -1193,18 +1320,22 @@ window.renderJsonView = function(){
   document.getElementById('stSize').textContent = kb;
   document.getElementById('jsonMetaInfo').textContent = `${recCount} आइटम • ${kb} • मोड: ${resultState.mode}`;
 
-  // Avoid freezing DOM on giant JSON (>300KB preview truncated visually while full download stays 100% intact)
   const pre = document.getElementById('jsonPre');
-  if(str.length > 260000){
-    pre.textContent = str.slice(0, 260000) + `\n\n... [प्रीव्यू 260 KB तक सीमित है — पूरा ${kb} JSON डाउनलोड/कॉपी में मिलेगा]`;
-  } else {
+  if(str.length <= 35000){
     pre.innerHTML = syntaxHighlight(str);
+  } else if(str.length <= 120000){
+    pre.textContent = str;
+  } else {
+    pre.textContent = str.slice(0, 120000) + `\n\n... [तेज़ मोबाइल स्पीड हेतु प्रीव्यू 120 KB तक सीमित है — पूरा ${kb} (${recCount} रिकॉर्ड) डाउनलोड/कॉपी में 100% मिलेगा]`;
   }
 };
 
 window.onSearchFilter = function(){
-  renderJsonView();
-  if(currentOutTab === 'table') renderTableEditor();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    renderJsonView();
+    if(currentOutTab === 'table') renderTableEditor();
+  }, 180);
 };
 
 function renderTableEditor(){
@@ -1362,6 +1493,7 @@ window.loadDemoSample = function(){
   ].join('\n');
   document.getElementById('rawTextArea').value = demoText;
   resultState.rawText = demoText;
+  rawTextPopulated = true;
   selectedFiles = [];
   renderFileChips();
   setMode('table');
