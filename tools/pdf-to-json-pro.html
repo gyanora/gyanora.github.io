@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F2B5B">
+<title>PDF to JSON Pro — स्मार्ट PDF से JSON कन्वर्टर (टेबल, OCR, Kruti Dev व एडिटर) | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+:root{
+  --navy:#0F2B5B;
+  --royal:#183E80;
+  --orange:#FF6B00;
+  --orange-dark:#D95800;
+  --orange-soft:#FFF7ED;
+  --blue:#2563EB;
+  --sky:#EEF4FF;
+  --bg:#F4F7FC;
+  --card:#FFFFFF;
+  --ink:#0F172A;
+  --muted:#475569;
+  --line:#CBD5E1;
+  --ok:#15803D;
+  --ok-bg:#ECFDF5;
+  --err:#DC2626;
+  --err-bg:#FEF2F2;
+  --code-bg:#0B1324;
+  --code-ink:#E2E8F0;
+  --shadow:0 6px 22px rgba(15,43,91,0.08);
+  --radius:14px;
+}
+body.dark{
+  --bg:#0A1120;
+  --card:#121E36;
+  --ink:#F8FAFC;
+  --muted:#94A3B8;
+  --line:#26385C;
+  --sky:#182848;
+  --orange-soft:#2D1E12;
+  --ok-bg:#0F291E;
+  --err-bg:#2E1216;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:'Noto Sans Devanagari','Segoe UI',system-ui,sans-serif;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#091A3A 0%,var(--navy) 62%,var(--royal) 100%);color:#fff;padding:10px 14px;border-bottom:3px solid var(--orange);box-shadow:0 4px 16px rgba(9,26,58,0.24);}
+.topbar-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--orange),#F59E0B);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.28);}
+.brand h1{margin:0;font-size:17px;font-weight:800;line-height:1.2;}
+.brand small{display:block;font-size:11.3px;color:#FDE68A;font-weight:600;margin-top:1px;}
+.top-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1.5px solid transparent;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;transition:all .15s;white-space:nowrap;}
+.btn:hover:not(:disabled){opacity:.94;transform:translateY(-1px);}
+.btn:active:not(:disabled){transform:scale(0.98);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn-orange{background:var(--orange);color:#fff;border-color:var(--orange-dark);box-shadow:0 4px 12px rgba(255,107,0,0.22);}
+.btn-navy{background:var(--navy);color:#fff;border-color:var(--navy);}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-green{background:var(--ok);color:#fff;}
+.btn-red{background:var(--err);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.34);}
+.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;}
+.btn-full{width:100%;}
+
+main{max-width:1280px;width:100%;margin:0 auto;padding:14px 12px 40px;flex:1;}
+
+/* Cards & Layouts */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:14px;box-shadow:var(--shadow);}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1.5px dashed var(--line);padding-bottom:8px;margin-bottom:12px;}
+.card-head h2{margin:0;font-size:15.5px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:6px;}
+body.dark .card-head h2{color:#FDE68A;}
+
+.workspace{display:grid;grid-template-columns:minmax(310px,380px) minmax(0,1fr);gap:14px;align-items:start;}
+@media(max-width:960px){.workspace{grid-template-columns:1fr;}}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+@media(max-width:640px){
+  .grid2,.grid3{grid-template-columns:1fr;}
+  .grid4{grid-template-columns:repeat(2,1fr);}
+}
+
+/* Dropzone */
+.dropzone{border:2.5px dashed var(--blue);background:var(--sky);border-radius:14px;padding:18px 14px;text-align:center;cursor:pointer;transition:all .16s;position:relative;}
+.dropzone:hover,.dropzone.dragover{border-color:var(--orange);background:var(--orange-soft);}
+.dropzone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.dz-ico{font-size:34px;line-height:1;margin-bottom:6px;}
+.dz-title{font-size:14.5px;font-weight:800;color:var(--navy);}
+body.dark .dz-title{color:#FDE68A;}
+.dz-sub{font-size:11.8px;color:var(--muted);margin-top:3px;}
+
+.file-chips{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+.fchip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--sky);border:1px solid var(--line);border-left:4px solid var(--orange);padding:7px 10px;border-radius:9px;font-size:12px;}
+.fchip-name{font-weight:800;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+body.dark .fchip-name{color:#E2E8F0;}
+
+/* Form Controls */
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;}
+input[type="text"],input[type="number"],select,textarea{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13.2px;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,0,0.14);}
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px;}
+.mode-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 8px;text-align:left;cursor:pointer;font-family:inherit;transition:all .14s;}
+.mode-btn:hover{border-color:var(--navy);}
+.mode-btn.active{border-color:var(--orange);background:var(--orange-soft);box-shadow:0 0 0 2px rgba(255,107,0,0.18);}
+.mode-btn strong{display:block;font-size:12.4px;color:var(--navy);}
+body.dark .mode-btn strong{color:#FDE68A;}
+.mode-btn span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;line-height:1.25;}
+
+.chk-list{display:flex;flex-direction:column;gap:6px;background:var(--sky);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:10px;}
+.chk-item{display:flex;align-items:center;gap:7px;font-size:12.3px;font-weight:700;cursor:pointer;}
+.chk-item input{width:15px;height:15px;accent-color:var(--orange);flex-shrink:0;}
+
+/* Progress */
+.prog-box{display:none;background:var(--sky);border:1.5px solid var(--blue);border-radius:11px;padding:10px 12px;margin-top:10px;}
+.prog-box.show{display:block;}
+.prog-bar-bg{height:9px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px;}
+.prog-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--navy),var(--orange));transition:width .18s;}
+
+/* Stats Row */
+.stat-box{background:var(--sky);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:11px;padding:9px 11px;}
+.stat-box small{display:block;font-size:11px;font-weight:700;color:var(--muted);}
+.stat-box strong{display:block;font-size:18px;font-weight:800;color:var(--navy);line-height:1.2;margin-top:2px;}
+body.dark .stat-box strong{color:#FDE68A;}
+
+/* Output Tabs */
+.out-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.out-tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:7px 12px;border-radius:9px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;}
+.out-tab.active{background:var(--navy);color:#fff;border-color:var(--orange);}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.2px;font-weight:800;}
+.b-ok{background:var(--ok-bg);color:var(--ok);border:1px solid rgba(21,128,61,0.3);}
+.b-orange{background:var(--orange-soft);color:var(--orange-dark);border:1px solid rgba(255,107,0,0.35);}
+.b-blue{background:var(--sky);color:var(--blue);border:1px solid rgba(37,99,235,0.3);}
+
+/* JSON Code Viewer */
+.json-wrap{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid #1E293B;background:var(--code-bg);}
+.json-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#162036;padding:8px 11px;border-bottom:1px solid #26385C;color:#E2E8F0;font-size:12px;}
+.json-pre{margin:0;padding:13px;max-height:560px;overflow:auto;font-family:'JetBrains Mono',Consolas,monospace;font-size:12.4px;line-height:1.52;color:var(--code-ink);white-space:pre;tab-size:2;}
+.jk{color:#7DD3FC;}
+.js{color:#86EFAC;}
+.jn{color:#FDBA74;}
+.jb{color:#F472B6;}
+.jnull{color:#94A3B8;}
+
+/* Editable Table & Column Key Mapper */
+.key-map-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:9px;background:var(--sky);border:1px solid var(--line);border-radius:10px;}
+.key-chip{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:11.8px;}
+.key-chip input{width:115px;padding:3px 6px;font-size:11.8px;border:1px solid var(--line);border-radius:5px;font-weight:700;}
+.key-chip button{border:none;background:transparent;color:var(--err);cursor:pointer;font-weight:800;font-size:13px;padding:0 3px;}
+
+.tbl-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px;}
+table.ed-tbl{width:100%;border-collapse:collapse;font-size:12.4px;}
+table.ed-tbl th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;padding:8px 9px;text-align:left;font-weight:800;white-space:nowrap;border:1px solid #1E3A8A;}
+table.ed-tbl td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;min-width:95px;}
+table.ed-tbl tr:nth-child(even) td{background:rgba(15,43,91,0.03);}
+table.ed-tbl td[contenteditable="true"]:focus{outline:2px solid var(--orange);background:var(--orange-soft);}
+
+.empty-state{padding:44px 18px;text-align:center;color:var(--muted);}
+.empty-state .e-ico{font-size:44px;margin-bottom:8px;}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;z-index:200;border-left:4px solid var(--orange);box-shadow:0 8px 24px rgba(0,0,0,0.32);display:none;max-width:92%;text-align:center;}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;border-top:3px solid var(--orange);font-size:12px;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">{ }</div>
+      <div>
+        <h1>PDF to JSON Pro — स्मार्ट PDF कन्वर्टर</h1>
+        <small>100% ब्राउज़र में सुरक्षित (Zero Upload) • स्मार्ट टेबल, Key-Value, Kruti Dev→Unicode व हिंदी OCR</small>
+      </div>
+    </div>
+    <div class="top-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="loadDemoSample()">🧪 डेमो टेस्ट</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="workspace">
+    <!-- ==================== LEFT COLUMN: UPLOAD & PRO SETTINGS ==================== -->
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <h2>📂 1. PDF फाइल चुनें (1 या अधिक)</h2>
+          <span class="badge b-ok">🔒 100% लोकल</span>
+        </div>
+
+        <div class="dropzone" id="dropZone">
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple onchange="handlePdfFiles(event)">
+          <div class="dz-ico">📄 ➡️ { }</div>
+          <div class="dz-title">PDF यहाँ क्लिक करके चुनें या Drag &amp; Drop करें</div>
+          <div class="dz-sub">एक साथ कई PDF जोड़कर मर्ज JSON बना सकते हैं • कोई डेटा सर्वर पर नहीं जाता</div>
+        </div>
+
+        <div class="file-chips" id="fileChips"></div>
+
+        <div class="prog-box" id="progBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--navy);">
+            <span id="progMsg">⏳ PDF प्रोसेस हो रही है...</span>
+            <span id="progPct">0%</span>
+          </div>
+          <div class="prog-bar-bg"><div class="prog-bar-fill" id="progFill"></div></div>
+          <div style="margin-top:7px;text-align:right;">
+            <button type="button" class="btn btn-red btn-sm" onclick="cancelExtraction()">⏹️ रोकें</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>⚙️ 2. एक्सट्रैक्शन मोड व प्रो सेटिंग्स</h2>
+        </div>
+
+        <div class="mode-grid" id="modeGrid">
+          <button type="button" class="mode-btn active" data-mode="table" onclick="setMode('table')">
+            <strong>📊 स्मार्ट टेबल → JSON</strong>
+            <span>कॉलम व पंक्तियों से साफ JSON Array</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="seniority" onclick="setMode('seniority')">
+            <strong>🏛️ वरिष्ठता / सूची मोड</strong>
+            <span>क्र.सं., Emp ID, नाम, जन्म/कार्यग्रहण तिथि</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="pages" onclick="setMode('pages')">
+            <strong>📄 पेज-वार स्ट्रक्चर्ड</strong>
+            <span>मेटाडेटा + हर पेज का टेक्स्ट व लाइनें</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="kv" onclick="setMode('kv')">
+            <strong>🔑 Key : Value / फॉर्म</strong>
+            <span>आदेश, रसीद, फॉर्म व नोटिस से JSON</span>
+          </button>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="pageRange">पेज रेंज (जैसे: all या 1-5, 8)</label>
+            <input type="text" id="pageRange" value="all" placeholder="all या 1-10">
+          </div>
+          <div class="field">
+            <label for="headerRowIdx">हेडर पंक्ति (Table मोड)</label>
+            <select id="headerRowIdx">
+              <option value="1" selected>पहली पंक्ति को Key बनाएँ</option>
+              <option value="0">स्वचालित Key (col_1, col_2...)</option>
+              <option value="2">दूसरी पंक्ति को Key बनाएँ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="yTol">पंक्ति संवेदनशीलता (Y-Gap px)</label>
+            <input type="number" id="yTol" value="5" min="1" max="25">
+          </div>
+          <div class="field">
+            <label for="xGap">कॉलम अंतराल (X-Gap px)</label>
+            <input type="number" id="xGap" value="18" min="5" max="120">
+          </div>
+        </div>
+
+        <div class="chk-list">
+          <label class="chk-item"><input type="checkbox" id="chkKruti" checked> 🔤 Kruti Dev / Devlys → हिंदी Unicode ऑटो-कन्वर्ट</label>
+          <label class="chk-item"><input type="checkbox" id="chkDigits" checked> 🔢 हिंदी अंक (०-९) को अंग्रेज़ी (0-9) में बदलें</label>
+          <label class="chk-item"><input type="checkbox" id="chkTypecast"> 🧮 संख्या/Boolean ऑटो-टाइपकास्ट ("125" → 125)</label>
+          <label class="chk-item"><input type="checkbox" id="chkDedupe" checked> 🧹 डुप्लीकेट पंक्तियाँ व खाली रिकॉर्ड हटाएँ</label>
+          <label class="chk-item"><input type="checkbox" id="chkOcrFallback"> 🔍 स्कैन्ड इमेज PDF हेतु हिंदी+अंग्रेज़ी OCR चलाएँ</label>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-orange btn-full" id="btnConvert" onclick="runConversion()">⚡ JSON में कन्वर्ट करें</button>
+        </div>
+      </div>
+
+      <!-- Quick JSON Paste / Validator Utility -->
+      <div class="card">
+        <div class="card-head">
+          <h2>🛠️ प्रो टिप्स</h2>
+        </div>
+        <ul style="margin:0;padding-left:18px;font-size:12px;color:var(--muted);line-height:1.6;">
+          <li>बड़ी PDF (50+ पेज) में पहले पेज रेंज <b>1-3</b> डालकर कॉलम जाँच लें, फिर <b>all</b> से पूरा कन्वर्ट करें।</li>
+          <li><b>टेबल एडिटर</b> टैब में आप किसी भी JSON Key (कॉलम नाम) या सेल को सीधे बदल सकते हैं—JSON तुरंत अपडेट होगा।</li>
+          <li>स्कैन्ड/फोटो वाली PDF के लिए <b>OCR विकल्प</b> टिक करें (पहली बार हिंदी भाषा पैक लोड होने में कुछ सेकंड लगते हैं)।</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== RIGHT COLUMN: LIVE OUTPUT, TABLE EDITOR & EXPORTS ==================== -->
+    <div>
+      <!-- Summary Stats -->
+      <div class="grid4" style="margin-bottom:12px;">
+        <div class="stat-box"><small>प्रोसेस्ड पेज</small><strong id="stPages">0</strong></div>
+        <div class="stat-box"><small>कुल रिकॉर्ड / आइटम</small><strong id="stRecords">0</strong></div>
+        <div class="stat-box"><small>कॉलम / Keys</small><strong id="stCols">0</strong></div>
+        <div class="stat-box"><small>JSON साइज</small><strong id="stSize">0 KB</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>📤 3. आउटपुट प्रीव्यू, लाइव एडिटर व एक्सपोर्ट</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="exportBar">
+            <button type="button" class="btn btn-green btn-sm" id="btnDlJson" disabled onclick="downloadJson(false)">⬇️ .JSON डाउनलोड</button>
+            <button type="button" class="btn btn-navy btn-sm" id="btnDlMin" disabled onclick="downloadJson(true)">📦 Minified .JSON</button>
+            <button type="button" class="btn btn-blue btn-sm" id="btnDlCsv" disabled onclick="downloadCsv()">📊 Excel .CSV</button>
+            <button type="button" class="btn btn-orange btn-sm" id="btnCopyJson" disabled onclick="copyJson()">📋 कॉपी JSON</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <div class="out-tabs" style="margin:0;">
+            <button type="button" class="out-tab active" id="ot-json" onclick="switchOutTab('json')">{ } JSON व्यू</button>
+            <button type="button" class="out-tab" id="ot-table" onclick="switchOutTab('table')">📊 लाइव टेबल व Key एडिटर</button>
+            <button type="button" class="out-tab" id="ot-raw" onclick="switchOutTab('raw')">📝 कच्चा टेक्स्ट (Raw)</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex:1;max-width:300px;min-width:190px;">
+            <input type="text" id="searchOut" placeholder="🔍 रिकॉर्ड / JSON में खोजें..." oninput="onSearchFilter()" style="padding:6px 10px;font-size:12.3px;">
+          </div>
+        </div>
+
+        <!-- Panel 1: JSON View -->
+        <div id="pane-json">
+          <div id="emptyState" class="empty-state">
+            <div class="e-ico">🚀</div>
+            <strong style="font-size:15px;color:var(--navy);">बाएँ तरफ़ से PDF चुनें और "JSON में कन्वर्ट करें" दबाएँ</strong>
+            <div style="font-size:12.5px;margin-top:5px;">या तुरंत फीचर देखने के लिए ऊपर <b>🧪 डेमो टेस्ट</b> बटन पर क्लिक करें।</div>
+          </div>
+          <div class="json-wrap" id="jsonWrap" style="display:none;">
+            <div class="json-toolbar">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="badge b-ok" id="jsonValidBadge">✓ Valid JSON</span>
+                <span id="jsonMetaInfo" style="color:#94A3B8;font-size:11.5px;"></span>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <select id="jsonFormatSel" onchange="renderJsonView()" style="width:auto;padding:4px 8px;font-size:11.5px;background:#0F172A;color:#fff;border-color:#334155;">
+                  <option value="pretty">Pretty (2-space)</option>
+                  <option value="min">Minified (1-line)</option>
+                  <option value="jsonl">JSONL (NDJSON)</option>
+                </select>
+              </div>
+            </div>
+            <pre class="json-pre" id="jsonPre"></pre>
+          </div>
+        </div>
+
+        <!-- Panel 2: Live Editable Table & Column Key Mapper -->
+        <div id="pane-table" style="display:none;">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <span>✏️ कॉलम का नाम (JSON Key) या किसी भी बॉक्स पर क्लिक करके सीधे एडिट करें—JSON अपने-आप अपडेट होगा।</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="addEmptyRow()">➕ नई पंक्ति जोड़ें</button>
+          </div>
+          <div class="key-map-bar" id="keyMapBar"></div>
+          <div class="tbl-wrap" id="tableWrap"></div>
+        </div>
+
+        <!-- Panel 3: Raw Extracted Text -->
+        <div id="pane-raw" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:12px;color:var(--muted);">PDF से निकाला गया मूल टेक्स्ट (आप इसे एडिट कर दोबारा पार्स भी कर सकते हैं):</span>
+            <button type="button" class="btn btn-orange btn-sm" onclick="reparseFromRawText()">🔄 इस टेक्स्ट से फिर JSON बनाएँ</button>
+          </div>
+          <textarea id="rawTextArea" rows="18" style="font-family:'JetBrains Mono','Noto Sans Devanagari',monospace;font-size:12.5px;"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <strong>PDF to JSON Pro — Gyanora Digital Utilities</strong><br>
+  100% Client-Side Privacy • PDF.js + Tesseract OCR + Kruti Dev Unicode Engine
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+let selectedFiles = [];
+let currentMode = 'table';
+let currentOutTab = 'json';
+let cancelRequested = false;
+
+// Master state of extracted result
+let resultState = {
+  mode: 'table',
+  meta: {},
+  columns: [],     // for tabular modes (table, seniority, kv)
+  rows: [],        // array of objects
+  pagesData: null, // for pages mode
+  rawText: ''
+};
+
+/* ==================== UI HELPERS ==================== */
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 2800);
+}
+window.toggleTheme = function(){
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  try{ localStorage.setItem('gyanora_theme_v1', d ? 'dark' : 'light'); }catch(e){}
+  document.getElementById('themeBtn').textContent = d ? '☀️ लाइट' : '🌙 डार्क';
+};
+try{
+  if(localStorage.getItem('gyanora_theme_v1') === 'dark'){
+    document.body.classList.add('dark');
+    document.getElementById('themeBtn').textContent = '☀️ लाइट';
+  }
+}catch(e){}
+
+function setProgress(show, msg, pct){
+  const box = document.getElementById('progBox');
+  if(!show){ box.classList.remove('show'); return; }
+  box.classList.add('show');
+  document.getElementById('progMsg').textContent = msg || '⏳ प्रोसेसिंग...';
+  const p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  document.getElementById('progPct').textContent = p + '%';
+  document.getElementById('progFill').style.width = p + '%';
+}
+
+window.cancelExtraction = function(){
+  cancelRequested = true;
+  showToast('⏹️ प्रक्रिया रोकी जा रही है...');
+};
+
+window.setMode = function(mode){
+  currentMode = mode;
+  document.querySelectorAll('#modeGrid .mode-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+  });
+};
+
+window.switchOutTab = function(tab){
+  currentOutTab = tab;
+  ['json','table','raw'].forEach(t => {
+    document.getElementById('pane-' + t).style.display = (t === tab) ? 'block' : 'none';
+    document.getElementById('ot-' + t).classList.toggle('active', t === tab);
+  });
+  if(tab === 'table') renderTableEditor();
+  if(tab === 'json') renderJsonView();
+};
+
+/* ==================== FILE SELECTION & DRAG-DROP ==================== */
+window.handlePdfFiles = function(ev){
+  const files = Array.from(ev.target.files || []).filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
+  if(!files.length){ showToast('कृपया केवल मान्य .PDF फाइल चुनें'); return; }
+  selectedFiles = selectedFiles.concat(files);
+  renderFileChips();
+  ev.target.value = '';
+};
+
+window.removePdfFile = function(idx){
+  selectedFiles.splice(idx, 1);
+  renderFileChips();
+};
+
+function renderFileChips(){
+  const box = document.getElementById('fileChips');
+  if(!selectedFiles.length){ box.innerHTML = ''; return; }
+  box.innerHTML = selectedFiles.map((f, i) => `
+    <div class="fchip">
+      <div style="min-width:0;flex:1;">
+        <div class="fchip-name">📄 ${esc(f.name)}</div>
+        <div style="font-size:10.8px;color:var(--muted);">${(f.size / 1024).toFixed(1)} KB</div>
+      </div>
+      <button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="removePdfFile(${i})">✕</button>
+    </div>`).join('');
+}
+
+const dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('dragover');
+  if(e.dataTransfer && e.dataTransfer.files){
+    handlePdfFiles({ target: { files: e.dataTransfer.files, value: '' } });
+  }
+});
+
+/* ==================== KRUTI DEV -> UNICODE + CLEANERS ==================== */
+const KD1 = ["ñ","Q+Z","sas","aa",")Z","ZZ","å","ƒ","„","…","†","‡","ˆ","‰","Š","‹","Ùk","ä","é","à","á","â","ã","í","{k","=","K","J","Vª","Mª","Ø","Ý","æ","ç","Á","xz","#",":","vks","vkS","vk","v","bZ","b","m","Å",",s",",","d","[k","x","?k","p","N","t",">","V","B","M","<",".k","r","Fk","n","/k","èk","u","i","Q","c","Hk","e",";","j","y","o","'k","\"k","l","g","ks","kS","k","h","q","w","\x60","s","S","a","¡","~","A"];
+const KD2 = ["॰","QZ+","sa","a","र्द्ध","Z","०","१","२","३","४","५","६","७","८","९","त्त","क्त","न्न","ह्न","ह्य","हृ","ह्म","द्द","क्ष","त्र","ज्ञ","श्र","ट्र","ड्र","क्र","फ्र","द्र","प्र","प्र","ग्र","रु","रू","ओ","औ","आ","अ","ई","इ","उ","ऊ","ऐ","ए","क","ख","ग","घ","च","छ","ज","झ","ट","ठ","ड","ढ","ण","त","थ","द","ध","ध","न","प","फ","ब","भ","म","य","र","ल","व","श","ष","स","ह","ो","ौ","ा","ी","ु","ू","ृ","े","ै","ं","ँ","्","।"];
+
+function maybeFixKrutiDev(text){
+  if(!document.getElementById('chkKruti').checked) return text;
+  const devChars = (text.match(/[\u0900-\u097F]/g) || []).length;
+  const asciiChars = (text.match(/[a-zA-Z]/g) || []).length;
+  const kdHints = /(jktLFkku|f'k{kk|fo|ky;|ofj"Brk|Øe|uke|fo"k;|inLFkkiu|fnukad|dk;kZy;|vkns'k|tks/kiqj|t;iqj|f'kfok|vodk'k)/;
+  if(devChars < 12 && asciiChars > 18 && kdHints.test(text)){
+    let s = text;
+    for(let i = 0; i < KD1.length; i++) s = s.split(KD1[i]).join(KD2[i]);
+    s = s.replace(/f([\u0915-\u0939])/g, '$1ि');
+    return s;
+  }
+  return text;
+}
+
+function cleanString(s){
+  let out = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  if(document.getElementById('chkDigits').checked){
+    const dev = '०१२३४५६७८९';
+    out = out.replace(/[०-९]/g, ch => String(dev.indexOf(ch)));
+  }
+  return out;
+}
+
+function maybeTypecast(val){
+  if(!document.getElementById('chkTypecast').checked) return val;
+  if(typeof val !== 'string') return val;
+  const t = val.trim();
+  if(!t) return '';
+  if(t === 'true') return true;
+  if(t === 'false') return false;
+  // Don't cast leading-zero IDs or phone-like 10-digit strings unless clearly numeric quantity
+  if(/^-?\d+(\.\d+)?$/.test(t) && !(t.length > 1 && t.startsWith('0')) && t.length <= 9){
+    return Number(t);
+  }
+  return t;
+}
+
+function parsePageRange(rangeStr, totalPages){
+  const s = String(rangeStr || 'all').trim().toLowerCase();
+  if(!s || s === 'all' || s === '*'){
+    return Array.from({length: totalPages}, (_, i) => i + 1);
+  }
+  const set = new Set();
+  s.split(',').forEach(part => {
+    const p = part.trim();
+    const m = p.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){
+      const a = Math.max(1, parseInt(m[1], 10));
+      const b = Math.min(totalPages, parseInt(m[2], 10));
+      for(let i = a; i <= b; i++) set.add(i);
+    } else if(/^\d+$/.test(p)){
+      const n = parseInt(p, 10);
+      if(n >= 1 && n <= totalPages) set.add(n);
+    }
+  });
+  return Array.from(set).sort((a,b) => a - b);
+}
+
+/* ==================== PDF EXTRACTION CORE ==================== */
+function groupItemsIntoVisualRows(items, yTol, xGap){
+  const cleanItems = items
+    .map(it => ({
+      str: (it.str || '').replace(/\u0000/g, ''),
+      x: it.transform ? it.transform[4] : 0,
+      y: it.transform ? it.transform[5] : 0,
+      w: it.width || 0
+    }))
+    .filter(it => it.str.trim().length > 0);
+
+  // Sort top-to-bottom (higher Y first in PDF coordinates), then left-to-right
+  cleanItems.sort((a, b) => (b.y - a.y) || (a.x - b.x));
+
+  const rowClusters = [];
+  for(const it of cleanItems){
+    let placed = false;
+    for(const r of rowClusters){
+      if(Math.abs(r.y - it.y) <= yTol){
+        r.items.push(it);
+        placed = true;
+        break;
+      }
+    }
+    if(!placed) rowClusters.push({ y: it.y, items: [it] });
+  }
+
+  const rowsOut = [];
+  for(const r of rowClusters){
+    r.items.sort((a, b) => a.x - b.x);
+    const cells = [];
+    let cur = null;
+    for(const it of r.items){
+      if(!cur){
+        cur = { x: it.x, endX: it.x + it.w, text: it.str };
+      } else {
+        const gap = it.x - cur.endX;
+        if(gap > xGap){
+          cells.push(cur.text.trim());
+          cur = { x: it.x, endX: it.x + it.w, text: it.str };
+        } else {
+          cur.text += (gap > 2 && !cur.text.endsWith(' ') && !it.str.startsWith(' ') ? ' ' : '') + it.str;
+          cur.endX = Math.max(cur.endX, it.x + it.w);
+        }
+      }
+    }
+    if(cur) cells.push(cur.text.trim());
+    const cleanedCells = cells.map(c => cleanString(maybeFixKrutiDev(c))).filter((c, idx, arr) => arr.length === 1 ? c.length > 0 : true);
+    if(cleanedCells.some(c => c.length > 0)){
+      rowsOut.push(cleanedCells);
+    }
+  }
+  return rowsOut;
+}
+
+async function runOcrOnPage(page, pageNum, totalSelected){
+  if(!window.Tesseract) throw new Error('Tesseract OCR लाइब्रेरी लोड नहीं हुई (इंटरनेट जाँचें)');
+  const vp = page.getViewport({ scale: 2.0 });
+  const c = document.createElement('canvas');
+  c.width = vp.width; c.height = vp.height;
+  await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+  const res = await window.Tesseract.recognize(c, 'hin+eng', {
+    logger: m => {
+      if(m.status === 'recognizing text' && typeof m.progress === 'number'){
+        setProgress(true, `🔍 OCR स्कैनिंग — पेज ${pageNum} (${Math.round(m.progress * 100)}%)`, ((pageNum - 1 + m.progress) / totalSelected) * 100);
+      }
+    }
+  });
+  const text = cleanString((res && res.data && res.data.text) || '');
+  const lines = ((res && res.data && res.data.text) || '').split(/\r?\n/).map(l => cleanString(l)).filter(Boolean);
+  return { text, lines };
+}
+
+window.runConversion = async function(){
+  if(!selectedFiles.length){
+    showToast('⚠️ पहले कम से कम एक PDF फाइल चुनें (या डेमो टेस्ट दबाएँ)');
+    return;
+  }
+  if(!window.pdfjsLib){
+    showToast('❌ PDF.js लाइब्रेरी लोड नहीं हुई — कृपया इंटरनेट कनेक्शन जाँचें');
+    return;
+  }
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  cancelRequested = false;
+  const btn = document.getElementById('btnConvert');
+  btn.disabled = true;
+
+  const yTol = Math.max(1, parseInt(document.getElementById('yTol').value, 10) || 5);
+  const xGap = Math.max(4, parseInt(document.getElementById('xGap').value, 10) || 18);
+  const allowOcr = document.getElementById('chkOcrFallback').checked;
+  const rangeStr = document.getElementById('pageRange').value;
+
+  const allVisualRows = [];
+  const allPagesData = [];
+  const rawChunks = [];
+  let totalProcessedPages = 0;
+  let scannedPagesDetected = 0;
+
+  try{
+    for(let fi = 0; fi < selectedFiles.length; fi++){
+      if(cancelRequested) break;
+      const file = selectedFiles[fi];
+      setProgress(true, `📂 ${file.name} लोड हो रही है...`, 5);
+      const bytes = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+      let pdfMeta = {};
+      try{ const m = await pdf.getMetadata(); pdfMeta = (m && m.info) || {}; }catch(e){}
+
+      const pageNums = parsePageRange(rangeStr, pdf.numPages);
+      for(let pi = 0; pi < pageNums.length; pi++){
+        if(cancelRequested) break;
+        const pNum = pageNums[pi];
+        setProgress(true, `📄 ${file.name} — पेज ${pNum} / ${pdf.numPages} पढ़ा जा रहा है...`, ((pi + 1) / Math.max(1, pageNums.length)) * 90);
+        const page = await pdf.getPage(pNum);
+        const tc = await page.getTextContent();
+        let visualRows = groupItemsIntoVisualRows(tc.items || [], yTol, xGap);
+        let pageLines = visualRows.map(r => r.join(' | '));
+        let pageText = visualRows.map(r => r.join(' ')).join('\n');
+
+        if(pageText.trim().length < 15){
+          scannedPagesDetected++;
+          if(allowOcr){
+            const ocr = await runOcrOnPage(page, pNum, pageNums.length);
+            pageLines = ocr.lines;
+            pageText = ocr.lines.join('\n');
+            visualRows = ocr.lines.map(l => l.split(/\s{2,}|\t|\|/).map(x => x.trim()).filter(Boolean));
+          }
+        }
+
+        visualRows.forEach(r => allVisualRows.push({ file: file.name, page: pNum, cells: r }));
+        allPagesData.push({
+          fileName: file.name,
+          pageNumber: pNum,
+          totalPages: pdf.numPages,
+          wordCount: pageText ? pageText.split(/\s+/).filter(Boolean).length : 0,
+          lineCount: pageLines.length,
+          lines: pageLines,
+          text: pageText
+        });
+        rawChunks.push(`--- [${file.name} | Page ${pNum}] ---\n${pageText}`);
+        totalProcessedPages++;
+      }
+      resultState.meta = {
+        files: selectedFiles.map(f => f.name),
+        totalProcessedPages,
+        extractedAt: new Date().toISOString(),
+        pdfTitle: pdfMeta.Title || '',
+        pdfAuthor: pdfMeta.Author || ''
+      };
+    }
+
+    setProgress(true, '⚙️ JSON स्ट्रक्चर तैयार किया जा रहा है...', 96);
+    resultState.rawText = rawChunks.join('\n\n');
+    document.getElementById('rawTextArea').value = resultState.rawText;
+
+    buildStructuredOutput(allVisualRows, allPagesData);
+    setProgress(false);
+
+    if(scannedPagesDetected > 0 && !allowOcr && totalProcessedPages > 0 && resultState.rows.length === 0){
+      showToast('⚠️ यह स्कैन्ड इमेज PDF लगती है — बाएँ से "🔍 OCR चलाएँ" टिक करके फिर कन्वर्ट करें!');
+    } else if(cancelRequested){
+      showToast('⏹️ प्रक्रिया बीच में रोकी गई — अब तक का डेटा दिखा दिया गया है');
+    } else {
+      showToast(`✅ कन्वर्ज़न सफल! ${totalProcessedPages} पेज से JSON तैयार है`);
+    }
+  } catch(err){
+    setProgress(false);
+    showToast('❌ त्रुटि: ' + (err.message || err));
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+function sanitizeKey(raw, idx){
+  let k = cleanString(raw).replace(/[:।|]+$/g, '').trim();
+  if(!k) k = 'col_' + (idx + 1);
+  return k;
+}
+
+function buildStructuredOutput(visualRows, pagesData){
+  resultState.mode = currentMode;
+  resultState.pagesData = pagesData;
+  const doDedupe = document.getElementById('chkDedupe').checked;
+
+  if(currentMode === 'pages'){
+    resultState.columns = ['fileName', 'pageNumber', 'wordCount', 'lineCount', 'text'];
+    resultState.rows = pagesData.map(p => ({
+      fileName: p.fileName,
+      pageNumber: p.pageNumber,
+      wordCount: p.wordCount,
+      lineCount: p.lineCount,
+      text: p.text
+    }));
+  } else if(currentMode === 'kv'){
+    const kvRows = [];
+    const seen = new Set();
+    for(const r of visualRows){
+      const joined = r.cells.join(' : ');
+      let key = '', val = '';
+      if(r.cells.length >= 2){
+        key = r.cells[0].replace(/[:\-–—]+$/, '').trim();
+        val = r.cells.slice(1).join(' | ').trim();
+      } else {
+        const m = joined.match(/^([^:\-–—]{2,60})\s*[:\-–—]\s*(.+)$/);
+        if(m){ key = m[1].trim(); val = m[2].trim(); }
+      }
+      if(key && val){
+        const sig = key + '||' + val;
+        if(doDedupe && seen.has(sig)) continue;
+        seen.add(sig);
+        kvRows.push({ page: r.page, key: maybeTypecast(key), value: maybeTypecast(val) });
+      }
+    }
+    resultState.columns = ['page', 'key', 'value'];
+    resultState.rows = kvRows;
+  } else if(currentMode === 'seniority'){
+    // Smart Seniority / Employee List Parser (Rajasthan Education / Govt PDFs)
+    const empRows = [];
+    const seen = new Set();
+    const reEmpId = /\b(RJ[A-Z]{2,4}\d{6,14}|\d{7,12})\b/i;
+    const reDate = /\b(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})\b/g;
+    const reMobile = /\b([6-9]\d{9})\b/;
+
+    for(const r of visualRows){
+      const line = r.cells.join(' ');
+      if(line.length < 6) continue;
+      // Skip obvious header lines
+      if(/^(क्र\.?\s*सं|s\.?\s*no|sr\.?\s*no|कार्मिक का नाम|employee name)/i.test(line)) continue;
+
+      const dates = line.match(reDate) || [];
+      const empM = line.match(reEmpId);
+      const mobM = line.match(reMobile);
+      const srM = r.cells[0] && r.cells[0].match(/^(\d{1,6})[.)]?$/);
+
+      if(srM || empM || dates.length >= 1 || r.cells.length >= 3){
+        const rec = {
+          srNo: srM ? maybeTypecast(srM[1]) : '',
+          empId: empM ? empM[1].toUpperCase() : '',
+          name: r.cells.length >= 2 ? (srM ? r.cells[1] : r.cells[0]) : line,
+          dob: dates[0] || '',
+          doj: dates[1] || '',
+          mobile: mobM ? mobM[1] : '',
+          details: r.cells.slice(srM ? 2 : 1).join(' | '),
+          page: r.page
+        };
+        const sig = JSON.stringify(rec);
+        if(doDedupe && seen.has(sig)) continue;
+        seen.add(sig);
+        empRows.push(rec);
+      }
+    }
+    resultState.columns = ['srNo', 'empId', 'name', 'dob', 'doj', 'mobile', 'details', 'page'];
+    resultState.rows = empRows;
+  } else {
+    // SMART TABLE MODE
+    const headerSetting = parseInt(document.getElementById('headerRowIdx').value, 10);
+    // Determine dominant column count
+    const maxCols = Math.min(25, Math.max(1, ...visualRows.map(r => r.cells.length)));
+    let headers = [];
+    let startIdx = 0;
+
+    if(headerSetting > 0 && visualRows.length >= headerSetting){
+      const hRow = visualRows[headerSetting - 1].cells;
+      const used = {};
+      for(let c = 0; c < maxCols; c++){
+        let k = sanitizeKey(hRow[c] || '', c);
+        if(used[k]){ used[k]++; k = k + '_' + used[k]; } else { used[k] = 1; }
+        headers.push(k);
+      }
+      startIdx = headerSetting;
+    } else {
+      for(let c = 0; c < maxCols; c++) headers.push('col_' + (c + 1));
+    }
+
+    const tblRows = [];
+    const seen = new Set();
+    for(let i = startIdx; i < visualRows.length; i++){
+      const cells = visualRows[i].cells;
+      if(!cells.some(c => c.length > 0)) continue;
+      // Skip repeated header lines on subsequent pages
+      if(headerSetting > 0 && cells[0] === visualRows[headerSetting - 1].cells[0] && cells[1] === visualRows[headerSetting - 1].cells[1]) continue;
+
+      const obj = {};
+      for(let c = 0; c < headers.length; c++){
+        obj[headers[c]] = maybeTypecast(cells[c] != null ? cells[c] : '');
+      }
+      const sig = JSON.stringify(obj);
+      if(doDedupe && seen.has(sig)) continue;
+      seen.add(sig);
+      tblRows.push(obj);
+    }
+    resultState.columns = headers;
+    resultState.rows = tblRows;
+  }
+
+  refreshAllOutputs();
+}
+
+window.reparseFromRawText = function(){
+  const raw = document.getElementById('rawTextArea').value.trim();
+  if(!raw){ showToast('टेक्स्ट बॉक्स खाली है'); return; }
+  const lines = raw.split(/\r?\n/).filter(l => l.trim() && !l.startsWith('--- ['));
+  const visualRows = lines.map(l => ({
+    file: 'edited-text',
+    page: 1,
+    cells: l.split(/\s*\|\s*|\t|\s{2,}/).map(c => cleanString(maybeFixKrutiDev(c))).filter(Boolean)
+  }));
+  const pagesData = [{
+    fileName: 'edited-text',
+    pageNumber: 1,
+    totalPages: 1,
+    wordCount: raw.split(/\s+/).filter(Boolean).length,
+    lineCount: lines.length,
+    lines,
+    text: raw
+  }];
+  resultState.meta = { source: 'edited-raw-text', totalProcessedPages: 1, extractedAt: new Date().toISOString() };
+  buildStructuredOutput(visualRows, pagesData);
+  switchOutTab('json');
+  showToast('✅ एडिट किए गए टेक्स्ट से नया JSON बन गया!');
+};
+
+/* ==================== OUTPUT RENDERING & LIVE EDITOR ==================== */
+function getActivePayloadObject(){
+  const q = (document.getElementById('searchOut').value || '').trim().toLowerCase();
+  if(resultState.mode === 'pages'){
+    const pages = (resultState.pagesData || []).filter(p => !q || JSON.stringify(p).toLowerCase().includes(q));
+    return { meta: resultState.meta, pages };
+  }
+  const filtered = (resultState.rows || []).filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+  return filtered;
+}
+
+function getSerializedJson(forceMin){
+  const payload = getActivePayloadObject();
+  const fmt = forceMin ? 'min' : (document.getElementById('jsonFormatSel').value || 'pretty');
+  if(fmt === 'min') return JSON.stringify(payload);
+  if(fmt === 'jsonl'){
+    const arr = Array.isArray(payload) ? payload : (payload.pages || [payload]);
+    return arr.map(item => JSON.stringify(item)).join('\n');
+  }
+  return JSON.stringify(payload, null, 2);
+}
+
+function syntaxHighlight(jsonStr){
+  const escaped = esc(jsonStr);
+  return escaped.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, m => {
+    let cls = 'jn';
+    if(/^"/.test(m)) cls = /:$/.test(m) ? 'jk' : 'js';
+    else if(/true|false/.test(m)) cls = 'jb';
+    else if(/null/.test(m)) cls = 'jnull';
+    return `<span class="${cls}">${m}</span>`;
+  });
+}
+
+function refreshAllOutputs(){
+  const hasData = (resultState.rows && resultState.rows.length > 0) || (resultState.pagesData && resultState.pagesData.length > 0);
+  document.getElementById('emptyState').style.display = hasData ? 'none' : 'block';
+  document.getElementById('jsonWrap').style.display = hasData ? 'block' : 'none';
+  ['btnDlJson','btnDlMin','btnDlCsv','btnCopyJson'].forEach(id => {
+    document.getElementById(id).disabled = !hasData;
+  });
+
+  renderJsonView();
+  if(currentOutTab === 'table') renderTableEditor();
+}
+
+window.renderJsonView = function(){
+  const str = getSerializedJson(false);
+  const bytes = new Blob([str]).size;
+  const kb = bytes < 1024 ? `${bytes} B` : (bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1048576).toFixed(2)} MB`);
+  const payload = getActivePayloadObject();
+  const recCount = Array.isArray(payload) ? payload.length : (payload.pages ? payload.pages.length : 0);
+
+  document.getElementById('stPages').textContent = resultState.meta.totalProcessedPages || 0;
+  document.getElementById('stRecords').textContent = recCount;
+  document.getElementById('stCols').textContent = resultState.columns.length;
+  document.getElementById('stSize').textContent = kb;
+  document.getElementById('jsonMetaInfo').textContent = `${recCount} आइटम • ${kb} • मोड: ${resultState.mode}`;
+
+  // Avoid freezing DOM on giant JSON (>300KB preview truncated visually while full download stays 100% intact)
+  const pre = document.getElementById('jsonPre');
+  if(str.length > 260000){
+    pre.textContent = str.slice(0, 260000) + `\n\n... [प्रीव्यू 260 KB तक सीमित है — पूरा ${kb} JSON डाउनलोड/कॉपी में मिलेगा]`;
+  } else {
+    pre.innerHTML = syntaxHighlight(str);
+  }
+};
+
+window.onSearchFilter = function(){
+  renderJsonView();
+  if(currentOutTab === 'table') renderTableEditor();
+};
+
+function renderTableEditor(){
+  const kbar = document.getElementById('keyMapBar');
+  const twrap = document.getElementById('tableWrap');
+
+  if(!resultState.columns.length || !resultState.rows.length){
+    kbar.innerHTML = '<span style="font-size:12px;color:var(--muted);">टेबल एडिट करने के लिए पहले PDF कन्वर्ट करें।</span>';
+    twrap.innerHTML = '';
+    return;
+  }
+
+  kbar.innerHTML = resultState.columns.map((col, ci) => `
+    <span class="key-chip">
+      <input type="text" value="${esc(col)}" onchange="renameColumnKey(${ci}, this.value)" title="JSON Key बदलें">
+      <button type="button" onclick="deleteColumn(${ci})" title="कॉलम हटाएँ">✕</button>
+    </span>`).join('');
+
+  const q = (document.getElementById('searchOut').value || '').trim().toLowerCase();
+  const indexedRows = resultState.rows
+    .map((r, origIdx) => ({ r, origIdx }))
+    .filter(x => !q || JSON.stringify(x.r).toLowerCase().includes(q));
+
+  const maxShow = Math.min(indexedRows.length, 250);
+  const headHtml = `<tr><th>#</th>${resultState.columns.map(c => `<th>${esc(c)}</th>`).join('')}<th>हटाएँ</th></tr>`;
+  let bodyHtml = '';
+  for(let i = 0; i < maxShow; i++){
+    const { r, origIdx } = indexedRows[i];
+    bodyHtml += `<tr>
+      <td style="font-weight:800;color:var(--muted);min-width:36px;">${origIdx + 1}</td>
+      ${resultState.columns.map((c, ci) => `<td contenteditable="true" onblur="editCell(${origIdx}, ${ci}, this.textContent)">${esc(r[c] == null ? '' : r[c])}</td>`).join('')}
+      <td style="min-width:44px;text-align:center;"><button type="button" class="btn btn-red btn-sm" style="padding:2px 6px;" onclick="deleteRow(${origIdx})">✕</button></td>
+    </tr>`;
+  }
+  if(indexedRows.length > maxShow){
+    bodyHtml += `<tr><td colspan="${resultState.columns.length + 2}" style="text-align:center;color:var(--muted);font-weight:700;">पहले ${maxShow} रिकॉर्ड दिखाए गए हैं (कुल ${indexedRows.length} रिकॉर्ड JSON में सुरक्षित हैं)</td></tr>`;
+  }
+  twrap.innerHTML = `<table class="ed-tbl"><thead>${headHtml}</thead><tbody>${bodyHtml}</tbody></table>`;
+}
+
+window.renameColumnKey = function(colIdx, newName){
+  const oldKey = resultState.columns[colIdx];
+  const clean = newName.trim();
+  if(!clean || clean === oldKey) return;
+  if(resultState.columns.includes(clean)){
+    showToast('⚠️ यह Key नाम पहले से मौजूद है');
+    renderTableEditor();
+    return;
+  }
+  resultState.columns[colIdx] = clean;
+  resultState.rows = resultState.rows.map(r => {
+    const nObj = {};
+    resultState.columns.forEach(k => {
+      nObj[k] = (k === clean) ? r[oldKey] : r[k];
+    });
+    return nObj;
+  });
+  renderTableEditor();
+  renderJsonView();
+  showToast(`✅ Key "${oldKey}" → "${clean}" अपडेट हुई`);
+};
+
+window.deleteColumn = function(colIdx){
+  if(resultState.columns.length <= 1){ showToast('कम से कम 1 कॉलम रहना आवश्यक है'); return; }
+  const key = resultState.columns[colIdx];
+  resultState.columns.splice(colIdx, 1);
+  resultState.rows.forEach(r => { delete r[key]; });
+  renderTableEditor();
+  renderJsonView();
+  showToast(`🗑️ कॉलम "${key}" हटाया गया`);
+};
+
+window.editCell = function(rowIdx, colIdx, val){
+  const key = resultState.columns[colIdx];
+  if(!resultState.rows[rowIdx] || key === undefined) return;
+  resultState.rows[rowIdx][key] = maybeTypecast(cleanString(val));
+  renderJsonView();
+};
+
+window.deleteRow = function(rowIdx){
+  resultState.rows.splice(rowIdx, 1);
+  renderTableEditor();
+  renderJsonView();
+};
+
+window.addEmptyRow = function(){
+  if(!resultState.columns.length) return;
+  const obj = {};
+  resultState.columns.forEach(c => { obj[c] = ''; });
+  resultState.rows.push(obj);
+  renderTableEditor();
+  renderJsonView();
+};
+
+/* ==================== DOWNLOAD & COPY EXPORTS ==================== */
+function getBaseFileName(){
+  if(selectedFiles.length === 1) return selectedFiles[0].name.replace(/\.pdf$/i, '');
+  if(selectedFiles.length > 1) return 'merged_pdfs_to_json';
+  return 'pdf_to_json_pro';
+}
+
+window.downloadJson = function(minified){
+  const str = getSerializedJson(minified);
+  const ext = (!minified && document.getElementById('jsonFormatSel').value === 'jsonl') ? '.jsonl' : (minified ? '.min.json' : '.json');
+  const blob = new Blob([str], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = getBaseFileName() + ext;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast(`⬇️ ${a.download} डाउनलोड हो गया ✓`);
+};
+
+window.downloadCsv = function(){
+  const cols = resultState.columns;
+  const rows = resultState.rows;
+  if(!cols.length || !rows.length){ showToast('CSV के लिए कोई टेबल डेटा नहीं है'); return; }
+  const csvEsc = v => {
+    const s = String(v == null ? '' : v);
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  const lines = [cols.map(csvEsc).join(',')];
+  rows.forEach(r => lines.push(cols.map(c => csvEsc(r[c])).join(',')));
+  // UTF-8 BOM so Hindi renders cleanly in MS Excel 2010+
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = getBaseFileName() + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast('📊 Excel-Ready CSV (Hindi UTF-8) डाउनलोड हो गया ✓');
+};
+
+window.copyJson = async function(){
+  const str = getSerializedJson(false);
+  try{
+    await navigator.clipboard.writeText(str);
+    showToast('📋 पूरा JSON क्लिपबोर्ड पर कॉपी हो गया ✓');
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = str; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('📋 पूरा JSON कॉपी हो गया ✓');
+  }
+};
+
+/* ==================== DEMO SAMPLE ==================== */
+window.loadDemoSample = function(){
+  const demoText = [
+    'क्र.सं. | कार्मिक आईडी | कार्मिक का नाम | विषय | जन्म तिथि | विद्यालय / जिला',
+    '1 | RJJO201219014521 | रमेश कुमार शर्मा | गणित | 15/07/1986 | रा.उ.मा.वि. पीपाड़ शहर, जोधपुर',
+    '2 | RJJO201419028834 | सुनीता विश्नोई | हिंदी | 04/03/1989 | रा.उ.प्रा.वि. रावनियाना, जोधपुर',
+    '3 | RJJO201619041209 | महेन्द्र सिंह राठौड़ | विज्ञान | 22/11/1990 | रा.मा.वि. बोरुन्दा, जोधपुर',
+    '4 | RJJO201819055612 | कविता चौधरी | अंग्रेज़ी | 10/01/1992 | रा.उ.मा.वि. बिलाड़ा, जोधपुर'
+  ].join('\n');
+  document.getElementById('rawTextArea').value = demoText;
+  resultState.rawText = demoText;
+  selectedFiles = [];
+  renderFileChips();
+  setMode('table');
+  reparseFromRawText();
+  showToast('🧪 डेमो डेटा लोड हो गया — JSON व टेबल एडिटर टेस्ट करें!');
+};
+
+})();
+</script>
+</body>
+</html>
