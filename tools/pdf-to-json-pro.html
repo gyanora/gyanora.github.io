@@ -45,12 +45,13 @@ body.dark{
   --err-bg:#2E1216;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:'Noto Sans Devanagari','Segoe UI',system-ui,sans-serif;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:'Noto Sans Devanagari','Segoe UI',system-ui,sans-serif;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
 
 /* Topbar */
 .topbar{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#091A3A 0%,var(--navy) 62%,var(--royal) 100%);color:#fff;padding:10px 14px;border-bottom:3px solid var(--orange);box-shadow:0 4px 16px rgba(9,26,58,0.24);}
 .topbar-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 240px;}
+.brand > div{min-width:0;flex:1;}
 .brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--orange),#F59E0B);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.28);}
 .brand h1{margin:0;font-size:17px;font-weight:800;line-height:1.2;}
 .brand small{display:block;font-size:11.3px;color:#FDE68A;font-weight:600;margin-top:1px;}
@@ -74,17 +75,19 @@ html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;backgr
 main{max-width:1280px;width:100%;margin:0 auto;padding:14px 12px 40px;flex:1;}
 
 /* Cards & Layouts */
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:14px;box-shadow:var(--shadow);}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:14px;box-shadow:var(--shadow);width:100%;max-width:100%;min-width:0;}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1.5px dashed var(--line);padding-bottom:8px;margin-bottom:12px;}
 .card-head h2{margin:0;font-size:15.5px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:6px;}
 body.dark .card-head h2{color:#FDE68A;}
 
-.workspace{display:grid;grid-template-columns:minmax(310px,380px) minmax(0,1fr);gap:14px;align-items:start;}
-@media(max-width:960px){.workspace{grid-template-columns:1fr;}}
+.workspace{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:14px;align-items:start;width:100%;max-width:100%;}
+.workspace > div{min-width:0;max-width:100%;}
+@media(max-width:960px){.workspace{grid-template-columns:minmax(0,1fr);}}
 
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}
+.grid2 > *,.grid3 > *,.grid4 > *{min-width:0;}
 @media(max-width:640px){
   .grid2,.grid3{grid-template-columns:1fr;}
   .grid4{grid-template-columns:repeat(2,1fr);}
@@ -107,7 +110,7 @@ body.dark .fchip-name{color:#E2E8F0;}
 /* Form Controls */
 .field{margin-bottom:10px;}
 .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;}
-input[type="text"],input[type="number"],select,textarea{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13.2px;outline:none;}
+input[type="text"],input[type="number"],select,textarea{width:100%;max-width:100%;min-width:0;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13.2px;outline:none;}
 input:focus,select:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,0,0.14);}
 
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px;}
@@ -145,9 +148,10 @@ body.dark .stat-box strong{color:#FDE68A;}
 .b-blue{background:var(--sky);color:var(--blue);border:1px solid rgba(37,99,235,0.3);}
 
 /* JSON Code Viewer */
-.json-wrap{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid #1E293B;background:var(--code-bg);}
+.json-wrap{position:relative;width:100%;max-width:100%;border-radius:12px;overflow:hidden;border:1.5px solid #1E293B;background:var(--code-bg);}
 .json-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#162036;padding:8px 11px;border-bottom:1px solid #26385C;color:#E2E8F0;font-size:12px;}
-.json-pre{margin:0;padding:13px;max-height:560px;overflow:auto;font-family:'JetBrains Mono',Consolas,monospace;font-size:12.4px;line-height:1.52;color:var(--code-ink);white-space:pre;tab-size:2;}
+.json-pre{margin:0;padding:13px;width:100%;max-width:100%;max-height:560px;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;font-family:'JetBrains Mono','Noto Sans Devanagari','Nirmala UI','Mangal',Consolas,monospace;font-size:12.4px;line-height:1.52;color:var(--code-ink);white-space:pre;tab-size:2;}
+.json-pre.wrap-lines{white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;}
 .jk{color:#7DD3FC;}
 .js{color:#86EFAC;}
 .jn{color:#FDBA74;}
@@ -160,7 +164,14 @@ body.dark .stat-box strong{color:#FDE68A;}
 .key-chip input{width:115px;padding:3px 6px;font-size:11.8px;border:1px solid var(--line);border-radius:5px;font-weight:700;}
 .key-chip button{border:none;background:transparent;color:var(--err);cursor:pointer;font-weight:800;font-size:13px;padding:0 3px;}
 
-.tbl-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px;}
+.tbl-wrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;max-height:520px;border:1px solid var(--line);border-radius:10px;}
+.scroll-hint{display:none;font-size:11.2px;font-weight:700;color:var(--blue);margin-bottom:5px;}
+@media(max-width:768px){
+  .scroll-hint{display:block;}
+  main{padding:10px 8px 32px;}
+  .card{padding:12px 10px;}
+  .btn-sm{padding:6px 8px;font-size:11.5px;}
+}
 table.ed-tbl{width:100%;border-collapse:collapse;font-size:12.4px;}
 table.ed-tbl th{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;padding:8px 9px;text-align:left;font-weight:800;white-space:nowrap;border:1px solid #1E3A8A;}
 table.ed-tbl td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;min-width:95px;}
@@ -278,12 +289,21 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
           </div>
         </div>
 
+        <div class="field">
+          <label for="fontMode">🔤 हिंदी फ़ॉन्ट हैंडलिंग (Kruti Dev / DevLys / Mangal / OCR)</label>
+          <select id="fontMode">
+            <option value="auto" selected>🤖 ऑटो स्मार्ट (PDF फ़ॉन्ट पहचानकर Kruti Dev/DevLys → Unicode + मात्रा फिक्स)</option>
+            <option value="force_kruti">🔤 Force Kruti Dev / DevLys → Unicode (सभी हिंदी सेल कन्वर्ट करें)</option>
+            <option value="unicode_fix">🛠️ केवल Unicode (Mangal) मात्रा व स्पेस फिक्स</option>
+            <option value="force_ocr">🔍 Force हिंदी+अंग्रेज़ी OCR (अजीब/टूटे CID फ़ॉन्ट व स्कैन हेतु 100% समाधान)</option>
+          </select>
+        </div>
+
         <div class="chk-list">
-          <label class="chk-item"><input type="checkbox" id="chkKruti" checked> 🔤 Kruti Dev / Devlys → हिंदी Unicode ऑटो-कन्वर्ट</label>
           <label class="chk-item"><input type="checkbox" id="chkDigits" checked> 🔢 हिंदी अंक (०-९) को अंग्रेज़ी (0-9) में बदलें</label>
           <label class="chk-item"><input type="checkbox" id="chkTypecast"> 🧮 संख्या/Boolean ऑटो-टाइपकास्ट ("125" → 125)</label>
           <label class="chk-item"><input type="checkbox" id="chkDedupe" checked> 🧹 डुप्लीकेट पंक्तियाँ व खाली रिकॉर्ड हटाएँ</label>
-          <label class="chk-item"><input type="checkbox" id="chkOcrFallback"> 🔍 स्कैन्ड इमेज PDF हेतु हिंदी+अंग्रेज़ी OCR चलाएँ</label>
+          <label class="chk-item"><input type="checkbox" id="chkOcrFallback" checked> 🔍 खाली / टूटे फ़ॉन्ट वाले पेज पर ऑटो OCR बैकअप</label>
         </div>
 
         <div style="display:flex;gap:8px;">
@@ -338,6 +358,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
 
         <!-- Panel 1: JSON View -->
         <div id="pane-json">
+          <div id="fontInfoBar" style="display:none;margin-bottom:9px;padding:8px 11px;border-radius:10px;background:var(--sky);border:1px solid var(--line);border-left:4px solid var(--blue);font-size:12px;"></div>
           <div id="emptyState" class="empty-state">
             <div class="e-ico">🚀</div>
             <strong style="font-size:15px;color:var(--navy);">बाएँ तरफ़ से PDF चुनें और "JSON में कन्वर्ट करें" दबाएँ</strong>
@@ -349,7 +370,8 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
                 <span class="badge b-ok" id="jsonValidBadge">✓ Valid JSON</span>
                 <span id="jsonMetaInfo" style="color:#94A3B8;font-size:11.5px;"></span>
               </div>
-              <div style="display:flex;gap:6px;align-items:center;">
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <button type="button" id="btnWrapJson" onclick="toggleJsonWrap()" style="padding:4px 8px;font-size:11.5px;border-radius:7px;border:1px solid #475569;background:#0F172A;color:#FDE68A;font-weight:700;cursor:pointer;">↩️ लाइन रैप: बंद</button>
                 <select id="jsonFormatSel" onchange="renderJsonView()" style="width:auto;padding:4px 8px;font-size:11.5px;background:#0F172A;color:#fff;border-color:#334155;">
                   <option value="pretty">Pretty (2-space)</option>
                   <option value="min">Minified (1-line)</option>
@@ -368,6 +390,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
             <button type="button" class="btn btn-outline btn-sm" onclick="addEmptyRow()">➕ नई पंक्ति जोड़ें</button>
           </div>
           <div class="key-map-bar" id="keyMapBar"></div>
+          <div class="scroll-hint">↔️ टेबल के सभी कॉलम देखने के लिए नीचे दाएँ-बाएँ स्वाइप करें</div>
           <div class="tbl-wrap" id="tableWrap"></div>
         </div>
 
@@ -377,7 +400,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
             <span style="font-size:12px;color:var(--muted);">PDF से निकाला गया मूल टेक्स्ट (आप इसे एडिट कर दोबारा पार्स भी कर सकते हैं):</span>
             <button type="button" class="btn btn-orange btn-sm" onclick="reparseFromRawText()">🔄 इस टेक्स्ट से फिर JSON बनाएँ</button>
           </div>
-          <textarea id="rawTextArea" rows="18" style="font-family:'JetBrains Mono','Noto Sans Devanagari',monospace;font-size:12.5px;"></textarea>
+          <textarea id="rawTextArea" rows="18" style="font-family:'JetBrains Mono','Noto Sans Devanagari','Nirmala UI','Mangal',monospace;font-size:12.5px;"></textarea>
         </div>
       </div>
     </div>
@@ -421,6 +444,14 @@ function showToast(msg){
   clearTimeout(window._tTmr);
   window._tTmr = setTimeout(() => t.classList.remove('show'), 2800);
 }
+window.toggleJsonWrap = function(){
+  const pre = document.getElementById('jsonPre');
+  const btn = document.getElementById('btnWrapJson');
+  if(!pre || !btn) return;
+  pre.classList.toggle('wrap-lines');
+  const on = pre.classList.contains('wrap-lines');
+  btn.textContent = on ? '↔️ लाइन रैप: चालू' : '↩️ लाइन रैप: बंद';
+};
 window.toggleTheme = function(){
   document.body.classList.toggle('dark');
   const d = document.body.classList.contains('dark');
@@ -531,22 +562,102 @@ dz.addEventListener('drop', e => {
   }
 });
 
-/* ==================== KRUTI DEV -> UNICODE + CLEANERS ==================== */
-const KD1 = ["ñ","Q+Z","sas","aa",")Z","ZZ","å","ƒ","„","…","†","‡","ˆ","‰","Š","‹","Ùk","ä","é","à","á","â","ã","í","{k","=","K","J","Vª","Mª","Ø","Ý","æ","ç","Á","xz","#",":","vks","vkS","vk","v","bZ","b","m","Å",",s",",","d","[k","x","?k","p","N","t",">","V","B","M","<",".k","r","Fk","n","/k","èk","u","i","Q","c","Hk","e",";","j","y","o","'k","\"k","l","g","ks","kS","k","h","q","w","\x60","s","S","a","¡","~","A"];
-const KD2 = ["॰","QZ+","sa","a","र्द्ध","Z","०","१","२","३","४","५","६","७","८","९","त्त","क्त","न्न","ह्न","ह्य","हृ","ह्म","द्द","क्ष","त्र","ज्ञ","श्र","ट्र","ड्र","क्र","फ्र","द्र","प्र","प्र","ग्र","रु","रू","ओ","औ","आ","अ","ई","इ","उ","ऊ","ऐ","ए","क","ख","ग","घ","च","छ","ज","झ","ट","ठ","ड","ढ","ण","त","थ","द","ध","ध","न","प","फ","ब","भ","म","य","र","ल","व","श","ष","स","ह","ो","ौ","ा","ी","ु","ू","ृ","े","ै","ं","ँ","्","।"];
+/* ==================== PRO HINDI FONT ENGINE (KRUTI DEV / DEVLYS + UNICODE FIXER) ==================== */
+const KD1 = ["ñ", "Q+Z", "sas", "aa", ")Z", "ZZ", "‘", "’", "“", "”", "å", "ƒ", "„", "…", "†", "‡", "ˆ", "‰", "Š", "‹", "¶+", "d+", "[+k", "[+", "x+", "T+", "t+", "M+", "<+", "Q+", ";+", "j+", "u+", "Ùk", "Ù", "ä", "–", "—", "é", "™", "=kk", "f=k", "à", "á", "â", "ã", "ºz", "º", "í", "{k", "{", "=", "«", "Nî", "Vî", "Bî", "Mî", "<î", "|", "K", "}", "J", "Vª", "Mª", "<ªª", "Nª", "Ø", "Ý", "nzZ", "æ", "ç", "Á", "xz", "#", ":", "v‚", "vks", "vkS", "vk", "v", "b±", "Ã", "bZ", "b", "m", "Å", ",s", ",", "_", "ô", "d", "Dk", "D", "[k", "[", "x", "Xk", "X", "Ä", "?k", "?", "³", "pkS", "p", "Pk", "P", "N", "t", "Tk", "T", ">", "÷", "¥", "ê", "ë", "V", "B", "ì", "ï", "M+", "<+", "M", "<", ".k", ".", "r", "Rk", "R", "Fk", "F", ")", "n", "/k", "èk", "/", "Ë", "è", "u", "Uk", "U", "i", "Ik", "I", "Q", "¶", "c", "Ck", "C", "Hk", "Hke", "H", "e", "Ek", "E", ";", "¸", "j", "y", "Yk", "Y", "G", "o", "Ok", "O", "'k", "'", "\"k", "\"", "l", "Lk", "L", "g", "È", "z", "Ì", "Í", "Î", "Ï", "Ñ", "Ò", "Ó", "Ô", "Ö", "Ø", "Ù", "Ük", "Ü", "‚", "ks", "kS", "k", "h", "q", "w", "`", "s", "S", "a", "¡", "%", "W", "•", "·", "∙", "·", "~j", "~", "\\", "+", " ः", "^", "*", "Þ", "ß", "(", "¼", "½", "¿", "À", "¾", "A", "-", "&", "&", "Œ", "]", "~ ", "@", "ाे", "ाॅ", "ंै", "े्र", "अौ", "अो", "आॅ"];
+const KD2 = ["॰", "QZ+", "sa", "a", "र्द्ध", "Z", "\"", "\"", "'", "'", "०", "१", "२", "३", "४", "५", "६", "७", "८", "९", "फ़्", "क़", "ख़", "ख़्", "ग़", "ज़्", "ज़", "ड़", "ढ़", "फ़", "य़", "ऱ", "ऩ", "त्त", "त्त्", "क्त", "दृ", "कृ", "न्न", "न्न्", "=k", "f=", "ह्न", "ह्य", "हृ", "ह्म", "ह्र", "ह्", "द्द", "क्ष", "क्ष्", "त्र", "त्र्", "छ्य", "ट्य", "ठ्य", "ड्य", "ढ्य", "द्य", "ज्ञ", "द्व", "श्र", "ट्र", "ड्र", "ढ्र", "छ्र", "क्र", "फ्र", "र्द्र", "द्र", "प्र", "प्र", "ग्र", "रु", "रू", "ऑ", "ओ", "औ", "आ", "अ", "ईं", "ई", "ई", "इ", "उ", "ऊ", "ऐ", "ए", "ऋ", "क्क", "क", "क", "क्", "ख", "ख्", "ग", "ग", "ग्", "घ", "घ", "घ्", "ङ", "चै", "च", "च", "च्", "छ", "ज", "ज", "ज्", "झ", "झ्", "ञ", "ट्ट", "ट्ठ", "ट", "ठ", "ड्ड", "ड्ढ", "ड़", "ढ़", "ड", "ढ", "ण", "ण्", "त", "त", "त्", "थ", "थ्", "द्ध", "द", "ध", "ध", "ध्", "ध्", "ध्", "न", "न", "न्", "प", "प", "प्", "फ", "फ्", "ब", "ब", "ब्", "भ", "भ्म", "भ्", "म", "म", "म्", "य", "य्", "र", "ल", "ल", "ल्", "ळ", "व", "व", "व्", "श", "श्", "ष", "ष्", "स", "स", "स्", "ह", "ीं", "्र", "द्द", "ट्ट", "ट्ठ", "ड्ड", "कृ", "भ", "्य", "ड्ढ", "झ्", "क्र", "त्त्", "श", "श्", "ॉ", "ो", "ौ", "ा", "ी", "ु", "ू", "ृ", "े", "ै", "ं", "ँ", "ः", "ॅ", "ऽ", "ऽ", "ऽ", "ऽ", "्र", "्", "?", "़", ":", "‘", "’", "“", "”", ";", "(", ")", "{", "}", "=", "।", ".", "-", "µ", "॰", ",", "् ", "/", "ो", "ॉ", "ैं", "्रे", "औ", "ओ", "ऑ"];
 
-function maybeFixKrutiDev(text){
-  if(!document.getElementById('chkKruti').checked) return text;
-  const devChars = (text.match(/[\u0900-\u097F]/g) || []).length;
-  const asciiChars = (text.match(/[a-zA-Z]/g) || []).length;
-  const KD_HINTS = ["jktLFkku","f'k{kk","fo|ky;","ofj\"Brk","Øe","uke","fo\"k;","inLFkkiu","fnukad","dk;kZy;","vkns'k","tks/kiqj","t;iqj","f'kfok","vodk'k"];
-  if(devChars < 12 && asciiChars > 18 && KD_HINTS.some(w => text.includes(w))){
-    let s = text;
-    for(let i = 0; i < KD1.length; i++) s = s.split(KD1[i]).join(KD2[i]);
-    s = s.replace(/f([\u0915-\u0939])/g, '$1ि');
-    return s;
+function isLegacyKrutiFontName(fontName){
+  if(!fontName) return false;
+  return /(kruti|devly|krutidev|k010|k011|k016|d010|d011|dv-?tt|walkman|agra)/i.test(String(fontName));
+}
+
+function isDefinitelyEnglishToken(tok){
+  const t = String(tok || '').trim();
+  if(!t) return true;
+  if(/^[\d.,:\/\-+()%]+$/.test(t)) return true;
+  if(/^(RJ[A-Z]{2,4}\d{5,}|https?:\/\/|www\.|[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,})$/i.test(t)) return true;
+  if(/^[A-Z]{2,10}$/.test(t) && !/^(Z|A|K|J|V|M|D|E|F|G|H|I|L|N|O|P|Q|R|S|T|U|W|X|Y)$/.test(t)) return true;
+  return false;
+}
+
+function looksLikeKrutiDevText(text){
+  const t = String(text || '');
+  const devChars = (t.match(/[\u0900-\u097F]/g) || []).length;
+  if(devChars > 8) return false;
+  const norm = t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+  const KD_HINTS = [
+    "jktLFkku","f'k{kk","fo|ky;","ofj\"Brk","f'kfojk","izkjfEHkd","ek/;fed","dk;kZy;",
+    "vkns'k","fnukad","vodk'k","iapkax","foHkkx","izf'k{k.k","leLr","laLFkk","iz/kku",
+    "v/;kid","f'k{kd","uke","fo\"k;","tks/kiqj","t;iqj","chdkusj","vtesj","mn;iqj",
+    "gSA","ds ","dh ","dk ","dks ","esa ","ls ","ij ","gSa","rFkk ",",oa ","fd;k "
+  ];
+  let hits = 0;
+  for(const w of KD_HINTS){ if(norm.includes(w)) hits++; }
+  if(hits >= 2) return true;
+  const kdPatterns = (norm.match(/(f'k|fo\||iz[a-zA-Z]|ks[a-z]|Hk|Fk|\{k|Ø|¼|½|gSA|dk;Z)/g) || []).length;
+  return kdPatterns >= 2;
+}
+
+function convertKrutiDevToUnicode(text){
+  if(!text) return '';
+  let s = String(text)
+    .replace(/\u2019/g, "'")
+    .replace(/\u2018/g, "'")
+    .replace(/\u201C/g, '"')
+    .replace(/\u201D/g, '"')
+    .replace(/\u2013/g, '-')
+    .replace(/\u2014/g, '-');
+
+  s = s.replace(/±/g, 'Zं').replace(/Æ/g, 'र्f');
+
+  for(let i = 0; i < KD1.length; i++){
+    if(s.indexOf(KD1[i]) !== -1){
+      s = s.split(KD1[i]).join(KD2[i]);
+    }
   }
-  return text;
+
+  // Reorder small 'i' matra (f -> ि) after full consonant cluster
+  s = s.replace(/f((?:[\u0915-\u0939]\u093C?\u094D)*[\u0915-\u0939]\u093C?)/g, '$1ि');
+
+  // Reorder Reph (Z -> र्) before consonant cluster
+  s = s.replace(/((?:[\u0915-\u0939]\u093C?\u094D)*[\u0915-\u0939]\u093C?[\u093E-\u094C\u0901-\u0903\u094D]*)Z/g, 'र्$1');
+
+  s = s.replace(/अा/g, 'आ').replace(/अो/g, 'ओ').replace(/अौ/g, 'औ').replace(/आॅ/g, 'ऑ')
+       .replace(/ाे/g, 'ो').replace(/ाै/g, 'ौ').replace(/ाॅ/g, 'ॉ').replace(/े्र/g, '्रे')
+       .replace(/एे/g, 'ऐ').replace(/इर्/g, 'ई');
+  s = s.replace(/([\u0915-\u0939]\u093C?[\u093E-\u094C]*)र्(?=\s|$|[।,\-])/g, 'र्$1');
+  s = s.replace(/्\s+([ािीुूृेैोौ])/g, '$1');
+  return s;
+}
+
+function fixBrokenDevanagariUnicode(text){
+  let s = String(text || '');
+  if(!/[\u0900-\u097F]/.test(s)) return s;
+  s = s.replace(/\s+([\u0900-\u0903\u093A-\u094F\u0951-\u0957])/g, '$1');
+  s = s.replace(/(^|[\s(\[,\-।])ि((?:[\u0915-\u0939]\u093C?\u094D)*[\u0915-\u0939]\u093C?)/g, '$1$2ि');
+  s = s.replace(/([\u0915-\u0939]\u094D)\s+([\u0915-\u0939])/g, '$1$2');
+  return s;
+}
+
+function hasGarbledCidGlyphs(text){
+  const t = String(text || '');
+  if(t.length < 15) return false;
+  const bad = (t.match(/[\uFFFD\uE000-\uF8FF]/g) || []).length;
+  return (bad / t.length) > 0.08;
+}
+
+function maybeFixKrutiDev(text, forcePageKruti){
+  const mode = (document.getElementById('fontMode') && document.getElementById('fontMode').value) || 'auto';
+  if(mode === 'unicode_fix') return fixBrokenDevanagariUnicode(text);
+  const t = String(text || '');
+  if(!t.trim()) return '';
+  if(/[\u0900-\u097F]/.test(t)) return fixBrokenDevanagariUnicode(t);
+  if(mode === 'force_kruti' || forcePageKruti){
+    if(isDefinitelyEnglishToken(t)) return t;
+    return convertKrutiDevToUnicode(t);
+  }
+  if(looksLikeKrutiDevText(t)) return convertKrutiDevToUnicode(t);
+  return t;
 }
 
 function cleanString(s){
@@ -565,7 +676,6 @@ function maybeTypecast(val){
   if(!t) return '';
   if(t === 'true') return true;
   if(t === 'false') return false;
-  // Don't cast leading-zero IDs or phone-like 10-digit strings unless clearly numeric quantity
   if(/^-?\d+(\.\d+)?$/.test(t) && !(t.length > 1 && t.startsWith('0')) && t.length <= 9){
     return Number(t);
   }
@@ -594,17 +704,41 @@ function parsePageRange(rangeStr, totalPages){
 }
 
 /* ==================== PDF EXTRACTION CORE ==================== */
-function groupItemsIntoVisualRows(items, yTol, xGap){
+async function resolvePageFontMap(page, styles){
+  const fontMap = {};
+  try {
+    await page.getOperatorList();
+  } catch (e) {}
+  const keys = Object.keys(styles || {});
+  for(const fn of keys){
+    let realName = (styles[fn] && styles[fn].fontFamily) || '';
+    try {
+      if(page.commonObjs && page.commonObjs.has(fn)){
+        const obj = page.commonObjs.get(fn);
+        if(obj && obj.name) realName = obj.name;
+      }
+    } catch (e) {}
+    fontMap[fn] = realName;
+  }
+  return fontMap;
+}
+
+function groupItemsIntoVisualRows(items, yTol, xGap, fontMap, pageLooksKruti){
+  const fontMode = (document.getElementById('fontMode') && document.getElementById('fontMode').value) || 'auto';
   const cleanItems = items
-    .map(it => ({
-      str: (it.str || '').replace(/\u0000/g, ''),
-      x: it.transform ? it.transform[4] : 0,
-      y: it.transform ? it.transform[5] : 0,
-      w: it.width || 0
-    }))
+    .map(it => {
+      const realFont = (fontMap && it.fontName && fontMap[it.fontName]) ? fontMap[it.fontName] : '';
+      return {
+        str: (it.str || '').replace(/\u0000/g, ''),
+        x: it.transform ? it.transform[4] : 0,
+        y: it.transform ? it.transform[5] : 0,
+        w: it.width || 0,
+        isKrutiRun: isLegacyKrutiFontName(realFont),
+        hasFontMeta: Boolean(realFont)
+      };
+    })
     .filter(it => it.str.trim().length > 0);
 
-  // Sort top-to-bottom (higher Y first in PDF coordinates), then left-to-right
   cleanItems.sort((a, b) => (b.y - a.y) || (a.x - b.x));
 
   const rowClusters = [];
@@ -624,25 +758,61 @@ function groupItemsIntoVisualRows(items, yTol, xGap){
   for(const r of rowClusters){
     r.items.sort((a, b) => a.x - b.x);
     const cells = [];
-    let cur = null;
-    for(const it of r.items){
-      if(!cur){
-        cur = { x: it.x, endX: it.x + it.w, text: it.str };
-      } else {
-        const gap = it.x - cur.endX;
-        if(gap > xGap){
-          cells.push(cur.text.trim());
-          cur = { x: it.x, endX: it.x + it.w, text: it.str };
+    let curCellSegs = [];
+    let prevEndX = null;
+
+    const flushCell = () => {
+      if(!curCellSegs.length) return;
+      const parts = [];
+      for(const seg of curCellSegs){
+        const last = parts[parts.length - 1];
+        if(last && last.isKruti === seg.isKruti){
+          last.text += seg.prefix + seg.text;
         } else {
-          cur.text += (gap > 2 && !cur.text.endsWith(' ') && !it.str.startsWith(' ') ? ' ' : '') + it.str;
-          cur.endX = Math.max(cur.endX, it.x + it.w);
+          parts.push({ isKruti: seg.isKruti, hasMeta: seg.hasMeta, text: seg.text, prefix: seg.prefix });
         }
       }
+      const converted = parts.map((p, idx) => {
+        let txt = p.text;
+        if(fontMode === 'unicode_fix'){
+          txt = fixBrokenDevanagariUnicode(txt);
+        } else if(p.isKruti){
+          txt = convertKrutiDevToUnicode(txt);
+        } else if(fontMode === 'force_kruti'){
+          txt = maybeFixKrutiDev(txt, true);
+        } else if(!p.hasMeta && pageLooksKruti){
+          txt = maybeFixKrutiDev(txt, true);
+        } else if(/[\u0900-\u097F]/.test(txt)){
+          txt = fixBrokenDevanagariUnicode(txt);
+        } else if(looksLikeKrutiDevText(txt)){
+          txt = convertKrutiDevToUnicode(txt);
+        }
+        return (idx > 0 ? p.prefix : '') + txt;
+      }).join('');
+      cells.push(cleanString(converted));
+      curCellSegs = [];
+    };
+
+    for(const it of r.items){
+      if(prevEndX === null){
+        curCellSegs.push({ isKruti: it.isKrutiRun, hasMeta: it.hasFontMeta, text: it.str, prefix: '' });
+      } else {
+        const gap = it.x - prevEndX;
+        if(gap > xGap){
+          flushCell();
+          curCellSegs.push({ isKruti: it.isKrutiRun, hasMeta: it.hasFontMeta, text: it.str, prefix: '' });
+        } else {
+          const prevSeg = curCellSegs[curCellSegs.length - 1];
+          const needSpace = gap > 2 && prevSeg && !prevSeg.text.endsWith(' ') && !it.str.startsWith(' ');
+          curCellSegs.push({ isKruti: it.isKrutiRun, hasMeta: it.hasFontMeta, text: it.str, prefix: needSpace ? ' ' : '' });
+        }
+      }
+      prevEndX = Math.max(prevEndX || 0, it.x + it.w);
     }
-    if(cur) cells.push(cur.text.trim());
-    const cleanedCells = cells.map(c => cleanString(maybeFixKrutiDev(c))).filter((c, idx, arr) => arr.length === 1 ? c.length > 0 : true);
-    if(cleanedCells.some(c => c.length > 0)){
-      rowsOut.push(cleanedCells);
+    flushCell();
+
+    if(cells.some(c => c.length > 0)){
+      rowsOut.push(cells);
     }
   }
   return rowsOut;
@@ -686,14 +856,18 @@ window.runConversion = async function(){
 
   const yTol = Math.max(1, parseInt(document.getElementById('yTol').value, 10) || 5);
   const xGap = Math.max(4, parseInt(document.getElementById('xGap').value, 10) || 18);
-  const allowOcr = document.getElementById('chkOcrFallback').checked;
+  const fontMode = (document.getElementById('fontMode') && document.getElementById('fontMode').value) || 'auto';
+  const allowOcr = document.getElementById('chkOcrFallback').checked || fontMode === 'force_ocr';
   const rangeStr = document.getElementById('pageRange').value;
 
   const allVisualRows = [];
   const allPagesData = [];
   const rawChunks = [];
+  const detectedFontsSet = new Set();
   let totalProcessedPages = 0;
   let scannedPagesDetected = 0;
+  let ocrUsedPages = 0;
+  let krutiConvertedPages = 0;
 
   try{
     for(let fi = 0; fi < selectedFiles.length; fi++){
@@ -716,18 +890,43 @@ window.runConversion = async function(){
         const pNum = pageNums[pi];
         setProgress(true, `📄 ${file.name} — पेज ${pNum} / ${pdf.numPages} पढ़ा जा रहा है...`, ((pi + 1) / Math.max(1, pageNums.length)) * 90);
         const page = await pdf.getPage(pNum);
-        const tc = await page.getTextContent();
-        let visualRows = groupItemsIntoVisualRows(tc.items || [], yTol, xGap);
-        let pageLines = visualRows.map(r => r.join(' | '));
-        let pageText = visualRows.map(r => r.join(' ')).join('\n');
+        let visualRows = [];
+        let pageLines = [];
+        let pageText = '';
 
-        if(pageText.trim().length < 15){
-          scannedPagesDetected++;
-          if(allowOcr){
-            const ocr = await runOcrOnPage(page, pNum, pageNums.length);
-            pageLines = ocr.lines;
-            pageText = ocr.lines.join('\n');
-            visualRows = ocr.lines.map(l => l.split(/\s{2,}|\t|\|/).map(x => x.trim()).filter(Boolean));
+        if(fontMode === 'force_ocr'){
+          const ocr = await runOcrOnPage(page, pNum, pageNums.length);
+          ocrUsedPages++;
+          pageLines = ocr.lines;
+          pageText = ocr.lines.join('\n');
+          visualRows = ocr.lines.map(l => l.split(/\s{2,}|\t|\|/).map(x => x.trim()).filter(Boolean));
+        } else {
+          const tc = await page.getTextContent();
+          const fontMap = await resolvePageFontMap(page, tc.styles);
+          Object.values(fontMap).forEach(fn => {
+            if(fn){
+              const shortFn = String(fn).replace(/^[A-Z]{6}\+/, '');
+              detectedFontsSet.add(shortFn);
+              if(isLegacyKrutiFontName(shortFn)) krutiConvertedPages++;
+            }
+          });
+          const rawConcat = (tc.items || []).map(it => it.str || '').join(' ');
+          const pageLooksKruti = looksLikeKrutiDevText(rawConcat);
+          if(pageLooksKruti) krutiConvertedPages++;
+
+          visualRows = groupItemsIntoVisualRows(tc.items || [], yTol, xGap, fontMap, pageLooksKruti);
+          pageLines = visualRows.map(r => r.join(' | '));
+          pageText = visualRows.map(r => r.join(' ')).join('\n');
+
+          if(pageText.trim().length < 15 || hasGarbledCidGlyphs(pageText)){
+            scannedPagesDetected++;
+            if(allowOcr){
+              const ocr = await runOcrOnPage(page, pNum, pageNums.length);
+              ocrUsedPages++;
+              pageLines = ocr.lines;
+              pageText = ocr.lines.join('\n');
+              visualRows = ocr.lines.map(l => l.split(/\s{2,}|\t|\|/).map(x => x.trim()).filter(Boolean));
+            }
           }
         }
 
@@ -758,6 +957,17 @@ window.runConversion = async function(){
     document.getElementById('rawTextArea').value = resultState.rawText;
 
     buildStructuredOutput(allVisualRows, allPagesData);
+    const fBar = document.getElementById('fontInfoBar');
+    if(fBar){
+      const fList = Array.from(detectedFontsSet).slice(0, 8);
+      const parts = [];
+      if(fList.length) parts.push(`<strong>🔤 PDF फ़ॉन्ट मिले:</strong> ${esc(fList.join(', '))}`);
+      if(krutiConvertedPages > 0) parts.push(`<span class="badge b-ok">✓ Kruti Dev / DevLys → Unicode ऑटो-कन्वर्ट</span>`);
+      if(ocrUsedPages > 0) parts.push(`<span class="badge b-orange">🔍 ${ocrUsedPages} पेज हिंदी+अंग्रेज़ी OCR से पढ़े गए</span>`);
+      parts.push(`<span style="color:var(--muted);">यदि फिर भी कोई अक्षर टूटा दिखे, तो बाएँ फ़ॉन्ट मोड में <b>"🔍 Force हिंदी+अंग्रेज़ी OCR"</b> चुनकर फिर कन्वर्ट करें।</span>`);
+      fBar.innerHTML = parts.join(' &nbsp; ');
+      fBar.style.display = 'block';
+    }
     setProgress(false);
 
     if(scannedPagesDetected > 0 && !allowOcr && totalProcessedPages > 0 && resultState.rows.length === 0){
@@ -904,10 +1114,11 @@ window.reparseFromRawText = function(){
   const raw = document.getElementById('rawTextArea').value.trim();
   if(!raw){ showToast('टेक्स्ट बॉक्स खाली है'); return; }
   const lines = raw.split(/\r?\n/).filter(l => l.trim() && !l.startsWith('--- ['));
+  const rawIsKruti = looksLikeKrutiDevText(raw);
   const visualRows = lines.map(l => ({
     file: 'edited-text',
     page: 1,
-    cells: l.split(/\s*\|\s*|\t|\s{2,}/).map(c => cleanString(maybeFixKrutiDev(c))).filter(Boolean)
+    cells: l.split(/\s*\|\s*|\t|\s{2,}/).map(c => cleanString(maybeFixKrutiDev(c, rawIsKruti))).filter(Boolean)
   }));
   const pagesData = [{
     fileName: 'edited-text',
