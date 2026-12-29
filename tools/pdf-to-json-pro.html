@@ -193,6 +193,14 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
 .cc-fixed-inp{grid-column:1 / -1;margin-top:3px;}
 .gap-tip{font-size:10.6px;color:var(--muted);margin-top:2px;line-height:1.3;}
 
+
+/* Seniority Portal compact_v1 Box & Report */
+.sp-box{background:var(--sky);border:1.5px solid var(--navy);border-radius:12px;padding:10px;margin-bottom:11px;display:none;}
+.sp-box.show{display:block;}
+.sp-report{display:none;background:linear-gradient(135deg,var(--sky),var(--orange-soft));border:1.5px solid var(--orange);border-radius:11px;padding:10px 12px;margin-bottom:10px;font-size:12px;line-height:1.55;}
+.sp-report.show{display:block;}
+.sp-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;}
+
 </style>
 </head>
 <body>
@@ -260,8 +268,8 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
             <span>कॉलम व पंक्तियों से साफ JSON Array</span>
           </button>
           <button type="button" class="mode-btn" data-mode="seniority" onclick="setMode('seniority')">
-            <strong>🏛️ वरिष्ठता / सूची मोड</strong>
-            <span>क्र.सं., Emp ID, नाम, जन्म/कार्यग्रहण तिथि</span>
+            <strong>🏛️ वरिष्ठता पोर्टल (compact_v1)</strong>
+            <span>VP / Principal / व्याख्याता → seniority-search.html</span>
           </button>
           <button type="button" class="mode-btn" data-mode="pages" onclick="setMode('pages')">
             <strong>📄 पेज-वार स्ट्रक्चर्ड</strong>
@@ -292,6 +300,52 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
           <div class="field" style="margin:6px 0 0;">
             <label for="customSkipRows">ऊपर की कितनी हेडर पंक्तियाँ छोड़ें (Skip Top Rows)</label>
             <input type="number" id="customSkipRows" value="1" min="0" max="15" style="padding:5px 8px;font-size:12px;">
+          </div>
+        </div>
+
+        <!-- Seniority Portal compact_v1 Settings (Visible when 'seniority' mode is active) -->
+        <div class="sp-box" id="seniorityPortalBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
+            <strong style="font-size:12.8px;color:var(--navy);">🏛️ Seniority Portal (compact_v1) सेटिंग्स</strong>
+            <span class="badge b-orange">seniority-search.html रेडी</span>
+          </div>
+          <div class="grid2">
+            <div class="field" style="margin-bottom:7px;">
+              <label for="spCadre">संवर्ग / फाइल नाम (Cadre)</label>
+              <select id="spCadre" onchange="onSpCadreChange()">
+                <option value="vice-principal" selected>vice-principal (उप प्राचार्य)</option>
+                <option value="principal">principal (प्राचार्य)</option>
+                <option value="lecturer">lecturer (व्याख्याता)</option>
+                <option value="sr-teacher">sr-teacher (वरिष्ठ अध्यापक)</option>
+                <option value="teacher-l2">teacher-l2 (अध्यापक L-2)</option>
+                <option value="teacher-l1">teacher-l1 (अध्यापक L-1)</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:7px;">
+              <label for="spSubject">पद / विषय (subject कॉलम)</label>
+              <input type="text" id="spSubject" value="Vice Principal" placeholder="Vice Principal / Hindi...">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:7px;">
+            <label for="spFormat">JSON आउटपुट फ़ॉर्मेट</label>
+            <select id="spFormat" onchange="renderJsonView()">
+              <option value="compact_v1" selected>📦 compact_v1 (पोर्टल हेतु — cols + rows एरे + मेटाडेटा)</option>
+              <option value="objects">📋 Standard JSON Array (ऑब्जेक्ट सूची)</option>
+            </select>
+          </div>
+          <div class="grid2">
+            <div class="field" style="margin-bottom:7px;">
+              <label for="spOrderDate">आदेश दिनांक (ऑटो-पहचान)</label>
+              <input type="text" id="spOrderDate" placeholder="ऑटो (जैसे: 26.12.2025)">
+            </div>
+            <div class="field" style="margin-bottom:7px;">
+              <label for="spRajkajRef">RajKaj Ref No. (ऑटो-पहचान)</label>
+              <input type="text" id="spRajkajRef" placeholder="ऑटो (जैसे: 19606431)">
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="spFileNo">आधिकारिक फाइल क्र. (ऑटो-पहचान)</label>
+            <input type="text" id="spFileNo" placeholder="PDF पेज 1 से ऑटो-निकाला जाएगा">
           </div>
         </div>
 
@@ -393,6 +447,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
         <!-- Panel 1: JSON View -->
         <div id="pane-json">
           <div id="fontInfoBar" style="display:none;margin-bottom:9px;padding:8px 11px;border-radius:10px;background:var(--sky);border:1px solid var(--line);border-left:4px solid var(--blue);font-size:12px;"></div>
+          <div id="seniorityReportBar" class="sp-report"></div>
           <div id="emptyState" class="empty-state">
             <div class="e-ico">🚀</div>
             <strong style="font-size:15px;color:var(--navy);">बाएँ तरफ़ से PDF चुनें और "JSON में कन्वर्ट करें" दबाएँ</strong>
@@ -465,10 +520,31 @@ let searchTimer = null;
 let lastConvertMs = 0;
 
 // Master state of extracted result
+const RJ_DISTRICTS = {
+  RJAJ:'Ajmer', RJAL:'Alwar', RJBI:'Bikaner', RJBM:'Barmer', RJBN:'Banswara',
+  RJBP:'Bharatpur', RJBR:'Baran', RJBU:'Bundi', RJBW:'Bhilwara', RJCR:'Churu',
+  RJCT:'Chittorgarh', RJDA:'Dausa', RJDH:'Dholpur', RJDU:'Dungarpur',
+  RJGA:'Sri Ganganagar', RJHA:'Hanumangarh', RJJJ:'Jhunjhunu', RJJL:'Jalore',
+  RJJO:'Jodhpur', RJJP:'Jaipur', RJJS:'Jaisalmer', RJJW:'Jhalawar',
+  RJKA:'Karauli', RJKO:'Kota', RJNA:'Nagaur', RJPA:'Pali', RJPG:'Pratapgarh',
+  RJRA:'Rajsamand', RJSK:'Sikar', RJSM:'Sawai Madhopur', RJSR:'Sirohi',
+  RJTO:'Tonk', RJUD:'Udaipur'
+};
+const CADRE_META_MAP = {
+  'vice-principal': { subject: 'Vice Principal', hi: 'उप प्राचार्य (Vice Principal)' },
+  'principal':      { subject: 'Principal',      hi: 'प्राचार्य (Principal)' },
+  'lecturer':       { subject: 'Lecturer',       hi: 'व्याख्याता (Lecturer)' },
+  'sr-teacher':     { subject: 'Senior Teacher', hi: 'वरिष्ठ अध्यापक (Sr. Teacher)' },
+  'teacher-l2':     { subject: 'Teacher L-2',    hi: 'अध्यापक लेवल-2' },
+  'teacher-l1':     { subject: 'Teacher L-1',    hi: 'अध्यापक लेवल-1' }
+};
+
 let resultState = {
   mode: 'table',
   meta: {},
-  columns: [],     // for tabular modes (table, seniority, kv)
+  seniorityMeta: null,
+  seniorityStats: null,
+  columns: [],     // for tabular modes (table, seniority, kv, custom)
   rows: [],        // array of objects
   pagesData: null, // for pages mode
   rawText: ''
@@ -629,6 +705,18 @@ window.setMode = function(mode){
   if(cBox){
     cBox.classList.toggle('show', mode === 'custom');
     if(mode === 'custom') renderCustomColBuilder();
+  }
+  const sBox = document.getElementById('seniorityPortalBox');
+  if(sBox){
+    sBox.classList.toggle('show', mode === 'seniority');
+  }
+};
+
+window.onSpCadreChange = function(){
+  const cadre = (document.getElementById('spCadre') && document.getElementById('spCadre').value) || 'vice-principal';
+  const info = CADRE_META_MAP[cadre];
+  if(info){
+    document.getElementById('spSubject').value = info.subject;
   }
 };
 
@@ -1129,7 +1217,7 @@ window.runConversion = async function(){
           totalProcessedPages++;
         }
       } else {
-        const BATCH_SIZE = 8;
+        const BATCH_SIZE = (currentMode === 'seniority') ? 16 : 8;
         let checkedFirstPageFonts = false;
 
         for(let start = 0; start < pageNums.length; start += BATCH_SIZE){
@@ -1356,43 +1444,195 @@ function buildStructuredOutput(visualRows, pagesData){
     resultState.columns = ['page', 'key', 'value'];
     resultState.rows = kvRows;
   } else if(currentMode === 'seniority'){
-    // Smart Seniority / Employee List Parser (Rajasthan Education / Govt PDFs)
-    const empRows = [];
-    const seen = new Set();
-    const reEmpId = /\b(RJ[A-Z]{2,4}\d{6,14}|\d{7,12})\b/i;
-    const reDate = /\b(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})\b/g;
-    const reMobile = /\b([6-9]\d{9})\b/;
+    // PRO RAJASTHAN SENIORITY PORTAL PARSER (compact_v1 for seniority-search.html)
+    const cadre = (document.getElementById('spCadre') && document.getElementById('spCadre').value) || 'vice-principal';
+    const subjectVal = ((document.getElementById('spSubject') && document.getElementById('spSubject').value) || 'Vice Principal').trim();
+    const cadreInfo = CADRE_META_MAP[cadre] || { subject: subjectVal, hi: subjectVal };
 
-    for(const r of visualRows){
-      const line = r.cells.join(' ');
-      if(line.length < 6) continue;
-      // Skip obvious header lines
-      if(/^(क्र\.?\s*सं|s\.?\s*no|sr\.?\s*no|कार्मिक का नाम|employee name)/i.test(line)) continue;
+    // 1. Auto-detect Official Order Metadata from Page 1 & Page 2
+    const p1Text = (pagesData[0] && pagesData[0].text) || '';
+    const p2Text = (pagesData[1] && pagesData[1].text) || p1Text;
+    const mFileNo = p1Text.match(/File\s*No\.?\s*[:\-]*\s*([A-Z0-9\/.\-]+(?:\s+TO\s+[A-Z0-9\/.\-]+)?)/i);
+    const mRajkaj = p1Text.match(/RajKaj\s*Ref\s*No\.?\s*[:\-]*\s*(\d{6,12})/i);
+    const mEsignDate = p1Text.match(/Date\s*:\s*(\d{4})\.(\d{2})\.(\d{2})/) || p1Text.match(/Date\s*:\s*(\d{2})[\.\-\/](\d{2})[\.\-\/](\d{4})/);
+    const mTitle = p2Text.match(/(FINAL\s+SENIORITY\s+LIST[^\n]+)/i) || p1Text.match(/(FINAL\s+SENIORITY\s+LIST[^\n]+)/i);
+    const mAsOn = (mTitle ? mTitle[1] : p2Text).match(/AS\s+ON\s+(\d{2}[\.\-\/]\d{2}[\.\-\/]\d{4})/i);
 
-      const dates = line.match(reDate) || [];
-      const empM = line.match(reEmpId);
-      const mobM = line.match(reMobile);
-      const srM = r.cells[0] && r.cells[0].match(/^(\d{1,6})[.)]?$/);
+    let autoOrderDate = '';
+    if(mEsignDate){
+      autoOrderDate = mEsignDate[1].length === 4
+        ? `${mEsignDate[3]}.${mEsignDate[2]}.${mEsignDate[1]}`
+        : `${mEsignDate[1]}.${mEsignDate[2]}.${mEsignDate[3]}`;
+    }
+    const autoFileNo = mFileNo ? mFileNo[1].trim() : '';
+    const autoRajkaj = mRajkaj ? mRajkaj[1].trim() : '';
+    const autoTitle = mTitle ? mTitle[1].replace(/\s+/g, ' ').trim() : `FINAL SENIORITY LIST OF ${subjectVal.toUpperCase()}`;
+    const autoAsOn = mAsOn ? mAsOn[1] : '';
 
-      if(srM || empM || dates.length >= 1 || r.cells.length >= 3){
-        const rec = {
-          srNo: srM ? maybeTypecast(srM[1]) : '',
-          empId: empM ? empM[1].toUpperCase() : '',
-          name: r.cells.length >= 2 ? (srM ? r.cells[1] : r.cells[0]) : line,
-          dob: dates[0] || '',
-          doj: dates[1] || '',
-          mobile: mobM ? mobM[1] : '',
-          details: r.cells.slice(srM ? 2 : 1).join(' | '),
-          page: r.page
-        };
-        const sig = JSON.stringify(rec);
-        if(doDedupe && seen.has(sig)) continue;
-        seen.add(sig);
-        empRows.push(rec);
+    // Fill UI boxes if empty, or respect user override
+    const inpFileNo = document.getElementById('spFileNo');
+    const inpRajkaj = document.getElementById('spRajkajRef');
+    const inpDate = document.getElementById('spOrderDate');
+    const finalFileNo = (inpFileNo && inpFileNo.value.trim()) || autoFileNo;
+    const finalRajkaj = (inpRajkaj && inpRajkaj.value.trim()) || autoRajkaj;
+    const finalOrderDate = (inpDate && inpDate.value.trim()) || autoOrderDate;
+    if(inpFileNo && !inpFileNo.value.trim() && autoFileNo) inpFileNo.value = autoFileNo;
+    if(inpRajkaj && !inpRajkaj.value.trim() && autoRajkaj) inpRajkaj.value = autoRajkaj;
+    if(inpDate && !inpDate.value.trim() && autoOrderDate) inpDate.value = autoOrderDate;
+
+    // 2. Detect repeating page-footer RajKaj numbers (appearing on >= 10 pages or >= 40% of pages)
+    const numFreq = {};
+    const totalPgs = Math.max(1, pagesData.length);
+    for(const pg of pagesData){
+      const lines = (pg.text || '').split(/\r?\n/);
+      const seenInPg = new Set();
+      for(const ln of lines){
+        const t = ln.trim();
+        if(/^\d{6,10}$/.test(t) && !seenInPg.has(t)){
+          seenInPg.add(t);
+          numFreq[t] = (numFreq[t] || 0) + 1;
+        }
       }
     }
-    resultState.columns = ['srNo', 'empId', 'name', 'dob', 'doj', 'mobile', 'details', 'page'];
+    const repeatingFooters = new Set();
+    for(const k of Object.keys(numFreq)){
+      if(numFreq[k] >= 10 || (totalPgs >= 4 && numFreq[k] >= totalPgs * 0.4)) repeatingFooters.add(k);
+    }
+
+    // 3. Stitch multi-line seniority rows accurately across all pages
+    const HEADER_SKIP_RE = /^(?:CASTE|CATEGORY|SPECIALLY|ABLED|1\s+2\s+3\s+4.*|FINAL\s+SENIORITY\s+LIST.*|S\.\s*NO\..*|BIRTH|SELECTION\s*YEAR|QUALIFICATION|ACADEMIC\s*\(PG\).*|PROFESSIONAL|\(B\.Ed\.\)|REMARK|REDESIGNATION\s*\/.*|DATE\s+OF|eSign\s*DSC|RajKaj\s*Ref\s*No\.?:?.*|\d+\s+out\s+of\s+\d+.*|क्र\.?\s*सं\.?.*)$/i;
+    const SIGN_STOP_RE = /(?:Digitally\s*Signed|Signature\s*Not\s*Verified|Designation\s*:|I\.A\.S\.|¼lhrkjke|funs'kd\]|ek\/;fed\s*f'k\{kk|lexz\s*f'k\{kk|निदेशक,\s*माध्यमिक)/i;
+    const FOOTER_INLINE_RE = /(?:\b\d+\s+out\s+of\s+\d+\b.*|\bRajKaj\s*Ref\s*No\.?:?.*|\beSign\s*DSC\b.*)/i;
+    const ROW_START_RE = /^(\d{1,6})\s+(RJ[A-Z]{2}\d{12})\s+(.*)$/;
+    const ANCHOR_RE = /^(.*?)\s+(\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{2,4})\s+(\d{4}\-\d{2})(?:\s+(.*))?$/;
+    const ABLED_SET = new Set(['C-LD/CP','A-VI','B-HI','D-MI/MD','LD/CP','VI','HI']);
+    const CASTE_SET = new Set(['SC','ST','GEN','OBC','MBC','EWS']);
+
+    // Group visualRows by page so we can cleanly stop at page-end e-Sign blocks
+    const byPage = new Map();
+    for(const vr of visualRows){
+      if(!byPage.has(vr.page)) byPage.set(vr.page, []);
+      byPage.get(vr.page).push(vr.cells);
+    }
+
+    const stitched = [];
+    let curRec = null;
+    for(const [pgNum, pgRows] of byPage.entries()){
+      let sawDataOnPage = false;
+      for(const cells of pgRows){
+        const s = cells.join(' ').replace(/\s+/g, ' ').trim();
+        if(!s) continue;
+        if(SIGN_STOP_RE.test(s)){
+          if(sawDataOnPage) break; // stop after last row's signature block
+          continue; // skip Page 1 notice signature block
+        }
+        if(repeatingFooters.has(s) || HEADER_SKIP_RE.test(s)) continue;
+        // Skip Page 1 notice lines before any RJ employee ID ever appears
+        const mStart = s.match(ROW_START_RE);
+        if(mStart){
+          sawDataOnPage = true;
+          if(curRec) stitched.push(curRec);
+          curRec = { srNo: parseInt(mStart[1], 10), empId: mStart[2].toUpperCase(), rest: mStart[3], page: pgNum };
+        } else if(curRec && sawDataOnPage){
+          const cleanedCont = s.replace(FOOTER_INLINE_RE, '').trim();
+          if(cleanedCont && !repeatingFooters.has(cleanedCont) && !HEADER_SKIP_RE.test(cleanedCont)){
+            curRec.rest += ' ' + cleanedCont;
+          }
+        }
+      }
+    }
+    if(curRec) stitched.push(curRec);
+
+    const empRows = [];
+    const seen = new Set();
+    const bySelYear = {};
+    const byCaste = {};
+    const byAbled = {};
+    let divyangTotal = 0;
+
+    for(const r of stitched){
+      const rest = r.rest.replace(/\s+/g, ' ').trim();
+      const m = rest.match(ANCHOR_RE);
+      let name = '', caste = 'GEN', abled = '', dob = '', selYear = '', qual = '';
+      if(m){
+        const left = m[1].trim();
+        dob = m[2];
+        selYear = m[3];
+        let right = (m[4] || '').trim().replace(FOOTER_INLINE_RE, '');
+        for(const fn of repeatingFooters){
+          right = right.replace(new RegExp('\\b' + fn + '\\b', 'g'), ' ');
+        }
+        qual = right.replace(/(?:^|\s)-(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
+
+        const toks = left.split(/\s+/).filter(Boolean);
+        if(toks.length){
+          const tLast = toks[toks.length - 1];
+          if(ABLED_SET.has(tLast)){ abled = tLast; toks.pop(); }
+          else if(tLast === '-'){ toks.pop(); }
+        }
+        if(toks.length){
+          const tPrev = toks[toks.length - 1];
+          if(CASTE_SET.has(tPrev)){ caste = tPrev; toks.pop(); }
+          else if(tPrev === '-'){ caste = 'GEN'; toks.pop(); }
+        }
+        name = toks.join(' ').trim();
+      } else {
+        // Fallback for non-standard seniority row format
+        const dM = rest.match(/\b(\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{2,4})\b/);
+        const yM = rest.match(/\b(\d{4}\-\d{2})\b/);
+        dob = dM ? dM[1] : '';
+        selYear = yM ? yM[1] : '';
+        name = rest.replace(/\b(\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{2,4}|\d{4}\-\d{2})\b/g, '').replace(/\s+/g, ' ').trim();
+      }
+      const distCode = r.empId.slice(0, 4);
+      const district = RJ_DISTRICTS[distCode] || distCode;
+      const rec = {
+        srNo: r.srNo,
+        empId: r.empId,
+        name,
+        caste,
+        abled,
+        dob,
+        selYear,
+        qual,
+        district,
+        subject: subjectVal
+      };
+      const sig = r.srNo + '|' + r.empId;
+      if(doDedupe && seen.has(sig)) continue;
+      seen.add(sig);
+      empRows.push(rec);
+
+      if(selYear) bySelYear[selYear] = (bySelYear[selYear] || 0) + 1;
+      byCaste[caste] = (byCaste[caste] || 0) + 1;
+      if(abled){ byAbled[abled] = (byAbled[abled] || 0) + 1; divyangTotal++; }
+    }
+
+    // Missing SrNo check
+    const maxSr = empRows.reduce((mx, x) => Math.max(mx, Number(x.srNo) || 0), 0);
+    const srSet = new Set(empRows.map(x => Number(x.srNo)));
+    const missingSr = [];
+    for(let k = 1; k <= maxSr; k++){
+      if(!srSet.has(k)) missingSr.push(k);
+    }
+
+    resultState.columns = ['srNo', 'empId', 'name', 'caste', 'abled', 'dob', 'selYear', 'qual', 'district', 'subject'];
     resultState.rows = empRows;
+    resultState.seniorityMeta = {
+      title: autoTitle,
+      cadre,
+      cadreHi: cadreInfo.hi,
+      asOnDate: autoAsOn,
+      orderDate: finalOrderDate,
+      fileNo: finalFileNo,
+      rajkajRef: finalRajkaj,
+      total: empRows.length,
+      bySelYear,
+      byCaste,
+      byAbled,
+      divyangTotal
+    };
+    resultState.seniorityStats = { maxSr, missingSr };
   } else {
     // SMART TABLE MODE
     const headerSetting = parseInt(document.getElementById('headerRowIdx').value, 10);
@@ -1464,6 +1704,12 @@ window.reparseFromRawText = function(){
 };
 
 /* ==================== OUTPUT RENDERING & LIVE EDITOR ==================== */
+function isCompactSeniorityActive(){
+  return resultState.mode === 'seniority' &&
+    document.getElementById('spFormat') &&
+    document.getElementById('spFormat').value === 'compact_v1';
+}
+
 function getActivePayloadObject(){
   const q = (document.getElementById('searchOut').value || '').trim().toLowerCase();
   if(resultState.mode === 'pages'){
@@ -1471,6 +1717,24 @@ function getActivePayloadObject(){
     return { meta: resultState.meta, pages };
   }
   const filtered = (resultState.rows || []).filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+  if(isCompactSeniorityActive()){
+    const cols = resultState.columns;
+    const cadre = (document.getElementById('spCadre') && document.getElementById('spCadre').value) || 'vice-principal';
+    const meta = Object.assign({}, resultState.seniorityMeta || {}, {
+      cadre,
+      total: filtered.length,
+      fileNo: (document.getElementById('spFileNo') && document.getElementById('spFileNo').value.trim()) || (resultState.seniorityMeta && resultState.seniorityMeta.fileNo) || '',
+      rajkajRef: (document.getElementById('spRajkajRef') && document.getElementById('spRajkajRef').value.trim()) || (resultState.seniorityMeta && resultState.seniorityMeta.rajkajRef) || '',
+      orderDate: (document.getElementById('spOrderDate') && document.getElementById('spOrderDate').value.trim()) || (resultState.seniorityMeta && resultState.seniorityMeta.orderDate) || ''
+    });
+    return {
+      format: 'compact_v1',
+      cadre,
+      meta,
+      cols,
+      rows: filtered.map(r => cols.map(c => r[c] == null ? '' : r[c]))
+    };
+  }
   return filtered;
 }
 
@@ -1513,13 +1777,42 @@ window.renderJsonView = function(){
   const bytes = new Blob([str]).size;
   const kb = bytes < 1024 ? `${bytes} B` : (bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1048576).toFixed(2)} MB`);
   const payload = getActivePayloadObject();
-  const recCount = Array.isArray(payload) ? payload.length : (payload.pages ? payload.pages.length : 0);
+  const recCount = Array.isArray(payload) ? payload.length : (payload.rows ? payload.rows.length : (payload.pages ? payload.pages.length : 0));
 
   document.getElementById('stPages').textContent = resultState.meta.totalProcessedPages || 0;
   document.getElementById('stRecords').textContent = recCount;
   document.getElementById('stCols').textContent = resultState.columns.length;
   document.getElementById('stSize').textContent = kb;
-  document.getElementById('jsonMetaInfo').textContent = `${recCount} आइटम • ${kb} • मोड: ${resultState.mode}`;
+  const modeLabel = isCompactSeniorityActive() ? 'seniority (compact_v1)' : resultState.mode;
+  document.getElementById('jsonMetaInfo').textContent = `${recCount} रिकॉर्ड • ${kb} • मोड: ${modeLabel}`;
+
+  // Render Seniority Portal Summary Banner when in seniority mode
+  const spBar = document.getElementById('seniorityReportBar');
+  if(spBar){
+    if(resultState.mode === 'seniority' && resultState.seniorityMeta && resultState.rows.length){
+      const sm = resultState.seniorityMeta;
+      const st = resultState.seniorityStats || { maxSr: 0, missingSr: [] };
+      const yrStr = Object.entries(sm.bySelYear || {}).sort().map(([k,v]) => `<b>${esc(k)}:</b> ${v.toLocaleString('en-IN')}`).join(' &nbsp;•&nbsp; ');
+      const cStr = Object.entries(sm.byCaste || {}).map(([k,v]) => `<b>${esc(k)}:</b> ${v.toLocaleString('en-IN')}`).join(' &nbsp;•&nbsp; ');
+      const abStr = Object.entries(sm.byAbled || {}).map(([k,v]) => `${esc(k)}: ${v}`).join(', ');
+      const missBadge = st.missingSr.length === 0
+        ? `<span class="badge b-ok">✓ क्र.सं. 1 से ${st.maxSr.toLocaleString('en-IN')} — 0 छूटे हुए</span>`
+        : `<span class="badge b-orange">⚠️ ${st.missingSr.length} क्र.सं. छूटे (${st.missingSr.slice(0,8).join(', ')}...)</span>`;
+      spBar.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong style="color:var(--navy);font-size:13px;">🏛️ ${esc(sm.cadre)}.json (compact_v1) — कुल ${sm.total.toLocaleString('en-IN')} रिकॉर्ड</strong>
+          ${missBadge}
+        </div>
+        ${yrStr ? `<div style="margin-top:4px;">📅 <b>चयन वर्षवार:</b> ${yrStr}</div>` : ''}
+        ${cStr ? `<div>👥 <b>वर्गवार:</b> ${cStr}</div>` : ''}
+        <div>♿ <b>विशेष योग्यजन (Divyang):</b> कुल ${sm.divyangTotal || 0}${abStr ? ` (${abStr})` : ''}</div>
+        ${sm.fileNo || sm.rajkajRef ? `<div style="font-size:11.2px;color:var(--muted);margin-top:3px;">📜 आदेश: ${esc(sm.fileNo || '-')} • RajKaj Ref: ${esc(sm.rajkajRef || '-')} • दिनांक: ${esc(sm.orderDate || '-')}</div>` : ''}
+      `;
+      spBar.classList.add('show');
+    } else {
+      spBar.classList.remove('show');
+    }
+  }
 
   const pre = document.getElementById('jsonPre');
   if(str.length <= 35000){
@@ -1649,21 +1942,26 @@ window.addEmptyRow = function(){
 
 /* ==================== DOWNLOAD & COPY EXPORTS ==================== */
 function getBaseFileName(){
+  if(isCompactSeniorityActive()){
+    return (document.getElementById('spCadre') && document.getElementById('spCadre').value) || 'vice-principal';
+  }
   if(selectedFiles.length === 1) return selectedFiles[0].name.replace(/\.pdf$/i, '');
   if(selectedFiles.length > 1) return 'merged_pdfs_to_json';
   return 'pdf_to_json_pro';
 }
 
 window.downloadJson = function(minified){
-  const str = getSerializedJson(minified);
-  const ext = (!minified && document.getElementById('jsonFormatSel').value === 'jsonl') ? '.jsonl' : (minified ? '.min.json' : '.json');
+  // compact_v1 is always saved minified by default for lightweight portal loading (e.g. 1.23 MB for 11,836 records)
+  const useCompact = minified || isCompactSeniorityActive();
+  const str = getSerializedJson(useCompact);
+  const ext = (!useCompact && document.getElementById('jsonFormatSel').value === 'jsonl') ? '.jsonl' : (minified && !isCompactSeniorityActive() ? '.min.json' : '.json');
   const blob = new Blob([str], { type: 'application/json;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = getBaseFileName() + ext;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-  showToast(`⬇️ ${a.download} डाउनलोड हो गया ✓`);
+  showToast(`⬇️ ${a.download} (${(blob.size / (1024*1024) >= 1 ? (blob.size/(1024*1024)).toFixed(2)+' MB' : (blob.size/1024).toFixed(1)+' KB')}) डाउनलोड हो गया ✓`);
 };
 
 window.downloadCsv = function(){
