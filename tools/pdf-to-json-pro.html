@@ -183,6 +183,16 @@ table.ed-tbl td[contenteditable="true"]:focus{outline:2px solid var(--orange);ba
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;z-index:200;border-left:4px solid var(--orange);box-shadow:0 8px 24px rgba(0,0,0,0.32);display:none;max-width:92%;text-align:center;}
 .toast.show{display:block;}
 footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;border-top:3px solid var(--orange);font-size:12px;}
+
+/* Custom Column Builder */
+.custom-box{background:var(--sky);border:1.5px solid var(--orange);border-radius:12px;padding:10px;margin-bottom:11px;display:none;}
+.custom-box.show{display:block;}
+.cc-presets{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+.cc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:5px;align-items:center;margin-bottom:6px;background:var(--card);padding:6px;border-radius:8px;border:1px solid var(--line);}
+.cc-row input,.cc-row select{padding:5px 7px;font-size:11.8px;}
+.cc-fixed-inp{grid-column:1 / -1;margin-top:3px;}
+.gap-tip{font-size:10.6px;color:var(--muted);margin-top:2px;line-height:1.3;}
+
 </style>
 </head>
 <body>
@@ -261,6 +271,28 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
             <strong>🔑 Key : Value / फॉर्म</strong>
             <span>आदेश, रसीद, फॉर्म व नोटिस से JSON</span>
           </button>
+          <button type="button" class="mode-btn" data-mode="custom" onclick="setMode('custom')" style="grid-column:1 / -1;border-style:dashed;border-color:var(--orange);">
+            <strong>✨ अपने कॉलम बनाएँ (Custom Column Builder)</strong>
+            <span>अपनी पसंद के कॉलम जोड़ें — तय करें किस कॉलम में PDF का कौन-सा डेटा आए</span>
+          </button>
+        </div>
+
+        <!-- Custom Column Builder Panel (Visible when 'custom' mode is active) -->
+        <div class="custom-box" id="customColBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap;">
+            <strong style="font-size:12.8px;color:var(--navy);">🧩 अपने JSON कॉलम तय करें</strong>
+            <button type="button" class="btn btn-orange btn-sm" onclick="addCustomColDef()">➕ कॉलम जोड़ें</button>
+          </div>
+          <div class="cc-presets">
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11px;" onclick="applyCustomPreset('seniority')">🏛️ वरिष्ठता प्रीसेट</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11px;" onclick="applyCustomPreset('student')">🎓 छात्र/स्कूल प्रीसेट</button>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11px;" onclick="applyCustomPreset('simple4')">📊 4-कॉलम सामान्य</button>
+          </div>
+          <div id="customColRows"></div>
+          <div class="field" style="margin:6px 0 0;">
+            <label for="customSkipRows">ऊपर की कितनी हेडर पंक्तियाँ छोड़ें (Skip Top Rows)</label>
+            <input type="number" id="customSkipRows" value="1" min="0" max="15" style="padding:5px 8px;font-size:12px;">
+          </div>
         </div>
 
         <div class="grid2">
@@ -282,10 +314,12 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
           <div class="field">
             <label for="yTol">पंक्ति संवेदनशीलता (Y-Gap px)</label>
             <input type="number" id="yTol" value="5" min="1" max="25">
+            <div class="gap-tip">ऊपर-नीचे की लाइन मिलाने का अंतर (डिफ़ॉल्ट: 5; लाइनें आपस में मिलें तो 2–3 करें)</div>
           </div>
           <div class="field">
             <label for="xGap">कॉलम अंतराल (X-Gap px)</label>
             <input type="number" id="xGap" value="18" min="5" max="120">
+            <div class="gap-tip">दो कॉलम अलग करने का अंतर (कॉलम चिपकें तो 8–12; शब्द टूटें तो 25–35 करें)</div>
           </div>
         </div>
 
@@ -387,7 +421,10 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
         <div id="pane-table" style="display:none;">
           <div style="font-size:12px;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
             <span>✏️ कॉलम का नाम (JSON Key) या किसी भी बॉक्स पर क्लिक करके सीधे एडिट करें—JSON अपने-आप अपडेट होगा।</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="addEmptyRow()">➕ नई पंक्ति जोड़ें</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-navy btn-sm" onclick="addNewColumnPrompt()">➕ नया कॉलम जोड़ें</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="addEmptyRow()">➕ नई पंक्ति जोड़ें</button>
+            </div>
           </div>
           <div class="key-map-bar" id="keyMapBar"></div>
           <div class="scroll-hint">↔️ टेबल के सभी कॉलम देखने के लिए नीचे दाएँ-बाएँ स्वाइप करें</div>
@@ -484,11 +521,115 @@ window.cancelExtraction = function(){
   showToast('⏹️ प्रक्रिया रोकी जा रही है...');
 };
 
+const LS_CUSTOM_COLS = 'gyanora_pdf_json_custom_cols_v1';
+let customColDefs = [
+  { key: 'srNo',    rule: 'col:1', fixed: '' },
+  { key: 'name',    rule: 'col:2', fixed: '' },
+  { key: 'details', rule: 'col:3', fixed: '' },
+  { key: 'date',    rule: 'auto_date1', fixed: '' }
+];
+try {
+  const saved = JSON.parse(localStorage.getItem(LS_CUSTOM_COLS) || 'null');
+  if(Array.isArray(saved) && saved.length) customColDefs = saved;
+} catch(e) {}
+
+function saveCustomColDefs(){
+  try { localStorage.setItem(LS_CUSTOM_COLS, JSON.stringify(customColDefs)); } catch(e) {}
+}
+
+function getRuleOptionsHtml(selectedRule){
+  const opts = [];
+  for(let i = 1; i <= 15; i++){
+    opts.push([`col:${i}`, `PDF कॉलम #${i}`]);
+  }
+  opts.push(
+    ['auto_sr', 'ऑटो: क्र.सं. (पहली संख्या)'],
+    ['auto_empid', 'ऑटो: Employee ID (RJ...)'],
+    ['auto_date1', 'ऑटो: पहली तारीख (DOB)'],
+    ['auto_date2', 'ऑटो: दूसरी तारीख (DOJ)'],
+    ['auto_date3', 'ऑटो: तीसरी तारीख'],
+    ['auto_mobile', 'ऑटो: 10-अंक मोबाइल नं.'],
+    ['auto_line', 'ऑटो: पूरी पंक्ति का टेक्स्ट'],
+    ['auto_page', 'ऑटो: पेज नंबर'],
+    ['fixed', 'स्थिर मान (Fixed Text)']
+  );
+  return opts.map(([v, lbl]) => `<option value="${v}" ${selectedRule === v ? 'selected' : ''}>${lbl}</option>`).join('');
+}
+
+function renderCustomColBuilder(){
+  const box = document.getElementById('customColRows');
+  if(!box) return;
+  box.innerHTML = customColDefs.map((c, idx) => `
+    <div class="cc-row">
+      <input type="text" value="${esc(c.key)}" placeholder="JSON Key नाम" onchange="updateCustomColDef(${idx}, 'key', this.value)">
+      <select onchange="updateCustomColDef(${idx}, 'rule', this.value)">${getRuleOptionsHtml(c.rule)}</select>
+      <button type="button" class="btn btn-red btn-sm" style="padding:4px 7px;" onclick="removeCustomColDef(${idx})" title="हटाएँ">✕</button>
+      ${c.rule === 'fixed' ? `<input type="text" class="cc-fixed-inp" value="${esc(c.fixed || '')}" placeholder="स्थिर मान लिखें (जैसे: जोधपुर)" onchange="updateCustomColDef(${idx}, 'fixed', this.value)">` : ''}
+    </div>`).join('');
+}
+
+window.addCustomColDef = function(){
+  const n = customColDefs.length + 1;
+  customColDefs.push({ key: 'col_' + n, rule: 'col:' + Math.min(n, 15), fixed: '' });
+  saveCustomColDefs();
+  renderCustomColBuilder();
+};
+
+window.removeCustomColDef = function(idx){
+  if(customColDefs.length <= 1){ showToast('कम से कम 1 कॉलम होना ज़रूरी है'); return; }
+  customColDefs.splice(idx, 1);
+  saveCustomColDefs();
+  renderCustomColBuilder();
+};
+
+window.updateCustomColDef = function(idx, field, val){
+  if(!customColDefs[idx]) return;
+  customColDefs[idx][field] = field === 'key' ? val.trim() : val;
+  saveCustomColDefs();
+  if(field === 'rule') renderCustomColBuilder();
+};
+
+window.applyCustomPreset = function(name){
+  if(name === 'seniority'){
+    customColDefs = [
+      { key: 'srNo',    rule: 'auto_sr',    fixed: '' },
+      { key: 'empId',   rule: 'auto_empid', fixed: '' },
+      { key: 'name',    rule: 'col:2',      fixed: '' },
+      { key: 'dob',     rule: 'auto_date1', fixed: '' },
+      { key: 'doj',     rule: 'auto_date2', fixed: '' },
+      { key: 'school',  rule: 'col:5',      fixed: '' }
+    ];
+  } else if(name === 'student'){
+    customColDefs = [
+      { key: 'srNo',       rule: 'col:1', fixed: '' },
+      { key: 'studentName',rule: 'col:2', fixed: '' },
+      { key: 'fatherName', rule: 'col:3', fixed: '' },
+      { key: 'dob',        rule: 'auto_date1', fixed: '' },
+      { key: 'mobile',     rule: 'auto_mobile', fixed: '' }
+    ];
+  } else {
+    customColDefs = [
+      { key: 'col_1', rule: 'col:1', fixed: '' },
+      { key: 'col_2', rule: 'col:2', fixed: '' },
+      { key: 'col_3', rule: 'col:3', fixed: '' },
+      { key: 'col_4', rule: 'col:4', fixed: '' }
+    ];
+  }
+  saveCustomColDefs();
+  renderCustomColBuilder();
+  showToast('✅ कॉलम प्रीसेट लागू हो गया — अब JSON कन्वर्ट करें');
+};
+
 window.setMode = function(mode){
   currentMode = mode;
   document.querySelectorAll('#modeGrid .mode-btn').forEach(b => {
     b.classList.toggle('active', b.getAttribute('data-mode') === mode);
   });
+  const cBox = document.getElementById('customColBox');
+  if(cBox){
+    cBox.classList.toggle('show', mode === 'custom');
+    if(mode === 'custom') renderCustomColBuilder();
+  }
 };
 
 window.switchOutTab = function(tab){
@@ -1123,7 +1264,67 @@ function buildStructuredOutput(visualRows, pagesData){
   resultState.pagesData = pagesData;
   const doDedupe = document.getElementById('chkDedupe').checked;
 
-  if(currentMode === 'pages'){
+  if(currentMode === 'custom'){
+    const skipN = Math.max(0, parseInt((document.getElementById('customSkipRows') && document.getElementById('customSkipRows').value) || '0', 10) || 0);
+    const defs = customColDefs.map((c, idx) => ({
+      key: (c.key || ('col_' + (idx + 1))).trim(),
+      rule: c.rule || ('col:' + (idx + 1)),
+      fixed: c.fixed || ''
+    }));
+    const reEmpId = /\b(RJ[A-Z]{2,4}\d{6,14}|\d{7,12})\b/i;
+    const reDate = /\b(\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})\b/g;
+    const reMobile = /\b([6-9]\d{9})\b/;
+
+    const outRows = [];
+    const seen = new Set();
+    for(let i = skipN; i < visualRows.length; i++){
+      const r = visualRows[i];
+      const cells = r.cells || [];
+      if(!cells.some(c => c.length > 0)) continue;
+      const fullLine = cells.join(' ');
+      const dates = fullLine.match(reDate) || [];
+      const empM = fullLine.match(reEmpId);
+      const mobM = fullLine.match(reMobile);
+      const srM = cells[0] && cells[0].match(/^(\d{1,6})[.)]?$/);
+
+      const obj = {};
+      let anyData = false;
+      for(const d of defs){
+        let val = '';
+        if(d.rule.startsWith('col:')){
+          const ci = parseInt(d.rule.slice(4), 10) - 1;
+          val = (ci >= 0 && cells[ci] != null) ? cells[ci] : '';
+        } else if(d.rule === 'auto_sr'){
+          val = srM ? srM[1] : '';
+        } else if(d.rule === 'auto_empid'){
+          val = empM ? empM[1].toUpperCase() : '';
+        } else if(d.rule === 'auto_date1'){
+          val = dates[0] || '';
+        } else if(d.rule === 'auto_date2'){
+          val = dates[1] || '';
+        } else if(d.rule === 'auto_date3'){
+          val = dates[2] || '';
+        } else if(d.rule === 'auto_mobile'){
+          val = mobM ? mobM[1] : '';
+        } else if(d.rule === 'auto_line'){
+          val = fullLine;
+        } else if(d.rule === 'auto_page'){
+          val = String(r.page || 1);
+        } else if(d.rule === 'fixed'){
+          val = d.fixed;
+        }
+        if(val && d.rule !== 'fixed' && d.rule !== 'auto_page') anyData = true;
+        obj[d.key] = maybeTypecast(val);
+      }
+      if(!anyData && defs.some(d => d.rule !== 'fixed')) continue;
+      const sig = JSON.stringify(obj);
+      if(doDedupe && seen.has(sig)) continue;
+      seen.add(sig);
+      outRows.push(obj);
+    }
+    resultState.columns = defs.map(d => d.key);
+    resultState.rows = outRows;
+  } else if(currentMode === 'pages'){
     resultState.columns = ['fileName', 'pageNumber', 'wordCount', 'lineCount', 'text'];
     resultState.rows = pagesData.map(p => ({
       fileName: p.fileName,
@@ -1406,6 +1607,22 @@ window.deleteColumn = function(colIdx){
   renderTableEditor();
   renderJsonView();
   showToast(`🗑️ कॉलम "${key}" हटाया गया`);
+};
+
+window.addNewColumnPrompt = function(){
+  if(!resultState.rows.length){ showToast('पहले PDF कन्वर्ट करें या डेमो टेस्ट चलाएँ'); return; }
+  const defName = 'col_' + (resultState.columns.length + 1);
+  const name = prompt('नए JSON कॉलम (Key) का नाम लिखें (जैसे: district, remark, mobile):', defName);
+  if(!name) return;
+  const clean = name.trim();
+  if(!clean) return;
+  if(resultState.columns.includes(clean)){ showToast('⚠️ यह कॉलम नाम पहले से मौजूद है'); return; }
+  const defVal = prompt(`कॉलम "${clean}" के लिए कोई डिफ़ॉल्ट मान भरें (खाली छोड़ने पर ब्लैंक रहेगा):`, '') || '';
+  resultState.columns.push(clean);
+  resultState.rows.forEach(r => { r[clean] = maybeTypecast(defVal); });
+  renderTableEditor();
+  renderJsonView();
+  showToast(`✅ नया कॉलम "${clean}" जुड़ गया!`);
 };
 
 window.editCell = function(rowIdx, colIdx, val){
