@@ -199,7 +199,13 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
 .sp-box.show{display:block;}
 .sp-report{display:none;background:linear-gradient(135deg,var(--sky),var(--orange-soft));border:1.5px solid var(--orange);border-radius:11px;padding:10px 12px;margin-bottom:10px;font-size:12px;line-height:1.55;}
 .sp-report.show{display:block;}
-.sp-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;}
+.sp-pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px;}
+.sp-pill{border:1.5px solid var(--line);background:var(--card);color:var(--navy);border-radius:8px;padding:4px 8px;font-size:11.3px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .14s;}
+body.dark .sp-pill{color:#FDE68A;}
+.sp-pill:hover{border-color:var(--orange);}
+.sp-pill.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 2px 8px rgba(15,43,91,0.2);}
+.sp-pill-grp{font-size:10.3px;font-weight:800;color:var(--muted);width:100%;margin:4px 0 1px;letter-spacing:.2px;}
+.sp-pill-grp:first-child{margin-top:0;}
 
 </style>
 </head>
@@ -305,34 +311,123 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
 
         <!-- Seniority Portal compact_v1 Settings (Visible when 'seniority' mode is active) -->
         <div class="sp-box" id="seniorityPortalBox">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-            <strong style="font-size:12.8px;color:var(--navy);">🏛️ Seniority Portal (compact_v1) सेटिंग्स</strong>
-            <span class="badge b-orange">seniority-search.html रेडी</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap;">
+            <strong style="font-size:12.8px;color:var(--navy);">🏛️ Seniority Portal (compact_v1) प्रीसेट</strong>
+            <div style="display:flex;gap:5px;align-items:center;">
+              <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:10.8px;" onclick="loadSeniorityPresetDemo()">🧪 प्रीसेट टेस्ट</button>
+              <span class="badge b-orange">पोर्टल रेडी</span>
+            </div>
           </div>
+
+          <div class="sp-pills" id="spPresetPills">
+            <div class="sp-pill-grp">🎓 शैक्षणिक व शारीरिक शिक्षा संवर्ग</div>
+            <button type="button" class="sp-pill active" data-cadre="vice-principal" onclick="applySeniorityPreset('vice-principal')">🏛️ उप प्राचार्य</button>
+            <button type="button" class="sp-pill" data-cadre="principal" onclick="applySeniorityPreset('principal')">🎓 प्राचार्य</button>
+            <button type="button" class="sp-pill" data-cadre="lecturer" onclick="applySeniorityPreset('lecturer')">📚 व्याख्याता</button>
+            <button type="button" class="sp-pill" data-cadre="sr-teacher" onclick="applySeniorityPreset('sr-teacher')">👩‍🏫 व. अध्यापक</button>
+            <button type="button" class="sp-pill" data-cadre="teacher-l2" onclick="applySeniorityPreset('teacher-l2')">📘 अध्यापक L-2</button>
+            <button type="button" class="sp-pill" data-cadre="teacher-l1" onclick="applySeniorityPreset('teacher-l1')">📗 अध्यापक L-1</button>
+            <button type="button" class="sp-pill" data-cadre="senior-pet" onclick="applySeniorityPreset('senior-pet')">🏅 SENIOR PET</button>
+            <button type="button" class="sp-pill" data-cadre="pet" onclick="applySeniorityPreset('pet')">⚽ PET</button>
+
+            <div class="sp-pill-grp">🏢 मंत्रालयिक एवं प्रशासनिक संवर्ग</div>
+            <button type="button" class="sp-pill" data-cadre="establishment-officer" onclick="applySeniorityPreset('establishment-officer')">🏛️ संस्थापन अधिकारी</button>
+            <button type="button" class="sp-pill" data-cadre="administrative-officer" onclick="applySeniorityPreset('administrative-officer')">📋 प्रशासनिक अधिकारी</button>
+            <button type="button" class="sp-pill" data-cadre="additional-ao" onclick="applySeniorityPreset('additional-ao')">📑 अति. प्रशासनिक अधि.</button>
+            <button type="button" class="sp-pill" data-cadre="assistant-ao" onclick="applySeniorityPreset('assistant-ao')">🗂️ सहा. प्रशासनिक अधि.</button>
+            <button type="button" class="sp-pill" data-cadre="senior-assistant" onclick="applySeniorityPreset('senior-assistant')">🖋️ वरिष्ठ सहायक</button>
+            <button type="button" class="sp-pill" data-cadre="junior-assistant" onclick="applySeniorityPreset('junior-assistant')">📝 कनिष्ठ सहायक</button>
+
+            <div class="sp-pill-grp">🔬 प्रयोगशाला, पुस्तकालय व कम्प्यूटर संवर्ग</div>
+            <button type="button" class="sp-pill" data-cadre="senior-lab-assistant" onclick="applySeniorityPreset('senior-lab-assistant')">🧪 व. प्रयोगशाला सहा.</button>
+            <button type="button" class="sp-pill" data-cadre="lab-assistant" onclick="applySeniorityPreset('lab-assistant')">🔬 प्रयोगशाला सहायक</button>
+            <button type="button" class="sp-pill" data-cadre="senior-librarian" onclick="applySeniorityPreset('senior-librarian')">📚 व. पुस्तकालयाध्यक्ष</button>
+            <button type="button" class="sp-pill" data-cadre="librarian" onclick="applySeniorityPreset('librarian')">📖 पुस्तकालयाध्यक्ष</button>
+            <button type="button" class="sp-pill" data-cadre="senior-computer-instructor" onclick="applySeniorityPreset('senior-computer-instructor')">🖥️ व. कम्प्यूटर अनुदेशक</button>
+            <button type="button" class="sp-pill" data-cadre="basic-computer-instructor" onclick="applySeniorityPreset('basic-computer-instructor')">💻 बेसिक कम्प्यूटर अनु.</button>
+          </div>
+
           <div class="grid2">
             <div class="field" style="margin-bottom:7px;">
-              <label for="spCadre">संवर्ग / फाइल नाम (Cadre)</label>
-              <select id="spCadre" onchange="onSpCadreChange()">
-                <option value="vice-principal" selected>vice-principal (उप प्राचार्य)</option>
-                <option value="principal">principal (प्राचार्य)</option>
-                <option value="lecturer">lecturer (व्याख्याता)</option>
-                <option value="sr-teacher">sr-teacher (वरिष्ठ अध्यापक)</option>
-                <option value="teacher-l2">teacher-l2 (अध्यापक L-2)</option>
-                <option value="teacher-l1">teacher-l1 (अध्यापक L-1)</option>
+              <label for="spCadre">संवर्ग / आउटपुट फाइल (20 संवर्ग)</label>
+              <select id="spCadre" onchange="applySeniorityPreset(this.value)">
+                <optgroup label="🎓 शैक्षणिक संवर्ग (Teaching)">
+                  <option value="vice-principal" selected>vice-principal.json (उप प्राचार्य)</option>
+                  <option value="principal">principal.json (प्राचार्य)</option>
+                  <option value="lecturer">lecturer.json (व्याख्याता — राज्य स्तरीय)</option>
+                  <option value="sr-teacher">sr-teacher.json (वरिष्ठ अध्यापक)</option>
+                  <option value="teacher-l2">teacher-l2.json (अध्यापक L-2)</option>
+                  <option value="teacher-l1">teacher-l1.json (अध्यापक L-1)</option>
+                </optgroup>
+                <optgroup label="⚽ शारीरिक शिक्षा संवर्ग (Physical Education)">
+                  <option value="senior-pet">senior-pet.json (SENIOR PET / वरिष्ठ शारीरिक शिक्षक)</option>
+                  <option value="pet">pet.json (PET / शारीरिक शिक्षक)</option>
+                </optgroup>
+                <optgroup label="🏢 मंत्रालयिक एवं प्रशासनिक संवर्ग (Ministerial)">
+                  <option value="establishment-officer">establishment-officer.json (संस्थापन अधिकारी)</option>
+                  <option value="administrative-officer">administrative-officer.json (प्रशासनिक अधिकारी)</option>
+                  <option value="additional-ao">additional-ao.json (अतिरिक्त प्रशासनिक अधिकारी)</option>
+                  <option value="assistant-ao">assistant-ao.json (सहायक प्रशासनिक अधिकारी)</option>
+                  <option value="senior-assistant">senior-assistant.json (वरिष्ठ सहायक)</option>
+                  <option value="junior-assistant">junior-assistant.json (कनिष्ठ सहायक)</option>
+                </optgroup>
+                <optgroup label="🔬 प्रयोगशाला, पुस्तकालय व कम्प्यूटर संवर्ग">
+                  <option value="senior-lab-assistant">senior-lab-assistant.json (वरिष्ठ प्रयोगशाला सहायक)</option>
+                  <option value="lab-assistant">lab-assistant.json (प्रयोगशाला सहायक)</option>
+                  <option value="senior-librarian">senior-librarian.json (वरिष्ठ पुस्तकालयाध्यक्ष)</option>
+                  <option value="librarian">librarian.json (पुस्तकालयाध्यक्ष)</option>
+                  <option value="senior-computer-instructor">senior-computer-instructor.json (वरिष्ठ कम्प्यूटर अनुदेशक)</option>
+                  <option value="basic-computer-instructor">basic-computer-instructor.json (बेसिक कम्प्यूटर अनुदेशक)</option>
+                </optgroup>
               </select>
             </div>
             <div class="field" style="margin-bottom:7px;">
-              <label for="spSubject">पद / विषय (subject कॉलम)</label>
-              <input type="text" id="spSubject" value="Vice Principal" placeholder="Vice Principal / Hindi...">
+              <label for="spSubjectMode">विषय / पद पहचान (subject कॉलम)</label>
+              <select id="spSubjectMode" onchange="onSpSubjectModeChange()">
+                <option value="fixed">📌 निश्चित पद/विषय (नीचे लिखा हुआ)</option>
+                <option value="auto">🤖 ऑटो पहचान (PDF शीर्षक / फ़ाइलनाम / पंक्ति से)</option>
+                <option value="Hindi">📚 Hindi (हिन्दी)</option>
+                <option value="English">📚 English (अंग्रेज़ी)</option>
+                <option value="History">📚 History (इतिहास)</option>
+                <option value="Political Science">📚 Political Science (राजनीति विज्ञान)</option>
+                <option value="Geography">📚 Geography (भूगोल)</option>
+                <option value="Economics">📚 Economics (अर्थशास्त्र)</option>
+                <option value="Physics">📚 Physics (भौतिक विज्ञान)</option>
+                <option value="Chemistry">📚 Chemistry (रसायन विज्ञान)</option>
+                <option value="Biology">📚 Biology (जीव विज्ञान)</option>
+                <option value="Mathematics">📚 Mathematics (गणित)</option>
+                <option value="Commerce">📚 Commerce (वाणिज्य)</option>
+                <option value="Sanskrit">📚 Sanskrit (संस्कृत)</option>
+                <option value="Urdu">📚 Urdu (उर्दू)</option>
+                <option value="Home Science">📚 Home Science (गृह विज्ञान)</option>
+                <option value="Sociology">📚 Sociology (समाजशास्त्र)</option>
+                <option value="Public Administration">📚 Public Administration (लोक प्रशासन)</option>
+                <option value="Drawing">📚 Drawing (चित्रकला)</option>
+                <option value="Music">📚 Music (संगीत)</option>
+                <option value="Agriculture">📚 Agriculture (कृषि)</option>
+                <option value="Computer Science">📚 Computer Science (कंप्यूटर)</option>
+                <option value="Punjabi">📚 Punjabi (पंजाबी)</option>
+                <option value="Rajasthani">📚 Rajasthani (राजस्थानी)</option>
+                <option value="Science">📚 Science (विज्ञान)</option>
+                <option value="Social Science">📚 Social Science (सामाजिक विज्ञान)</option>
+              </select>
             </div>
           </div>
-          <div class="field" style="margin-bottom:7px;">
-            <label for="spFormat">JSON आउटपुट फ़ॉर्मेट</label>
-            <select id="spFormat" onchange="renderJsonView()">
-              <option value="compact_v1" selected>📦 compact_v1 (पोर्टल हेतु — cols + rows एरे + मेटाडेटा)</option>
-              <option value="objects">📋 Standard JSON Array (ऑब्जेक्ट सूची)</option>
-            </select>
+
+          <div class="grid2">
+            <div class="field" style="margin-bottom:7px;">
+              <label for="spSubject">कस्टम पद / डिफ़ॉल्ट विषय</label>
+              <input type="text" id="spSubject" value="Vice Principal" placeholder="Vice Principal / Principal / Hindi...">
+            </div>
+            <div class="field" style="margin-bottom:7px;">
+              <label for="spFormat">JSON आउटपुट फ़ॉर्मेट</label>
+              <select id="spFormat" onchange="renderJsonView()">
+                <option value="compact_v1" selected>📦 compact_v1 (पोर्टल हेतु)</option>
+                <option value="objects">📋 Standard JSON Array</option>
+              </select>
+            </div>
           </div>
+
           <div class="grid2">
             <div class="field" style="margin-bottom:7px;">
               <label for="spOrderDate">आदेश दिनांक (ऑटो-पहचान)</label>
@@ -343,10 +438,11 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
               <input type="text" id="spRajkajRef" placeholder="ऑटो (जैसे: 19606431)">
             </div>
           </div>
-          <div class="field" style="margin-bottom:0;">
+          <div class="field" style="margin-bottom:6px;">
             <label for="spFileNo">आधिकारिक फाइल क्र. (ऑटो-पहचान)</label>
             <input type="text" id="spFileNo" placeholder="PDF पेज 1 से ऑटो-निकाला जाएगा">
           </div>
+          <div id="spPresetHint" class="gap-tip" style="color:var(--navy);font-weight:700;">💡 उप प्राचार्य प्रीसेट: 10-कॉलम compact_v1 (vice-principal.json) — 11,836+ रिकॉर्ड व RajKaj मेटाडेटा ऑटो-पार्स।</div>
         </div>
 
         <div class="grid2">
@@ -531,13 +627,225 @@ const RJ_DISTRICTS = {
   RJTO:'Tonk', RJUD:'Udaipur'
 };
 const CADRE_META_MAP = {
-  'vice-principal': { subject: 'Vice Principal', hi: 'उप प्राचार्य (Vice Principal)' },
-  'principal':      { subject: 'Principal',      hi: 'प्राचार्य (Principal)' },
-  'lecturer':       { subject: 'Lecturer',       hi: 'व्याख्याता (Lecturer)' },
-  'sr-teacher':     { subject: 'Senior Teacher', hi: 'वरिष्ठ अध्यापक (Sr. Teacher)' },
-  'teacher-l2':     { subject: 'Teacher L-2',    hi: 'अध्यापक लेवल-2' },
-  'teacher-l1':     { subject: 'Teacher L-1',    hi: 'अध्यापक लेवल-1' }
+  'vice-principal': {
+    subject: 'Vice Principal', subjectMode: 'fixed',
+    hi: 'उप प्राचार्य (Vice Principal)',
+    hint: '💡 उप प्राचार्य प्रीसेट: vice-principal.json — 10-कॉलम compact_v1, 33 जिला कोड व RajKaj मेटाडेटा ऑटो-पार्स।'
+  },
+  'principal': {
+    subject: 'Principal', subjectMode: 'fixed',
+    hi: 'प्राचार्य (Principal)',
+    hint: '💡 प्राचार्य प्रीसेट: principal.json — Emp ID सहित व बिना Emp ID दोनों प्रकार की प्राचार्य/HM वरिष्ठता PDF हेतु स्मार्ट पार्सर।'
+  },
+  'lecturer': {
+    subject: 'Lecturer', subjectMode: 'auto',
+    hi: 'व्याख्याता (Lecturer — राज्य स्तरीय)',
+    hint: '💡 व्याख्याता प्रीसेट: lecturer.json — एक या अनेक विषय PDF एक साथ जोड़ें! हर कार्मिक का विषय अलग से subject कॉलम में ऑटो-भरा जाएगा।'
+  },
+  'sr-teacher': {
+    subject: 'Senior Teacher', subjectMode: 'auto',
+    hi: 'वरिष्ठ अध्यापक (Sr. Teacher)',
+    hint: '💡 वरिष्ठ अध्यापक प्रीसेट: sr-teacher.json — विषय (Hindi, Maths, Science आदि) व मंडल/जिला ऑटो-पहचान सहित।'
+  },
+  'teacher-l2': {
+    subject: 'Teacher L-2', subjectMode: 'auto',
+    hi: 'अध्यापक लेवल-2',
+    hint: '💡 अध्यापक L-2 प्रीसेट: teacher-l2.json — विषय ऑटो-पहचान व compact_v1 पोर्टल फ़ॉर्मेट।'
+  },
+  'teacher-l1': {
+    subject: 'Teacher L-1', subjectMode: 'fixed',
+    hi: 'अध्यापक लेवल-1',
+    hint: '💡 अध्यापक L-1 प्रीसेट: teacher-l1.json — जिला कोड व जन्मतिथि/चयन वर्ष ऑटो-पार्स।'
+  },
+  'pet': {
+    subject: 'PET', subjectMode: 'fixed',
+    hi: 'PET (शारीरिक शिक्षक)',
+    hint: '💡 PET प्रीसेट: pet.json — शारीरिक शिक्षक (ग्रेड-III / PET) वरिष्ठता सूची हेतु compact_v1 फ़ॉर्मेट।'
+  },
+  'senior-pet': {
+    subject: 'Senior PET', subjectMode: 'fixed',
+    hi: 'SENIOR PET (वरिष्ठ शारीरिक शिक्षक)',
+    hint: '💡 SENIOR PET प्रीसेट: senior-pet.json — वरिष्ठ शारीरिक शिक्षक (ग्रेड-II / Sr. PET) वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'establishment-officer': {
+    subject: 'Establishment Officer', subjectMode: 'fixed',
+    hi: 'संस्थापन अधिकारी (Establishment Officer)',
+    hint: '💡 संस्थापन अधिकारी प्रीसेट: establishment-officer.json — मंत्रालयिक संवर्ग राज्य स्तरीय वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'administrative-officer': {
+    subject: 'Administrative Officer', subjectMode: 'fixed',
+    hi: 'प्रशासनिक अधिकारी (Administrative Officer)',
+    hint: '💡 प्रशासनिक अधिकारी प्रीसेट: administrative-officer.json — AO संवर्ग वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'additional-ao': {
+    subject: 'Additional Administrative Officer', subjectMode: 'fixed',
+    hi: 'अतिरिक्त प्रशासनिक अधिकारी (Addl. AO)',
+    hint: '💡 अतिरिक्त प्रशासनिक अधिकारी प्रीसेट: additional-ao.json — Addl. AO संवर्ग वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'assistant-ao': {
+    subject: 'Assistant Administrative Officer', subjectMode: 'fixed',
+    hi: 'सहायक प्रशासनिक अधिकारी (AAO)',
+    hint: '💡 सहायक प्रशासनिक अधिकारी प्रीसेट: assistant-ao.json — AAO संवर्ग वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'senior-assistant': {
+    subject: 'Senior Assistant', subjectMode: 'fixed',
+    hi: 'वरिष्ठ सहायक (Senior Assistant)',
+    hint: '💡 वरिष्ठ सहायक प्रीसेट: senior-assistant.json — वरिष्ठ सहायक (UDC) वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'junior-assistant': {
+    subject: 'Junior Assistant', subjectMode: 'fixed',
+    hi: 'कनिष्ठ सहायक (Junior Assistant)',
+    hint: '💡 कनिष्ठ सहायक प्रीसेट: junior-assistant.json — कनिष्ठ सहायक (LDC) वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'lab-assistant': {
+    subject: 'Lab Assistant', subjectMode: 'fixed',
+    hi: 'प्रयोगशाला सहायक (Lab Assistant)',
+    hint: '💡 प्रयोगशाला सहायक प्रीसेट: lab-assistant.json — प्रयोगशाला सहायक वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'senior-lab-assistant': {
+    subject: 'Senior Lab Assistant', subjectMode: 'fixed',
+    hi: 'वरिष्ठ प्रयोगशाला सहायक (Sr. Lab Assistant)',
+    hint: '💡 वरिष्ठ प्रयोगशाला सहायक प्रीसेट: senior-lab-assistant.json — वरिष्ठ प्रयोगशाला सहायक वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'librarian': {
+    subject: 'Librarian', subjectMode: 'fixed',
+    hi: 'पुस्तकालयाध्यक्ष (Librarian)',
+    hint: '💡 पुस्तकालयाध्यक्ष प्रीसेट: librarian.json — पुस्तकालयाध्यक्ष (ग्रेड-III) वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'senior-librarian': {
+    subject: 'Senior Librarian', subjectMode: 'fixed',
+    hi: 'वरिष्ठ पुस्तकालयाध्यक्ष (Sr. Librarian)',
+    hint: '💡 वरिष्ठ पुस्तकालयाध्यक्ष प्रीसेट: senior-librarian.json — वरिष्ठ पुस्तकालयाध्यक्ष (ग्रेड-II) वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'basic-computer-instructor': {
+    subject: 'Basic Computer Instructor', subjectMode: 'fixed',
+    hi: 'बेसिक कम्प्यूटर अनुदेशक (BCI)',
+    hint: '💡 बेसिक कम्प्यूटर अनुदेशक प्रीसेट: basic-computer-instructor.json — BCI वरिष्ठता सूची हेतु compact_v1।'
+  },
+  'senior-computer-instructor': {
+    subject: 'Senior Computer Instructor', subjectMode: 'fixed',
+    hi: 'वरिष्ठ कम्प्यूटर अनुदेशक (SCI)',
+    hint: '💡 वरिष्ठ कम्प्यूटर अनुदेशक प्रीसेट: senior-computer-instructor.json — SCI वरिष्ठता सूची हेतु compact_v1।'
+  }
 };
+
+// Comprehensive Rajasthan Education Department Subject Dictionary (English + Hindi)
+const SUBJECT_PATTERNS = [
+  ['Political Science', /(?:political\s*sc(?:ience)?|pol\.?\s*sc(?:i)?\.?|राजनीति\s*विज्ञान|राजनीति\s*शास्त्र)/i],
+  ['Public Administration', /(?:public\s*adm(?:in(?:istration)?)?|pub\.?\s*ad\.?|लोक\s*प्रशासन)/i],
+  ['Home Science', /(?:home\s*sc(?:ience)?|गृह\s*विज्ञान)/i],
+  ['Computer Science', /(?:computer\s*sc(?:ience)?|comp\.?\s*sc|कंप्यूटर|कम्प्यूटर)/i],
+  ['Social Science', /(?:social\s*sc(?:ience)?|s\.?\s*st\.?|सामाजिक\s*विज्ञान)/i],
+  ['Physical Education', /(?:physical\s*ed(?:ucation)?|p\.?t\.?i\.?|शारीरिक\s*शिक्षा)/i],
+  ['Hindi', /(?:\bhindi\b|हिन्दी|हिंदी)/i],
+  ['English', /(?:\benglish\b|अंग्रेजी|अंग्रेज़ी|आंग्ल)/i],
+  ['History', /(?:\bhistory\b|इतिहास)/i],
+  ['Geography', /(?:\bgeography\b|\bgeog\.?\b|भूगोल)/i],
+  ['Economics', /(?:\beconomics\b|\becon\.?\b|अर्थशास्त्र)/i],
+  ['Physics', /(?:\bphysics\b|\bphy\.?\b|भौतिक\s*विज्ञान|भौतिकी)/i],
+  ['Chemistry', /(?:\bchemistry\b|\bchem\.?\b|रसायन\s*विज्ञान|रसायन)/i],
+  ['Biology', /(?:\bbiology\b|\bbio\.?\b|जीव\s*विज्ञान)/i],
+  ['Mathematics', /(?:\bmathematics\b|\bmaths?\b|गणित)/i],
+  ['Commerce', /(?:\bcommerce\b|\bcomm\.?\b|वाणिज्य|लेखाशास्त्र)/i],
+  ['Sanskrit', /(?:\bsanskrit\b|संस्कृत)/i],
+  ['Urdu', /(?:\burdu\b|उर्दू)/i],
+  ['Sociology', /(?:\bsociology\b|समाजशास्त्र|समाज\s*शास्त्र)/i],
+  ['Drawing', /(?:\bdrawing\b|\bpainting\b|चित्रकला)/i],
+  ['Music', /(?:\bmusic\b|संगीत)/i],
+  ['Agriculture', /(?:\bagriculture\b|\bagri\.?\b|कृषि)/i],
+  ['Punjabi', /(?:\bpunjabi\b|पंजाबी)/i],
+  ['Rajasthani', /(?:\brajasthani\b|राजस्थानी)/i],
+  ['Gujarati', /(?:\bgujarati\b|गुजराती)/i],
+  ['Sindhi', /(?:\bsindhi\b|सिन्धी|सिंधी)/i],
+  ['Philosophy', /(?:\bphilosophy\b|दर्शन\s*शास्त्र)/i],
+  ['Psychology', /(?:\bpsychology\b|मनोविज्ञान)/i],
+  ['Science', /(?:\bgeneral\s*science\b|\bscience\b|विज्ञान)/i]
+];
+
+const RJ_DISTRICT_NAMES = [
+  ['Sri Ganganagar', /(?:sri\s*ganganagar|ganganagar|श्री\s*गंगानगर|गंगानगर)/i],
+  ['Sawai Madhopur', /(?:sawai\s*madhopur|सवाई\s*माधोपुर)/i],
+  ['Hanumangarh', /(?:hanumangarh|हनुमानगढ़)/i],
+  ['Chittorgarh', /(?:chittorgarh|चित्तौड़गढ़|चित्तौड़गढ़)/i],
+  ['Pratapgarh', /(?:pratapgarh|प्रतापगढ़)/i],
+  ['Rajsamand', /(?:rajsamand|राजसमंद|राजसमन्द)/i],
+  ['Jhunjhunu', /(?:jhunjhunu|झुंझुनू|झुन्झुनू)/i],
+  ['Dungarpur', /(?:dungarpur|डूंगरपुर)/i],
+  ['Jaisalmer', /(?:jaisalmer|जैसलमेर)/i],
+  ['Bharatpur', /(?:bharatpur|भरतपुर)/i],
+  ['Banswara', /(?:banswara|बांसवाड़ा)/i],
+  ['Bhilwara', /(?:bhilwara|भीलवाड़ा)/i],
+  ['Jhalawar', /(?:jhalawar|झालावाड़)/i],
+  ['Jodhpur', /(?:jodhpur|जोधपुर)/i],
+  ['Bikaner', /(?:bikaner|बीकानेर)/i],
+  ['Udaipur', /(?:udaipur|उदयपुर)/i],
+  ['Dholpur', /(?:dholpur|धौलपुर)/i],
+  ['Karauli', /(?:karauli|करौली)/i],
+  ['Jaipur', /(?:jaipur|जयपुर)/i],
+  ['Barmer', /(?:barmer|बाड़मेर)/i],
+  ['Jalore', /(?:jalore|jalor|जालोर|जालौर)/i],
+  ['Nagaur', /(?:nagaur|नागौर)/i],
+  ['Sirohi', /(?:sirohi|सिरोही)/i],
+  ['Ajmer', /(?:ajmer|अजमेर)/i],
+  ['Alwar', /(?:alwar|अलवर)/i],
+  ['Baran', /(?:baran|बारां|बाराँ)/i],
+  ['Bundi', /(?:bundi|बूंदी|बूँदी)/i],
+  ['Churu', /(?:churu|चूरू|चुरू)/i],
+  ['Dausa', /(?:dausa|दौसा)/i],
+  ['Sikar', /(?:sikar|सीकर)/i],
+  ['Kota', /(?:kota|कोटा)/i],
+  ['Pali', /(?:pali|पाली)/i],
+  ['Tonk', /(?:tonk|टोंक)/i],
+  ['Balotra', /(?:balotra|बालोतरा)/i],
+  ['Beawar', /(?:beawar|ब्यावर)/i],
+  ['Deeg', /(?:deeg|डीग)/i],
+  ['Didwana-Kuchaman', /(?:didwana|kuchaman|डीडवाना)/i],
+  ['Phalodi', /(?:phalodi|फलोदी)/i],
+  ['Salumber', /(?:salumber|सलूम्बर)/i],
+  ['Kotputli-Behror', /(?:kotputli|behror|कोटपूतली)/i],
+  ['Khairthal-Tijara', /(?:khairthal|tijara|खैरथल)/i]
+];
+
+function detectSubjectFromText(txt){
+  if(!txt) return '';
+  for(const [label, re] of SUBJECT_PATTERNS){
+    if(re.test(txt)) return label;
+  }
+  return '';
+}
+
+function detectDistrictFromText(txt){
+  if(!txt) return '';
+  for(const [label, re] of RJ_DISTRICT_NAMES){
+    if(re.test(txt)) return label;
+  }
+  return '';
+}
+
+function detectCadreFromFileName(name){
+  const s = String(name || '').toLowerCase();
+  if(/vice[\s_\-]*principal|\bvp\b|उप\s*प्राचार्य/.test(s)) return 'vice-principal';
+  if(/principal|प्राचार्य|प्रधानाचार्य/.test(s)) return 'principal';
+  if(/lecturer|school\s*lect|vyakh|व्याख्याता|1st\s*grade|grade[\s_\-]*1/.test(s)) return 'lecturer';
+  if(/(?:sr\.?|senior)[\s_\-]*(?:pet|pti|physical)|वरिष्ठ\s*शारीरिक/.test(s)) return 'senior-pet';
+  if(/\b(?:pet|pti)\b|physical\s*ed|शारीरिक\s*शिक्षक/.test(s)) return 'pet';
+  if(/establishment\s*off|\beo\b|संस्थापन\s*अधिकारी/.test(s)) return 'establishment-officer';
+  if(/(?:addl\.?|additional)[\s_\-]*(?:ao|adm)|अतिरिक्त\s*प्रशासनिक/.test(s)) return 'additional-ao';
+  if(/(?:asst\.?|assistant)[\s_\-]*(?:ao|adm)|\baao\b|सहायक\s*प्रशासनिक/.test(s)) return 'assistant-ao';
+  if(/(?:administrative\s*off|\bao\b|प्रशासनिक\s*अधिकारी)/.test(s)) return 'administrative-officer';
+  if(/(?:sr\.?|senior)[\s_\-]*lab|वरिष्ठ\s*प्रयोगशाला/.test(s)) return 'senior-lab-assistant';
+  if(/lab[\s_\-]*asst|lab[\s_\-]*assistant|प्रयोगशाला\s*सहायक/.test(s)) return 'lab-assistant';
+  if(/(?:sr\.?|senior)[\s_\-]*librarian|librarian[\s_\-]*g(?:rade)?[\s_\-]*(?:2|ii)|वरिष्ठ\s*पुस्तकालयाध्यक्ष/.test(s)) return 'senior-librarian';
+  if(/librarian|पुस्तकालयाध्यक्ष/.test(s)) return 'librarian';
+  if(/(?:sr\.?|senior)[\s_\-]*comp|\bsci\b|वरिष्ठ\s*कम्प्यूटर|वरिष्ठ\s*कंप्यूटर/.test(s)) return 'senior-computer-instructor';
+  if(/(?:basic)[\s_\-]*comp|\bbci\b|बेसिक\s*कम्प्यूटर|बेसिक\s*कंप्यूटर|computer\s*inst/.test(s)) return 'basic-computer-instructor';
+  if(/(?:sr\.?|senior)[\s_\-]*(?:asst|assistant)|\budc\b|वरिष्ठ\s*सहायक/.test(s)) return 'senior-assistant';
+  if(/(?:jr\.?|junior)[\s_\-]*(?:asst|assistant)|\bldc\b|कनिष्ठ\s*सहायक/.test(s)) return 'junior-assistant';
+  if(/sr\.?\s*teacher|senior\s*teacher|2nd\s*grade|grade[\s_\-]*2|वरिष्ठ\s*अध्यापक/.test(s)) return 'sr-teacher';
+  if(/level[\s_\-]*2|\bl[\s_\-]*2\b|तृतीय\s*श्रेणी.*2/.test(s)) return 'teacher-l2';
+  if(/level[\s_\-]*1|\bl[\s_\-]*1\b|तृतीय\s*श्रेणी.*1/.test(s)) return 'teacher-l1';
+  return '';
+}
 
 let resultState = {
   mode: 'table',
@@ -712,11 +1020,34 @@ window.setMode = function(mode){
   }
 };
 
-window.onSpCadreChange = function(){
-  const cadre = (document.getElementById('spCadre') && document.getElementById('spCadre').value) || 'vice-principal';
-  const info = CADRE_META_MAP[cadre];
-  if(info){
-    document.getElementById('spSubject').value = info.subject;
+window.applySeniorityPreset = function(cadre){
+  const info = CADRE_META_MAP[cadre] || CADRE_META_MAP['vice-principal'];
+  const selCadre = document.getElementById('spCadre');
+  if(selCadre) selCadre.value = cadre;
+  document.querySelectorAll('#spPresetPills .sp-pill').forEach(p => {
+    p.classList.toggle('active', p.getAttribute('data-cadre') === cadre);
+  });
+  const selSubMode = document.getElementById('spSubjectMode');
+  if(selSubMode) selSubMode.value = info.subjectMode || 'fixed';
+  const inpSub = document.getElementById('spSubject');
+  if(inpSub) inpSub.value = info.subject;
+  const hint = document.getElementById('spPresetHint');
+  if(hint && info.hint) hint.textContent = info.hint;
+  ['spOrderDate','spRajkajRef','spFileNo'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.value = '';
+  });
+  if(resultState.mode === 'seniority' && resultState.rows.length){
+    renderJsonView();
+  }
+};
+
+window.onSpSubjectModeChange = function(){
+  const mode = (document.getElementById('spSubjectMode') && document.getElementById('spSubjectMode').value) || 'fixed';
+  const inp = document.getElementById('spSubject');
+  if(!inp) return;
+  if(mode !== 'fixed' && mode !== 'auto'){
+    inp.value = mode;
   }
 };
 
@@ -744,6 +1075,16 @@ window.handlePdfFiles = function(ev){
   selectedFiles = selectedFiles.concat(files);
   renderFileChips();
   ev.target.value = '';
+  const guessedCadre = detectCadreFromFileName(files[0].name);
+  if(guessedCadre && currentMode === 'seniority'){
+    applySeniorityPreset(guessedCadre);
+    const subj = detectSubjectFromText(files[0].name);
+    if(subj && (guessedCadre === 'lecturer' || guessedCadre === 'sr-teacher' || guessedCadre === 'teacher-l2')){
+      document.getElementById('spSubjectMode').value = 'auto';
+      document.getElementById('spSubject').value = subj;
+    }
+    showToast(`🏛️ ऑटो-पहचान: ${CADRE_META_MAP[guessedCadre].hi} प्रीसेट लागू!`);
+  }
 };
 
 window.removePdfFile = function(idx){
@@ -1444,32 +1785,58 @@ function buildStructuredOutput(visualRows, pagesData){
     resultState.columns = ['page', 'key', 'value'];
     resultState.rows = kvRows;
   } else if(currentMode === 'seniority'){
-    // PRO RAJASTHAN SENIORITY PORTAL PARSER (compact_v1 for seniority-search.html)
+    // PRO MULTI-CADRE RAJASTHAN SENIORITY PORTAL PARSER (VP, Principal, State-Level Lecturer, Sr. Teacher, Teacher)
     const cadre = (document.getElementById('spCadre') && document.getElementById('spCadre').value) || 'vice-principal';
-    const subjectVal = ((document.getElementById('spSubject') && document.getElementById('spSubject').value) || 'Vice Principal').trim();
-    const cadreInfo = CADRE_META_MAP[cadre] || { subject: subjectVal, hi: subjectVal };
+    const subMode = (document.getElementById('spSubjectMode') && document.getElementById('spSubjectMode').value) || 'fixed';
+    const defaultSubVal = ((document.getElementById('spSubject') && document.getElementById('spSubject').value) || 'Vice Principal').trim();
+    const cadreInfo = CADRE_META_MAP[cadre] || { subject: defaultSubVal, hi: defaultSubVal };
 
-    // 1. Auto-detect Official Order Metadata from Page 1 & Page 2
+    // 1. Group pages by file for per-file subject & metadata detection (vital for merging multiple Lecturer subject PDFs!)
+    const fileHeaderText = {};
+    const fileSubjectMap = {};
+    for(const pg of pagesData){
+      const fn = pg.fileName || 'pdf';
+      if(!fileHeaderText[fn]) fileHeaderText[fn] = '';
+      if(pg.pageNumber <= 2) fileHeaderText[fn] += '\n' + (pg.text || '');
+    }
+    for(const fn of Object.keys(fileHeaderText)){
+      let fSub = detectSubjectFromText(fn);
+      if(!fSub){
+        const hdrLines = fileHeaderText[fn].split(/\r?\n/).slice(0, 22).join(' ');
+        fSub = detectSubjectFromText(hdrLines);
+      }
+      fileSubjectMap[fn] = fSub;
+    }
+
+    // Auto-detect Official Order Metadata from first PDF's Page 1 & 2
     const p1Text = (pagesData[0] && pagesData[0].text) || '';
     const p2Text = (pagesData[1] && pagesData[1].text) || p1Text;
-    const mFileNo = p1Text.match(/File\s*No\.?\s*[:\-]*\s*([A-Z0-9\/.\-]+(?:\s+TO\s+[A-Z0-9\/.\-]+)?)/i);
+    const mFileNo = p1Text.match(/File\s*No\.?\s*[:\-]*\s*([A-Z0-9\/.\-]+(?:\s+TO\s+[A-Z0-9\/.\-]+)?)/i)
+                 || p1Text.match(/(?:क्रमांक|प\.?\s*क्र\.?)\s*[:\-]?\s*([^\n]{6,70})/i);
     const mRajkaj = p1Text.match(/RajKaj\s*Ref\s*No\.?\s*[:\-]*\s*(\d{6,12})/i);
-    const mEsignDate = p1Text.match(/Date\s*:\s*(\d{4})\.(\d{2})\.(\d{2})/) || p1Text.match(/Date\s*:\s*(\d{2})[\.\-\/](\d{2})[\.\-\/](\d{4})/);
-    const mTitle = p2Text.match(/(FINAL\s+SENIORITY\s+LIST[^\n]+)/i) || p1Text.match(/(FINAL\s+SENIORITY\s+LIST[^\n]+)/i);
-    const mAsOn = (mTitle ? mTitle[1] : p2Text).match(/AS\s+ON\s+(\d{2}[\.\-\/]\d{2}[\.\-\/]\d{4})/i);
+    const mEsignDate = p1Text.match(/Date\s*:\s*(\d{4})\.(\d{2})\.(\d{2})/)
+                    || p1Text.match(/Date\s*:\s*(\d{2})[\.\-\/](\d{2})[\.\-\/](\d{4})/)
+                    || p1Text.match(/दिनांक\s*[:\-]?\s*(\d{1,2}[\.\-\/]\d{1,2}[\.\-\/]\d{4})/);
+    const mTitle = p2Text.match(/((?:FINAL|PROVISIONAL|INTERIM|STATE\s*LEVEL)\s+SENIORITY\s+LIST[^\n]+)/i)
+                || p1Text.match(/((?:FINAL|PROVISIONAL|INTERIM|STATE\s*LEVEL)\s+SENIORITY\s+LIST[^\n]+)/i)
+                || p1Text.match(/([^\n]*(?:वरिष्ठता\s*सूची)[^\n]*)/i);
+    const mAsOn = (mTitle ? mTitle[1] : (p2Text + ' ' + p1Text)).match(/(?:AS\s+ON|दिनांक)\s*[:\-]?\s*(\d{1,2}[\.\-\/]\d{1,2}[\.\-\/]\d{4})/i);
 
     let autoOrderDate = '';
     if(mEsignDate){
-      autoOrderDate = mEsignDate[1].length === 4
-        ? `${mEsignDate[3]}.${mEsignDate[2]}.${mEsignDate[1]}`
-        : `${mEsignDate[1]}.${mEsignDate[2]}.${mEsignDate[3]}`;
+      if(mEsignDate.length >= 4 && mEsignDate[2]){
+        autoOrderDate = mEsignDate[1].length === 4
+          ? `${mEsignDate[3]}.${mEsignDate[2]}.${mEsignDate[1]}`
+          : `${mEsignDate[1]}.${mEsignDate[2]}.${mEsignDate[3]}`;
+      } else if(mEsignDate[1]){
+        autoOrderDate = mEsignDate[1];
+      }
     }
     const autoFileNo = mFileNo ? mFileNo[1].trim() : '';
     const autoRajkaj = mRajkaj ? mRajkaj[1].trim() : '';
-    const autoTitle = mTitle ? mTitle[1].replace(/\s+/g, ' ').trim() : `FINAL SENIORITY LIST OF ${subjectVal.toUpperCase()}`;
+    const autoTitle = mTitle ? mTitle[1].replace(/\s+/g, ' ').trim() : `FINAL SENIORITY LIST OF ${cadreInfo.subject.toUpperCase()}`;
     const autoAsOn = mAsOn ? mAsOn[1] : '';
 
-    // Fill UI boxes if empty, or respect user override
     const inpFileNo = document.getElementById('spFileNo');
     const inpRajkaj = document.getElementById('spRajkajRef');
     const inpDate = document.getElementById('spOrderDate');
@@ -1480,7 +1847,7 @@ function buildStructuredOutput(visualRows, pagesData){
     if(inpRajkaj && !inpRajkaj.value.trim() && autoRajkaj) inpRajkaj.value = autoRajkaj;
     if(inpDate && !inpDate.value.trim() && autoOrderDate) inpDate.value = autoOrderDate;
 
-    // 2. Detect repeating page-footer RajKaj numbers (appearing on >= 10 pages or >= 40% of pages)
+    // 2. Detect repeating page-footer RajKaj numbers
     const numFreq = {};
     const totalPgs = Math.max(1, pagesData.length);
     for(const pg of pagesData){
@@ -1499,41 +1866,69 @@ function buildStructuredOutput(visualRows, pagesData){
       if(numFreq[k] >= 10 || (totalPgs >= 4 && numFreq[k] >= totalPgs * 0.4)) repeatingFooters.add(k);
     }
 
-    // 3. Stitch multi-line seniority rows accurately across all pages
-    const HEADER_SKIP_RE = /^(?:CASTE|CATEGORY|SPECIALLY|ABLED|1\s+2\s+3\s+4.*|FINAL\s+SENIORITY\s+LIST.*|S\.\s*NO\..*|BIRTH|SELECTION\s*YEAR|QUALIFICATION|ACADEMIC\s*\(PG\).*|PROFESSIONAL|\(B\.Ed\.\)|REMARK|REDESIGNATION\s*\/.*|DATE\s+OF|eSign\s*DSC|RajKaj\s*Ref\s*No\.?:?.*|\d+\s+out\s+of\s+\d+.*|क्र\.?\s*सं\.?.*)$/i;
+    // 3. Stitch multi-line seniority rows cleanly across all pages & files
+    const HEADER_SKIP_RE = /^(?:CASTE|CATEGORY|SPECIALLY|ABLED|DIVYANG|PH|GENDER|SEX|SUBJECT|MERIT|DPC|1\s+2\s+3\s+4.*|(?:FINAL|PROVISIONAL|INTERIM|STATE\s*LEVEL)\s+SENIORITY\s+LIST.*|S\.\s*NO\..*|SR\.?\s*NO\..*|EMPLOYEE\s*ID.*|NAME\s+OF.*|BIRTH|SELECTION\s*YEAR.*|DPC\s*YEAR.*|QUALIFICATION.*|ACADEMIC\s*\(PG\).*|PROFESSIONAL|\(B\.Ed\.\)|REMARKS?|REDESIGNATION\s*\/.*|DATE\s+OF.*|PLACE\s+OF\s+POSTING.*|eSign\s*DSC|RajKaj\s*Ref\s*No\.?:?.*|\d+\s+out\s+of\s+\d+.*|क्र\.?\s*सं\.?.*|कार्मिक\s*का\s*नाम.*|वरिष्ठता\s*सूची.*)$/i;
     const SIGN_STOP_RE = /(?:Digitally\s*Signed|Signature\s*Not\s*Verified|Designation\s*:|I\.A\.S\.|¼lhrkjke|funs'kd\]|ek\/;fed\s*f'k\{kk|lexz\s*f'k\{kk|निदेशक,\s*माध्यमिक)/i;
     const FOOTER_INLINE_RE = /(?:\b\d+\s+out\s+of\s+\d+\b.*|\bRajKaj\s*Ref\s*No\.?:?.*|\beSign\s*DSC\b.*)/i;
-    const ROW_START_RE = /^(\d{1,6})\s+(RJ[A-Z]{2}\d{12})\s+(.*)$/;
-    const ANCHOR_RE = /^(.*?)\s+(\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{2,4})\s+(\d{4}\-\d{2})(?:\s+(.*))?$/;
-    const ABLED_SET = new Set(['C-LD/CP','A-VI','B-HI','D-MI/MD','LD/CP','VI','HI']);
-    const CASTE_SET = new Set(['SC','ST','GEN','OBC','MBC','EWS']);
 
-    // Group visualRows by page so we can cleanly stop at page-end e-Sign blocks
-    const byPage = new Map();
+    const ROW_RJ_START_RE = /^(\d{1,6})[.)]?\s+(RJ[A-Z]{2}\d{10,14})\s+(.*)$/i;
+    const ROW_RJ_ANY_RE = /^(\d{1,6})[.)]?\s+(.*?\bRJ[A-Z]{2}\d{10,14}\b.*)$/i;
+    const ROW_NO_EMP_RE = /^(\d{1,6})[.)]?\s+([A-Z\u0900-\u097F].*\b\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{4}\b.*)$/;
+
+    const ANCHOR_RE = /^(.*?)\s+(\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{4})\s+((?:(?:DPC|DR|DIRECT|REV|REVIEW)[\s\/\-]*)?(?:19|20)\d{2}(?:\-\d{2,4})?)(?:\s+(.*))?$/i;
+    const ABLED_RE = /^(C\-LD\/CP|A\-VI|B\-HI|D\-MI\/MD|LD\/CP|LD|CP|VI|VH|HI|OH|BL|PH|MD|MI|PWD)$/i;
+    const CASTE_RE = /^(SC|ST|GEN|UR|OBC|MBC|SBC|EWS)$/i;
+
+    const pageGroups = [];
+    let lastKey = '';
     for(const vr of visualRows){
-      if(!byPage.has(vr.page)) byPage.set(vr.page, []);
-      byPage.get(vr.page).push(vr.cells);
+      const key = (vr.file || 'pdf') + '##' + vr.page;
+      if(key !== lastKey){
+        pageGroups.push({ file: vr.file || 'pdf', page: vr.page, rows: [] });
+        lastKey = key;
+      }
+      pageGroups[pageGroups.length - 1].rows.push(vr.cells);
     }
 
     const stitched = [];
     let curRec = null;
-    for(const [pgNum, pgRows] of byPage.entries()){
+    for(const pg of pageGroups){
       let sawDataOnPage = false;
-      for(const cells of pgRows){
+      for(const cells of pg.rows){
         const s = cells.join(' ').replace(/\s+/g, ' ').trim();
         if(!s) continue;
         if(SIGN_STOP_RE.test(s)){
-          if(sawDataOnPage) break; // stop after last row's signature block
-          continue; // skip Page 1 notice signature block
+          if(sawDataOnPage) break;
+          continue;
         }
         if(repeatingFooters.has(s) || HEADER_SKIP_RE.test(s)) continue;
-        // Skip Page 1 notice lines before any RJ employee ID ever appears
-        const mStart = s.match(ROW_START_RE);
+
+        let mStart = s.match(ROW_RJ_START_RE);
         if(mStart){
           sawDataOnPage = true;
           if(curRec) stitched.push(curRec);
-          curRec = { srNo: parseInt(mStart[1], 10), empId: mStart[2].toUpperCase(), rest: mStart[3], page: pgNum };
-        } else if(curRec && sawDataOnPage){
+          curRec = { srNo: parseInt(mStart[1], 10), empId: mStart[2].toUpperCase(), rest: mStart[3], page: pg.page, file: pg.file };
+          continue;
+        }
+        let mAny = s.match(ROW_RJ_ANY_RE);
+        if(mAny){
+          sawDataOnPage = true;
+          if(curRec) stitched.push(curRec);
+          const empM = mAny[2].match(/\b(RJ[A-Z]{2}\d{10,14})\b/i);
+          const empId = empM ? empM[1].toUpperCase() : '';
+          const cleanedRest = mAny[2].replace(/\bRJ[A-Z]{2}\d{10,14}\b/i, ' ').replace(/\s+/g, ' ').trim();
+          curRec = { srNo: parseInt(mAny[1], 10), empId, rest: cleanedRest, page: pg.page, file: pg.file };
+          continue;
+        }
+        let mNoEmp = s.match(ROW_NO_EMP_RE);
+        if(mNoEmp){
+          sawDataOnPage = true;
+          if(curRec) stitched.push(curRec);
+          curRec = { srNo: parseInt(mNoEmp[1], 10), empId: '', rest: mNoEmp[2], page: pg.page, file: pg.file };
+          continue;
+        }
+
+        if(curRec && sawDataOnPage){
           const cleanedCont = s.replace(FOOTER_INLINE_RE, '').trim();
           if(cleanedCont && !repeatingFooters.has(cleanedCont) && !HEADER_SKIP_RE.test(cleanedCont)){
             curRec.rest += ' ' + cleanedCont;
@@ -1548,6 +1943,7 @@ function buildStructuredOutput(visualRows, pagesData){
     const bySelYear = {};
     const byCaste = {};
     const byAbled = {};
+    const bySubject = {};
     let divyangTotal = 0;
 
     for(const r of stitched){
@@ -1556,8 +1952,8 @@ function buildStructuredOutput(visualRows, pagesData){
       let name = '', caste = 'GEN', abled = '', dob = '', selYear = '', qual = '';
       if(m){
         const left = m[1].trim();
-        dob = m[2];
-        selYear = m[3];
+        dob = m[2].replace(/[\/\.]/g, '-');
+        selYear = m[3].replace(/\s+/g, ' ').trim().toUpperCase();
         let right = (m[4] || '').trim().replace(FOOTER_INLINE_RE, '');
         for(const fn of repeatingFooters){
           right = right.replace(new RegExp('\\b' + fn + '\\b', 'g'), ' ');
@@ -1565,27 +1961,61 @@ function buildStructuredOutput(visualRows, pagesData){
         qual = right.replace(/(?:^|\s)-(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim();
 
         const toks = left.split(/\s+/).filter(Boolean);
+        if(toks.length && /^(M|F|MALE|FEMALE)$/i.test(toks[toks.length - 1])) toks.pop();
         if(toks.length){
           const tLast = toks[toks.length - 1];
-          if(ABLED_SET.has(tLast)){ abled = tLast; toks.pop(); }
+          if(ABLED_RE.test(tLast)){ abled = tLast.toUpperCase(); toks.pop(); }
           else if(tLast === '-'){ toks.pop(); }
         }
         if(toks.length){
           const tPrev = toks[toks.length - 1];
-          if(CASTE_SET.has(tPrev)){ caste = tPrev; toks.pop(); }
+          if(CASTE_RE.test(tPrev)){ caste = (tPrev.toUpperCase() === 'UR' ? 'GEN' : tPrev.toUpperCase()); toks.pop(); }
           else if(tPrev === '-'){ caste = 'GEN'; toks.pop(); }
         }
+        if(toks.length && /^(M|F|MALE|FEMALE)$/i.test(toks[toks.length - 1])) toks.pop();
         name = toks.join(' ').trim();
       } else {
-        // Fallback for non-standard seniority row format
-        const dM = rest.match(/\b(\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{2,4})\b/);
-        const yM = rest.match(/\b(\d{4}\-\d{2})\b/);
-        dob = dM ? dM[1] : '';
+        const dM = rest.match(/\b(\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{4})\b/);
+        const yM = rest.match(/\b((?:19|20)\d{2}\-\d{2})\b/);
+        dob = dM ? dM[1].replace(/[\/\.]/g, '-') : '';
         selYear = yM ? yM[1] : '';
-        name = rest.replace(/\b(\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{2,4}|\d{4}\-\d{2})\b/g, '').replace(/\s+/g, ' ').trim();
+        name = rest.replace(/\b(\d{1,2}[\-\/\.]\d{1,2}[\-\/\.]\d{4}|(?:19|20)\d{2}\-\d{2})\b/g, '').replace(/\s+/g, ' ').trim();
       }
-      const distCode = r.empId.slice(0, 4);
-      const district = RJ_DISTRICTS[distCode] || distCode;
+
+      // Resolve Subject cleanly: file/title subject takes priority (prevents surname collisions like 'Sindhi'/'Punjabi'),
+      // and for consolidated multi-subject PDFs (no single subject in header), detects subject per row!
+      let rowSubject = defaultSubVal;
+      if(subMode === 'auto'){
+        if(fileSubjectMap[r.file]){
+          rowSubject = fileSubjectMap[r.file];
+        } else {
+          const fromRow = detectSubjectFromText(name + ' ' + qual);
+          if(fromRow){
+            rowSubject = fromRow;
+            for(const [lbl, sRe] of SUBJECT_PATTERNS){
+              if(lbl === fromRow){
+                const stripEnd = new RegExp('(?:\\s+|\\s*\\()' + sRe.source + '\\)?$', 'i');
+                name = name.replace(stripEnd, '').trim();
+                break;
+              }
+            }
+          } else {
+            rowSubject = defaultSubVal || cadreInfo.subject;
+          }
+        }
+      } else if(subMode !== 'fixed'){
+        rowSubject = subMode;
+      }
+
+      // Resolve District from RJ Emp ID prefix first, else fallback to district name in row text
+      let district = '';
+      if(r.empId && r.empId.length >= 4){
+        const distCode = r.empId.slice(0, 4);
+        district = RJ_DISTRICTS[distCode] || distCode;
+      } else {
+        district = detectDistrictFromText(rest) || '';
+      }
+
       const rec = {
         srNo: r.srNo,
         empId: r.empId,
@@ -1596,24 +2026,27 @@ function buildStructuredOutput(visualRows, pagesData){
         selYear,
         qual,
         district,
-        subject: subjectVal
+        subject: rowSubject
       };
-      const sig = r.srNo + '|' + r.empId;
+      const sig = r.empId ? (r.empId + '|' + rowSubject) : (r.file + '|' + r.srNo + '|' + name);
       if(doDedupe && seen.has(sig)) continue;
       seen.add(sig);
       empRows.push(rec);
 
       if(selYear) bySelYear[selYear] = (bySelYear[selYear] || 0) + 1;
       byCaste[caste] = (byCaste[caste] || 0) + 1;
+      if(rowSubject) bySubject[rowSubject] = (bySubject[rowSubject] || 0) + 1;
       if(abled){ byAbled[abled] = (byAbled[abled] || 0) + 1; divyangTotal++; }
     }
 
-    // Missing SrNo check
+    const uniqueFilesCount = Object.keys(fileHeaderText).length;
     const maxSr = empRows.reduce((mx, x) => Math.max(mx, Number(x.srNo) || 0), 0);
     const srSet = new Set(empRows.map(x => Number(x.srNo)));
     const missingSr = [];
-    for(let k = 1; k <= maxSr; k++){
-      if(!srSet.has(k)) missingSr.push(k);
+    if(uniqueFilesCount <= 1){
+      for(let k = 1; k <= maxSr; k++){
+        if(!srSet.has(k)) missingSr.push(k);
+      }
     }
 
     resultState.columns = ['srNo', 'empId', 'name', 'caste', 'abled', 'dob', 'selYear', 'qual', 'district', 'subject'];
@@ -1629,10 +2062,11 @@ function buildStructuredOutput(visualRows, pagesData){
       total: empRows.length,
       bySelYear,
       byCaste,
+      bySubject,
       byAbled,
       divyangTotal
     };
-    resultState.seniorityStats = { maxSr, missingSr };
+    resultState.seniorityStats = { maxSr, missingSr, fileCount: uniqueFilesCount };
   } else {
     // SMART TABLE MODE
     const headerSetting = parseInt(document.getElementById('headerRowIdx').value, 10);
@@ -1794,16 +2228,21 @@ window.renderJsonView = function(){
       const st = resultState.seniorityStats || { maxSr: 0, missingSr: [] };
       const yrStr = Object.entries(sm.bySelYear || {}).sort().map(([k,v]) => `<b>${esc(k)}:</b> ${v.toLocaleString('en-IN')}`).join(' &nbsp;•&nbsp; ');
       const cStr = Object.entries(sm.byCaste || {}).map(([k,v]) => `<b>${esc(k)}:</b> ${v.toLocaleString('en-IN')}`).join(' &nbsp;•&nbsp; ');
+      const subEntries = Object.entries(sm.bySubject || {}).sort((a,b) => b[1] - a[1]);
+      const subStr = subEntries.slice(0, 12).map(([k,v]) => `<b>${esc(k)}:</b> ${v.toLocaleString('en-IN')}`).join(' &nbsp;•&nbsp; ') + (subEntries.length > 12 ? ` (+${subEntries.length - 12} अन्य)` : '');
       const abStr = Object.entries(sm.byAbled || {}).map(([k,v]) => `${esc(k)}: ${v}`).join(', ');
-      const missBadge = st.missingSr.length === 0
-        ? `<span class="badge b-ok">✓ क्र.सं. 1 से ${st.maxSr.toLocaleString('en-IN')} — 0 छूटे हुए</span>`
-        : `<span class="badge b-orange">⚠️ ${st.missingSr.length} क्र.सं. छूटे (${st.missingSr.slice(0,8).join(', ')}...)</span>`;
+      const missBadge = (st.fileCount > 1)
+        ? `<span class="badge b-blue">📚 ${st.fileCount} PDF मर्ज • ${subEntries.length} विषय</span>`
+        : (st.missingSr.length === 0
+            ? `<span class="badge b-ok">✓ क्र.सं. 1 से ${st.maxSr.toLocaleString('en-IN')} — 0 छूटे हुए</span>`
+            : `<span class="badge b-orange">⚠️ ${st.missingSr.length} क्र.सं. छूटे (${st.missingSr.slice(0,8).join(', ')}...)</span>`);
       spBar.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
           <strong style="color:var(--navy);font-size:13px;">🏛️ ${esc(sm.cadre)}.json (compact_v1) — कुल ${sm.total.toLocaleString('en-IN')} रिकॉर्ड</strong>
           ${missBadge}
         </div>
-        ${yrStr ? `<div style="margin-top:4px;">📅 <b>चयन वर्षवार:</b> ${yrStr}</div>` : ''}
+        ${subEntries.length > 1 || sm.cadre === 'lecturer' || sm.cadre === 'sr-teacher' ? `<div style="margin-top:4px;">📚 <b>विषयवार:</b> ${subStr}</div>` : ''}
+        ${yrStr ? `<div style="margin-top:3px;">📅 <b>चयन वर्षवार:</b> ${yrStr}</div>` : ''}
         ${cStr ? `<div>👥 <b>वर्गवार:</b> ${cStr}</div>` : ''}
         <div>♿ <b>विशेष योग्यजन (Divyang):</b> कुल ${sm.divyangTotal || 0}${abStr ? ` (${abStr})` : ''}</div>
         ${sm.fileNo || sm.rajkajRef ? `<div style="font-size:11.2px;color:var(--muted);margin-top:3px;">📜 आदेश: ${esc(sm.fileNo || '-')} • RajKaj Ref: ${esc(sm.rajkajRef || '-')} • दिनांक: ${esc(sm.orderDate || '-')}</div>` : ''}
@@ -2014,6 +2453,55 @@ window.loadDemoSample = function(){
   setMode('table');
   reparseFromRawText();
   showToast('🧪 डेमो डेटा लोड हो गया — JSON व टेबल एडिटर टेस्ट करें!');
+};
+
+window.loadSeniorityPresetDemo = function(){
+  const cadre = (document.getElementById('spCadre') && document.getElementById('spCadre').value) || 'vice-principal';
+  const info = CADRE_META_MAP[cadre] || CADRE_META_MAP['vice-principal'];
+  let sampleRows = [];
+  let sampleTitle = `FINAL SENIORITY LIST OF ${info.subject.toUpperCase()} AS ON 01.04.2025`;
+  if(cadre === 'lecturer' || cadre === 'sr-teacher' || cadre === 'teacher-l2'){
+    sampleTitle = `STATE LEVEL FINAL SENIORITY LIST OF ${info.subject.toUpperCase()} AS ON 01.04.2025`;
+    sampleRows = [
+      '1 RJJO200525014521 RAMESH KUMAR SHARMA HINDI - - 15-07-1980 2018-19 YES -',
+      '2 RJJP200718028834 SUNITA MEENA POLITICAL SCIENCE ST - 04-03-1982 2019-20 YES -',
+      '3 RJBI200809041209 MAHENDRA SINGH HISTORY - A-VI 22-11-1983 2020-21 YES -',
+      '4 RJNA201128055612 KAVITA VERMA PHYSICS SC - 10-01-1986 2021-22 YES -'
+    ];
+  } else {
+    sampleRows = [
+      '1 RJJO199824001122 RAJENDRA SINGH RATHORE - - 15-07-1974 2022-23 YES -',
+      '2 RJJP200418004512 SUNITA MEENA ST - 10-03-1979 2023-24 YES -',
+      '3 RJAL200802008819 MAHESH CHAND VERMA SC C-LD/CP 05-08-1982 2023-24 YES -',
+      '4 RJUD201337010291 ANITA SHARMA - A-VI 22-11-1987 2024-25 YES -'
+    ];
+  }
+  const fullText = [
+    'File No. SHIVIRA/MA/SANSTHA/SENIORITY/2025-DEMO',
+    'RajKaj Ref No. 19606431',
+    'Date : 26.12.2025',
+    sampleTitle,
+    ...sampleRows
+  ].join('\n');
+  document.getElementById('rawTextArea').value = fullText;
+  resultState.rawText = fullText;
+  rawTextPopulated = true;
+  selectedFiles = [];
+  renderFileChips();
+  setMode('seniority');
+  applySeniorityPreset(cadre);
+  const visualRows = [sampleTitle, ...sampleRows].map(line => ({
+    file: cadre + '_demo.pdf', page: 1, cells: [line]
+  }));
+  const pagesData = [{
+    fileName: cadre + '_demo.pdf', pageNumber: 1, totalPages: 1,
+    wordCount: fullText.split(/\s+/).length, lineCount: sampleRows.length + 4,
+    lines: fullText.split('\n'), text: fullText
+  }];
+  resultState.meta = { source: 'seniority-demo', totalProcessedPages: 1, extractedAt: new Date().toISOString() };
+  buildStructuredOutput(visualRows, pagesData);
+  switchOutTab('json');
+  showToast(`🧪 ${CADRE_META_MAP[cadre].hi} compact_v1 डेमो तैयार!`);
 };
 
 })();
