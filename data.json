@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "28 दिसंबर 2026, 07:35 PM IST",
+    "lastUpdated": "29 दिसंबर 2026, 06:15 PM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -26,7 +26,7 @@
     "notices": [
       {
         "icon": "✨",
-        "text": "नया अपडेट: Image/PDF KB Compressor, Kruti Dev कन्वर्टर, शिविरा पंचांग 2026-27, 7th Pay Matrix, आयु/सेवा कैलकुलेटर व Student क्विज़ अब लाइव!",
+        "text": "नया अपडेट: PDF to JSON Pro (टेबल/OCR/Kruti Dev), शिविरा पंचांग 2026-27 (01 अप्रैल सत्रारंभ), 737 रैंडम RBSE क्विज़ (संस्कृत सहित) व Image/PDF KB कंप्रेसर अब लाइव!",
         "url": "#tools"
       },
       {
@@ -210,9 +210,9 @@
     {
       "id": "shivira-panchang",
       "icon": "📅",
-      "title": "शिविरा पंचांग 2026-27 (डिजिटल कैलेंडर)",
-      "description": "माहवार राजकीय अवकाश, नो-बैग-डे, स्थानीय कलेक्टर अवकाश टॉगल और ऑटो MDM कार्यदिवस गणक।",
-      "search": "shivira panchang 2026 27 calendar holiday mdm working days शिविरा पंचांग कैलेंडर अवकाश",
+      "title": "शिविरा पंचांग 2026-27 (सत्रारंभ 01 अप्रैल)",
+      "description": "01 अप्रैल 2026 से 31 मार्च 2027 तक माहवार व पूर्ण 12-माह वार्षिक कैलेंडर, 2 व 4 शनिवार नो-बैग-डे, PDF/फोटो ऑटो-सिंक और MDM कार्यदिवस गणक।",
+      "search": "shivira panchang 2026 27 april march calendar holiday mdm working days annual शिविरा पंचांग कैलेंडर अवकाश सत्रारंभ",
       "url": "./tools/shivira-panchang.html",
       "status": "खोलें",
       "live": true
@@ -240,9 +240,9 @@
     {
       "id": "student-quiz",
       "icon": "🎓",
-      "title": "RBSE क्विज़, सूत्र शीट व छात्रवृत्ति जाँचक",
-      "description": "कक्षा 5 व 8 के लिए विषयवार इंटरैक्टिव MCQ अभ्यास क्विज़, A4 सूत्र शीट और राजस्थान छात्रवृत्ति पात्रता जाँचक।",
-      "search": "student quiz rbse class 5 8 mcq formula notes scholarship eligibility छात्रवृत्ति क्विज सूत्र",
+      "title": "RBSE क्विज़ (737 रैंडम प्रश्न), सूत्र शीट व छात्रवृत्ति",
+      "description": "कक्षा 5 व 8 के सभी 7 विषयों (गणित, विज्ञान, हिंदी, अंग्रेज़ी, SST, राजस्थान GK व संस्कृत) के 737 रैंडम MCQ, A4 प्रमाण-पत्र, सूत्र शीट और छात्रवृत्ति जाँचक।",
+      "search": "student quiz rbse class 5 8 mcq sanskrit math science hindi english sst rajasthan gk formula scholarship छात्रवृत्ति क्विज संस्कृत",
       "url": "./tools/student-quiz.html",
       "status": "खोलें",
       "live": true
@@ -254,6 +254,16 @@
       "description": "Excel/CSV ↔ JSON कन्वर्टर, JSON वैलिडेटर, डुप्लीकेट रिमूवर, 10-अंक मोबाइल वैलिडेटर और हिंदी/अंग्रेज़ी सॉर्टर।",
       "search": "excel json csv converter validator duplicate remover mobile sort एक्सेल जेसन",
       "url": "./tools/excel-json-tools.html",
+      "status": "खोलें",
+      "live": true
+    },
+    {
+      "id": "pdf-to-json-pro",
+      "icon": "🧾",
+      "title": "PDF to JSON Pro (टेबल, OCR व Kruti Dev)",
+      "description": "PDF से स्मार्ट टेबल, वरिष्ठता सूची, Key-Value, Kruti Dev→Unicode और स्कैन्ड PDF OCR द्वारा एडिटेबल JSON व Excel CSV बनाएँ (100% प्राइवेट)।",
+      "search": "pdf to json pro converter table seniority ocr kruti dev unicode csv पीडीएफ जेसन कन्वर्टर",
+      "url": "./tools/pdf-to-json-pro.html",
       "status": "खोलें",
       "live": true
     }
@@ -348,6 +358,12 @@
       "title": "Excel & JSON कन्वर्टर व लिस्ट क्लीनर",
       "url": "./tools/excel-json-tools.html",
       "status": "खोलें"
+    },
+    {
+      "icon": "🧾",
+      "title": "PDF to JSON Pro (टेबल, OCR व Kruti Dev कन्वर्टर)",
+      "url": "./tools/pdf-to-json-pro.html",
+      "status": "खोलें"
     }
   ],
   "studentLinks": [
@@ -371,7 +387,7 @@
     },
     {
       "icon": "🎯",
-      "title": "RBSE कक्षा 5 व 8 अभ्यास क्विज़ एवं सूत्र शीट",
+      "title": "RBSE कक्षा 5 व 8 रैंडम क्विज़ (737 प्रश्न — संस्कृत सहित) व सूत्र शीट",
       "url": "./tools/student-quiz.html",
       "status": "खोलें"
     },
