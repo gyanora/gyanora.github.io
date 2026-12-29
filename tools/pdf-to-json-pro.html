@@ -203,11 +203,15 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px 12px;bord
           <span class="badge b-ok">🔒 100% लोकल</span>
         </div>
 
-        <div class="dropzone" id="dropZone">
-          <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple onchange="handlePdfFiles(event)">
+        <div class="dropzone" id="dropZone" onclick="document.getElementById('pdfInput').click()">
+          <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple onchange="handlePdfFiles(event)" onclick="event.stopPropagation()">
           <div class="dz-ico">📄 ➡️ { }</div>
           <div class="dz-title">PDF यहाँ क्लिक करके चुनें या Drag &amp; Drop करें</div>
           <div class="dz-sub">एक साथ कई PDF जोड़कर मर्ज JSON बना सकते हैं • कोई डेटा सर्वर पर नहीं जाता</div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:7px;">
+          <button type="button" class="btn btn-navy btn-sm btn-full" onclick="document.getElementById('pdfInput').click()">📂 PDF फाइल चुनें</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearAllFiles()">🗑️ साफ़</button>
         </div>
 
         <div class="file-chips" id="fileChips"></div>
@@ -475,6 +479,34 @@ window.removePdfFile = function(idx){
   selectedFiles.splice(idx, 1);
   renderFileChips();
 };
+window.clearAllFiles = function(){
+  selectedFiles = [];
+  renderFileChips();
+  showToast('फाइल सूची साफ़ हो गई');
+};
+function loadExternalScript(src){
+  return new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = () => res(true);
+    s.onerror = () => rej(new Error('CDN load failed: ' + src));
+    document.head.appendChild(s);
+  });
+}
+async function ensurePdfJsLoaded(){
+  if(window.pdfjsLib) return true;
+  const cdns = [
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+    'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'
+  ];
+  for(const url of cdns){
+    try{
+      await loadExternalScript(url);
+      if(window.pdfjsLib) return true;
+    }catch(e){}
+  }
+  return Boolean(window.pdfjsLib);
+}
 
 function renderFileChips(){
   const box = document.getElementById('fileChips');
@@ -507,8 +539,8 @@ function maybeFixKrutiDev(text){
   if(!document.getElementById('chkKruti').checked) return text;
   const devChars = (text.match(/[\u0900-\u097F]/g) || []).length;
   const asciiChars = (text.match(/[a-zA-Z]/g) || []).length;
-  const kdHints = /(jktLFkku|f'k{kk|fo|ky;|ofj"Brk|Øe|uke|fo"k;|inLFkkiu|fnukad|dk;kZy;|vkns'k|tks/kiqj|t;iqj|f'kfok|vodk'k)/;
-  if(devChars < 12 && asciiChars > 18 && kdHints.test(text)){
+  const KD_HINTS = ["jktLFkku","f'k{kk","fo|ky;","ofj\"Brk","Øe","uke","fo\"k;","inLFkkiu","fnukad","dk;kZy;","vkns'k","tks/kiqj","t;iqj","f'kfok","vodk'k"];
+  if(devChars < 12 && asciiChars > 18 && KD_HINTS.some(w => text.includes(w))){
     let s = text;
     for(let i = 0; i < KD1.length; i++) s = s.split(KD1[i]).join(KD2[i]);
     s = s.replace(/f([\u0915-\u0939])/g, '$1ि');
@@ -639,8 +671,11 @@ window.runConversion = async function(){
     showToast('⚠️ पहले कम से कम एक PDF फाइल चुनें (या डेमो टेस्ट दबाएँ)');
     return;
   }
-  if(!window.pdfjsLib){
-    showToast('❌ PDF.js लाइब्रेरी लोड नहीं हुई — कृपया इंटरनेट कनेक्शन जाँचें');
+  setProgress(true, '⏳ PDF इंजन तैयार हो रहा है...', 3);
+  const okPdf = await ensurePdfJsLoaded();
+  if(!okPdf || !window.pdfjsLib){
+    setProgress(false);
+    showToast('❌ PDF.js लाइब्रेरी लोड नहीं हो सकी — कृपया इंटरनेट कनेक्शन जाँचें');
     return;
   }
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -666,7 +701,12 @@ window.runConversion = async function(){
       const file = selectedFiles[fi];
       setProgress(true, `📂 ${file.name} लोड हो रही है...`, 5);
       const bytes = await file.arrayBuffer();
-      const pdf = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+      let pdf;
+      try {
+        pdf = await window.pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+      } catch (workerErr) {
+        pdf = await window.pdfjsLib.getDocument({ data: bytes.slice(0), disableWorker: true }).promise;
+      }
       let pdfMeta = {};
       try{ const m = await pdf.getMetadata(); pdfMeta = (m && m.info) || {}; }catch(e){}
 
@@ -907,7 +947,7 @@ function getSerializedJson(forceMin){
 }
 
 function syntaxHighlight(jsonStr){
-  const escaped = esc(jsonStr);
+  const escaped = String(jsonStr || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return escaped.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, m => {
     let cls = 'jn';
     if(/^"/.test(m)) cls = /:$/.test(m) ? 'jk' : 'js';
