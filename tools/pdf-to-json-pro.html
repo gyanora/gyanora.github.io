@@ -51,7 +51,7 @@ html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:clip;backgroun
 .topbar{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,#091A3A 0%,var(--navy) 62%,var(--royal) 100%);color:#fff;padding:10px 14px;border-bottom:3px solid var(--orange);box-shadow:0 4px 16px rgba(9,26,58,0.24);}
 .topbar-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 240px;}
-.brand > div{min-width:0;flex:1;}
+.brand > div:not(.brand-ico){min-width:0;flex:1;}
 .brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--orange),#F59E0B);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:800;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,0.28);}
 .brand h1{margin:0;font-size:17px;font-weight:800;line-height:1.2;}
 .brand small{display:block;font-size:11.3px;color:#FDE68A;font-weight:600;margin-top:1px;}
@@ -1306,6 +1306,10 @@ function looksLikeKrutiDevText(text){
   const devChars = (t.match(/[\u0900-\u097F]/g) || []).length;
   if(devChars > 8) return false;
   const norm = t.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+  // Direct single-hit Kruti Dev / DevLys month & calendar keywords (fixes short date cells like "02 vizsy")
+  if(/\b(?:vizsy|vizSy|viSzsy|viSzy|ebZ|twu|tqykbZ|twykbZ|vxLr|flrEcj|flrECkj|vDVwcj|uoEcj|fnlEcj|tuojh|Qjojh|ekpZ|jfookj|lkseokj|eaxyokj|cq\/kokj|xq#okj|'kqØokj|'kfuokj|vodk'k|dk;Zfnol)\b/.test(norm)){
+    return true;
+  }
   const KD_HINTS = [
     "jktLFkku","f'k{kk","fo|ky;","ofj\"Brk","f'kfojk","izkjfEHkd","ek/;fed","dk;kZy;",
     "vkns'k","fnukad","vodk'k","iapkax","foHkkx","izf'k{k.k","leLr","laLFkk","iz/kku",
@@ -1425,7 +1429,11 @@ function parsePageRange(rangeStr, totalPages){
 }
 
 /* ==================== PDF EXTRACTION CORE (TURBO BATCH ENGINE) ==================== */
-function fastReadFontMap(page, styles, sharedFontCache, allowOpListOnce){
+function isGenericCssFont(name){
+  return /^(?:sans-serif|serif|monospace|cursive|fantasy|system-ui|inherit|initial)$/i.test(String(name || '').trim());
+}
+
+function fastReadFontMap(page, styles, sharedFontCache, allowOpList){
   const fontMap = {};
   const keys = Object.keys(styles || {});
   let needOp = false;
@@ -1434,15 +1442,18 @@ function fastReadFontMap(page, styles, sharedFontCache, allowOpListOnce){
       fontMap[fn] = sharedFontCache[fn];
       continue;
     }
-    let realName = (styles[fn] && styles[fn].fontFamily) || '';
+    let realName = '';
     try {
       if(page.commonObjs && page.commonObjs.has(fn)){
         const obj = page.commonObjs.get(fn);
-        if(obj && obj.name) realName = obj.name;
-      } else if(allowOpListOnce) {
+        if(obj && obj.name && !isGenericCssFont(obj.name)) realName = obj.name;
+      } else if(allowOpList) {
         needOp = true;
       }
     } catch (e) {}
+    if(!realName && styles[fn] && styles[fn].fontFamily && !isGenericCssFont(styles[fn].fontFamily)){
+      realName = styles[fn].fontFamily;
+    }
     if(realName){
       sharedFontCache[fn] = realName;
       fontMap[fn] = realName;
@@ -1451,7 +1462,7 @@ function fastReadFontMap(page, styles, sharedFontCache, allowOpListOnce){
   return { fontMap, needOp };
 }
 
-async function resolveFirstPageFonts(page, styles, sharedFontCache){
+async function resolvePageFontsIfNeeded(page, styles, sharedFontCache){
   const first = fastReadFontMap(page, styles, sharedFontCache, true);
   if(!first.needOp) return first.fontMap;
   try { await page.getOperatorList(); } catch (e) {}
@@ -1699,7 +1710,6 @@ window.runConversion = async function(){
         }
       } else {
         const BATCH_SIZE = (currentMode === 'seniority') ? 16 : 8;
-        let checkedFirstPageFonts = false;
 
         for(let start = 0; start < pageNums.length; start += BATCH_SIZE){
           if(cancelRequested) break;
@@ -1708,18 +1718,11 @@ window.runConversion = async function(){
           const batchResults = await Promise.all(slice.map(async (pNum, offset) => {
             const page = await pdf.getPage(pNum);
             const tc = await page.getTextContent();
-            let fontMap;
-            if(!checkedFirstPageFonts && offset === 0){
-              checkedFirstPageFonts = true;
-              const rawPreview = (tc.items || []).slice(0, 60).map(it => it.str || '').join(' ');
-              if(!/[\u0900-\u097F]{10,}/.test(rawPreview)){
-                fontMap = await resolveFirstPageFonts(page, tc.styles, sharedFontCache);
-              } else {
-                fontMap = fastReadFontMap(page, tc.styles, sharedFontCache, false).fontMap;
-              }
-            } else {
-              fontMap = fastReadFontMap(page, tc.styles, sharedFontCache, false).fontMap;
-            }
+            const rawPreview = (tc.items || []).slice(0, 60).map(it => it.str || '').join(' ');
+            const hasUniDevanagari = /[\u0900-\u097F]{10,}/.test(rawPreview);
+            const fontMap = hasUniDevanagari
+              ? fastReadFontMap(page, tc.styles, sharedFontCache, false).fontMap
+              : await resolvePageFontsIfNeeded(page, tc.styles, sharedFontCache);
 
             const rawConcat = (tc.items || []).map(it => it.str || '').join(' ');
             const pageLooksKruti = looksLikeKrutiDevText(rawConcat);
@@ -1981,19 +1984,39 @@ function parseShiviraPanchangPages(pagesData){
     }
   };
 
-  const contDateRe = new RegExp('^[े\\s]*(\\d{1,2})\\s*' + SH_ANY_MONTH_SRC, 'i');
-  const startDateRe = new RegExp('^(0?[1-9]|[12]\\d|3[01])\\s+(?:' + SH_ANY_MONTH_SRC + '|(?:से|व|एवं|तथा|,)\\s*(?:0?[1-9]|[12]\\d|3[01])\\s+' + SH_ANY_MONTH_SRC + ')', 'i');
-  const rngRe = new RegExp('^(\\d{1,2})\\s*(?:(' + SH_ANY_MONTH_SRC + ')\\s*)?से\\s*(\\d{1,2})\\s*(?:(' + SH_ANY_MONTH_SRC + ')\\s*)?(?:तक\\s*)?(.*)$', 'i');
-  const twoRe = new RegExp('^(\\d{1,2})\\s*(?:व|एवं|तथा|,)\\s*(\\d{1,2})\\s*(' + SH_ANY_MONTH_SRC + ')\\s*(.*)$', 'i');
-  const oneRe = new RegExp('^(\\d{1,2})\\s*(' + SH_ANY_MONTH_SRC + ')\\s*(.*)$', 'i');
+  const DAY_P = '(?:3[01]|[12]\\d|0?[1-9])';
+  const openRangeRe = new RegExp('^(' + DAY_P + '\\s+(?:' + SH_ANY_MONTH_SRC + ')\\s+से)\\s+(?!' + DAY_P + '\\b|पूर्व\\b|पहले\\b|अधिक\\b|कम\\b|प्राप्त\\b)(.*)$', 'i');
+  const bareEndRe   = new RegExp('^[े\\s]*(' + DAY_P + '\\s+(?:' + SH_ANY_MONTH_SRC + '))(?:\\s*तक)?\\s*$', 'i');
+  const takEndRe    = new RegExp('^[े\\s]*(' + DAY_P + '\\s+(?:' + SH_ANY_MONTH_SRC + ')\\s*तक)(?:\\s+(.*))?$', 'i');
+  const startDateRe = new RegExp('^' + DAY_P + '\\s+(?:' + SH_ANY_MONTH_SRC + '|(?:से|व|एवं|तथा|,)\\s*' + DAY_P + '\\s+' + SH_ANY_MONTH_SRC + ')', 'i');
+  const rngRe = new RegExp('^(' + DAY_P + ')\\s*(?:(' + SH_ANY_MONTH_SRC + ')\\s*)?से\\s*(' + DAY_P + ')\\s*(?:(' + SH_ANY_MONTH_SRC + ')\\s*)?(?:तक\\s*)?(.*)$', 'i');
+  const twoRe = new RegExp('^(' + DAY_P + ')\\s*(?:व|एवं|तथा|,)\\s*(' + DAY_P + ')\\s*(' + SH_ANY_MONTH_SRC + ')\\s*(.*)$', 'i');
+  const oneRe = new RegExp('^(' + DAY_P + ')\\s*(' + SH_ANY_MONTH_SRC + ')\\s*(.*)$', 'i');
 
   for(const mb of finalBlocks){
     const y = mb.year, m = mb.month;
     const stitched = [];
     for(const ln of mb.lines){
-      if(stitched.length && /\bसे\s*$/.test(stitched[stitched.length - 1]) && contDateRe.test(ln)){
+      // Case 1: Previous line ended with "से" waiting for the end date on next line
+      if(stitched.length && /\bसे\s*$/.test(stitched[stitched.length - 1]) && (bareEndRe.test(ln) || takEndRe.test(ln))){
         stitched[stitched.length - 1] += ' ' + ln.replace(/^[े\s]+/, '');
         continue;
+      }
+      // Case 2: Previous line had "01 जून से ग्रीष्मकालीन अवकाश..." and next line has bare "20 जून" or "10 जनवरी तक ..."
+      if(stitched.length){
+        const moOpen = stitched[stitched.length - 1].match(openRangeRe);
+        if(moOpen){
+          const mBare = ln.match(bareEndRe);
+          const mTak = ln.match(takEndRe);
+          if(mBare){
+            stitched[stitched.length - 1] = `${moOpen[1]} ${mBare[1]} ${moOpen[2]}`.trim();
+            continue;
+          }
+          if(mTak){
+            stitched[stitched.length - 1] = `${moOpen[1]} ${mTak[1]} ${moOpen[2]} ${mTak[2] || ''}`.trim();
+            continue;
+          }
+        }
       }
       if(startDateRe.test(ln)){
         stitched.push(ln);
@@ -2005,7 +2028,12 @@ function parseShiviraPanchangPages(pagesData){
     for(const ent of stitched){
       let desc = '';
       let spec = null;
+      let spanDays = 1;
+
       let mr = ent.match(rngRe);
+      if(mr && !mr[4] && /^(?:वीं|वाँ|वें|प्रतिशत|वर्ष)/.test((mr[5] || '').trim())){
+        mr = null;
+      }
       if(mr){
         const d1 = parseInt(mr[1], 10);
         const m1 = mr[2] ? shMatchMonth(mr[2]) : (mr[4] ? shMatchMonth(mr[4]) : m);
@@ -2013,6 +2041,10 @@ function parseShiviraPanchangPages(pagesData){
         const m2 = mr[4] ? shMatchMonth(mr[4]) : m1;
         desc = (mr[5] || '').trim();
         const y2 = (m2 < m1) ? (y + 1) : y;
+        const sDt = new Date(y, m1, d1);
+        const eDt = new Date(y2, m2, d2);
+        if(sDt.getMonth() !== m1 || eDt.getMonth() !== m2 || eDt < sDt) continue;
+        spanDays = Math.round((eDt - sDt) / 86400000) + 1;
         spec = { kind: 'range', y1: y, m1, d1, y2, m2, d2 };
       } else {
         let mt = ent.match(twoRe);
@@ -2020,6 +2052,7 @@ function parseShiviraPanchangPages(pagesData){
           const d1 = parseInt(mt[1], 10), d2 = parseInt(mt[2], 10);
           const m1 = shMatchMonth(mt[3]);
           desc = (mt[4] || '').trim();
+          spanDays = 2;
           spec = { kind: 'two', y, m: m1, d1, d2 };
         } else {
           let mo = ent.match(oneRe);
@@ -2027,19 +2060,26 @@ function parseShiviraPanchangPages(pagesData){
             const d1 = parseInt(mo[1], 10);
             const m1 = shMatchMonth(mo[2]);
             desc = (mo[3] || '').trim();
+            spanDays = 1;
             spec = { kind: 'one', y, m: m1, d1 };
           }
         }
       }
       if(!spec || !desc) continue;
 
+      // STRICT HOLIDAY-ONLY RULE:
+      // केवल जहाँ स्पष्ट रूप से "अवकाश" या "छुट्टी" या "शिक्षक सम्मेलन/शैक्षिक अधिवेशन" लिखा हो, वही अवकाश (लाल रंग) माना जाएगा!
+      // सामान्य दिवस / उत्सव / परीक्षा / प्रवेशोत्सव / नामांकन अभियान / बाल सभा कभी अवकाश नहीं माने जाएँगे।
       let type = 'event';
-      if(/शिक्षक\s*सम्मेलन|शैक्षिक\s*(?:अधिवेशन|सम्मेलन)/.test(desc)){
-        type = 'conference';
-      } else if(/ग्रीष्मावकाश|ग्रीष्मकालीन\s*अवकाश|मध्यावधि\s*अवकाश|शीतकालीन\s*अवकाश/.test(desc)){
-        type = 'vacation';
-      } else if(/\(\s*अवकाश|अवकाश\s*\)|अवकाश\s*-\s*उत्सव|राजपत्रित\s*अवकाश|सार्वजनिक\s*अवकाश/.test(desc)){
-        type = 'gazetted';
+      const isNegativeContext = /अवकाश\s*होने\s*की\s*स्थिति|अवकाश\s*के\s*कारण|ग्रीष्मावकाश\s*में/.test(desc);
+      if(!isNegativeContext){
+        if(/शिक्षक\s*सम्मेलन|शैक्षिक\s*(?:अधिवेशन|सम्मेलन)/.test(desc)){
+          type = 'conference';
+        } else if(/ग्रीष्मावकाश|ग्रीष्मकालीन\s*अवकाश|मध्यावधि\s*अवकाश|शीतकालीन\s*अवकाश|दीपावली\s*अवकाश/.test(desc)){
+          type = 'vacation';
+        } else if(spanDays <= 3 && /(?:अवकाश|छुट्टी|\bholiday\b)/i.test(desc)){
+          type = 'gazetted';
+        }
       }
       const cleanTitle = shCleanHolidayTitle(desc, type);
 
@@ -2312,8 +2352,8 @@ function renderShiviraMonthCardHtml(mObj, interactive){
 
       const shortTag = !cell.isHoliday ? ''
         : cell.type === 'conference' ? 'अधिवेशन'
-        : cell.type === 'gazetted'   ? 'राज.'
-        : cell.type === 'local'      ? 'स्थानीय'
+        : cell.type === 'gazetted'   ? 'अवकाश'
+        : cell.type === 'local'      ? 'अवकाश'
         : cell.type === 'vacation'   ? 'अवकाश'
         : 'रवि';
       const tip = [cell.holidayTitle].concat(cell.events || []).filter(Boolean).join(' | ');
