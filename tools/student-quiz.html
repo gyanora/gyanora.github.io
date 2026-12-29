@@ -2,432 +2,949 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>RBSE क्विज़ (737+ रैंडम प्रश्न), सूत्र शीट व छात्रवृत्ति जाँचक — Gyanora</title>
 <meta name="theme-color" content="#0F2B5B">
-<title>Student Corner Pro — RBSE क्विज़, सूत्र व छात्रवृत्ति जाँचक | Gyanora</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-.q-opt { display:block; width:100%; text-align:left; padding:11px 14px; margin-bottom:8px; border:1.5px solid var(--line); border-radius:10px; background:var(--card); color:var(--ink); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; transition:.15s; }
-.q-opt:hover:not(:disabled) { border-color:var(--blue); background:var(--sky); }
-.q-opt.correct { background:#DCFCE7; border-color:#15803D; color:#14532D; }
-.q-opt.wrong { background:#FEE2E2; border-color:#DC2626; color:#7F1D1D; }
-.sch-card { border:1px solid var(--line); border-left:5px solid var(--green); border-radius:12px; padding:13px 15px; background:var(--card); margin-bottom:10px; }
-.sch-card h4 { margin:0 0 4px; color:var(--royal); font-size:15.5px; }
-body.dark .sch-card h4 { color:#FDE68A; }
-.formula-card { border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--sky); }
-.formula-card h3 { margin:0 0 8px; color:var(--navy); font-size:15.5px; }
-body.dark .formula-card h3 { color:#FDE68A; }
-.formula-card ul { margin:0; padding-left:18px; font-size:13.3px; }
-.formula-card li { margin-bottom:4px; }
-</style>
+:root{
+  --navy:#0F2B5B;
+  --navy-light:#183E80;
+  --orange:#FF6B00;
+  --orange-dark:#D95800;
+  --orange-soft:#FFF7ED;
+  --blue-soft:#EFF6FF;
+  --bg:#F4F7FC;
+  --card:#FFFFFF;
+  --text:#0F172A;
+  --muted:#475569;
+  --border:#CBD5E1;
+  --ok:#15803D;
+  --ok-bg:#ECFDF5;
+  --err:#DC2626;
+  --err-bg:#FEF2F2;
+  --warn:#B45309;
+  --radius:14px;
+  --shadow:0 4px 16px rgba(15,43,91,0.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:'Noto Sans Devanagari','Segoe UI',system-ui,sans-serif;line-height:1.5;}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#091A3A 0%,var(--navy) 65%,var(--navy-light) 100%);color:#fff;padding:11px 14px;border-bottom:3px solid var(--orange);box-shadow:0 4px 14px rgba(15,43,91,0.22);}
+.topbar-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand-ico{width:38px;height:38px;border-radius:10px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.25);}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.2;}
+.brand p{margin:2px 0 0;font-size:11.5px;opacity:0.9;}
+.top-actions{display:flex;align-items:center;gap:7px;}
+.home-btn{background:rgba(255,255,255,0.16);color:#fff;border:1.5px solid rgba(255,255,255,0.45);padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.home-btn:hover{background:rgba(255,255,255,0.26);}
 
-<style>
-:root {
-  --navy: #0F2B5B;
-  --royal: #123B80;
-  --blue: #2563EB;
-  --orange: #FF6B00;
-  --sky: #EAF1FF;
-  --bg: #F4F7FC;
-  --card: #FFFFFF;
-  --ink: #0F172A;
-  --muted: #64748B;
-  --line: #DBE4F2;
-  --green: #15803D;
-  --red: #DC2626;
-  --shadow: 0 8px 26px rgba(15, 43, 91, .08);
+.wrap{max-width:1040px;margin:12px auto 34px;padding:0 12px;}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.tab-btn{border:1.5px solid var(--border);background:#fff;color:var(--navy);padding:10px 8px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .15s;}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 4px 12px rgba(15,43,91,0.18);}
+
+.card{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:15px;margin-bottom:12px;box-shadow:var(--shadow);}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);color:#fff;border:2px solid var(--orange);border-radius:16px;padding:15px;margin-bottom:12px;}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
+.stat-box{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);border-radius:10px;padding:8px 6px;text-align:center;}
+.stat-box .num{font-size:18px;font-weight:800;color:#FFD166;line-height:1.15;}
+.stat-box .lbl{font-size:11px;opacity:0.92;margin-top:2px;}
+
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:9px;margin-bottom:12px;}
+.sub-card{border:2px solid var(--border);background:#fff;border-radius:13px;padding:11px 10px;cursor:pointer;text-align:left;transition:all .15s;position:relative;}
+.sub-card:hover{border-color:var(--navy);}
+.sub-card.active{border-color:var(--orange);background:var(--orange-soft);box-shadow:0 0 0 2px rgba(255,107,0,0.2);}
+.sub-ico{font-size:22px;margin-bottom:4px;}
+.sub-name{font-size:13.5px;font-weight:800;color:var(--navy);line-height:1.25;}
+.sub-meta{font-size:11.5px;color:var(--muted);margin-top:3px;}
+.sub-seen{font-size:10.5px;color:var(--ok);font-weight:700;margin-top:3px;}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(max-width:640px){
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .grid3{grid-template-columns:1fr;}
+  .grid2{grid-template-columns:1fr;}
+  .sub-grid{grid-template-columns:repeat(2,1fr);}
+  .tab-btn{font-size:12px;padding:9px 5px;}
 }
-body.dark {
-  --bg: #0B1324;
-  --card: #13203B;
-  --ink: #F8FAFC;
-  --muted: #94A3B8;
-  --line: #283A5E;
-  --sky: #1B2D52;
+
+label.flbl{display:block;font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.input,select{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:#fff;color:var(--text);outline:none;}
+.input:focus,select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(15,43,91,0.1);}
+
+.btn{padding:11px 16px;border-radius:11px;border:none;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .1s;}
+.btn:active{transform:scale(0.98);}
+.btn-orange{background:var(--orange);color:#fff;border:1.5px solid var(--orange-dark);box-shadow:0 4px 12px rgba(255,107,0,0.24);}
+.btn-navy{background:var(--navy);color:#fff;border:1.5px solid var(--navy);}
+.btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy);}
+.btn-soft{background:var(--blue-soft);color:var(--navy);border:1.5px solid #BFDBFE;}
+.btn-sm{padding:7px 11px;font-size:12.5px;border-radius:9px;}
+.btn-full{width:100%;}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;}
+.b-navy{background:var(--blue-soft);color:var(--navy);border:1px solid #BFDBFE;}
+.b-orange{background:var(--orange-soft);color:var(--orange-dark);border:1px solid #FED7AA;}
+.b-ok{background:var(--ok-bg);color:var(--ok);border:1px solid #A7F3D0;}
+.b-err{background:var(--err-bg);color:var(--err);border:1px solid #FECACA;}
+
+/* Quiz Play UI */
+.prog-wrap{height:9px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin:10px 0 12px;}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--navy),var(--orange));transition:width .25s ease;}
+.q-box{background:var(--blue-soft);border:1.5px solid #BFDBFE;border-left:5px solid var(--navy);border-radius:12px;padding:14px;font-size:16.5px;font-weight:800;color:var(--navy);margin-bottom:12px;line-height:1.5;}
+.opt-list{display:flex;flex-direction:column;gap:9px;}
+.opt-btn{width:100%;text-align:left;padding:12px 13px;border:2px solid var(--border);background:#fff;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--text);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:10px;transition:all .15s;}
+.opt-btn:hover:not(:disabled){border-color:var(--navy);background:#F8FAFC;}
+.opt-btn:disabled{cursor:default;}
+.opt-tag{width:28px;height:28px;border-radius:8px;background:var(--blue-soft);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;border:1px solid #BFDBFE;}
+.opt-btn.correct{background:var(--ok-bg);border-color:var(--ok);color:#14532D;}
+.opt-btn.correct .opt-tag{background:var(--ok);color:#fff;border-color:var(--ok);}
+.opt-btn.wrong{background:var(--err-bg);border-color:var(--err);color:#7F1D1D;}
+.opt-btn.wrong .opt-tag{background:var(--err);color:#fff;border-color:var(--err);}
+.feedback{margin-top:11px;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:700;display:none;}
+.feedback.ok{display:block;background:var(--ok-bg);color:var(--ok);border:1px solid #86EFAC;}
+.feedback.err{display:block;background:var(--err-bg);color:var(--err);border:1px solid #FECACA;}
+
+/* Result & Review */
+.score-circle{width:116px;height:116px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,var(--navy),var(--orange));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(15,43,91,0.24);}
+.score-circle .pct{font-size:28px;font-weight:800;line-height:1;}
+.score-circle .grd{font-size:12.5px;font-weight:700;margin-top:3px;opacity:0.95;}
+.rev-item{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;font-size:13px;}
+.rev-item.r-ok{border-left:4px solid var(--ok);}
+.rev-item.r-err{border-left:4px solid var(--err);}
+
+/* Formula Sheet & Tables */
+.ftable{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:10px;}
+.ftable th,.ftable td{border:1px solid #CBD5E1;padding:7px 8px;text-align:left;}
+.ftable th{background:var(--blue-soft);color:var(--navy);font-weight:800;}
+.sch-card{border:1.5px solid var(--border);border-left:5px solid var(--ok);border-radius:12px;padding:11px 13px;margin-bottom:9px;background:#fff;}
+.sch-card.no{border-left-color:#94A3B8;opacity:0.75;background:#F8FAFC;}
+
+.cert-box{display:none;}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,0.28);max-width:92%;text-align:center;}
+.footer-note{text-align:center;font-size:12px;color:var(--muted);margin-top:16px;}
+
+@media print{
+  body{background:#fff;}
+  .no-print,.topbar,.tabs,.footer-note{display:none !important;}
+  .wrap{margin:0;padding:0;max-width:100%;}
+  .card{box-shadow:none;border:1px solid #333;page-break-inside:avoid;}
+  body.print-cert #panel-quiz,body.print-cert #panel-formula,body.print-cert #panel-scholar{display:none !important;}
+  body.print-cert .cert-box{display:block !important;border:4px double #0F2B5B;padding:24px;border-radius:12px;text-align:center;margin:10mm;}
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: "Noto Sans Devanagari", "Segoe UI", Arial, sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.55;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-a { color: inherit; text-decoration: none; }
-.topbar {
-  background: linear-gradient(90deg, #091A3A 0%, #0F2B5B 60%, #123B80 100%);
-  color: #fff; padding: 10px 16px; border-bottom: 3px solid var(--orange);
-  position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 16px rgba(9, 26, 58, .22);
-}
-.topbar-in { max-width: 1180px; margin: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-ico { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #FF6B00, #F59E0B); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
-.brand h1 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25; }
-.brand small { display: block; font-size: 11.5px; color: #FDE68A; font-weight: 600; }
-.nav-acts { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 9px; border: 1px solid transparent; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: .15s; }
-.btn:hover { opacity: .93; transform: translateY(-1px); }
-.btn-navy { background: var(--navy); color: #fff; }
-.btn-blue { background: var(--blue); color: #fff; }
-.btn-orange { background: var(--orange); color: #fff; }
-.btn-green { background: var(--green); color: #fff; }
-.btn-red { background: var(--red); color: #fff; }
-.btn-ghost { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.32); }
-.btn-outline { background: var(--card); color: var(--ink); border-color: var(--line); }
-.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-main { max-width: 1180px; width: 100%; margin: auto; padding: 18px 16px 46px; flex: 1; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.tab-btn { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); padding: 9px 15px; border-radius: 11px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
-.tab-btn.active { background: var(--navy); color: #fff; border-color: var(--orange); }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
-.card h2 { margin: 0 0 10px; font-size: 17px; color: var(--royal); border-bottom: 1.5px dashed var(--line); padding-bottom: 7px; }
-body.dark .card h2 { color: #FDE68A; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.field { margin-bottom: 10px; }
-.field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-input[type="text"], input[type="number"], input[type="file"], select, textarea {
-  width: 100%; padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 9px;
-  background: var(--card); color: var(--ink); font-family: inherit; font-size: 13.5px; outline: none;
-}
-input:focus, select:focus, textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,107,0,.14); }
-.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
-.stat-box { background: var(--sky); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 12px; padding: 12px 14px; }
-.stat-box small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
-.stat-box strong { display: block; font-size: 19px; color: var(--navy); margin-top: 2px; }
-body.dark .stat-box strong { color: #FDE68A; }
-.tbl-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
-th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
-th { background: var(--navy); color: #fff; font-weight: 700; }
-.hint { background: var(--sky); border-left: 4px solid var(--blue); padding: 10px 13px; border-radius: 9px; font-size: 12.5px; margin: 10px 0; }
-.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #0F172A; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; display: none; z-index: 999; border-left: 4px solid var(--orange); }
-.toast.show { display: block; }
-footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 14px; border-top: 3px solid var(--orange); font-size: 12.5px; }
-@media (max-width: 820px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
-@media print { .no-print, .topbar, .tabs, footer { display: none !important; } body { background:#fff !important; color:#000 !important; } }
 </style>
 </head>
 <body>
+
 <header class="topbar no-print">
   <div class="topbar-in">
     <div class="brand">
       <div class="brand-ico">🎓</div>
-      <div><h1>Student Corner Pro — RBSE क्विज़, सूत्र व छात्रवृत्ति जाँचक</h1><small>कक्षा 5 व 8 अभ्यास क्विज़, महत्वपूर्ण सूत्र शीट और राजस्थान छात्रवृत्ति पात्रता जाँचक</small></div>
+      <div>
+        <h1>RBSE इंटरैक्टिव क्विज़, सूत्र शीट व छात्रवृत्ति</h1>
+        <p>कक्षा 5 व 8 • 7 विषय × 105+ प्रश्न = 737 रैंडम MCQ बैंक (100% ऑफ़लाइन)</p>
+      </div>
     </div>
-    <div class="nav-acts">
-      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ प्रिंट</button>
-      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleToolTheme()">🌙 डार्क</button>
+    <div class="top-actions">
+      <a href="../index.html" class="home-btn" onclick="if(location.protocol==='file:')return true;">🏠 Gyanora होम</a>
     </div>
   </div>
 </header>
-<main>
-<div class="tabs no-print">
-  <button type="button" class="tab-btn active" onclick="switchStuTab('quiz', this)">🎯 RBSE अभ्यास क्विज़ (कक्षा 5 व 8)</button>
-  <button type="button" class="tab-btn" onclick="switchStuTab('formulas', this)">📘 महत्वपूर्ण सूत्र एवं नोट्स</button>
-  <button type="button" class="tab-btn" onclick="switchStuTab('elig', this)">🏅 छात्रवृत्ति पात्रता जाँचक</button>
-</div>
 
-<!-- TAB 1: QUIZ -->
-<section id="st-quiz" class="card">
-  <h2>🎯 RBSE बोर्ड अभ्यास क्विज़ (कक्षा 5 व 8)</h2>
-  <div id="quizSetup" class="grid-3">
-    <div class="field">
-      <label for="qClass">कक्षा चुनें</label>
-      <select id="qClass">
-        <option value="8">कक्षा 8 (बोर्ड परीक्षा)</option>
-        <option value="5">कक्षा 5 (बोर्ड परीक्षा)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="qSubject">विषय चुनें</label>
-      <select id="qSubject">
-        <option value="ALL">सभी विषय (मिश्रित अभ्यास)</option>
-        <option value="गणित">गणित (Maths)</option>
-        <option value="विज्ञान">विज्ञान / पर्यावरण (Science/EVS)</option>
-        <option value="हिंदी">हिंदी व्याकरण</option>
-        <option value="सामाजिक">सामाजिक विज्ञान / राजस्थान GK</option>
-        <option value="अंग्रेजी">अंग्रेजी (English Grammar)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="qStuName">विद्यार्थी का नाम (प्रमाण-पत्र हेतु)</label>
-      <input type="text" id="qStuName" placeholder="अपना नाम लिखें">
-    </div>
+<main class="wrap">
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" id="tb-quiz" onclick="switchTab('quiz')">🎯 रैंडम MCQ क्विज़</button>
+    <button type="button" class="tab-btn" id="tb-formula" onclick="switchTab('formula')">📐 A4 सूत्र शीट</button>
+    <button type="button" class="tab-btn" id="tb-scholar" onclick="switchTab('scholar')">🏅 छात्रवृत्ति जाँचक</button>
   </div>
-  <div id="quizStartWrap" style="margin-top:8px;">
-    <button type="button" class="btn btn-orange" onclick="startQuiz()">▶️ क्विज़ शुरू करें</button>
-  </div>
-  <div id="quizPlayArea" style="display:none;margin-top:14px;"></div>
-</section>
 
-<!-- TAB 2: FORMULAS & QUICK NOTES -->
-<section id="st-formulas" class="card" style="display:none;">
-  <h2>📘 RBSE कक्षा 5 से 8 — महत्वपूर्ण सूत्र एवं परीक्षा सारणी (A4 प्रिंट योग्य)</h2>
-  <div class="grid-2">
-    <div class="formula-card">
-      <h3>📐 गणित — क्षेत्रफल व परिमाप</h3>
-      <ul>
-        <li><strong>आयत का क्षेत्रफल</strong> = लम्बाई × चौड़ाई; <strong>परिमाप</strong> = 2 × (लम्बाई + चौड़ाई)</li>
-        <li><strong>वर्ग का क्षेत्रफल</strong> = भुजा × भुजा; <strong>परिमाप</strong> = 4 × भुजा</li>
-        <li><strong>त्रिभुज का क्षेत्रफल</strong> = ½ × आधार × ऊँचाई</li>
-        <li><strong>वृत्त का क्षेत्रफल</strong> = πr²; <strong>परिधि</strong> = 2πr (π = 22/7)</li>
-        <li><strong>घन का आयतन</strong> = भुजा³; <strong>घनाभ का आयतन</strong> = l × b × h</li>
-      </ul>
-    </div>
-    <div class="formula-card">
-      <h3>📊 बीजगणित एवं प्रतिशत सूत्र</h3>
-      <ul>
-        <li>(a + b)² = a² + 2ab + b²</li>
-        <li>(a − b)² = a² − 2ab + b²</li>
-        <li>a² − b² = (a + b)(a − b)</li>
-        <li><strong>साधारण ब्याज</strong> = (मूलधन × दर × समय) / 100</li>
-        <li><strong>चक्रवृद्धि मिश्रधन</strong> = मूलधन × (1 + दर/100)<sup>समय</sup></li>
-        <li><strong>लाभ %</strong> = (लाभ / क्रय मूल्य) × 100</li>
-      </ul>
-    </div>
-    <div class="formula-card">
-      <h3>🔬 विज्ञान — परीक्षा के महत्वपूर्ण तथ्य</h3>
-      <ul>
-        <li><strong>प्रकाश संश्लेषण:</strong> पौधे सूर्य के प्रकाश, जल व CO₂ से भोजन व O₂ बनाते हैं।</li>
-        <li><strong>बल का मात्रक:</strong> न्यूटन (N); <strong>दाब का मात्रक:</strong> पास्कल (Pa = बल/क्षेत्रफल)</li>
-        <li><strong>रबी की फसलें:</strong> गेहूँ, चना, सरसों, जौ (अक्टूबर–मार्च)</li>
-        <li><strong>खरीफ की फसलें:</strong> बाजरा, मक्का, मूँग, कपास, धान (जून–अक्टूबर)</li>
-        <li><strong>मानव हृदय:</strong> 4 कोष्ठक; सामान्य शरीर तापमान: 37°C (98.6°F)</li>
-      </ul>
-    </div>
-    <div class="formula-card">
-      <h3>📖 हिंदी व्याकरण — त्वरित सार</h3>
-      <ul>
-        <li><strong>संज्ञा के भेद:</strong> व्यक्तिवाचक, जातिवाचक, भाववाचक</li>
-        <li><strong>संधि के 3 मुख्य भेद:</strong> स्वर संधि, व्यंजन संधि, विसर्ग संधि</li>
-        <li><strong>समास के 6 भेद:</strong> अव्ययीभाव, तत्पुरुष, कर्मधारय, द्विगु, द्वंद्व, बहुव्रीहि</li>
-        <li><strong>काल के 3 भेद:</strong> भूतकाल, वर्तमानकाल, भविष्यत्काल</li>
-        <li><strong>कारक:</strong> कुल 8 कारक (कर्ता ने, कर्म को, करण से...)</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  <!-- ================= TAB 1: RANDOM QUIZ ================= -->
+  <section id="panel-quiz">
+    <!-- Setup Screen -->
+    <div id="quiz-setup">
+      <div class="hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:17px;font-weight:800;">🎲 स्मार्ट रैंडम प्रश्न बैंक (No-Repeat Engine)</div>
+            <div style="font-size:12.5px;opacity:0.92;margin-top:2px;">प्रत्येक विषय में 105+ प्रमाणित प्रश्न हैं। हर बार नए व रैंडम प्रश्न तथा रैंडम विकल्प (A/B/C/D) आएँगे।</div>
+          </div>
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.45);" onclick="resetSeenPools()">🔄 देखा गया पूल रीसेट करें</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><div class="num" id="st-total">737</div><div class="lbl">कुल प्रश्न</div></div>
+          <div class="stat-box"><div class="num">7 विषय</div><div class="lbl">105+ प्रश्न/विषय</div></div>
+          <div class="stat-box"><div class="num" id="st-played">0</div><div class="lbl">हल किए गए</div></div>
+          <div class="stat-box"><div class="num" id="st-best">0%</div><div class="lbl">सर्वश्रेष्ठ स्कोर</div></div>
+        </div>
+      </div>
 
-<!-- TAB 3: SCHOLARSHIP ELIGIBILITY CHECKER -->
-<section id="st-elig" class="card" style="display:none;">
-  <h2>🏅 राजस्थान विद्यार्थी छात्रवृत्ति एवं सरकारी योजना पात्रता जाँचक (2026-27)</h2>
-  <div class="grid-4">
-    <div class="field">
-      <label for="elClass">वर्तमान कक्षा</label>
-      <select id="elClass" onchange="checkScholarship()">
-        <option value="1-5">कक्षा 1 से 5</option>
-        <option value="6-8" selected>कक्षा 6 से 8</option>
-        <option value="9">कक्षा 9</option>
-        <option value="10">कक्षा 10 (बोर्ड)</option>
-        <option value="11-12">कक्षा 11–12</option>
-      </select>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;flex-wrap:wrap;gap:6px;">
+          <div style="font-size:15px;font-weight:800;color:var(--navy);">1. विषय चुनें (प्रत्येक में 105+ प्रश्न)</div>
+          <span class="badge b-orange" id="sel-sub-badge">चयनित: गणित (105 प्रश्न)</span>
+        </div>
+        <div class="sub-grid" id="subject-grid"></div>
+
+        <div style="font-size:15px;font-weight:800;color:var(--navy);margin:10px 0 8px;">2. क्विज़ सेटिंग्स (रैंडम और टाइमर)</div>
+        <div class="grid3" style="margin-bottom:10px;">
+          <div>
+            <label class="flbl" for="q-level">कक्षा स्तर (Class Filter)</label>
+            <select id="q-level" onchange="updatePoolInfo()">
+              <option value="all">सभी प्रश्न (कक्षा 5 व 8 — 105+ प्रश्न)</option>
+              <option value="5">केवल कक्षा 5 स्तर</option>
+              <option value="8">केवल कक्षा 8 स्तर</option>
+            </select>
+          </div>
+          <div>
+            <label class="flbl" for="q-count">प्रश्नों की संख्या</label>
+            <select id="q-count">
+              <option value="10">10 रैंडम प्रश्न</option>
+              <option value="20" selected>20 रैंडम प्रश्न</option>
+              <option value="25">25 रैंडम प्रश्न</option>
+              <option value="50">50 रैंडम प्रश्न</option>
+              <option value="100">100 रैंडम प्रश्न (मेगा टेस्ट)</option>
+              <option value="all">सभी उपलब्ध प्रश्न (रैंडम क्रम)</option>
+            </select>
+          </div>
+          <div>
+            <label class="flbl" for="q-timer">टाइमर (प्रति प्रश्न)</label>
+            <select id="q-timer">
+              <option value="0" selected>बिना टाइमर (अभ्यास मोड)</option>
+              <option value="30">30 सेकंड / प्रश्न</option>
+              <option value="45">45 सेकंड / प्रश्न</option>
+              <option value="60">60 सेकंड / प्रश्न</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-bottom:12px;">
+          <div>
+            <label class="flbl" for="stu-name">विद्यार्थी का नाम (वैकल्पिक — प्रमाण-पत्र हेतु)</label>
+            <input type="text" id="stu-name" class="input" placeholder="जैसे: रमेश कुमार">
+          </div>
+          <div>
+            <label class="flbl" for="stu-school">विद्यालय का नाम (वैकल्पिक)</label>
+            <input type="text" id="stu-school" class="input" placeholder="जैसे: रा.उ.प्रा.वि. ...">
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:13px;background:var(--blue-soft);padding:9px 12px;border-radius:10px;border:1px solid #BFDBFE;">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="opt-shuffle" checked style="width:16px;height:16px;accent-color:var(--orange);"> विकल्प (A/B/C/D) भी रैंडम शफ़ल करें
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="opt-norepeat" checked style="width:16px;height:16px;accent-color:var(--navy);"> पहले अनदेखे प्रश्न लाएँ (No-Repeat)
+          </label>
+          <span id="pool-status-txt" style="font-size:12px;font-weight:700;color:var(--ok);margin-left:auto;"></span>
+        </div>
+
+        <button type="button" class="btn btn-orange btn-full" style="font-size:16px;padding:13px;" onclick="startQuiz()">🚀 रैंडम क्विज़ शुरू करें</button>
+      </div>
     </div>
-    <div class="field">
-      <label for="elGender">लिंग (Gender)</label>
-      <select id="elGender" onchange="checkScholarship()">
-        <option value="F">बालिका (Girl)</option>
-        <option value="M">बालक (Boy)</option>
-      </select>
+
+    <!-- Active Quiz Screen -->
+    <div id="quiz-play" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="badge b-navy" id="play-sub">विषय</span>
+            <span class="badge b-orange" id="play-qno">प्रश्न 1 / 20</span>
+            <span class="badge b-ok" id="play-score">सही: 0</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="badge b-err" id="play-timer" style="display:none;">⏱️ 30s</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="quitQuiz()">✕ बाहर जाएँ</button>
+          </div>
+        </div>
+
+        <div class="prog-wrap"><div class="prog-bar" id="play-prog" style="width:0%;"></div></div>
+
+        <div class="q-box" id="play-qtext"></div>
+        <div class="opt-list" id="play-opts"></div>
+        <div class="feedback" id="play-fb"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-skip" onclick="nextQuestion(true)">छोड़ें (Skip) →</button>
+          <button type="button" class="btn btn-orange" id="btn-next" style="display:none;min-width:170px;" onclick="nextQuestion(false)">अगला प्रश्न →</button>
+        </div>
+      </div>
     </div>
-    <div class="field">
-      <label for="elCat">श्रेणी (Category)</label>
-      <select id="elCat" onchange="checkScholarship()">
-        <option value="GEN">सामान्य (General / EWS)</option>
-        <option value="OBC">OBC / MBC</option>
-        <option value="SC">SC (अनुसूचित जाति)</option>
-        <option value="ST">ST (अनुसूचित जनजाति)</option>
-      </select>
+
+    <!-- Result Screen -->
+    <div id="quiz-result" style="display:none;">
+      <div class="card" style="text-align:center;">
+        <div class="score-circle">
+          <div class="pct" id="res-pct">0%</div>
+          <div class="grd" id="res-grade">ग्रेड</div>
+        </div>
+        <h2 style="margin:0 0 4px;color:var(--navy);" id="res-title">क्विज़ पूर्ण!</h2>
+        <div style="font-size:14px;color:var(--muted);margin-bottom:12px;" id="res-sub"></div>
+
+        <div class="grid3" style="margin-bottom:14px;">
+          <div style="background:var(--ok-bg);border:1px solid #A7F3D0;border-radius:11px;padding:10px;">
+            <div style="font-size:12px;color:var(--ok);font-weight:700;">सही उत्तर</div>
+            <div style="font-size:22px;font-weight:800;color:var(--ok);" id="res-ok">0</div>
+          </div>
+          <div style="background:var(--err-bg);border:1px solid #FECACA;border-radius:11px;padding:10px;">
+            <div style="font-size:12px;color:var(--err);font-weight:700;">गलत / छूटे</div>
+            <div style="font-size:22px;font-weight:800;color:var(--err);" id="res-err">0</div>
+          </div>
+          <div style="background:var(--blue-soft);border:1px solid #BFDBFE;border-radius:11px;padding:10px;">
+            <div style="font-size:12px;color:var(--navy);font-weight:700;">लिया गया समय</div>
+            <div style="font-size:22px;font-weight:800;color:var(--navy);" id="res-time">0s</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+          <button type="button" class="btn btn-orange" onclick="startQuiz()">🎲 नए रैंडम प्रश्न खेलें</button>
+          <button type="button" class="btn btn-navy" onclick="printCertificate()">🖨️ A4 परिणाम प्रमाण-पत्र</button>
+          <button type="button" class="btn btn-outline" onclick="backToSetup()">← विषय बदलें</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+          <div style="font-size:15px;font-weight:800;color:var(--navy);">📋 उत्तर-कुंजी व समीक्षा</div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="renderReview('all')">सभी</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="renderReview('wrong')">केवल गलत</button>
+          </div>
+        </div>
+        <div id="res-review"></div>
+      </div>
     </div>
-    <div class="field">
-      <label for="elMarks">गत परीक्षा अंक (%)</label>
-      <input type="number" id="elMarks" value="78" min="0" max="100" oninput="checkScholarship()">
+  </section>
+
+  <!-- ================= TAB 2: A4 FORMULA SHEET ================= -->
+  <section id="panel-formula" style="display:none;">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h2 style="margin:0;color:var(--navy);font-size:18px;">📐 RBSE कक्षा 5 व 8 — महत्वपूर्ण सूत्र शीट (A4 प्रिंट रेडी)</h2>
+          <div style="font-size:12.5px;color:var(--muted);">गणित व विज्ञान के सभी परीक्षा-उपयोगी सूत्र एक ही पेज पर</div>
+        </div>
+        <button type="button" class="btn btn-orange btn-sm no-print" onclick="printFormulaSheet()">🖨️ A4 प्रिंट / PDF</button>
+      </div>
+
+      <h3 style="color:var(--navy);font-size:14.5px;margin:8px 0 6px;">1. क्षेत्रमिति (क्षेत्रफल, परिमाप व आयतन)</h3>
+      <table class="ftable">
+        <thead><tr><th>आकृति</th><th>परिमाप / वक्र पृष्ठ</th><th>क्षेत्रफल / आयतन</th></tr></thead>
+        <tbody>
+          <tr><td><b>आयत (Rectangle)</b></td><td>2 × (लंबाई + चौड़ाई)</td><td>लंबाई × चौड़ाई</td></tr>
+          <tr><td><b>वर्ग (Square)</b></td><td>4 × भुजा</td><td>भुजा × भुजा (a²)</td></tr>
+          <tr><td><b>त्रिभुज (Triangle)</b></td><td>तीनों भुजाओं का योग</td><td>½ × आधार × ऊँचाई</td></tr>
+          <tr><td><b>वृत्त (Circle)</b></td><td>परिधि = 2πr</td><td>क्षेत्रफल = πr² (π = 22/7 या 3.14)</td></tr>
+          <tr><td><b>समचतुर्भुज (Rhombus)</b></td><td>4 × भुजा</td><td>½ × d₁ × d₂ (विकर्णों का गुणनफल)</td></tr>
+          <tr><td><b>समलंब चतुर्भुज (Trapezium)</b></td><td>चारों भुजाओं का योग</td><td>½ × (समांतर भुजाओं का योग) × ऊँचाई</td></tr>
+          <tr><td><b>घन (Cube)</b></td><td>कुल पृष्ठ = 6a², पार्श्व = 4a²</td><td>आयतन = a³</td></tr>
+          <tr><td><b>घनाभ (Cuboid)</b></td><td>कुल पृष्ठ = 2(lb + bh + hl)</td><td>आयतन = l × b × h</td></tr>
+          <tr><td><b>बेलन (Cylinder)</b></td><td>वक्र = 2πrh, कुल = 2πr(r + h)</td><td>आयतन = πr²h</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="color:var(--navy);font-size:14.5px;margin:10px 0 6px;">2. बीजगणित, घातांक व अंकगणित सूत्र</h3>
+      <table class="ftable">
+        <thead><tr><th>विषय</th><th>महत्वपूर्ण सूत्र</th></tr></thead>
+        <tbody>
+          <tr><td><b>बीजगणितीय सर्वसमिकाएँ</b></td><td>(a+b)² = a²+2ab+b² &nbsp;|&nbsp; (a−b)² = a²−2ab+b² &nbsp;|&nbsp; a²−b² = (a+b)(a−b)</td></tr>
+          <tr><td><b>घातांक नियम</b></td><td>aᵐ × aⁿ = aᵐ⁺ⁿ &nbsp;|&nbsp; aᵐ ÷ aⁿ = aᵐ⁻ⁿ &nbsp;|&nbsp; (aᵐ)ⁿ = aᵐⁿ &nbsp;|&nbsp; a⁰ = 1</td></tr>
+          <tr><td><b>साधारण व चक्रवृद्धि ब्याज</b></td><td>SI = (P × R × T)/100 &nbsp;|&nbsp; चक्रवृद्धि मिश्रधन A = P(1 + R/100)ⁿ</td></tr>
+          <tr><td><b>लाभ, हानि व बट्टा</b></td><td>लाभ% = (लाभ/क्रय मूल्य)×100 &nbsp;|&nbsp; हानि% = (हानि/क्रय मूल्य)×100 &nbsp;|&nbsp; बट्टा = अंकित मूल्य − विक्रय मूल्य</td></tr>
+          <tr><td><b>ज्यामिति व ऑयलर सूत्र</b></td><td>पाइथागोरस: कर्ण² = आधार² + लंब² &nbsp;|&nbsp; बहुफलक: F + V − E = 2 &nbsp;|&nbsp; n-बहुभुज अंतःकोण योग = (n−2)×180°</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="color:var(--navy);font-size:14.5px;margin:10px 0 6px;">3. विज्ञान — SI मात्रक, विटामिन व प्रमुख सूत्र</h3>
+      <table class="ftable">
+        <thead><tr><th>राशि / तत्व</th><th>मात्रक / सूत्र / कमी से रोग</th></tr></thead>
+        <tbody>
+          <tr><td><b>प्रमुख SI मात्रक</b></td><td>बल: न्यूटन (N) | दाब: पास्कल (Pa) | कार्य/ऊर्जा: जूल (J) | आवृत्ति: हर्ट्ज़ (Hz) | ध्वनि प्रबलता: डेसिबल (dB)</td></tr>
+          <tr><td><b>रासायनिक सूत्र</b></td><td>जल: H₂O | नमक: NaCl | कार्बन डाइऑक्साइड: CO₂ | ऑक्सीजन: O₂ | चूना पत्थर: CaCO₃</td></tr>
+          <tr><td><b>विटामिन की कमी से रोग</b></td><td>विटामिन A: रतौंधी | B1: बेरी-बेरी | C: स्कर्वी | D: रिकेट्स | आयोडीन: घेंघा | आयरन: एनीमिया</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="color:var(--navy);font-size:14.5px;margin:10px 0 6px;">4. संस्कृत — प्रमुख लकार, विभक्ति व प्रत्यय सारणी</h3>
+      <table class="ftable">
+        <thead><tr><th>व्याकरण बिंदु</th><th>महत्वपूर्ण नियम / उदाहरण</th></tr></thead>
+        <tbody>
+          <tr><td><b>प्रमुख 5 लकार</b></td><td>लट् (वर्तमान: पठति) | लृट् (भविष्यत्: पठिष्यति) | लङ् (भूतकाल: अपठत्) | लोट् (आज्ञा: पठतु) | विधिलिङ् (चाहिए: पठेत्)</td></tr>
+          <tr><td><b>उपपद विभक्तियाँ</b></td><td>द्वितीया: उभयतः, परितः, निकषा | तृतीया: सह, साकम्, अलम् | चतुर्थी: नमः, स्वस्ति, स्वाहा | पंचमी: बहिः, विना</td></tr>
+          <tr><td><b>प्रमुख प्रत्यय</b></td><td>क्त्वा (करके: पठित्वा) | तुमुन् (के लिए: पठितुम्) | ल्यप् (उपसर्ग + करके: आगत्य)</td></tr>
+          <tr><td><b>संस्कृत संख्याएँ</b></td><td>10: दश | 15: पञ्चदश | 20: विंशतिः | 30: त्रिंशत् | 40: चत्वारिंशत् | 50: पञ्चाशत् | 100: शतम् | 1000: सहस्रम्</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: SCHOLARSHIP CHECKER ================= -->
+  <section id="panel-scholar" style="display:none;">
+    <div class="card">
+      <h2 style="margin:0 0 4px;color:var(--navy);font-size:18px;">🏅 राजस्थान विद्यार्थी छात्रवृत्ति पात्रता जाँचक</h2>
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">अपनी सामान्य जानकारी चुनें और जानें कि आप किन प्रमुख सरकारी छात्रवृत्ति योजनाओं के लिए संभावित पात्र हैं।</div>
+      <div class="grid3" style="margin-bottom:10px;">
+        <div>
+          <label class="flbl" for="sc-class">वर्तमान कक्षा</label>
+          <select id="sc-class">
+            <option value="5">कक्षा 1 से 5</option>
+            <option value="8" selected>कक्षा 8</option>
+            <option value="10">कक्षा 9 से 10</option>
+            <option value="12">कक्षा 11 से 12</option>
+          </select>
+        </div>
+        <div>
+          <label class="flbl" for="sc-cat">श्रेणी (Category)</label>
+          <select id="sc-cat">
+            <option value="SC">SC (अनुसूचित जाति)</option>
+            <option value="ST">ST (अनुसूचित जनजाति)</option>
+            <option value="OBC" selected>OBC / MBC</option>
+            <option value="GEN">सामान्य / EWS</option>
+            <option value="MIN">अल्पसंख्यक (Minority)</option>
+          </select>
+        </div>
+        <div>
+          <label class="flbl" for="sc-gen">लिंग (Gender)</label>
+          <select id="sc-gen">
+            <option value="F">बालिका (Girl)</option>
+            <option value="M">बालक (Boy)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid3" style="margin-bottom:12px;">
+        <div>
+          <label class="flbl" for="sc-school">विद्यालय का प्रकार</label>
+          <select id="sc-school">
+            <option value="govt" selected>राजकीय विद्यालय (Govt.)</option>
+            <option value="pvt">निजी विद्यालय (Private)</option>
+          </select>
+        </div>
+        <div>
+          <label class="flbl" for="sc-inc">परिवार की वार्षिक आय (₹)</label>
+          <input type="number" id="sc-inc" class="input" value="180000" min="0" step="10000">
+        </div>
+        <div>
+          <label class="flbl" for="sc-pct">पिछली कक्षा का प्रतिशत (%)</label>
+          <input type="number" id="sc-pct" class="input" value="75" min="0" max="100">
+        </div>
+      </div>
+      <button type="button" class="btn btn-orange btn-full" onclick="checkScholarship()">🔍 पात्रता जाँचें</button>
+      <div id="sc-results" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- Printable Certificate -->
+  <div class="cert-box" id="cert-box">
+    <div style="font-size:13px;font-weight:700;color:#FF6B00;letter-spacing:1px;">GYANORA DIGITAL EDUCATION — RBSE अभ्यास प्रमाण-पत्र</div>
+    <h1 style="margin:8px 0 4px;color:#0F2B5B;font-size:26px;">प्रशंसा एवं परिणाम प्रमाण-पत्र</h1>
+    <p style="font-size:14px;color:#475569;margin:0 0 18px;">RBSE कक्षा 5 व 8 ऑनलाइन/ऑफ़लाइन रैंडम MCQ क्विज़</p>
+    <p style="font-size:16px;line-height:1.9;">
+      प्रमाणित किया जाता है कि विद्यार्थी <b id="c-name" style="color:#0F2B5B;font-size:19px;"></b><br>
+      विद्यालय <b id="c-school" style="color:#0F2B5B;"></b><br>
+      ने विषय <b id="c-sub" style="color:#FF6B00;"></b> की रैंडम क्विज़ में कुल <b id="c-tot"></b> प्रश्नों में से <b id="c-ok" style="color:#15803D;"></b> सही उत्तर देकर
+      <b id="c-pct" style="color:#0F2B5B;font-size:20px;"></b> (<b id="c-grd"></b>) अंक प्राप्त किए।
+    </p>
+    <div style="display:flex;justify-content:space-between;margin-top:40px;font-size:13px;padding:0 16px;">
+      <div>दिनांक: <b id="c-date"></b></div>
+      <div><b>हस्ताक्षर विषय अध्यापक / संस्था प्रधान</b></div>
     </div>
   </div>
-  <div id="eligOut"></div>
-  <div style="margin-top:10px;">
-    <a href="./schemes.html" class="btn btn-navy btn-sm">🏛️ सभी 29 सरकारी योजनाओं का पूरा विवरण देखें ↗</a>
-  </div>
-</section>
+
+  <div class="footer-note no-print">Gyanora Student Quiz • 737 प्रमाणित प्रश्न (7 विषय × 105+ रैंडम MCQ) • पूर्णतः ऑफ़लाइन कार्यशील</div>
 </main>
-<footer class="no-print">
-  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
-  Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
-</footer>
-<div class="toast" id="toast"></div>
+
+<div id="toast-root"></div>
+
 <script>
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  if (!t) return;
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(window._tTmr);
-  window._tTmr = setTimeout(() => t.classList.remove('show'), 2600);
-}
-function toggleToolTheme() {
-  document.body.classList.toggle('dark');
-  const isD = document.body.classList.contains('dark');
-  try { localStorage.setItem('gyanora_theme_v1', isD ? 'dark' : 'light'); } catch (e) {}
-  const b = document.getElementById('themeBtn');
-  if (b) b.textContent = isD ? '☀️ लाइट' : '🌙 डार्क';
-}
-(function() {
-  try {
-    if (localStorage.getItem('gyanora_theme_v1') === 'dark') {
-      document.body.classList.add('dark');
-      const b = document.getElementById('themeBtn');
-      if (b) b.textContent = '☀️ लाइट';
-    }
-  } catch (e) {}
-})();
+(function(){
+'use strict';
 
-function switchStuTab(name, btn) {
-  ['quiz','formulas','elig'].forEach(t => {
-    document.getElementById('st-' + t).style.display = (t === name) ? 'block' : 'none';
-  });
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  if (name === 'elig') checkScholarship();
-}
-
-const Q_BANK = [
-  { c:8, s:'गणित', q:'परिमेय संख्या 5/7 का योज्य प्रतिलोम (Additive Inverse) क्या है?', o:['7/5','-5/7','-7/5','1'], a:1, e:'किसी संख्या a का योज्य प्रतिलोम -a होता है ताकि दोनों का योग 0 हो।' },
-  { c:8, s:'गणित', q:'चतुर्भुज के चारों अंतःकोणों का योग कितना होता है?', o:['180°','270°','360°','540°'], a:2, e:'किसी भी चतुर्भुज के चारों अंतःकोणों का योग सदैव 360° होता है।' },
-  { c:8, s:'गणित', q:'√625 का मान कितना होगा?', o:['15','25','35','20'], a:1, e:'25 × 25 = 625, अतः √625 = 25।' },
-  { c:8, s:'गणित', q:'यदि 3x + 5 = 20 हो, तो x का मान होगा:', o:['3','4','5','6'], a:2, e:'3x = 20 - 5 = 15, इसलिए x = 15/3 = 5।' },
-  { c:8, s:'गणित', q:'घन (Cube) में कुल कितने फलक (Faces) होते हैं?', o:['4','6','8','12'], a:1, e:'घन में 6 फलक, 8 शीर्ष और 12 किनारे होते हैं।' },
-  { c:8, s:'विज्ञान', q:'निम्न में से कौन-सी फसल रबी की फसल है?', o:['धान','मक्का','गेहूँ','बाजरा'], a:2, e:'गेहूँ, चना व सरसों शीत ऋतु (रबी) की फसलें हैं।' },
-  { c:8, s:'विज्ञान', q:'कोशिका का "शक्तिगृह" (Powerhouse) किसे कहा जाता है?', o:['केंद्रक','माइटोकॉन्ड्रिया','राइबोसोम','हरितलवक'], a:1, e:'माइटोकॉन्ड्रिया ATP के रूप में ऊर्जा उत्पन्न करता है।' },
-  { c:8, s:'विज्ञान', q:'ध्वनि किस माध्यम में संचरण (यात्रा) नहीं कर सकती?', o:['ठोस','द्रव','गैस','निर्वात (Vacuum)'], a:3, e:'ध्वनि को संचरण के लिए माध्यम की आवश्यकता होती है, निर्वात में यह नहीं चलती।' },
-  { c:8, s:'विज्ञान', q:'बल का अंतर्राष्ट्रीय (SI) मात्रक क्या है?', o:['जूल','पास्कल','न्यूटन','वाट'], a:2, e:'बल का SI मात्रक न्यूटन (N) है।' },
-  { c:8, s:'हिंदी', q:'"हिमालय" शब्द में कौन-सी संधि है?', o:['गुण संधि','दीर्घ स्वर संधि','यण संधि','विसर्ग संधि'], a:1, e:'हिम + आलय = हिमालय (अ + आ = आ, दीर्घ स्वर संधि)।' },
-  { c:8, s:'हिंदी', q:'"चौराहा" शब्द में कौन-सा समास है?', o:['द्वंद्व','द्विगु','बहुव्रीहि','अव्ययीभाव'], a:1, e:'प्रथम पद संख्यावाची (चार राहों का समूह) होने से द्विगु समास है।' },
-  { c:8, s:'सामाजिक', q:'राजस्थान का राज्य पक्षी कौन-सा है?', o:['मोर','गोडावण','सारस','कबूतर'], a:1, e:'गोडावण (Great Indian Bustard) राजस्थान का राज्य पक्षी है।' },
-  { c:8, s:'सामाजिक', q:'भारतीय संविधान कब लागू हुआ था?', o:['15 अगस्त 1947','26 नवम्बर 1949','26 जनवरी 1950','2 अक्टूबर 1950'], a:2, e:'भारत का संविधान 26 जनवरी 1950 को पूर्णतः लागू हुआ।' },
-  { c:8, s:'सामाजिक', q:'क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?', o:['मध्य प्रदेश','उत्तर प्रदेश','राजस्थान','महाराष्ट्र'], a:2, e:'राजस्थान (3,42,239 वर्ग किमी) भारत का सबसे बड़ा राज्य है।' },
-  { c:8, s:'अंग्रेजी', q:'Choose the correct article: "He is ___ honest man."', o:['a','an','the','none'], a:1, e:'"honest" begins with a silent "h" (vowel sound), so "an" is used.' },
-  { c:8, s:'अंग्रेजी', q:'What is the past tense of "Write"?', o:['Writed','Wrote','Written','Writing'], a:1, e:'Write – Wrote (Past) – Written (Past Participle).' },
-  { c:5, s:'गणित', q:'सबसे छोटी 4 अंकों की संख्या कौन-सी है?', o:['999','1000','1001','9999'], a:1, e:'1000 सबसे छोटी चार अंकों की संख्या है।' },
-  { c:5, s:'गणित', q:'1 किलोमीटर में कितने मीटर होते हैं?', o:['10','100','1000','10000'], a:2, e:'1 किलोमीटर = 1000 मीटर।' },
-  { c:5, s:'गणित', q:'एक समकोण (Right Angle) कितने डिग्री का होता है?', o:['45°','60°','90°','180°'], a:2, e:'समकोण सदैव 90° का होता है।' },
-  { c:5, s:'गणित', q:'12 × 15 का गुणनफल कितना होगा?', o:['150','170','180','190'], a:2, e:'12 × 15 = 180।' },
-  { c:5, s:'विज्ञान', q:'राजस्थान का राज्य वृक्ष कौन-सा है?', o:['नीम','खेजड़ी','बरगद','पीपल'], a:1, e:'खेजड़ी (प्रोसोपिस सिनेरेरिया) राजस्थान का राज्य वृक्ष है।' },
-  { c:5, s:'विज्ञान', q:'विटामिन C की कमी से कौन-सा रोग होता है?', o:['रतौंधी','बेरी-बेरी','स्कर्वी','रिकेट्स'], a:2, e:'विटामिन C की कमी से मसूड़ों का रोग स्कर्वी होता है।' },
-  { c:5, s:'हिंदी', q:'"सूर्य" का सही पर्यायवाची शब्द कौन-सा है?', o:['चंद्रमा','दिनकर','जलज','पवन'], a:1, e:'दिनकर, भास्कर, रवि और दिवाकर सूर्य के पर्यायवाची हैं।' },
-  { c:5, s:'हिंदी', q:'"वीर" शब्द का विलोम शब्द क्या है?', o:['साहसी','कायर','बलवान','महान'], a:1, e:'वीर का विलोम शब्द कायर होता है।' },
-  { c:5, s:'सामाजिक', q:'राजस्थान की राजधानी कौन-सी है?', o:['जोधपुर','उदयपुर','जयपुर','अजमेर'], a:2, e:'जयपुर (गुलाबी नगरी) राजस्थान की राजधानी है।' },
-  { c:5, s:'अंग्रेजी', q:'Plural of "Child" is:', o:['Childs','Childes','Children','Childrens'], a:2, e:'The plural of Child is Children.' }
+const SUBJECTS = [
+  { id:'math',    icon:'📐', name:'गणित (Math)',           desc:'अंकगणित, बीजगणित, ज्यामिति व क्षेत्रमिति' },
+  { id:'science', icon:'🔬', name:'विज्ञान (Science)',      desc:'भौतिक, रसायन, जीव विज्ञान व सौरमंडल' },
+  { id:'hindi',   icon:'📖', name:'हिंदी एवं व्याकरण',      desc:'संधि, समास, कारक, विलोम, मुहावरे' },
+  { id:'english', icon:'🔤', name:'English Grammar',       desc:'Articles, Tenses, Voice, Prepositions' },
+  { id:'sst',     icon:'🌍', name:'सामाजिक विज्ञान',        desc:'इतिहास, संविधान, भूगोल व नागरिक शास्त्र' },
+  { id:'raj_evs', icon:'🏰', name:'राजस्थान GK व पर्यावरण', desc:'राजस्थान परिचय, दुर्ग, नदियाँ व EVS' },
+  { id:'sanskrit', icon:'🕉️', name:'संस्कृत (Sanskrit)',    desc:'व्याकरण, शब्द रूप, धातु रूप, संधि व रुचिरा' },
+  { id:'mixed',   icon:'🌟', name:'मिश्रित मेगा क्विज़',    desc:'सभी 7 विषयों के 737 रैंडम प्रश्न' }
 ];
 
-let curQuiz = [], qIdx = 0, qScore = 0, qAnswered = false;
+const QUESTION_BANK = {"math":[["सबसे छोटी अभाज्य संख्या (Prime Number) कौन-सी है?",["3","2","0","1"],1,"5"],["सबसे छोटी प्राकृत संख्या (Natural Number) क्या है?",["0","-1","1","2"],2,"5"],["सबसे छोटी पूर्ण संख्या (Whole Number) कौन-सी है?",["-1","1","2","0"],3,"5"],["एक समकोण (Right Angle) का माप कितने डिग्री होता है?",["45°","90°","180°","60°"],1,"5"],["त्रिभुज के तीनों अंतःकोणों का योग कितना होता है?",["270°","90°","360°","180°"],3,"5"],["चतुर्भुज के चारों अंतःकोणों का योग कितना होता है?",["180°","360°","270°","540°"],1,"8"],["एक ऋजुकोण (Straight Angle) का मान कितना होता है?",["180°","360°","90°","120°"],0,"5"],["एक पूर्ण कोण (Complete Angle) कितने डिग्री का होता है?",["180°","90°","270°","360°"],3,"5"],["जिस त्रिभुज की तीनों भुजाएँ बराबर हों, उसे क्या कहते हैं?",["समबाहु त्रिभुज","समद्विबाहु त्रिभुज","समकोण त्रिभुज","विषमबाहु त्रिभुज"],0,"5"],["वृत्त की सबसे बड़ी जीवा (Chord) क्या कहलाती है?",["व्यास (Diameter)","त्रिज्या (Radius)","चाप (Arc)","परिधि"],0,"5"],["वृत्त के व्यास और त्रिज्या में क्या संबंध है?",["व्यास = त्रिज्या²","त्रिज्या = 2 × व्यास","व्यास = त्रिज्या + 2","व्यास = 2 × त्रिज्या"],3,"5"],["आयत का परिमाप ज्ञात करने का सूत्र क्या है?",["4 × भुजा","लंबाई × चौड़ाई","लंबाई + चौड़ाई","2 × (लंबाई + चौड़ाई)"],3,"5"],["वर्ग का क्षेत्रफल क्या होता है?",["भुजा³","4 × भुजा","2 × भुजा","भुजा × भुजा"],3,"5"],["वर्ग का परिमाप क्या होता है?",["4 × भुजा","भुजा × भुजा","3 × भुजा","2 × भुजा"],0,"5"],["आयत का क्षेत्रफल क्या होता है?",["½ × लंबाई × चौड़ाई","2 × (लंबाई + चौड़ाई)","लंबाई × चौड़ाई","लंबाई + चौड़ाई"],2,"5"],["1 किलोमीटर में कितने मीटर होते हैं?",["10 मीटर","100 मीटर","1000 मीटर","10000 मीटर"],2,"5"],["1 किलोग्राम में कितने ग्राम होते हैं?",["2000 ग्राम","100 ग्राम","500 ग्राम","1000 ग्राम"],3,"5"],["1 लीटर में कितने मिलीलीटर होते हैं?",["10 मिलीलीटर","1000 मिलीलीटर","500 मिलीलीटर","100 मिलीलीटर"],1,"5"],["1 घंटे में कितने सेकंड होते हैं?",["60 सेकंड","600 सेकंड","1800 सेकंड","3600 सेकंड"],3,"5"],["रोमन संख्या में 50 को किस अक्षर से लिखा जाता है?",["C","L","D","X"],1,"5"],["रोमन संख्या में 100 को किस अक्षर से लिखा जाता है?",["M","C","L","D"],1,"5"],["रोमन संख्या में 500 को किस अक्षर से लिखा जाता है?",["M","L","C","D"],3,"5"],["रोमन संख्या में 1000 को किस अक्षर से लिखा जाता है?",["M","X","D","C"],0,"5"],["रोमन संख्या 'XL' का मान क्या है?",["45","40","60","90"],1,"5"],["रोमन संख्या 'XC' का मान क्या है?",["80","90","40","110"],1,"5"],["किसी संख्या को 0 से गुणा करने पर गुणनफल क्या आता है?",["अनंत","वही संख्या","0","1"],2,"5"],["किसी भी शून्येतर संख्या की घात 0 (a⁰) का मान क्या होता है?",["a","-1","0","1"],3,"8"],["योज्य तत्समक (Additive Identity) कौन-सी संख्या है?",["0","10","-1","1"],0,"8"],["गुणात्मक तत्समक (Multiplicative Identity) कौन-सी संख्या है?",["2","-1","1","0"],2,"8"],["−7/9 का योज्य प्रतिलोम (Additive Inverse) क्या होगा?",["0","−9/7","9/7","7/9"],3,"8"],["−5/8 का गुणात्मक प्रतिलोम (व्युत्क्रम) क्या होगा?",["8/5","1","−8/5","5/8"],2,"8"],["(a + b)² का विस्तार रूप क्या होता है?",["a² + ab + b²","a² − 2ab + b²","a² + b²","a² + 2ab + b²"],3,"8"],["(a − b)² का विस्तार रूप क्या होता है?",["a² − b²","a² + 2ab + b²","a² − 2ab + b²","a² − 2ab − b²"],2,"8"],["a² − b² का गुणनखंड क्या होता है?",["(a − b)²","(a + b)²","(a + b)(a − b)","a(a − b)"],2,"8"],["घनाभ (Cuboid) का आयतन ज्ञात करने का सूत्र क्या है?",["l × b × h","2(lb + bh + hl)","a³","6a²"],0,"8"],["घन (Cube) का कुल पृष्ठीय क्षेत्रफल क्या होता है?",["a³","6a²","4a²","12a"],1,"8"],["घन (Cube) का आयतन क्या होता है?",["भुजा³ (a³)","3a","4a²","6a²"],0,"8"],["बेलन (Cylinder) का आयतन ज्ञात करने का सूत्र क्या है?",["2πrh","πr²h","2πr(r + h)","πr²"],1,"8"],["बेलन (Cylinder) का वक्र पृष्ठीय क्षेत्रफल क्या है?",["πr²h","πrh","2πr²","2πrh"],3,"8"],["वृत्त का क्षेत्रफल ज्ञात करने का सूत्र क्या है?",["πd","½πr²","2πr","πr²"],3,"8"],["वृत्त की परिधि (Circumference) का सूत्र क्या है?",["2πr","πr","4πr","πr²"],0,"8"],["समलंब चतुर्भुज (Trapezium) का क्षेत्रफल क्या होता है?",["½ × (समांतर भुजाओं का योग) × ऊँचाई","½ × विकर्णों का गुणनफल","आधार × ऊँचाई","भुजा × भुजा"],0,"8"],["समचतुर्भुज (Rhombus) का क्षेत्रफल क्या होता है?",["d₁ × d₂","4 × भुजा","2(d₁ + d₂)","½ × d₁ × d₂"],3,"8"],["त्रिभुज का क्षेत्रफल ज्ञात करने का सूत्र क्या है?",["3 × भुजा","2 × आधार × ऊँचाई","½ × आधार × ऊँचाई","आधार × ऊँचाई"],2,"8"],["पाइथागोरस प्रमेय के अनुसार समकोण त्रिभुज में क्या सत्य है?",["लंब² = कर्ण² + आधार²","कर्ण² = आधार² + लंब²","कर्ण = आधार + लंब","आधार² = कर्ण² + लंब²"],1,"8"],["एक पासे (Dice) को फेंकने पर सम संख्या आने की प्रायिकता क्या है?",["1/3","1/2","1/6","2/3"],1,"8"],["एक सिक्के को उछालने पर चित (Head) आने की प्रायिकता क्या है?",["1/2","0","1/4","1"],0,"8"],["ताश की गड्डी में कुल कितने पत्ते होते हैं?",["48","54","50","52"],3,"8"],["ऑयलर (Euler) का बहुफलक सूत्र क्या है?",["F + V − E = 2","F + V + E = 2","F + E − V = 2","V + E − F = 2"],0,"8"],["घन (Cube) में कितने फलक (Faces), शीर्ष (Vertices) और किनारे (Edges) होते हैं?",["6 फलक, 12 शीर्ष, 8 किनारे","4 फलक, 4 शीर्ष, 6 किनारे","8 फलक, 6 शीर्ष, 12 किनारे","6 फलक, 8 शीर्ष, 12 किनारे"],3,"8"],["n भुजाओं वाले बहुभुज के सभी बाह्य कोणों का योग हमेशा कितना होता है?",["180°","540°","(n−2)×180°","360°"],3,"8"],["पंचभुज (Pentagon) के सभी अंतःकोणों का योग कितना होता है?",["180°","360°","720°","540°"],3,"8"],["षट्भुज (Hexagon) के सभी अंतःकोणों का योग कितना होता है?",["360°","720°","540°","900°"],1,"8"],["साधारण ब्याज (Simple Interest) का सूत्र क्या है?",["मूलधन × दर × समय","मिश्रधन − दर","(मूलधन + दर) / 100","(मूलधन × दर × समय) / 100"],3,"5"],["लाभ प्रतिशत (Profit %) का सूत्र क्या है?",["(क्रय मूल्य / लाभ) × 100","(लाभ / विक्रय मूल्य) × 100","(लाभ / क्रय मूल्य) × 100","विक्रय मूल्य − क्रय मूल्य"],2,"8"],["बट्टा (Discount) किस मूल्य पर दिया जाता है?",["क्रय मूल्य","अंकित मूल्य (Marked Price)","लाभ","कर राशि"],1,"8"],["यदि दो राशियाँ एक साथ समान अनुपात में बढ़ें, तो यह कैसा अनुपात है?",["प्रतिलोम समानुपात","सीधा समानुपात (Direct Proportion)","मिश्र अनुपात","शून्य अनुपात"],1,"8"],["यदि aᵐ × aⁿ हो, तो घातांक नियम के अनुसार मान क्या होगा?",["aᵐ⁺ⁿ","aᵐ/ⁿ","aᵐ×ⁿ","aᵐ⁻ⁿ"],0,"8"],["यदि aᵐ ÷ aⁿ हो, तो मान क्या होगा?",["aᵐ×ⁿ","aᵐ⁻ⁿ","aⁿ⁻ᵐ","aᵐ⁺ⁿ"],1,"8"],["(aᵐ)ⁿ का मान किसके बराबर होता है?",["aᵐ⁻ⁿ","aᵐ/ⁿ","aᵐⁿ","aᵐ⁺ⁿ"],2,"8"],["एक रैखिक समीकरण (Linear Equation) में चर की अधिकतम घात कितनी होती है?",["1","3","0","2"],0,"8"],["कार्तीय तल में मूल बिंदु (Origin) के निर्देशांक क्या होते हैं?",["(1, 0)","(0, 1)","(0, 0)","(1, 1)"],2,"8"],["बिंदु (4, 0) किस अक्ष पर स्थित होगा?",["y-अक्ष पर","मूल बिंदु पर","द्वितीय चतुर्थांश में","x-अक्ष पर"],3,"8"],["बिंदु (0, 7) किस अक्ष पर स्थित होगा?",["y-अक्ष पर","x-अक्ष पर","प्रथम चतुर्थांश में","मूल बिंदु पर"],0,"8"],["1 से 100 के बीच कुल कितनी अभाज्य संख्याएँ होती हैं?",["24","26","25","20"],2,"5"],["निम्नलिखित में से कौन-सी संख्या 3 से पूर्णतः विभाज्य है?",["248","246","245","247"],1,"5"],["निम्नलिखित में से कौन-सी संख्या 9 से पूर्णतः विभाज्य है?",["725","721","729","728"],2,"5"],["दो संख्याओं का गुणनफल किसके बराबर होता है?",["ल.स.प. × म.स.प.","ल.स.प. − म.स.प.","ल.स.प. + म.स.प.","ल.स.प. ÷ म.स.प."],0,"5"],["सम संख्या और विषम संख्या का योग हमेशा कैसी संख्या होती है?",["सम संख्या","अभाज्य संख्या","विषम संख्या","शून्य"],2,"5"],["किसी लीप वर्ष (अधिवर्ष) में कुल कितने दिन होते हैं?",["364 दिन","360 दिन","366 दिन","365 दिन"],2,"5"],["संख्या 54,872 में अंक 8 का स्थानीय मान (Place Value) क्या है?",["8000","80","800","8"],2,"5"],["3/4 को प्रतिशत में बदलने पर क्या प्राप्त होगा?",["25%","80%","50%","75%"],3,"5"],["2/5 को दशमलव रूप में कैसे लिखा जाएगा?",["0.2","0.5","0.4","0.25"],2,"5"],["250 का 20% कितना होगा?",["50","40","60","25"],0,"5"],["500 का 15% कितना होगा?",["85","65","75","55"],2,"8"],["12 और 18 का म.स.प. (HCF) क्या होगा?",["3","6","36","9"],1,"5"],["12 और 15 का ल.स.प. (LCM) क्या होगा?",["60","45","30","3"],0,"5"],["16 का वर्ग (16²) कितना होता है?",["256","289","225","246"],0,"8"],["25 का वर्ग (25²) कितना होता है?",["525","675","625","575"],2,"8"],["√144 (144 का वर्गमूल) का मान क्या है?",["11","14","16","12"],3,"8"],["√625 (625 का वर्गमूल) का मान क्या है?",["15","25","20","35"],1,"8"],["√1024 (1024 का वर्गमूल) का मान क्या है?",["34","36","28","32"],3,"8"],["7 का घन (7³) कितना होता है?",["243","512","49","343"],3,"8"],["9 का घन (9³) कितना होता है?",["629","512","729","81"],2,"8"],["∛125 (125 का घनमूल) कितना होता है?",["25","15","5","3"],2,"8"],["∛1000 (1000 का घनमूल) कितना होता है?",["50","100","10","20"],2,"8"],["∛1728 (1728 का घनमूल) कितना होता है?",["12","16","11","14"],0,"8"],["समीकरण 3x + 5 = 20 में x का मान क्या होगा?",["5","6","3","4"],0,"8"],["समीकरण 2x − 7 = 11 में x का मान क्या होगा?",["8","10","7","9"],3,"8"],["समीकरण x/4 = 9 में x का मान क्या होगा?",["13","45","5","36"],3,"8"],["समीकरण 5x = 3x + 18 में x का मान क्या होगा?",["12","8","9","6"],2,"8"],["एक वर्ग की भुजा 9 सेमी है, तो उसका क्षेत्रफल कितना होगा?",["36 वर्ग सेमी","72 वर्ग सेमी","18 वर्ग सेमी","81 वर्ग सेमी"],3,"5"],["एक आयत की लंबाई 12 सेमी और चौड़ाई 8 सेमी है, तो उसका परिमाप क्या होगा?",["96 सेमी","48 सेमी","40 सेमी","20 सेमी"],2,"5"],["एक वृत्त की त्रिज्या 7 सेमी है, तो उसकी परिधि क्या होगी? (π = 22/7)",["44 सेमी","22 सेमी","88 सेमी","154 सेमी"],0,"8"],["एक वृत्त की त्रिज्या 7 सेमी है, तो उसका क्षेत्रफल क्या होगा? (π = 22/7)",["154 वर्ग सेमी","44 वर्ग सेमी","308 वर्ग सेमी","77 वर्ग सेमी"],0,"8"],["यदि किसी वस्तु का क्रय मूल्य ₹400 और विक्रय मूल्य ₹460 हो, तो लाभ प्रतिशत क्या होगा?",["10%","15%","20%","12%"],1,"8"],["₹1000 पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज कितना होगा?",["₹150","₹210","₹200","₹100"],2,"5"],["₹2000 पर 5% वार्षिक दर से 3 वर्ष का साधारण ब्याज कितना होगा?",["₹150","₹350","₹250","₹300"],3,"8"],["यदि एक त्रिभुज के दो कोण 60° और 70° हैं, तो तीसरा कोण कितने डिग्री का होगा?",["60°","40°","80°","50°"],3,"5"],["आँकड़ों 4, 6, 8, 10, 12 का माध्य (औसत) क्या होगा?",["10","9","8","7"],2,"5"],["संख्याओं 15, 25, 35, 45 का औसत कितना होगा?",["30","28","35","25"],0,"5"],["2³ × 2² का मान कितना होता है?",["32","64","16","12"],0,"8"],["(−3)² × (−2)³ का मान कितना होगा?",["54","72","−36","−72"],3,"8"],["15 : 25 का सरलतम अनुपात क्या होगा?",["5 : 3","1 : 2","3 : 4","3 : 5"],3,"5"],["यदि 6 पेनों का मूल्य ₹48 है, तो 10 पेनों का मूल्य कितना होगा?",["₹60","₹80","₹90","₹70"],1,"5"]],"science":[["रबी की फसल किस ऋतु में बोई जाती है?",["ग्रीष्म ऋतु","शीत ऋतु (अक्टूबर–नवंबर)","वर्षा ऋतु","बसंत ऋतु"],1,"8"],["खरीफ की फसल किस ऋतु में बोई जाती है?",["शीत ऋतु","ग्रीष्म ऋतु","वर्षा ऋतु (जून–जुलाई)","जनवरी में"],2,"8"],["निम्नलिखित में से कौन-सी खरीफ की फसल है?",["धान और मक्का","गेहूं और चना","सरसों और मटर","जौ और अलसी"],0,"8"],["निम्नलिखित में से कौन-सी रबी की फसल है?",["सोयाबीन और मूंगफली","धान और मक्का","गेहूं और सरसों","बाजरा और कपास"],2,"8"],["दलहनी पौधों की जड़ों की ग्रंथिकाओं में कौन-सा जीवाणु नाइट्रोजन स्थिरीकरण करता है?",["राइजोबियम (Rhizobium)","यीस्ट","लैक्टोबैसिलस","अमीबा"],0,"8"],["दूध से दही बनाने में कौन-सा जीवाणु सहायक होता है?",["राइजोबियम","पेनिसिलियम","विब्रियो","लैक्टोबैसिलस"],3,"8"],["मलेरिया रोग का वाहक कौन है?",["मादा एडीज मच्छर","घरेलू मक्खी","तिलचट्टा","मादा एनाफिलीज मच्छर"],3,"8"],["डेंगू रोग का वाहक कौन-सा मच्छर है?",["मादा एनाफिलीज मच्छर","नर क्यूलेक्स","मादा एडीज मच्छर","तितली"],2,"8"],["चेचक के टीके की खोज किस वैज्ञानिक ने की थी?",["एडवर्ड जेनर","लुई पाश्चर","अलेक्जेंडर फ्लेमिंग","रॉबर्ट हुक"],0,"8"],["पेनिसिलिन (प्रथम प्रतिजैविक) की खोज किसने की थी?",["एडवर्ड जेनर","न्यूटन","लुई पाश्चर","अलेक्जेंडर फ्लेमिंग"],3,"8"],["किण्वन (Fermentation) की खोज किसने की थी?",["रॉबर्ट हुक","लुई पाश्चर","मेंडल","गैलीलियो"],1,"8"],["चीनी को अल्कोहल में परिवर्तित करने का प्रक्रम क्या कहलाता है?",["किण्वन (Fermentation)","पाश्चुरीकरण","नाइट्रोजन स्थिरीकरण","वाष्पीकरण"],0,"8"],["डबलरोटी या इडली का आटा किस सूक्ष्मजीव के कारण फूलता है?",["विषाणु","शैवाल","यीस्ट (खमीर)","अमीबा"],2,"8"],["कौन-सी धातु कमरे के ताप पर द्रव अवस्था में पाई जाती है?",["सोडियम","लोहा","ताँबा","पारा (Mercury)"],3,"8"],["कौन-सी अधातु कमरे के ताप पर द्रव अवस्था में होती है?",["सल्फर","ब्रोमीन","आयोडीन","क्लोरीन"],1,"8"],["कौन-सी धातु को चाकू से आसानी से काटा जा सकता है?",["एल्युमीनियम","सोना और चाँदी","सोडियम और पोटैशियम","लोहा और ताँबा"],2,"8"],["सोडियम धातु को किसमें डुबोकर सुरक्षित रखा जाता है?",["अम्ल में","मिट्टी के तेल (केरोसिन) में","दूध में","जल में"],1,"8"],["फास्फोरस (सफेद) को किसमें सुरक्षित रखा जाता है?",["तेल में","हवा में","जल में","मिट्टी के तेल में"],2,"8"],["विद्युत का सबसे अच्छा सुचालक धातु कौन-सा है?",["सीसा","पारा","लोहा","चाँदी (Silver)"],3,"8"],["धातुओं का वह गुण जिससे उन्हें पीटकर पतली चादर बनाया जा सकता है, क्या कहलाता है?",["तन्यता","ध्वानिकता","चालकता","आघातवर्धनीयता"],3,"8"],["धातुओं को खींचकर पतले तार बनाने के गुण को क्या कहते हैं?",["आघातवर्धनीयता","भंगुरता","कठोरता","तन्यता (Ductility)"],3,"8"],["कौन-सी अधातु विद्युत की सुचालक होती है?",["फास्फोरस","हीरा","ग्रेफाइट","सल्फर"],2,"8"],["प्रकृति में पाया जाने वाला सबसे कठोर पदार्थ कौन-सा है?",["ग्रेफाइट","हीरा","लोहा","ताँबा"],1,"8"],["धातुओं के ऑक्साइड की प्रकृति सामान्यतः कैसी होती है?",["अम्लीय","उदासीन","क्षारीय","लवणीय"],2,"8"],["अधातुओं के ऑक्साइड की प्रकृति सामान्यतः कैसी होती है?",["मीठी","धात्विक","क्षारीय","अम्लीय"],3,"8"],["लोहे पर जंग लगने के लिए क्या आवश्यक है?",["केवल सूखी हवा","केवल नाइट्रोजन","वायु (ऑक्सीजन) और नमी (जल)","केवल तेल"],2,"8"],["जीवाश्म ईंधन (Fossil Fuels) के उदाहरण कौन-से हैं?",["लकड़ी और गोबर","कोयला, पेट्रोलियम और प्राकृतिक गैस","जल और वायु","सौर ऊर्जा और पवन ऊर्जा"],1,"8"],["'काला सोना' (Black Gold) किसे कहा जाता है?",["कोयले को","ग्रेफाइट को","लोहे को","पेट्रोलियम को"],3,"8"],["CNG का पूरा नाम क्या है?",["कच्ची नाइट्रोजन गैस","कार्बन नाइट्रोजन गैस","संपीडित प्राकृतिक गैस (Compressed Natural Gas)","स्वच्छ प्राकृतिक गैस"],2,"8"],["LPG का मुख्य घटक कौन-सी गैस है?",["मीथेन","नाइट्रोजन","ब्यूटेन और प्रोपेन","ऑक्सीजन"],2,"8"],["सड़क निर्माण में कोलतार के स्थान पर आजकल किस पेट्रोलियम उत्पाद का उपयोग होता है?",["पैराफिन मोम","स्नेहक तेल","डीजल","बिटुमेन"],3,"8"],["दहन (आग जलने) के लिए कौन-सी गैस आवश्यक है?",["हीलियम","कार्बन डाइऑक्साइड","नाइट्रोजन","ऑक्सीजन (O₂)"],3,"8"],["आग बुझाने वाले अग्निशामक यंत्रों में मुख्यतः कौन-सी गैस उपयोग होती है?",["मीथेन","हाइड्रोजन","ऑक्सीजन","कार्बन डाइऑक्साइड (CO₂)"],3,"8"],["ईंधन के ऊष्मीय मान (Calorific Value) का मात्रक क्या है?",["न्यूटन प्रति मीटर","जूल प्रति सेकंड","किलोजूल प्रति किलोग्राम (kJ/kg)","वाट"],2,"8"],["मोमबत्ती की ज्वाला का सबसे गर्म भाग कौन-सा होता है?",["आंतरिक क्षेत्र (काला)","बत्ती का निचला भाग","मध्य क्षेत्र (पीला)","बाह्य क्षेत्र (नीला)"],3,"8"],["विश्व उष्णन (Global Warming) के लिए प्रमुख उत्तरदायी गैस कौन-सी है?",["ऑक्सीजन","कार्बन डाइऑक्साइड (CO₂)","आर्गन","हीलियम"],1,"8"],["अम्ल वर्षा (Acid Rain) किन गैसों के ऑक्साइड के कारण होती है?",["केवल जलवाष्प","ऑक्सीजन और हाइड्रोजन","सल्फर और नाइट्रोजन के ऑक्साइड","हीलियम और नियॉन"],2,"8"],["रेड डाटा पुस्तक (Red Data Book) में किसका रिकॉर्ड रखा जाता है?",["मौसम का","संकटापन्न (विलुप्तप्राय) स्पीशीज़ का","केवल पेड़ों की ऊँचाई का","खनिजों का"],1,"8"],["कोशिका (Cell) की खोज सर्वप्रथम किसने की थी?",["न्यूटन","लुई पाश्चर","रॉबर्ट हुक (1665)","डार्विन"],2,"8"],["कोशिका का 'शक्तिगृह' (Powerhouse of Cell) किसे कहते हैं?",["केंद्रक","राइबोसोम","माइटोकॉन्ड्रिया","रिक्तिका"],2,"8"],["कोशिका का नियंत्रण केंद्र (Control Center) कौन होता है?",["केंद्रक (Nucleus)","हरितलवक","गॉल्जीकाय","कोशिका भित्ति"],0,"8"],["पादप कोशिका में पाया जाने वाला हरा वर्णक क्या कहलाता है?",["मेलेनिन","कैरोटीन","हीमोग्लोबिन","क्लोरोफिल (पर्णहरित)"],3,"8"],["कोशिका भित्ति (Cell Wall) किसमें पाई जाती है?",["केवल अमीबा में","मनुष्य के रक्त में","केवल जंतु कोशिकाओं में","केवल पादप कोशिकाओं में"],3,"8"],["सबसे बड़ी एकल कोशिका किसकी होती है?",["जीवाणु","तंत्रिका कोशिका","शुतुरमुर्ग का अंडा","अमीबा"],2,"8"],["हाइड्रा में अलैंगिक जनन किस विधि से होता है?",["मुकुलन (Budding)","कायांतरण","द्विखंडन","बीजाणु निर्माण"],0,"8"],["अमीबा में जनन किस विधि द्वारा होता है?",["द्विखंडन (Binary Fission)","लैंगिक जनन","कलम लगाना","मुकुलन"],0,"8"],["मेंढक में टैडपोल से वयस्क बनने की प्रक्रिया क्या कहलाती है?",["अंकुरण","निषेचन","मुकुलन","कायांतरण (Metamorphosis)"],3,"8"],["मनुष्य की कोशिका में गुणसूत्रों के कितने जोड़े होते हैं?",["20 जोड़े","23 जोड़े (46 गुणसूत्र)","46 जोड़े","22 जोड़े"],1,"8"],["किशोरावस्था की अवधि सामान्यतः किस आयु तक मानी जाती है?",["1 से 5 वर्ष","5 से 10 वर्ष","25 से 40 वर्ष","11 से 19 वर्ष"],3,"8"],["इंसुलिन हार्मोन किस ग्रंथि से स्रावित होता है?",["एड्रिनल","पीयूष ग्रंथि","अग्न्याशय (Pancreas)","थायरॉइड"],2,"8"],["आयोडीन की कमी से कौन-सा रोग होता है?",["रिकेट्स","स्कर्वी","रतौंधी","गॉयटर (घेंघा)"],3,"5"],["मास्टर ग्रंथि (Master Gland) किस अंतःस्रावी ग्रंथि को कहते हैं?",["यकृत","थायरॉइड","अग्न्याशय","पीयूष ग्रंथि (Pituitary)"],3,"8"],["बल (Force) का SI मात्रक क्या है?",["जूल","पास्कल","न्यूटन (N)","वाट"],2,"8"],["दाब (Pressure) का SI मात्रक क्या है?",["पास्कल (N/m²)","जूल","न्यूटन","हर्ट्ज़"],0,"8"],["प्रति एकांक क्षेत्रफल पर लगने वाले बल को क्या कहते हैं?",["कार्य","चाल","दाब (Pressure)","घर्षण"],2,"8"],["संपर्क बल (Contact Force) का उदाहरण कौन-सा है?",["गुरुत्वाकर्षण बल","चुंबकीय बल","स्थिरवैद्युत बल","पेशीय बल और घर्षण बल"],3,"8"],["असंपर्क बल (Non-contact Force) का उदाहरण क्या है?",["धक्का बल","गुरुत्वाकर्षण व चुंबकीय बल","घर्षण बल","पेशीय बल"],1,"8"],["घर्षण कम करने वाले पदार्थों को क्या कहते हैं?",["चालक","ईंधन","स्नेहक (Lubricants)","अम्ल"],2,"8"],["किस प्रकार का घर्षण सबसे कम होता है?",["स्थैतिक घर्षण","लोटनिक घर्षण (Rolling Friction)","सभी बराबर","सर्पी घर्षण"],1,"8"],["ध्वनि (Sound) किस माध्यम में संचरित नहीं हो सकती?",["द्रव में","वायु में","ठोस में","निर्वात (Vacuum) में"],3,"8"],["ध्वनि की आवृत्ति (Frequency) का SI मात्रक क्या है?",["हर्ट्ज़ (Hz)","डेसिबल","मीटर","न्यूटन"],0,"8"],["ध्वनि की प्रबलता (Loudness) किस मात्रक में मापी जाती है?",["एम्पियर","वोल्ट","डेसिबल (dB)","हर्ट्ज़"],2,"8"],["मनुष्य के कानों के लिए श्रव्य ध्वनि की आवृत्ति परास कितनी है?",["20 Hz से 20,000 Hz","0 से 20 Hz","100 से 500 Hz","20,000 Hz से अधिक"],0,"8"],["ध्वनि की चाल सबसे अधिक किस माध्यम में होती है?",["निर्वात में","ठोस में","गैस में","द्रव में"],1,"8"],["विद्युत धारा द्वारा किसी धातु पर दूसरी वांछित धातु की परत चढ़ाने की प्रक्रिया क्या कहलाती है?",["विद्युतलेपन (Electroplating)","वाष्पीकरण","चुंबकन","आसवन"],0,"8"],["आसुत जल (Distilled Water) विद्युत का क्या होता है?",["उत्तम चालक","बैटरी","चुंबक","हीन चालक (कुचालक)"],3,"8"],["LED का पूरा नाम क्या है?",["प्रकाश उत्सर्जक डायोड (Light Emitting Diode)","लिक्विड इलेक्ट्रिक डिवाइस","लाइट एनर्जी डेटा","लॉन्ग इलेक्ट्रिक डायोड"],0,"8"],["तड़ित (आकाशीय बिजली) से भवनों की सुरक्षा के लिए क्या लगाया जाता है?",["थर्मामीटर","फ्यूज़","तड़ित चालक","बैरोमीटर"],2,"8"],["भूकंप की तीव्रता किस पैमाने पर मापी जाती है?",["सेल्सियस पैमाना","डेसिबल पैमाना","रिक्टर पैमाना (Richter Scale)","पास्कल"],2,"8"],["परावर्तन के नियम के अनुसार आपतन कोण किसके बराबर होता है?",["शून्य के","180° के","90° के","परावर्तन कोण के"],3,"8"],["मानव नेत्र में प्रतिबिंब किस भाग पर बनता है?",["रेटिना (दृष्टिपटल)","पुतली","कॉर्निया","आइरिस"],0,"8"],["सामान्य मानव नेत्र के लिए स्पष्ट दृष्टि की न्यूनतम दूरी कितनी होती है?",["50 सेमी","10 सेमी","25 सेमी","100 सेमी"],2,"8"],["दृष्टिबाधित व्यक्तियों के पढ़ने के लिए प्रयुक्त लिपि कौन-सी है?",["रोमन लिपि","देवनागरी लिपि","ब्राह्मी लिपि","ब्रेल लिपि"],3,"8"],["सूर्य के श्वेत प्रकाश में कितने रंग होते हैं?",["7 रंग","9 रंग","5 रंग","3 रंग"],0,"8"],["सौरमंडल का सबसे बड़ा ग्रह कौन-सा है?",["मंगल","बृहस्पति (Jupiter)","शनि","पृथ्वी"],1,"5"],["सौरमंडल में 'लाल ग्रह' किसे कहा जाता है?",["शुक्र","मंगल (Mars)","बुध","वरुण"],1,"5"],["सूर्य के सबसे निकट का ग्रह कौन-सा है?",["बुध (Mercury)","शुक्र","मंगल","पृथ्वी"],0,"5"],["'भोर का तारा' और 'सांझ का तारा' किस ग्रह को कहा जाता है?",["मंगल","बुध","शुक्र (Venus)","शनि"],2,"8"],["पृथ्वी का एकमात्र प्राकृतिक उपग्रह कौन-सा है?",["सूर्य","मंगल","चंद्रमा","ध्रुव तारा"],2,"5"],["प्रकाश वर्ष (Light Year) किसका मात्रक है?",["समय का","चाल का","दूरी का","द्रव्यमान का"],2,"8"],["सप्तर्षि (Ursa Major) तारामंडल में कितने प्रमुख तारे होते हैं?",["5 तारे","7 तारे","9 तारे","12 तारे"],1,"8"],["विटामिन A की कमी से कौन-सा रोग होता है?",["रतौंधी (Night Blindness)","स्कर्वी","बेरी-बेरी","रिकेट्स"],0,"5"],["विटामिन B1 की कमी से कौन-सा रोग होता है?",["रतौंधी","घेंघा","बेरी-बेरी","स्कर्वी"],2,"5"],["विटामिन C की कमी से कौन-सा रोग होता है?",["स्कर्वी","बेरी-बेरी","रिकेट्स","एनीमिया"],0,"5"],["विटामिन D की कमी से बच्चों में कौन-सा रोग होता है?",["रिकेट्स (सूखा रोग)","रतौंधी","स्कर्वी","घेंघा"],0,"5"],["सूर्य के प्रकाश से हमारे शरीर में कौन-सा विटामिन बनता है?",["विटामिन D","विटामिन A","विटामिन C","विटामिन K"],0,"5"],["लोहे (आयरन) की कमी से होने वाला रोग कौन-सा है?",["घेंघा","एनीमिया (रक्ताल्पता)","पीलिया","मधुमेह"],1,"5"],["रक्त का लाल रंग किस वर्णक के कारण होता है?",["पित्त","इंसुलिन","क्लोरोफिल","हीमोग्लोबिन"],3,"5"],["पौधे प्रकाश संश्लेषण में कौन-सी गैस ग्रहण करते हैं?",["कार्बन डाइऑक्साइड (CO₂)","नाइट्रोजन","हाइड्रोजन","ऑक्सीजन"],0,"5"],["प्रकाश संश्लेषण में पौधे कौन-सी गैस बाहर छोड़ते हैं?",["कार्बन डाइऑक्साइड","ऑक्सीजन (O₂)","नाइट्रोजन","मीथेन"],1,"5"],["वायुमंडल में सर्वाधिक मात्रा में पाई जाने वाली गैस कौन-सी है?",["ऑक्सीजन (21%)","नाइट्रोजन (78%)","आर्गन","कार्बन डाइऑक्साइड"],1,"5"],["वायुमंडल में ऑक्सीजन लगभग कितने प्रतिशत होती है?",["1%","78%","50%","21%"],3,"5"],["जल का रासायनिक सूत्र क्या है?",["H₂O","NaCl","O₂","CO₂"],0,"5"],["साधारण नमक का रासायनिक सूत्र क्या है?",["CaCO₃","H₂O","HCl","NaCl"],3,"8"],["जल कितने डिग्री सेल्सियस पर उबलता है?",["0°C","100°C","37°C","50°C"],1,"5"],["जल कितने डिग्री सेल्सियस पर जमता है?",["100°C","10°C","37°C","0°C"],3,"5"],["स्वस्थ मनुष्य के शरीर का सामान्य तापमान कितना होता है?",["100°C","32°C","37°C (98.6°F)","40°C"],2,"5"],["एक वयस्क मनुष्य के शरीर में कुल कितनी हड्डियाँ होती हैं?",["206","216","200","300"],0,"5"],["मनुष्य के हृदय में कितने कोष्ठ (Chambers) होते हैं?",["3","4","6","2"],1,"8"],["ओज़ोन परत (Ozone Layer) हमें सूर्य की किन हानिकारक किरणों से बचाती है?",["एक्स-रे से","ध्वनि तरंगों से","पराबैंगनी (UV) किरणों से","अवरक्त किरणों से"],2,"8"],["नींबू और संतरे में मुख्यतः कौन-सा अम्ल पाया जाता है?",["टार्टरिक अम्ल","लैक्टिक अम्ल","एसिटिक अम्ल","सिट्रिक अम्ल"],3,"8"],["दही में कौन-सा अम्ल पाया जाता है?",["सिट्रिक अम्ल","सल्फ्यूरिक अम्ल","लैक्टिक अम्ल","फॉर्मिक अम्ल"],2,"8"],["चींटी के डंक में कौन-सा अम्ल होता है?",["ऑक्सैलिक अम्ल","नाइट्रिक अम्ल","लैक्टिक अम्ल","फॉर्मिक अम्ल"],3,"8"],["सिरके (Vinegar) में कौन-सा अम्ल होता है?",["एसिटिक अम्ल","सिट्रिक अम्ल","टार्टरिक अम्ल","लैक्टिक अम्ल"],0,"8"],["थर्मामीटर में सामान्यतः किस द्रव धातु का उपयोग किया जाता है?",["सोडियम","पानी","पारा (Mercury)","तेल"],2,"5"]],"hindi":[["हिंदी भाषा की लिपि कौन-सी है?",["देवनागरी","फ़ारसी","रोमन","गुरुमुखी"],0,"5"],["भाषा की सबसे छोटी लिखित इकाई क्या कहलाती है?",["वाक्य","पद","शब्द","वर्ण"],3,"5"],["हिंदी वर्णमाला में मूल स्वरों की संख्या कितनी मानी जाती है?",["11","10","9","13"],0,"5"],["हिंदी वर्णमाला में व्यंजनों की मूल संख्या कितनी है?",["36","33","25","44"],1,"5"],["'क्ष, त्र, ज्ञ, श्र' किस प्रकार के व्यंजन हैं?",["ऊष्म व्यंजन","अंतःस्थ व्यंजन","संयुक्त व्यंजन","स्पर्श व्यंजन"],2,"5"],["'य, र, ल, व' कौन-से व्यंजन कहलाते हैं?",["अनुनासिक","अंतःस्थ व्यंजन","संयुक्त व्यंजन","ऊष्म व्यंजन"],1,"8"],["'श, ष, स, ह' किस वर्ग के व्यंजन हैं?",["स्पर्श व्यंजन","अंतःस्थ व्यंजन","ऊष्म व्यंजन","संयुक्त व्यंजन"],2,"8"],["किसी व्यक्ति, वस्तु, स्थान या भाव के नाम को क्या कहते हैं?",["सर्वनाम","विशेषण","क्रिया","संज्ञा"],3,"5"],["संज्ञा के मुख्य रूप से कितने भेद होते हैं?",["3 (व्यक्तिवाचक, जातिवाचक, भाववाचक)","6","8","2"],0,"5"],["'हिमालय' किस प्रकार की संज्ञा है?",["जातिवाचक संज्ञा","भाववाचक संज्ञा","व्यक्तिवाचक संज्ञा","समूहवाचक संज्ञा"],2,"5"],["'बचपन' और 'मिठास' किस प्रकार की संज्ञाएँ हैं?",["भाववाचक संज्ञा","द्रव्यवाचक संज्ञा","व्यक्तिवाचक संज्ञा","जातिवाचक संज्ञा"],0,"5"],["'नदी, पर्वत, पुस्तक' किस प्रकार की संज्ञाएँ हैं?",["द्रव्यवाचक संज्ञा","व्यक्तिवाचक संज्ञा","जातिवाचक संज्ञा","भाववाचक संज्ञा"],2,"5"],["संज्ञा के स्थान पर प्रयुक्त होने वाले शब्दों को क्या कहते हैं?",["अव्यय","सर्वनाम","विशेषण","क्रिया"],1,"5"],["सर्वनाम के कितने भेद होते हैं?",["6","8","4","3"],0,"8"],["'मैं, हम, तुम, वह' किस प्रकार के सर्वनाम हैं?",["निश्चयवाचक सर्वनाम","संबंधवाचक सर्वनाम","पुरुषवाचक सर्वनाम","प्रश्नवाचक सर्वनाम"],2,"8"],["'कौन आ रहा है?' वाक्य में 'कौन' कौन-सा सर्वनाम है?",["अनिश्चयवाचक सर्वनाम","निजवाचक सर्वनाम","प्रश्नवाचक सर्वनाम","पुरुषवाचक सर्वनाम"],2,"5"],["संज्ञा या सर्वनाम की विशेषता बताने वाले शब्द क्या कहलाते हैं?",["क्रिया","अव्यय","विशेषण","कारक"],2,"5"],["विशेषण के मुख्य कितने भेद होते हैं?",["4","8","6","2"],0,"8"],["'काला घोड़ा दौड़ रहा है' में विशेषण शब्द कौन-सा है?",["दौड़","काला","घोड़ा","रहा"],1,"5"],["जिस शब्द की विशेषता बताई जाए, उसे क्या कहते हैं?",["उपसर्ग","क्रिया","प्रविशेषण","विशेष्य"],3,"8"],["कर्म के आधार पर क्रिया के कितने भेद होते हैं?",["3","5","2 (सकर्मक व अकर्मक)","4"],2,"8"],["'राम पुस्तक पढ़ता है' वाक्य में कौन-सी क्रिया है?",["पूर्वकालिक क्रिया","सकर्मक क्रिया","प्रेरणार्थक क्रिया","अकर्मक क्रिया"],1,"8"],["'पक्षी आकाश में उड़ते हैं' में कौन-सी क्रिया है?",["अकर्मक क्रिया","संयुक्त क्रिया","सकर्मक क्रिया","द्विकर्मक क्रिया"],0,"8"],["काल (Tense) के कितने मुख्य भेद होते हैं?",["2","3 (भूत, वर्तमान, भविष्यत्)","4","6"],1,"5"],["हिंदी में कारक के कितने भेद होते हैं?",["7","8","6","5"],1,"5"],["कर्ता कारक का विभक्ति चिह्न क्या है?",["को","ने","में","से"],1,"5"],["कर्म कारक का विभक्ति चिह्न क्या है?",["का","ने","पर","को"],3,"5"],["'पेड़ से पत्ता गिरा' वाक्य में कौन-सा कारक है?",["अपादान कारक","अधिकरण कारक","करण कारक","कर्म कारक"],0,"8"],["'मैं कलम से लिखता हूँ' में 'कलम से' में कौन-सा कारक है?",["करण कारक","संप्रदान कारक","संबंध कारक","अपादान कारक"],0,"8"],["अधिकरण कारक के विभक्ति चिह्न कौन-से हैं?",["हे, अरे","का, के, की","के लिए","में, पर"],3,"8"],["हिंदी में वचन के कितने भेद होते हैं?",["1","3","4","2 (एकवचन, बहुवचन)"],3,"5"],["हिंदी में लिंग के कितने भेद होते हैं?",["2 (पुल्लिंग, स्त्रीलिंग)","3","1","4"],0,"5"],["'कवि' शब्द का सही स्त्रीलिंग क्या होगा?",["कवित्री","कवियत्री","कविनी","कवयित्री"],3,"8"],["'विद्वान' शब्द का स्त्रीलिंग रूप क्या है?",["विद्वानी","विद्वता","विदुषि","विदुषी"],3,"8"],["'चिड़िया' शब्द का बहुवचन रूप क्या होगा?",["चिड़ियो","चिड़ियाँ","चिड़ियाएँ","चिड़ियों"],1,"5"],["दो वर्णों के परस्पर मेल से होने वाले विकार को क्या कहते हैं?",["संधि","समास","प्रत्यय","उपसर्ग"],0,"8"],["संधि के कितने मुख्य भेद होते हैं?",["4","3 (स्वर, व्यंजन, विसर्ग)","5","2"],1,"8"],["'विद्यालय' का सही संधि-विच्छेद क्या होगा?",["विद्य + आलय","विद + आलय","विद्या + आलय","विद्या + लय"],2,"5"],["'सूर्योदय' का सही संधि-विच्छेद क्या है?",["सूर + उदय","सूर्य + उदय","सूर्यो + दय","सूर्य + ओदय"],1,"8"],["'हिमालय' में कौन-सी संधि है?",["वृद्धि संधि","दीर्घ स्वर संधि","यण संधि","गुण स्वर संधि"],1,"8"],["'रमेश' (रमा + ईश) में कौन-सी संधि है?",["गुण स्वर संधि","विसर्ग संधि","दीर्घ संधि","अयादि संधि"],0,"8"],["'सदैव' (सदा + एव) में कौन-सी संधि है?",["वृद्धि स्वर संधि","दीर्घ संधि","गुण संधि","यण संधि"],0,"8"],["'इत्यादि' का सही संधि-विच्छेद क्या होगा?",["इत + यादि","इति + आदि","इत्य + आदि","इति + यादि"],1,"8"],["'पवन' (पो + अन) में कौन-सी संधि है?",["दीर्घ संधि","यण संधि","गुण संधि","अयादि स्वर संधि"],3,"8"],["'स्वागत' का सही संधि-विच्छेद क्या है?",["सु + आगत","स्वा + गत","स्व + आगत","स + आगत"],0,"8"],["दो या दो से अधिक शब्दों के मेल से नया शब्द बनने की प्रक्रिया को क्या कहते हैं?",["अलंकार","संधि","समास","छंद"],2,"8"],["समास के मुख्य कितने भेद होते हैं?",["4","6","8","3"],1,"8"],["'माता-पिता' और 'दिन-रात' में कौन-सा समास है?",["तत्पुरुष समास","द्वंद्व समास","अव्ययीभाव समास","द्विगु समास"],1,"8"],["'चौराहा' और 'तिरंगा' में कौन-सा समास है?",["द्विगु समास","अव्ययीभाव समास","कर्मधारय समास","द्वंद्व समास"],0,"8"],["'यथाशक्ति' में कौन-सा समास है?",["द्वंद्व समास","द्विगु समास","तत्पुरुष समास","अव्ययीभाव समास"],3,"8"],["'दशानन' (दस हैं आनन जिसके — रावण) में कौन-सा समास है?",["अव्ययीभाव समास","द्वंद्व समास","तत्पुरुष समास","बहुव्रीहि समास"],3,"8"],["'रसोईघर' (रसोई के लिए घर) में कौन-सा समास है?",["द्वंद्व समास","बहुव्रीहि समास","तत्पुरुष समास","द्विगु समास"],2,"8"],["'नीलकमल' में कौन-सा समास है?",["कर्मधारय समास","अव्ययीभाव समास","द्वंद्व समास","द्विगु समास"],0,"8"],["जो शब्दांश शब्द के प्रारंभ में जुड़कर अर्थ बदलते हैं, उन्हें क्या कहते हैं?",["संधि","कारक","प्रत्यय","उपसर्ग"],3,"5"],["जो शब्दांश शब्द के अंत में जुड़कर अर्थ में परिवर्तन करते हैं, वे क्या कहलाते हैं?",["प्रत्यय","उपसर्ग","समास","अव्यय"],0,"5"],["'प्रबल' शब्द में कौन-सा उपसर्ग लगा है?",["बल","प्रब","प्र","ल"],2,"5"],["'अपमान' शब्द में उपसर्ग कौन-सा है?",["मान","अ","अन","अप"],3,"5"],["'अत्याचार' शब्द में कौन-सा उपसर्ग है?",["अ","चार","अत्य","अति"],3,"8"],["'पढ़ाई' शब्द में कौन-सा प्रत्यय है?",["ई","ढाई","पढ़","आई"],3,"5"],["'सामाजिक' शब्द में कौन-सा प्रत्यय जुड़ा है?",["जिक","इक","सा","क"],1,"8"],["'दयालु' शब्द में प्रत्यय कौन-सा है?",["आलु","उ","लु","दया"],0,"8"],["'सूर्य' का पर्यायवाची शब्द कौन-सा नहीं है?",["भास्कर","शशि","दिवाकर","दिनकर"],1,"5"],["'कमल' का पर्यायवाची शब्द कौन-सा है?",["पंकज और नीरज","अनल और पावक","वारिधि और सिंधु","जलद और नीरद"],0,"5"],["'जल' का पर्यायवाची शब्द कौन-सा है?",["धरा, वसुधा","गगन, अंबर","नीर, वारि, तोय","अनल, पावक"],2,"5"],["'अग्नि' का पर्यायवाची शब्द क्या है?",["अनिल और समीर","व्योम और नभ","अनल और पावक","सलिल और नीर"],2,"8"],["'वायु' का पर्यायवाची शब्द कौन-सा है?",["मेघ, घन","अनल, आग","पवन, समीर, अनिल","शशि, इंदु"],2,"5"],["'पृथ्वी' का पर्यायवाची शब्द कौन-सा है?",["तरु, विटप","सिंधु, सागर","नभ, गगन","धरा, वसुधा, भू"],3,"5"],["'आकाश' का पर्यायवाची शब्द कौन-सा है?",["नभ, गगन, अंबर","पावक, हुताशन","सरिता, तटिनी","अवनि, धरा"],0,"5"],["'चंद्रमा' का पर्यायवाची कौन-सा है?",["महीप, भूप","शशि, राकेश, इंदु","पयोद, मेघ","भास्कर, रवि"],1,"5"],["'पर्वत' का पर्यायवाची शब्द क्या है?",["गिरि, नग, अचल","उदधि, जलधि","विहग, खग","विटप, पादप"],0,"8"],["'अमृत' शब्द का विलोम क्या होगा?",["विष","मीठा","पीयूष","जल"],0,"5"],["'अनुकूल' का विलोम शब्द क्या है?",["अनुरूप","प्रतिकूल","असमान","सुकूल"],1,"8"],["'प्राचीन' शब्द का विलोम क्या होगा?",["ऐतिहासिक","पुराना","अतीत","नवीन / अर्वाचीन"],3,"5"],["'उत्थान' का विलोम शब्द क्या है?",["पतन","विकास","उदय","उन्नति"],0,"8"],["'आयात' का विलोम शब्द क्या होगा?",["निर्यात","प्रवेश","व्यापार","लाभ"],0,"8"],["'आस्तिक' शब्द का विलोम क्या है?",["धार्मिक","सज्जन","नास्तिक","भक्त"],2,"5"],["'अल्पायु' का विलोम शब्द क्या होगा?",["किशोर","दीर्घायु","नवयुवक","कम आयु"],1,"8"],["'उदार' का विलोम शब्द क्या है?",["दानी","दयालु","अनुदार / कृपण","सरल"],2,"8"],["'कृतज्ञ' का विलोम शब्द क्या होता है?",["दयालु","विनम्र","अकृतज्ञ","कृतघ्न"],3,"8"],["'साक्षर' का विलोम शब्द क्या है?",["विद्वान","निरक्षर","शिक्षित","पंडित"],1,"5"],["'नौ दो ग्यारह होना' मुहावरे का सही अर्थ क्या है?",["भाग जाना","जीत जाना","एकजुट होना","गिनती करना"],0,"5"],["'आँखों का तारा' मुहावरे का क्या अर्थ है?",["क्रोधित होना","बहुत प्यारा होना","आँख में दर्द होना","दूर दिखाई देना"],1,"5"],["'ईद का चाँद होना' मुहावरे का अर्थ क्या है?",["त्योहार मनाना","रात होना","बहुत दिनों बाद दिखाई देना","सुंदर दिखना"],2,"5"],["'अँगूठा दिखाना' मुहावरे का सही अर्थ क्या है?",["सहमति देना","आशीर्वाद देना","साफ़ मना कर देना","मदद करना"],2,"5"],["'दाँतों तले अँगुली दबाना' मुहावरे का अर्थ क्या है?",["क्रोध करना","आश्चर्यचकित होना","भूख लगना","डर जाना"],1,"5"],["'घी के दीये जलाना' मुहावरे का अर्थ क्या है?",["खर्च करना","पूजा करना","बहुत खुशियाँ मनाना","अंधेरा करना"],2,"5"],["'कान भरना' मुहावरे का सही अर्थ क्या है?",["चुगली करना","ध्यान से सुनना","प्रशंसा करना","दवाई डालना"],0,"5"],["'कमर कसना' मुहावरे का अर्थ क्या है?",["पूरी तरह तैयार होना","हार मान लेना","थक जाना","भाग जाना"],0,"5"],["'नाच न जाने आँगन टेढ़ा' लोकोक्ति का सही अर्थ क्या है?",["अपनी अयोग्यता का दोष दूसरों/साधनों पर मढ़ना","अच्छा नृत्य करना","मेहनत करना","घर छोटा होना"],0,"8"],["'अधजल गगरी छलकत जाए' लोकोक्ति का अर्थ क्या है?",["पानी भरना","संतोष रखना","गहरा ज्ञान होना","अल्प ज्ञानी द्वारा अधिक दिखावा करना"],3,"8"],["जो सब कुछ जानता हो — वाक्यांश के लिए एक शब्द क्या होगा?",["सर्वज्ञ","विशेषज्ञ","अज्ञ","अल्पज्ञ"],0,"8"],["जिसका कोई शत्रु न जन्मा हो — के लिए एक शब्द क्या है?",["अजातशत्रु","अमर","निर्भय","अजेय"],0,"8"],["जो कभी न मरे — वाक्यांश के लिए एक शब्द क्या होगा?",["अदृश्य","अतुलनीय","अजर","अमर"],3,"5"],["जो प्रतिदिन होता हो — के लिए एक शब्द क्या है?",["वार्षिक","मासिक","दैनिक","साप्ताहिक"],2,"5"],["जो वर्ष में एक बार होता हो — के लिए एक शब्द क्या है?",["वार्षिक","दैनिक","मासिक","पाक्षिक"],0,"5"],["जिसके समान कोई दूसरा न हो — के लिए एक शब्द क्या होगा?",["अनंत","अमर","अमूल्य","अद्वितीय"],3,"8"],["'उज्ज्वल' शब्द की शुद्ध वर्तनी कौन-सी है?",["उज्व्वल","उज्जवल","उज्ज्वल","उज्वल"],2,"8"],["'आशीर्वाद' शब्द की शुद्ध वर्तनी चुनिए:",["आशीरवाद","आर्शीवाद","आशिर्वाद","आशीर्वाद"],3,"8"],["महिला कवि के लिए शुद्ध वर्तनी वाला शब्द कौन-सा है?",["कवियित्री","कवयित्री","कवियत्री","कवित्री"],1,"8"],["संस्कृत के जो शब्द बिना किसी परिवर्तन के हिंदी में प्रयोग होते हैं, वे क्या कहलाते हैं?",["तत्सम शब्द","तद्भव शब्द","विदेशी शब्द","देशज शब्द"],0,"8"],["'अग्नि' शब्द का तद्भव रूप क्या होगा?",["पावक","आग","अनल","ज्वाला"],1,"8"],["'दुग्ध' शब्द का तद्भव रूप क्या है?",["घी","मक्खन","दही","दूध"],3,"5"],["जिन शब्दों पर लिंग, वचन और कारक का कोई प्रभाव नहीं पड़ता, वे क्या कहलाते हैं?",["संज्ञा","अव्यय (अविकारी शब्द)","विशेषण","विकारी शब्द"],1,"8"],["रचना के आधार पर वाक्य के कितने भेद होते हैं?",["3 (सरल, संयुक्त, मिश्र)","2","4","8"],0,"8"],["हिंदी दिवस प्रतिवर्ष किस तिथि को मनाया जाता है?",["5 सितंबर","15 अगस्त","14 सितंबर","26 जनवरी"],2,"5"]],"english":[["Choose the correct article: He is ___ honest man.",["an","a","the","no article"],0,"5"],["Choose the correct article: ___ sun rises in the east.",["The","No article","A","An"],0,"5"],["Choose the correct article: She is ___ university student.",["no article","an","a","the"],2,"8"],["Choose the correct article: I saw ___ elephant in the zoo.",["the","an","no article","a"],1,"5"],["Choose the correct article: He is ___ MLA from our area.",["the","no article","a","an"],3,"8"],["Choose the correct article: My father bought ___ umbrella yesterday.",["the","an","no article","a"],1,"5"],["Choose the correct article: Jaipur is ___ capital of Rajasthan.",["an","the","no article","a"],1,"5"],["Choose the correct article: This is ___ one-rupee coin.",["the","a","an","no article"],1,"8"],["What is the plural of 'Child'?",["Childrens","Childes","Children","Childs"],2,"5"],["What is the plural of 'Mouse'?",["Mices","Mouses","Mouse","Mice"],3,"5"],["What is the plural of 'Tooth'?",["Teeths","Toothes","Tooths","Teeth"],3,"5"],["What is the plural of 'Leaf'?",["Leves","Leaves","Leafes","Leafs"],1,"5"],["What is the plural of 'Knife'?",["Knives","Knifes","Knifves","Knifs"],0,"5"],["What is the plural of 'Foot'?",["Feet","Foots","Footes","Feets"],0,"5"],["What is the plural of 'Ox'?",["Oxen","Oxens","Oxes","Oxs"],0,"8"],["What is the plural of 'Story'?",["Storeys","Storie","Stories","Storys"],2,"5"],["What is the plural of 'Sheep'?",["Sheeps","Shoop","Sheep","Sheepes"],2,"8"],["What is the plural of 'Woman'?",["Womanes","Womens","Women","Womans"],2,"5"],["What is the feminine gender of 'Lion'?",["Lioness","She-lion","Lioni","Liones"],0,"5"],["What is the feminine gender of 'Peacock'?",["Peacockess","Peabird","Hen","Peahen"],3,"5"],["What is the feminine gender of 'Nephew'?",["Daughter","Niece","Sister","Aunt"],1,"5"],["What is the feminine gender of 'Horse'?",["Cow","Bitch","Mare","Doe"],2,"5"],["What is the feminine gender of 'King'?",["Lady","Queen","Princess","Empress"],1,"5"],["What is the feminine gender of 'Actor'?",["Actress","Action","Actoress","Lady actor"],0,"5"],["What is the opposite (antonym) of 'Brave'?",["Bold","Strong","Smart","Coward"],3,"5"],["What is the opposite of 'Ancient'?",["Early","Old","Modern","Past"],2,"8"],["What is the opposite of 'Success'?",["Win","Victory","Failure","Gain"],2,"5"],["What is the opposite of 'Honest'?",["Non-honest","Unhonest","Inhonest","Dishonest"],3,"5"],["What is the opposite of 'Regular'?",["Inregular","Disregular","Irregular","Unregular"],2,"8"],["What is the opposite of 'Possible'?",["Dispossible","Inpossible","Impossible","Unpossible"],2,"5"],["What is the opposite of 'Bright'?",["Shiny","Light","Clear","Dull / Dark"],3,"5"],["What is the opposite of 'Accept'?",["Receive","Agree","Reject / Refuse","Take"],2,"8"],["What is the opposite of 'Always'?",["Often","Daily","Never","Ever"],2,"5"],["What is the opposite of 'Heavy'?",["Hard","Thick","Big","Light"],3,"5"],["Choose the synonym of 'Happy':",["Joyful / Glad","Tired","Angry","Sad"],0,"5"],["Choose the synonym of 'Big':",["Short","Narrow","Tiny","Large / Huge"],3,"5"],["Choose the synonym of 'Begin':",["Stop","End","Close","Start"],3,"5"],["Choose the synonym of 'Intelligent':",["Foolish","Lazy","Clever / Smart","Dull"],2,"8"],["Fill in the blank: She ___ to school every day.",["gone","go","goes","going"],2,"5"],["Fill in the blank: They ___ playing cricket now.",["was","are","am","is"],1,"5"],["Fill in the blank: I ___ my homework yesterday.",["completed","complete","completing","completes"],0,"5"],["Fill in the blank: We ___ visit Jaipur tomorrow.",["did","was","shall / will","had"],2,"5"],["Fill in the blank: The train ___ before we reached the station.",["is leaving","had left","leaves","left"],1,"8"],["Fill in the blank: It ___ raining since morning.",["was","has been","have been","is"],1,"8"],["Fill in the blank: Birds ___ in the sky.",["flying","flew","fly","flies"],2,"5"],["Fill in the blank: He ___ not like coffee.",["is","has","does","do"],2,"5"],["Fill in the blank: Neither Ram nor Shyam ___ present today.",["are","were","is","have"],2,"8"],["Fill in the blank: Every student ___ a uniform.",["wear","were","wears","wearing"],2,"8"],["What is the past tense (V2) of 'Go'?",["Gone","Going","Goed","Went"],3,"5"],["What is the past tense (V2) of 'Write'?",["Wrote","Writing","Writed","Written"],0,"5"],["What is the past participle (V3) of 'Eat'?",["Eated","Eating","Eaten","Ate"],2,"5"],["What is the past tense (V2) of 'Buy'?",["Buyed","Buying","Bought","Brought"],2,"5"],["What is the past participle (V3) of 'See'?",["Saw","Seed","Seeing","Seen"],3,"5"],["What is the past tense (V2) of 'Teach'?",["Taught","Touching","Teached","Thought"],0,"8"],["What is the past participle (V3) of 'Swim'?",["Swimmed","Swum","Swam","Swimming"],1,"8"],["Choose the correct preposition: The cat is sitting ___ the table.",["among","between","into","on"],3,"5"],["Choose the correct preposition: The frog jumped ___ the well.",["in","on","at","into"],3,"8"],["Choose the correct preposition: Divide these sweets ___ two brothers.",["between","in","among","on"],0,"8"],["Choose the correct preposition: Distribute the books ___ all the students.",["at","under","among","between"],2,"8"],["Choose the correct preposition: He is fond ___ music.",["of","in","for","to"],0,"8"],["Choose the correct preposition: She is afraid ___ dogs.",["from","at","of","with"],2,"8"],["Choose the correct preposition: We celebrate Republic Day ___ 26th January.",["in","on","by","at"],1,"5"],["Choose the correct preposition: My birthday is ___ July.",["in","at","to","on"],0,"5"],["Choose the correct preposition: The school starts ___ 7:30 AM.",["at","in","on","from"],0,"5"],["Choose the correct modal: ___ I come in, Sir?",["Would","Should","May","Must"],2,"5"],["Choose the correct modal: We ___ obey our parents and teachers.",["might","can","must / should","may"],2,"5"],["Choose the correct modal: She ___ swim across the river easily. (Ability)",["should","must","can","ought"],2,"8"],["Choose the correct modal: Work hard lest you ___ fail.",["should","will","may","can"],0,"8"],["Choose the correct conjunction: He is poor ___ he is honest.",["but","and","so","or"],0,"5"],["Choose the correct conjunction: Work hard ___ you will fail.",["and","or","because","but"],1,"8"],["Choose the correct conjunction: He could not come ___ he was ill.",["though","but","because","or"],2,"5"],["Choose the correct conjunction: Both Mohan ___ Sohan are friends.",["and","or","but","nor"],0,"5"],["Choose the correct comparative degree of 'Good':",["Best","Better","Gooder","More good"],1,"5"],["Choose the correct superlative degree of 'Tall':",["Tall","Tallest","Taller","Most tall"],1,"5"],["Choose the correct comparative degree of 'Beautiful':",["More beautiful","Beautifuler","Most beautiful","Beautifuller"],0,"8"],["Choose the correct superlative degree of 'Bad':",["Worse","Most bad","Baddest","Worst"],3,"8"],["Identify the Part of Speech of 'Quickly' in: He runs quickly.",["Adjective","Pronoun","Noun","Adverb"],3,"8"],["Identify the Part of Speech of 'Beautiful' in: It is a beautiful flower.",["Adjective","Adverb","Verb","Preposition"],0,"5"],["Identify the Noun in: Honesty is the best policy.",["The","Honesty / Policy","Best","Is"],1,"8"],["Identify the Pronoun in: She gave me a pen.",["Gave","Pen","She, me","A"],2,"5"],["Change into Passive Voice: Ram writes a letter.",["Ram is written a letter.","A letter is writing by Ram.","A letter was written by Ram.","A letter is written by Ram."],3,"8"],["Change into Passive Voice: She sang a song.",["A song had sung by her.","A song is sung by her.","A song was sung by her.","A song were sung by her."],2,"8"],["Change into Passive Voice: Open the door.",["Let the door open.","Let the door be opened.","The door is opened.","Door should open."],1,"8"],["Change into Indirect Speech: He said, 'I am busy.'",["He said that I am busy.","He says that he is busy.","He said that he was busy.","He told that he is busy."],2,"8"],["Change into Indirect Speech: The teacher said, 'The earth is round.'",["The teacher told earth round.","The teacher asked that earth is round.","The teacher said that the earth was round.","The teacher said that the earth is round."],3,"8"],["One word substitution: A person who teaches students.",["Teacher","Doctor","Pilot","Farmer"],0,"5"],["One word substitution: A place where books are kept for reading.",["Library","Museum","Hospital","Bakery"],0,"5"],["One word substitution: A person who treats sick people.",["Doctor","Tailor","Carpenter","Cobbler"],0,"5"],["One word substitution: A period of 100 years.",["Century","Decade","Fortnight","Millennium"],0,"8"],["One word substitution: A period of 10 years.",["Century","Year","Decade","Fortnight"],2,"8"],["One word substitution: A child whose parents are dead.",["Widow","Nephew","Orphan","Neighbor"],2,"8"],["One word substitution: A person who makes wooden furniture.",["Mason","Goldsmith","Carpenter","Blacksmith"],2,"5"],["Choose the correct spelling for 'the day after today':",["Tomorow","Tommorow","Tomorrow","Tommorrow"],2,"5"],["Choose the correct spelling for 'पर्यावरण':",["Invironment","Environment","Enviroment","Envoirment"],1,"8"],["Choose the correct spelling for 'ज्ञान':",["Nowledge","Knowledg","Knowlege","Knowledge"],3,"8"],["Choose the correct spelling for 'सुंदर':",["Bautiful","Beutiful","Beautifull","Beautiful"],3,"5"],["Choose the correct spelling for 'सरकार':",["Government","Goverment","Govermant","Govarnment"],0,"8"],["Choose the correct spelling for 'व्याकरण':",["Gramar","Grammar","Grammer","Gremmar"],1,"5"],["Choose the silent letter in the word 'Knife':",["n","f","k","i"],2,"5"],["Choose the silent letter in the word 'Honest':",["n","t","h","o"],2,"5"],["Choose the silent letter in the word 'Walk':",["l","a","k","w"],0,"5"],["Choose the word with a different vowel sound: Cat, Bat, Mat, Car",["Bat","Mat","Cat","Car"],3,"8"],["Choose the correct question tag: He is a student, ___?",["isn't he","wasn't he","is he","aren't he"],0,"8"],["Fill in the blank with a relative pronoun: This is the boy ___ won the prize.",["who","whose","where","which"],0,"8"],["How many vowels are there in the English alphabet?",["26","5 (a, e, i, o, u)","6","21"],1,"5"]],"sst":[["भारत के प्रथम गवर्नर जनरल कौन थे?",["लॉर्ड माउंटबेटन","रॉबर्ट क्लाइव","लॉर्ड डलहौजी","वॉरेन हेस्टिंग्स / लॉर्ड विलियम बेंटिंक"],3,"8"],["भारत के अंतिम वायसराय कौन थे?",["लॉर्ड डलहौजी","लॉर्ड माउंटबेटन","लॉर्ड कर्ज़न","लॉर्ड कैनिंग"],1,"8"],["प्लासी का युद्ध किस वर्ष लड़ा गया था?",["1757 ई.","1947 ई.","1857 ई.","1764 ई."],0,"8"],["बक्सर का युद्ध कब हुआ था?",["1761 ई.","1764 ई.","1857 ई.","1757 ई."],1,"8"],["'विलय नीति' (Doctrine of Lapse) किस ब्रिटिश गवर्नर जनरल ने चलाई थी?",["लॉर्ड कर्ज़न","लॉर्ड रिपन","लॉर्ड वेलेजली","लॉर्ड डलहौजी"],3,"8"],["सहायक संधि (Subsidiary Alliance) प्रणाली किसने शुरू की थी?",["लॉर्ड वेलेजली","लॉर्ड क्लाइव","लॉर्ड डलहौजी","वॉरेन हेस्टिंग्स"],0,"8"],["स्थायी बंदोबस्त (Permanent Settlement) 1793 में किसने लागू किया?",["लॉर्ड माउंटबेटन","लॉर्ड डलहौजी","लॉर्ड कर्ज़न","लॉर्ड कॉर्नवालिस"],3,"8"],["रैयतवाड़ी व्यवस्था मुख्य रूप से भारत के किस भाग में लागू थी?",["बंगाल","असम","दक्षिण भारत (मद्रास व बंबई)","पंजाब"],2,"8"],["महालवाड़ी व्यवस्था किसने तैयार की थी?",["होल्ट मैकेंजी","लॉर्ड क्लाइव","लॉर्ड मेयो","थॉमस मुनरो"],0,"8"],["बिरसा मुंडा का संबंध किस राज्य के आदिवासी विद्रोह से था?",["गुजरात","पंजाब","केरल","झारखंड (छोटानागपुर)"],3,"8"],["1857 की क्रांति की शुरुआत सर्वप्रथम कहाँ से हुई थी?",["लखनऊ","मेरठ (10 मई 1857)","दिल्ली","झाँसी"],1,"8"],["1857 के विद्रोह में झाँसी का नेतृत्व किसने किया था?",["रानी लक्ष्मीबाई","बेगम हज़रत महल","तात्या टोपे","कुँवर सिंह"],0,"8"],["1857 की क्रांति में बिहार से नेतृत्व किसने किया था?",["बख्त खान","मंगल पांडे","कुँवर सिंह","नाना साहेब"],2,"8"],["बैरकपुर छावनी में 1857 में विद्रोह करने वाले सिपाही कौन थे?",["तात्या टोपे","मंगल पांडे","भगत सिंह","सुखदेव"],1,"8"],["ब्रह्म समाज की स्थापना 1828 में किसने की थी?",["स्वामी दयानंद सरस्वती","राजा राममोहन राय","ज्योतिराव फुले","स्वामी विवेकानंद"],1,"8"],["सती प्रथा पर 1829 में प्रतिबंध लगाने में किसका प्रमुख योगदान था?",["राजा राममोहन राय","ईश्वरचंद्र विद्यासागर","बाल गंगाधर तिलक","दादाभाई नौरोजी"],0,"8"],["आर्य समाज की स्थापना 1875 में किसने की थी?",["महात्मा गांधी","स्वामी विवेकानंद","स्वामी दयानंद सरस्वती","राजा राममोहन राय"],2,"8"],["'सत्यशोधक समाज' की स्थापना किसने की थी?",["डॉ. भीमराव अम्बेडकर","पेरियार","ज्योतिराव फुले","राजा राममोहन राय"],2,"8"],["रामकृष्ण मिशन की स्थापना किसने की थी?",["राजा राममोहन राय","दयानंद सरस्वती","कबीरदास","स्वामी विवेकानंद"],3,"8"],["विधवा पुनर्विवाह कानून (1856) पारित कराने में प्रमुख भूमिका किसकी थी?",["ईश्वरचंद्र विद्यासागर","लाला लाजपत राय","रवींद्रनाथ टैगोर","गोपाल कृष्ण गोखले"],0,"8"],["भारतीय राष्ट्रीय कांग्रेस की स्थापना कब हुई थी?",["1857 ई.","1947 ई.","1905 ई.","1885 ई."],3,"8"],["बंगाल का विभाजन 1905 में किस वायसराय ने किया था?",["लॉर्ड डलहौजी","लॉर्ड माउंटबेटन","लॉर्ड कैनिंग","लॉर्ड कर्ज़न"],3,"8"],["'स्वराज मेरा जन्मसिद्ध अधिकार है और मैं इसे लेकर रहूँगा' — यह नारा किसका था?",["भगत सिंह","बाल गंगाधर तिलक","महात्मा गांधी","सुभाष चंद्र बोस"],1,"8"],["जलियाँवाला बाग हत्याकांड कब हुआ था?",["10 मई 1857","13 अप्रैल 1919 (अमृतसर)","15 अगस्त 1947","26 जनवरी 1930"],1,"8"],["महात्मा गांधी ने 'दांडी मार्च' (नमक सत्याग्रह) कब शुरू किया था?",["12 मार्च 1930","1919 में","1920 में","8 अगस्त 1942"],0,"8"],["'भारत छोड़ो आंदोलन' कब शुरू हुआ था?",["1920","1930","1947","अगस्त 1942"],3,"8"],["'करो या मरो' का नारा किसने दिया था?",["महात्मा गांधी","चंद्रशेखर आज़ाद","सुभाष चंद्र बोस","जवाहरलाल नेहरू"],0,"5"],["'तुम मुझे खून दो, मैं तुम्हें आज़ादी दूँगा' किसका नारा था?",["नेताजी सुभाष चंद्र बोस","सरदार पटेल","बाल गंगाधर तिलक","भगत सिंह"],0,"5"],["'आज़ाद हिंद फ़ौज' का नेतृत्व किसने किया था?",["मंगल पांडे","महात्मा गांधी","लाला लाजपत राय","सुभाष चंद्र बोस"],3,"8"],["'लौह पुरुष' (Iron Man of India) के नाम से किसे जाना जाता है?",["डॉ. राजेंद्र प्रसाद","सरदार वल्लभभाई पटेल","जवाहरलाल नेहरू","महात्मा गांधी"],1,"5"],["भारत का संविधान कब लागू हुआ था?",["26 जनवरी 1950","2 अक्टूबर 1950","26 नवंबर 1949","15 अगस्त 1947"],0,"5"],["भारत का संविधान कब बनकर तैयार (अंगीकृत) हुआ था?",["26 जनवरी 1950","26 जनवरी 1949","26 नवंबर 1949","15 अगस्त 1947"],2,"8"],["भारतीय संविधान की प्रारूप समिति (Drafting Committee) के अध्यक्ष कौन थे?",["सरदार पटेल","पंडित जवाहरलाल नेहरू","डॉ. राजेंद्र प्रसाद","डॉ. भीमराव अम्बेडकर"],3,"8"],["संविधान सभा के स्थायी अध्यक्ष कौन थे?",["डॉ. राजेंद्र प्रसाद","सच्चिदानंद सिन्हा","डॉ. भीमराव अम्बेडकर","महात्मा गांधी"],0,"8"],["भारत के प्रथम राष्ट्रपति कौन थे?",["डॉ. राजेंद्र प्रसाद","पं. जवाहरलाल नेहरू","डॉ. सर्वपल्ली राधाकृष्णन","डॉ. ए.पी.जे. अब्दुल कलाम"],0,"5"],["भारत के प्रथम प्रधानमंत्री कौन थे?",["लाल बहादुर शास्त्री","डॉ. राजेंद्र प्रसाद","सरदार पटेल","पं. जवाहरलाल नेहरू"],3,"5"],["वर्तमान में भारतीय संविधान में कुल कितने मौलिक अधिकार (Fundamental Rights) हैं?",["7","8","6","5"],2,"8"],["अस्पृश्यता (छुआछूत) का अंत संविधान के किस अनुच्छेद में है?",["अनुच्छेद 17","अनुच्छेद 21","अनुच्छेद 14","अनुच्छेद 32"],0,"8"],["संविधान के किस अनुच्छेद में 6 से 14 वर्ष के बच्चों को निःशुल्क व अनिवार्य शिक्षा का अधिकार है?",["अनुच्छेद 51","अनुच्छेद 15","अनुच्छेद 21-A","अनुच्छेद 19"],2,"8"],["भारत में मतदान (Vote) करने की न्यूनतम आयु कितनी है?",["25 वर्ष","18 वर्ष","21 वर्ष","16 वर्ष"],1,"5"],["भारतीय संसद के दो सदन कौन-से हैं?",["लोकसभा और राज्यसभा","उच्च न्यायालय और सर्वोच्च न्यायालय","नगरपालिका और पंचायत","विधानसभा और ग्रामसभा"],0,"8"],["संसद का निम्न सदन (जनता का सदन) कौन-सा है?",["राज्यसभा","ग्राम पंचायत","लोकसभा","विधान परिषद"],2,"8"],["लोकसभा का कार्यकाल सामान्यतः कितने वर्ष का होता है?",["6 वर्ष","7 वर्ष","5 वर्ष","4 वर्ष"],2,"8"],["राज्यसभा के सदस्यों का कार्यकाल कितने वर्ष का होता है?",["3 वर्ष","6 वर्ष","4 वर्ष","5 वर्ष"],1,"8"],["भारत का सर्वोच्च न्यायालय (Supreme Court) कहाँ स्थित है?",["कोलकाता","मुंबई","नई दिल्ली","जयपुर"],2,"8"],["भारत में प्रथम सूचना रिपोर्ट को संक्षिप्त रूप में क्या कहते हैं?",["RTI","FIR","MLA","PIL"],1,"8"],["जनहित याचिका (PIL) की व्यवस्था किसके लिए की गई है?",["व्यापार के लिए","सभी नागरिकों को न्याय तक आसान पहुँच दिलाने के लिए","चुनाव प्रचार के लिए","केवल कर वसूली के लिए"],1,"8"],["भारत में कितने राज्य और केंद्रशासित प्रदेश हैं?",["28 राज्य और 9 केंद्रशासित प्रदेश","28 राज्य और 8 केंद्रशासित प्रदेश","29 राज्य और 7 केंद्रशासित प्रदेश","27 राज्य और 8 केंद्रशासित प्रदेश"],1,"5"],["क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?",["महाराष्ट्र","मध्य प्रदेश","उत्तर प्रदेश","राजस्थान"],3,"5"],["जनसंख्या की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?",["बिहार","राजस्थान","उत्तर प्रदेश","महाराष्ट्र"],2,"5"],["क्षेत्रफल की दृष्टि से भारत का सबसे छोटा राज्य कौन-सा है?",["त्रिपुरा","सिक्किम","गोवा","केरल"],2,"5"],["भारत की सबसे लंबी नदी कौन-सी है?",["गंगा","गोदावरी","नर्मदा","यमुना"],0,"5"],["दक्षिण भारत की गंगा (वृद्ध गंगा) किस नदी को कहा जाता है?",["ताप्ती","कृष्णा","गोदावरी","कावेरी"],2,"8"],["विश्व का सबसे ऊँचा पर्वत शिखर कौन-सा है?",["कंचनजंगा","गुरुशिखर","माउंट एवरेस्ट","के-2"],2,"5"],["भारत के मध्य से कौन-सी रेखा गुजरती है?",["आर्कटिक वृत्त","मकर रेखा","कर्क रेखा (23½° उत्तरी अक्षांश)","भूमध्य रेखा"],2,"8"],["पृथ्वी पर कितने महाद्वीप (Continents) हैं?",["7","6","5","8"],0,"5"],["विश्व का सबसे बड़ा महाद्वीप कौन-सा है?",["अफ्रीका","यूरोप","एशिया","ऑस्ट्रेलिया"],2,"5"],["विश्व का सबसे बड़ा महासागर कौन-सा है?",["अटलांटिक महासागर","प्रशांत महासागर","आर्कटिक महासागर","हिंद महासागर"],1,"5"],["पृथ्वी के लगभग कितने प्रतिशत भाग पर जल है?",["50%","85%","71%","29%"],2,"5"],["नवीकरणीय संसाधन (Renewable Resource) का उदाहरण कौन-सा है?",["सौर ऊर्जा और पवन ऊर्जा","कोयला","पेट्रोलियम","प्राकृतिक गैस"],0,"8"],["अनवीकरणीय संसाधन (Non-renewable Resource) का उदाहरण क्या है?",["कोयला और पेट्रोलियम","जल","सूर्य का प्रकाश","वायु"],0,"8"],["कपास की खेती के लिए सबसे उपयुक्त मिट्टी कौन-सी है?",["काली मिट्टी (रेगुर)","पर्वतीय मिट्टी","लैटेराइट मिट्टी","बलुई मिट्टी"],0,"8"],["'सुनहरा रेशा' (Golden Fibre) किसे कहा जाता है?",["जूट (पटसन) को","कपास को","ऊन को","रेशम को"],0,"8"],["कृषि, मत्स्य पालन और खनन किस आर्थिक क्रिया के अंतर्गत आते हैं?",["द्वितीयक क्रियाएँ","तृतीयक क्रियाएँ","प्राथमिक क्रियाएँ","चतुर्थक क्रियाएँ"],2,"8"],["कच्चे माल को विनिर्माण द्वारा अधिक मूल्यवान उत्पाद में बदलना क्या कहलाता है?",["द्वितीयक क्रिया / उद्योग","खनन","प्राथमिक क्रिया","कृषि"],0,"8"],["बैंकिंग, परिवहन, शिक्षा और व्यापार किस क्षेत्र की क्रियाएँ हैं?",["कृषि क्षेत्र","द्वितीयक क्षेत्र","तृतीयक (सेवा) क्षेत्र","प्राथमिक क्षेत्र"],2,"8"],["भारत में 'सिलिकॉन वैली' (सूचना प्रौद्योगिकी का केंद्र) किस शहर को कहा जाता है?",["पटना","कोलकाता","जयपुर","बेंगलुरु"],3,"8"],["जमशेदपुर (टाटानगर) किस उद्योग के लिए प्रसिद्ध है?",["लोहा एवं इस्पात उद्योग (TISCO)","चमड़ा उद्योग","चाय उद्योग","कागज़ उद्योग"],0,"8"],["अहमदाबाद को भारत का क्या कहा जाता है?",["भारत का स्विट्ज़रलैंड","गुलाबी नगरी","झीलों की नगरी","भारत का मैनचेस्टर"],3,"8"],["भारत में जनगणना सामान्यतः कितने वर्षों के अंतराल पर होती है?",["15 वर्ष","5 वर्ष","20 वर्ष","10 वर्ष"],3,"8"],["प्रति वर्ग किलोमीटर क्षेत्र में रहने वाले लोगों की संख्या क्या कहलाती है?",["लिंगानुपात","जन्म दर","साक्षरता दर","जनसंख्या घनत्व"],3,"8"],["प्रति 1000 पुरुषों पर महिलाओं की संख्या को क्या कहते हैं?",["जनसंख्या घनत्व","साक्षरता दर","लिंगानुपात (Sex Ratio)","आयु वर्ग"],2,"8"],["संयुक्त राष्ट्र संघ (UNO) की स्थापना कब हुई थी?",["26 जनवरी 1950","24 अक्टूबर 1945","15 अगस्त 1947","1 मई 1945"],1,"8"],["भारत का राष्ट्रगान 'जन-गण-मन' किसने लिखा था?",["मुंशी प्रेमचंद","रवींद्रनाथ टैगोर","बंकिमचंद्र चटर्जी","महात्मा गांधी"],1,"5"],["भारत का राष्ट्रीय गीत 'वंदे मातरम्' किसने लिखा था?",["बंकिमचंद्र चटर्जी","रवींद्रनाथ टैगोर","सरोजिनी नायडू","सुभाष चंद्र बोस"],0,"5"],["भारत का राष्ट्रीय पशु कौन-सा है?",["बाघ (Tiger)","ऊँट","शेर","हाथी"],0,"5"],["भारत का राष्ट्रीय पक्षी कौन-सा है?",["गरुड़","मोर (Peacock)","गोडावण","तोता"],1,"5"],["भारत का राष्ट्रीय फूल कौन-सा है?",["गुलाब","कमल","रोहिड़ा","सूरजमुखी"],1,"5"],["भारत के राष्ट्रीय ध्वज तिरंगे के चक्र में कितनी तीलियाँ होती हैं?",["36 तीलियाँ","20 तीलियाँ","24 तीलियाँ","12 तीलियाँ"],2,"5"],["भारत का राष्ट्रीय चिह्न 'अशोक स्तंभ' कहाँ से लिया गया है?",["अजंता से","सारनाथ से","साँची से","नालंदा से"],1,"5"],["पंचायती राज व्यवस्था की सबसे निचली इकाई क्या है?",["ग्राम पंचायत","विधानसभा","पंचायत समिति","जिला परिषद"],0,"5"],["ग्राम पंचायत का प्रमुख कौन होता है?",["जिला प्रमुख","सरपंच","विधायक","प्रधान"],1,"5"],["पंचायती राज व्यवस्था सर्वप्रथम 2 अक्टूबर 1959 को किस राज्य में प्रारंभ हुई?",["बिहार","राजस्थान (नागौर)","उत्तर प्रदेश","गुजरात"],1,"8"],["भारत में सर्वप्रथम रेलगाड़ी 1853 में किन दो स्थानों के बीच चली थी?",["दिल्ली से आगरा","जयपुर से अजमेर","कोलकाता से पटना","बंबई (मुंबई) से ठाणे"],3,"8"],["सौरमंडल में पृथ्वी अपनी धुरी पर एक चक्कर कितने समय में पूरा करती है?",["12 घंटे","30 दिन","365 दिन","लगभग 24 घंटे (घूर्णन)"],3,"5"],["पृथ्वी पर दिन और रात किस गति के कारण होते हैं?",["ज्वार-भाटा","परिक्रमण (वार्षिक गति)","गुरुत्वाकर्षण","घूर्णन (दैनिक गति)"],3,"5"],["पृथ्वी पर ऋतु परिवर्तन किस गति के कारण होता है?",["चंद्रमा की गति","केवल घूर्णन","समुद्री धाराएँ","परिक्रमण गति व अक्षीय झुकाव"],3,"8"],["विश्व का सबसे बड़ा मरुस्थल कौन-सा है?",["सहारा मरुस्थल (अफ्रीका)","अटाकामा","गोबी मरुस्थल","थार मरुस्थल"],0,"8"],["विश्व की सबसे लंबी नदी कौन-सी है?",["मिसीसिपी","गंगा नदी","अमेज़न नदी","नील नदी (अफ्रीका)"],3,"8"],["बौद्ध धर्म के संस्थापक कौन थे?",["महावीर स्वामी","आदि शंकराचार्य","गुरु नानक देव","गौतम बुद्ध"],3,"5"],["जैन धर्म के 24वें तीर्थंकर कौन थे?",["पार्श्वनाथ","भगवान महावीर स्वामी","गौतम बुद्ध","ऋषभदेव"],1,"5"],["सिख धर्म के संस्थापक कौन थे?",["गुरु नानक देव जी","गुरु गोबिंद सिंह जी","कबीरदास","गुरु अर्जन देव"],0,"5"],["'अर्थशास्त्र' नामक प्रसिद्ध ग्रंथ किसने लिखा था?",["वाल्मीकि","वेदव्यास","कालिदास","कौटिल्य (चाणक्य)"],3,"8"],["मौर्य वंश की स्थापना किसने की थी?",["बिंदुसार","चंद्रगुप्त मौर्य","हर्षवर्धन","सम्राट अशोक"],1,"8"],["ताजमहल किस मुगल शासक ने बनवाया था?",["शाहजहाँ","बाबर","अकबर","जहाँगीर"],0,"5"],["सिंधु घाटी सभ्यता का प्रसिद्ध स्थल 'कालीबंगा' किस राज्य में है?",["पंजाब","राजस्थान (हनुमानगढ़)","गुजरात","हरियाणा"],1,"8"],["भारत में 'हरित क्रांति' का संबंध किससे है?",["कपास से","दुग्ध उत्पादन से","खाद्यान्न उत्पादन (कृषि) से","मत्स्य उत्पादन से"],2,"8"],["'श्वेत क्रांति' (ऑपरेशन फ्लड) किसके उत्पादन से संबंधित है?",["फल उत्पादन","तिलहन उत्पादन","दुग्ध उत्पादन","अनाज उत्पादन"],2,"8"],["भारत में 'श्वेत क्रांति के जनक' किसे कहा जाता है?",["डॉ. सी.वी. रमन","डॉ. होमी भाभा","डॉ. वर्गीज़ कुरियन","डॉ. एम.एस. स्वामीनाथन"],2,"8"],["भारत में 'हरित क्रांति के जनक' किसे कहा जाता है?",["डॉ. वर्गीज़ कुरियन","ए.पी.जे. अब्दुल कलाम","जगदीश चंद्र बसु","डॉ. एम.एस. स्वामीनाथन"],3,"8"],["उपभोक्ता संरक्षण अधिनियम (COPRA) भारत में पहली बार कब बना था?",["1986 ई.","2005 ई.","1950 ई.","1972 ई."],0,"8"],["सूचना का अधिकार (RTI) अधिनियम भारत में किस वर्ष लागू हुआ?",["2005 ई.","2000 ई.","2009 ई.","1995 ई."],0,"8"],["शिक्षा का अधिकार अधिनियम (RTE Act) 2009 पूरे देश में कब लागू हुआ?",["1 अप्रैल 2010","1 जुलाई 2011","15 अगस्त 2009","26 जनवरी 2009"],0,"8"],["स्वच्छ भारत मिशन की शुरुआत कब हुई थी?",["26 जनवरी 2016","2 अक्टूबर 2014","2 अक्टूबर 2010","15 अगस्त 2015"],1,"5"],["अंतर्राष्ट्रीय योग दिवस प्रतिवर्ष कब मनाया जाता है?",["21 जून","5 जून","14 नवंबर","2 अक्टूबर"],0,"5"]],"raj_evs":[["राजस्थान की राजधानी क्या है?",["जोधपुर","अजमेर","जयपुर","उदयपुर"],2,"5"],["राजस्थान दिवस प्रतिवर्ष किस तिथि को मनाया जाता है?",["26 जनवरी","1 नवंबर","15 अगस्त","30 मार्च"],3,"5"],["राजस्थान का राज्य पशु (वन्यजीव श्रेणी) कौन-सा है?",["चिंकारा","शेर","बाघ","हाथी"],0,"5"],["राजस्थान का राज्य पशु (पशुधन श्रेणी) कौन-सा है?",["ऊँट","भेड़","गाय","घोड़ा"],0,"5"],["राजस्थान का राज्य पक्षी कौन-सा है?",["मोर","सारस","गोडावण (Great Indian Bustard)","कबूतर"],2,"5"],["राजस्थान का राज्य वृक्ष कौन-सा है?",["नीम","बरगद","खेजड़ी (प्रोसोपिस सिनेरेरिया)","बबूल"],2,"5"],["राजस्थान का राज्य पुष्प कौन-सा है?",["कमल","गेंदा","रोहिड़ा","गुलाब"],2,"5"],["राजस्थान का राज्य खेल कौन-सा है?",["हॉकी","बास्केटबॉल","कबड्डी","क्रिकेट"],1,"5"],["राजस्थान का राज्य नृत्य कौन-सा है?",["कथकली","भांगड़ा","गरबा","घूमर"],3,"5"],["राजस्थान का राज्य गीत कौन-सा है?",["वंदे मातरम्","केसरिया बालम आओ नी पधारो म्हारे देस","सारे जहाँ से अच्छा","धरती धोरां री"],1,"5"],["राजस्थान की सबसे ऊँची पर्वत चोटी कौन-सी है?",["शेर","जरगा","अचलगढ़","गुरुशिखर (1722 मी., माउंट आबू)"],3,"5"],["अरावली पर्वतमाला किस प्रकार का पर्वत है?",["नवीन ज्वालामुखी पर्वत","प्राचीनतम वलित पर्वत","हिम पर्वत","खंड पर्वत"],1,"8"],["राजस्थान में फैला विश्व प्रसिद्ध मरुस्थल कौन-सा है?",["गोबी मरुस्थल","थार का मरुस्थल","सहारा मरुस्थल","कच्छ"],1,"5"],["'रेगिस्तान का जहाज' किसे कहा जाता है?",["घोड़े को","चिंकारा को","ऊँट को","हाथी को"],2,"5"],["राजस्थान की 'गुलाबी नगरी' (Pink City) किसे कहा जाता है?",["उदयपुर","जयपुर","जोधपुर","बीकानेर"],1,"5"],["राजस्थान की 'सूर्यनगरी' और 'नीली नगरी' (Blue City) किसे कहते हैं?",["कोटा","जयपुर","जोधपुर","अजमेर"],2,"5"],["राजस्थान की 'झीलों की नगरी' किसे कहा जाता है?",["अलवर","जैसलमेर","उदयपुर","अजमेर"],2,"5"],["राजस्थान की 'स्वर्ण नगरी' (Golden City) किसे कहा जाता है?",["बाड़मेर","जयपुर","उदयपुर","जैसलमेर"],3,"5"],["'राजस्थान की शिक्षा नगरी' और 'औद्योगिक नगरी' किसे कहा जाता है?",["अजमेर","सीकर","भीलवाड़ा","कोटा"],3,"5"],["'राजस्थान का हृदय' किस जिले को कहा जाता है?",["टोंक","जयपुर","नागौर","अजमेर"],3,"5"],["'राजस्थान की वस्त्र नगरी' (राजस्थान का मैनचेस्टर) किसे कहते हैं?",["भीलवाड़ा","कोटा","पाली","अलवर"],0,"8"],["राजस्थान का 'अन्न का कटोरा' किस जिले को कहा जाता है?",["बांसवाड़ा","जालोर","जैसलमेर","श्रीगंगानगर"],3,"8"],["'सौ द्वीपों का शहर' किसे कहा जाता है?",["बांसवाड़ा","डूंगरपुर","उदयपुर","प्रतापगढ़"],0,"8"],["राजस्थान की एकमात्र बारहमासी (सदावाहिनी) नदी कौन-सी है?",["लूणी नदी","घग्घर नदी","बनास नदी","चंबल नदी"],3,"8"],["पश्चिमी राजस्थान की प्रमुख नदी (आधी मीठी, आधी खारी) कौन-सी है?",["माही नदी","लूणी नदी","बाणगंगा","चंबल नदी"],1,"8"],["कौन-सी नदी कर्क रेखा को दो बार पार करती है?",["बनास नदी","लूणी नदी","माही नदी","चंबल नदी"],2,"8"],["पूर्णतः राजस्थान में बहने वाली सबसे लंबी नदी कौन-सी है?",["बनास नदी","लूणी नदी","चंबल नदी","माही नदी"],0,"8"],["भारत की सबसे बड़ी अंतःस्थलीय खारे पानी की झील राजस्थान में कौन-सी है?",["नक्की झील","पिछोला झील","आनासागर झील","सांभर झील"],3,"8"],["राजस्थान की सबसे ऊँची प्राकृतिक झील (माउंट आबू में) कौन-सी है?",["जयसमंद झील","नक्की झील","सांभर झील","पुष्कर झील"],1,"8"],["एशिया की दूसरी सबसे बड़ी कृत्रिम मीठे पानी की झील कौन-सी है?",["जयसमंद झील (ढेबर झील)","राजसमंद झील","कायलान झील","डीडवाना झील"],0,"8"],["मेहरानगढ़ दुर्ग किस शहर में स्थित है?",["जोधपुर","चित्तौड़गढ़","जयपुर","बीकानेर"],0,"5"],["सोनारगढ़ (स्वर्णगिरि) दुर्ग किस जिले में स्थित है?",["जैसलमेर","जोधपुर","बूँदी","उदयपुर"],0,"5"],["'गढ़ तो चित्तौड़गढ़, बाकी सब गढ़ैया' — चित्तौड़गढ़ दुर्ग किस पठार पर स्थित है?",["ऊपरमाल पठार","उड़िया पठार","भोराट का पठार","मेसा का पठार"],3,"8"],["कुंभलगढ़ दुर्ग की दीवार को 'भारत की महान दीवार' कहते हैं, यह किस जिले में है?",["जोधपुर","राजसमंद","अजमेर","उदयपुर"],1,"8"],["जूनागढ़ दुर्ग (जमीन का जेवर) कहाँ स्थित है?",["अलवर","बीकानेर","जयपुर","जोधपुर"],1,"8"],["हवामहल का निर्माण जयपुर में किसने करवाया था?",["सवाई प्रताप सिंह (1799)","महाराजा मानसिंह","सवाई जयसिंह","मिर्जा राजा जयसिंह"],0,"8"],["जयपुर शहर की स्थापना 1727 में किसने की थी?",["राव बीका","सवाई जयसिंह द्वितीय","राव जोधा","महाराणा प्रताप"],1,"8"],["जोधपुर शहर की स्थापना 1459 में किसने की थी?",["महाराजा उमेद सिंह","राव मालदेव","राव जोधा","राव बीका"],2,"8"],["उदयपुर शहर की स्थापना 1559 में किसने की थी?",["महाराणा उदयसिंह","महाराणा कुंभा","महाराणा प्रताप","महाराणा सांगा"],0,"8"],["बीकानेर शहर की स्थापना किसने की थी?",["राव जैसल","राव बीका","महाराजा गंगासिंह","राव जोधा"],1,"8"],["हल्दीघाटी का प्रसिद्ध युद्ध (1576) किनके बीच लड़ा गया था?",["महाराणा प्रताप और अकबर की सेना","हम्मीर और खिलजी","राणा सांगा और बाबर","पृथ्वीराज और गौरी"],0,"5"],["महाराणा प्रताप के प्रसिद्ध घोड़े का नाम क्या था?",["चेतक","बादल","रामप्रसाद","पवन"],0,"5"],["विजय स्तंभ (चित्तौड़गढ़) का निर्माण किसने करवाया था?",["राणा सांगा","महाराणा प्रताप","बप्पा रावल","महाराणा कुंभा"],3,"8"],["खानवा का युद्ध (1527) किनके बीच हुआ था?",["पृथ्वीराज और गौरी","मालदेव और शेरशाह","राणा सांगा और बाबर","महाराणा प्रताप और अकबर"],2,"8"],["पृथ्वीराज चौहान और मुहम्मद गौरी के बीच तराइन का प्रथम युद्ध कब हुआ?",["1191 ई.","1576 ई.","1192 ई.","1527 ई."],0,"8"],["खेजड़ली बलिदान (1730 ई.) किसके नेतृत्व में वृक्षों की रक्षा हेतु हुआ था?",["अमृता देवी विश्नोई (जोधपुर)","कालीबाई","मीराबाई","पन्नाधाय"],0,"5"],["अपने गुरु की रक्षा के लिए प्राण न्योछावर करने वाली वीर बाला कौन थी?",["पन्नाधाय","कालीबाई (रास्तापाल, डूंगरपुर)","रानी पद्मिनी","गवरी बाई"],1,"5"],["उदयसिंह की रक्षा के लिए अपने पुत्र चंदन का बलिदान किसने दिया था?",["हाड़ी रानी","कालीबाई","पन्नाधाय","मीराबाई"],2,"5"],["भक्तिमती मीराबाई का जन्म राजस्थान के किस स्थान पर हुआ था?",["कुड़की (पाली/ब्यावर क्षेत्र)","पुष्कर","चित्तौड़गढ़","जयपुर"],0,"5"],["राजस्थान का एकीकरण कुल कितने चरणों में पूरा हुआ?",["10 चरणों में","7 चरणों में (1948–1956)","3 चरणों में","5 चरणों में"],1,"8"],["राजस्थान के प्रथम मुख्यमंत्री कौन थे?",["हीरालाल शास्त्री","जय नारायण व्यास","टीकाराम पालीवाल","मोहनलाल सुखाड़िया"],0,"8"],["राजस्थान के प्रथम निर्वाचित मुख्यमंत्री कौन थे?",["टीकाराम पालीवाल","हरिदेव जोशी","भैरोंसिंह शेखावत","हीरालाल शास्त्री"],0,"8"],["राजस्थान के प्रथम राज्यपाल कौन थे?",["सवाई मानसिंह","सरदार हुकम सिंह","संपूर्णानंद","गुरुमुख निहाल सिंह"],3,"8"],["राजस्थान में 1857 की क्रांति की शुरुआत किस छावनी से हुई थी?",["एरिनपुरा","नीमच","नसीराबाद (28 मई 1857)","खेरवाड़ा"],2,"8"],["'बिजौलिया किसान आंदोलन' का नेतृत्व किसने किया था?",["विजय सिंह पथिक","गोविंद गुरु","मोतीलाल तेजावत","अर्जुनलाल सेठी"],0,"8"],["'मानगढ़ धाम' (बांसवाड़ा) किस आदिवासी आंदोलन से जुड़ा है?",["नीमूचणा आंदोलन","बिजौलिया आंदोलन","बेगूँ आंदोलन","गोविंद गुरु का भगत आंदोलन"],3,"8"],["केवलादेव घना पक्षी राष्ट्रीय उद्यान कहाँ स्थित है?",["अलवर","सवाई माधोपुर","भरतपुर","कोटा"],2,"5"],["रणथंभौर राष्ट्रीय उद्यान (बाघ परियोजना) किस जिले में है?",["अलवर","जोधपुर","सवाई माधोपुर","जैसलमेर"],2,"5"],["सरिस्का बाघ अभयारण्य किस जिले में स्थित है?",["भरतपुर","जोधपुर","अलवर","उदयपुर"],2,"5"],["राष्ट्रीय मरु उद्यान (गोडावण का मुख्य आवास) कहाँ स्थित है?",["उदयपुर – सिरोही","अलवर – भरतपुर","जैसलमेर – बाड़मेर","कोटा – बूँदी"],2,"8"],["तालछापर अभयारण्य (चूरू) किस वन्यजीव के लिए प्रसिद्ध है?",["जंगली मुर्गे","काले हिरण (कृष्ण मृग)","घड़ियाल","बाघ"],1,"8"],["इंदिरा गांधी नहर को जल किस बैराज से मिलता है?",["कोटा बैराज","हरिके बैराज (सतलुज–व्यास संगम)","माही बजाज सागर","बीसलपुर बाँध"],1,"8"],["बीसलपुर बाँध किस नदी पर बना हुआ है?",["लूणी नदी","माही नदी","चंबल नदी","बनास नदी"],3,"8"],["राजस्थान के प्रमुख लोक देवता बाबा रामदेव जी का मेला कहाँ भरता है?",["रुणिचा (रामदेवरा, जैसलमेर)","कोलायत","पुष्कर","परबतसर"],0,"5"],["पुष्कर मेला (अजमेर) किस हिंदू माह की पूर्णिमा को भरता है?",["वैशाख पूर्णिमा","श्रावण पूर्णिमा","कार्तिक पूर्णिमा","चैत्र पूर्णिमा"],2,"8"],["विश्व प्रसिद्ध ब्रह्मा जी का मंदिर राजस्थान में कहाँ स्थित है?",["पुष्कर (अजमेर)","जयपुर","माउंट आबू","नाथद्वारा"],0,"5"],["बेणेश्वर धाम (आदिवासियों का कुंभ) किन नदियों के संगम पर है?",["लूणी और जवाई","गंगा और यमुना","सोम, माही और जाखम","चंबल, बनास, सीप"],2,"8"],["तेजाजी का प्रमुख पशु मेला कहाँ भरता है?",["पुष्कर","तिलवाड़ा","परबतसर (डीडवाना-कुचामन/नागौर क्षेत्र)","झालरापाटन"],2,"8"],["करणी माता का प्रसिद्ध मंदिर (चूहों वाली देवी) कहाँ स्थित है?",["जयपुर","देशनोक (बीकानेर)","सीकर","जोधपुर"],1,"5"],["देलवाड़ा के प्रसिद्ध जैन मंदिर कहाँ स्थित हैं?",["अजमेर","रणकपुर","जयपुर","माउंट आबू (सिरोही)"],3,"8"],["ख्वाजा मोइनुद्दीन चिश्ती की प्रसिद्ध दरगाह कहाँ स्थित है?",["नागौर","जोधपुर","जयपुर","अजमेर"],3,"5"],["राजस्थान का प्रसिद्ध 'कालबेलिया नृत्य' किस सूची में शामिल है?",["यूनेस्को की अमूर्त सांस्कृतिक विरासत में","राष्ट्रीय गीत सूची में","शास्त्रीय संगीत में","केवल खेल सूची में"],0,"8"],["'बणी-ठणी' चित्रकला किस शैली से संबंधित है?",["बूँदी शैली","मारवाड़ शैली","किशनगढ़ शैली","मेवाड़ शैली"],2,"8"],["थार के मरुस्थल में वर्षा जल संग्रहण की परंपरागत संरचना क्या कहलाती है?",["टांका, खड़ीन और नाड़ी","बांध","नलकूप","नहर"],0,"5"],["'राजस्थान का जल पुरुष' (Waterman of India) किसे कहा जाता है?",["बाबा आमटे","डॉ. राजेंद्र सिंह","अमृता देवी","सुंदरलाल बहुगुणा"],1,"8"],["विश्व पर्यावरण दिवस प्रतिवर्ष कब मनाया जाता है?",["5 जून","16 सितंबर","22 मार्च","22 अप्रैल"],0,"5"],["विश्व जल दिवस कब मनाया जाता है?",["22 अप्रैल","22 मार्च","11 जुलाई","5 जून"],1,"5"],["पृथ्वी दिवस (Earth Day) प्रतिवर्ष कब मनाया जाता है?",["21 जून","5 जून","22 अप्रैल","22 मार्च"],2,"5"],["विश्व ओज़ोन संरक्षण दिवस कब मनाया जाता है?",["5 जून","14 नवंबर","22 अप्रैल","16 सितंबर"],3,"8"],["'चिपको आंदोलन' (उत्तराखंड) किसके नेतृत्व में चला था?",["सुंदरलाल बहुगुणा","मेधा पाटकर","राजेंद्र सिंह","विजय सिंह पथिक"],0,"5"],["पेड़-पौधे पर्यावरण के लिए क्यों आवश्यक हैं?",["प्रदूषण बढ़ाने के लिए","तापमान बढ़ाने के लिए","ऑक्सीजन देते हैं व CO₂ सोखते हैं","केवल छाया के लिए"],2,"5"],["पर्यावरण में '3R' (Reduce, Reuse, Recycle) सिद्धांत किससे जुड़ा है?",["खेलकूद","भवन निर्माण","यातायात नियम","कचरा प्रबंधन व संसाधन संरक्षण"],3,"5"],["वर्मीकंपोस्ट (केंचुआ खाद) किसके द्वारा तैयार की जाती है?",["मधुमक्खी द्वारा","केंचुए द्वारा","तितली द्वारा","मच्छर द्वारा"],1,"5"],["निम्नलिखित में से कौन-सा जैव-निम्नीकरणीय (सड़नशील) कचरा है?",["पॉलीथीन","सब्ज़ियों के छिलके व कागज़","काँच","प्लास्टिक की बोतल"],1,"5"],["ध्वनि प्रदूषण से बचने का सही उपाय क्या है?",["तेज़ संगीत बजाना","प्लास्टिक जलाना","पेड़ काटना","अनावश्यक हॉर्न व तेज़ लाउडस्पीकर न बजाना"],3,"5"],["राजस्थान में तांबे की प्रसिद्ध खान 'खेतड़ी' किस क्षेत्र में है?",["बाड़मेर","कोटा","जालोर","झुंझुनू / नीम का थाना क्षेत्र"],3,"8"],["राजस्थान में सीसा-जस्ता की प्रसिद्ध खान 'जावर' किस जिले में है?",["जयपुर","बीकानेर","अजमेर","उदयपुर"],3,"8"],["राजस्थान का प्रसिद्ध 'मकराना' किस खनिज के लिए विश्व प्रसिद्ध है?",["सफ़ेद संगमरमर","सोना","ताँबा","कोयला"],0,"5"],["राजस्थान में पचपदरा और बाड़मेर क्षेत्र किसके उत्पादन के लिए प्रसिद्ध हैं?",["लोहा","चाय","खनिज तेल (पेट्रोलियम) व नमक","सोना"],2,"8"],["राजस्थान में सर्वाधिक सौर ऊर्जा उत्पादन की संभावना किस क्षेत्र में है?",["हाड़ौती क्षेत्र","पश्चिमी राजस्थान (जोधपुर–जैसलमेर–बाड़मेर)","पूर्वी राजस्थान","माउंट आबू"],1,"8"],["विश्व का सबसे बड़ा सोलर पार्क 'भड़ला सोलर पार्क' राजस्थान के किस जिले में है?",["कोटा","फलोदी (पूर्व जोधपुर जिला)","उदयपुर","अलवर"],1,"8"],["राजस्थान का सबसे बड़ा कृषि फार्म कहाँ स्थित है?",["बिलाड़ा","मांडलगढ़","सूरतगढ़ (श्रीगंगानगर)","बस्सी (जयपुर)"],2,"8"],["काजरी (CAZRI — केंद्रीय शुष्क क्षेत्र अनुसंधान संस्थान) कहाँ स्थित है?",["उदयपुर","बीकानेर","जोधपुर","जयपुर"],2,"8"],["राजस्थान में विधानसभा की कुल कितनी सीटें हैं?",["25","150","10","200"],3,"8"],["राजस्थान से लोकसभा की कुल कितनी सीटें हैं?",["25","10","33","200"],0,"8"],["राजस्थान से राज्यसभा की कुल कितनी सीटें हैं?",["10","20","25","15"],0,"8"],["राजस्थान उच्च न्यायालय (High Court) की मुख्य पीठ कहाँ स्थित है?",["जोधपुर","जयपुर","उदयपुर","अजमेर"],0,"5"],["राजस्थान माध्यमिक शिक्षा बोर्ड (RBSE) का मुख्यालय कहाँ स्थित है?",["जयपुर","बीकानेर","अजमेर","जोधपुर"],2,"5"],["राजस्थान प्राथमिक व माध्यमिक शिक्षा निदेशालय कहाँ स्थित है?",["जयपुर","जोधपुर","बीकानेर","अजमेर"],2,"8"],["'राजस्थान की जीवन रेखा' किस नहर को कहा जाता है?",["नर्मदा नहर","चंबल नहर","गंग नहर","इंदिरा गांधी नहर"],3,"5"],["'मेवाड़ केसरी' के नाम से कौन प्रसिद्ध हैं?",["राणा कुंभा","महाराणा प्रताप","सवाई जयसिंह","पृथ्वीराज चौहान"],1,"5"],["राजस्थान की प्रसिद्ध 'थेवा कला' किस जिले की है?",["जयपुर","जोधपुर","प्रतापगढ़","बीकानेर"],2,"8"],["राजस्थान की 'ब्लू पॉटरी' किस शहर की विश्व प्रसिद्ध कला है?",["कोटा","जयपुर","उदयपुर","जैसलमेर"],1,"8"],["राजस्थान का 'खजुराहो' किस मंदिर को कहा जाता है?",["पुष्कर","किराडू (बाड़मेर)","रणकपुर","देलवाड़ा"],1,"8"],["सड़क पार करते समय किस चिह्न का उपयोग करना चाहिए?",["ज़ेबरा क्रॉसिंग","लाल बत्ती पर दौड़ना","डिवाइडर","सड़क के बीच"],0,"5"]],"sanskrit":[["संस्कृत में कितने वचन होते हैं?",["5","3 (एकवचन, द्विवचन, बहुवचन)","4","2 (एकवचन, बहुवचन)"],1,"5"],["संस्कृत में कितने लिंग होते हैं?",["2 (पुल्लिंग, स्त्रीलिंग)","4","3 (पुल्लिंग, स्त्रीलिंग, नपुंसकलिंग)","1"],2,"5"],["संस्कृत में कितने पुरुष होते हैं?",["5","2","3 (प्रथम, मध्यम, उत्तम)","4"],2,"5"],["संस्कृत में कारक विभक्तियों की संख्या कितनी होती है?",["5","10","7 (प्रथमा से सप्तमी तक)","6"],2,"8"],["संस्कृत में कुल कितने मुख्य लकार पाठ्यक्रम में पढ़ाए जाते हैं?",["4","2","3","5 (लट्, लृट्, लङ्, लोट्, विधिलिङ्)"],3,"8"],["वर्तमान काल के लिए संस्कृत में किस लकार का प्रयोग होता है?",["लोट् लकार","लट् लकार","लृट् लकार","लङ् लकार"],1,"5"],["भविष्यत् काल के लिए संस्कृत में किस लकार का प्रयोग होता है?",["लृट् लकार","विधिलिङ् लकार","लङ् लकार","लट् लकार"],0,"5"],["भूतकाल (अतीत) के लिए संस्कृत में कौन-सा लकार प्रयुक्त होता है?",["लृट् लकार","लट् लकार","लोट् लकार","लङ् लकार"],3,"8"],["आज्ञा या आदेश देने के अर्थ में किस लकार का प्रयोग होता है?",["लङ् लकार","लोट् लकार","लृट् लकार","लट् लकार"],1,"8"],["'चाहिए' के अर्थ में संस्कृत में किस लकार का प्रयोग किया जाता है?",["विधिलिङ् लकार","लङ् लकार","लट् लकार","लृट् लकार"],0,"8"],["पाणिनि द्वारा रचित संस्कृत व्याकरण का प्रसिद्ध ग्रंथ कौन-सा है?",["मेघदूतम्","अष्टाध्यायी","रामायणम्","महाभारतम्"],1,"8"],["संस्कृत में माहेश्वर सूत्रों की संख्या कितनी है?",["14","10","12","18"],0,"8"],["'क' वर्ग का उच्चारण स्थान क्या है?",["तालु","मूर्धा","कंठ","ओष्ठ"],2,"8"],["'च' वर्ग का उच्चारण स्थान क्या है?",["ओष्ठ","तालु","कंठ","दंत"],1,"8"],["'प' वर्ग का उच्चारण स्थान क्या है?",["कंठ","ओष्ठ","दंत","तालु"],1,"8"],["संस्कृत में '10' को क्या कहते हैं?",["द्वादश","नव","दश","एकादश"],2,"5"],["संस्कृत में '15' को क्या लिखा जाता है?",["पञ्चदश","पञ्चाशत्","षोडश","चतुर्दश"],0,"5"],["संस्कृत में '16' को क्या कहते हैं?",["विंशतिः","षोडश","सप्तदश","पञ्चदश"],1,"5"],["संस्कृत में '20' को क्या कहते हैं?",["चत्वारिंशत्","द्वादश","विंशतिः","त्रिंशत्"],2,"5"],["संस्कृत में '30' के लिए सही शब्द कौन-सा है?",["त्रिंशत्","त्रयोदश","विंशतिः","त्रयः"],0,"5"],["संस्कृत में '40' को क्या कहते हैं?",["चत्वारिंशत्","चतुर्दश","चत्वारः","पञ्चाशत्"],0,"8"],["संस्कृत में '50' को क्या कहा जाता है?",["पञ्चदश","षष्टिः","पञ्च","पञ्चाशत्"],3,"5"],["संस्कृत में '100' को क्या कहते हैं?",["नवतिः","दश","शतम्","सहस्रम्"],2,"5"],["संस्कृत में '1000' को क्या कहते हैं?",["अयुतम्","लक्षम्","सहस्रम्","शतम्"],2,"5"],["संस्कृत में '19' को क्या कहा जाता है?",["एकविंशतिः","विंशतिः","एकोनविंशतिः / नवदश","अष्टादश"],2,"8"],["पुल्लिंग में 'तीन' (3) के लिए शुद्ध संस्कृत शब्द क्या है?",["त्रयम्","त्रीणि","तिस्रः","त्रयः"],3,"8"],["स्त्रीलिंग में 'चार' (4) के लिए शुद्ध संस्कृत रूप क्या है?",["चत्वारः","चत्वारि","चतस्रः","चतुः"],2,"8"],["नपुंसकलिंग में 'दो' (2) के लिए सही संस्कृत शब्द क्या है?",["द्वे","द्वि","द्वौ","द्वयः"],0,"8"],["संस्कृत में 'कमल' को क्या कहते हैं?",["अश्वः","कमलम् / पङ्कजम्","पादपः","गगनम्"],1,"5"],["संस्कृत में 'हाथी' को क्या कहते हैं?",["मृगः","सिंहः","गजः","अश्वः"],2,"5"],["संस्कृत में 'घोड़ा' के लिए कौन-सा शब्द प्रयुक्त होता है?",["शशकः","अश्वः","वानरः","गजः"],1,"5"],["संस्कृत में 'खरगोश' को क्या कहते हैं?",["मृगः","शशकः","मूषकः","शृगालः"],1,"5"],["संस्कृत में 'लोमड़ी' या 'सियार' को क्या कहते हैं?",["काकः","शृगालः","व्याघ्रः","कपोतः"],1,"5"],["संस्कृत में 'तोता' को क्या कहते हैं?",["मयूरः","पिकः","काकः","शुकः"],3,"5"],["संस्कृत में 'कोयल' के लिए कौन-सा शब्द है?",["शुकः","कपोतः","बकः","पिकः / कोकिलः"],3,"5"],["संस्कृत में 'मोर' को क्या कहते हैं?",["मयूरः","उलूकः","गरुडः","हंसः"],0,"5"],["संस्कृत में 'कौआ' को क्या कहा जाता है?",["पिकः","काकः","चटका","कपोतः"],1,"5"],["संस्कृत में 'चिड़िया' (गौरैया) को क्या कहते हैं?",["चटका","मक्षिका","पिपीलिका","कोकिला"],0,"5"],["संस्कृत में 'चींटी' को क्या कहते हैं?",["चटका","अजा","पिपीलिका","मक्षिका"],2,"5"],["संस्कृत में 'बकरी' को क्या कहा जाता है?",["अजा","महिषी","मेषः","धेनुः"],0,"5"],["संस्कृत में 'गाय' के लिए कौन-सा शब्द है?",["उष्ट्रः","अश्वः","अजा","धेनुः / गौः"],3,"5"],["संस्कृत में 'ऊँट' को क्या कहते हैं?",["उष्ट्रः","गजः","वृषभः","गर्दभः"],0,"5"],["संस्कृत में 'कछुआ' को क्या कहते हैं?",["कच्छपः / कूर्मः","मकरः","मीनः","मण्डूकः"],0,"5"],["संस्कृत में 'मछली' को क्या कहते हैं?",["मीनः / मत्स्यः","सर्पः","मण्डूकः","कच्छपः"],0,"5"],["संस्कृत में 'मेंढक' के लिए कौन-सा शब्द है?",["मूषकः","मीनः","मण्डूकः","कच्छपः"],2,"5"],["संस्कृत में 'आम' (फल) को क्या कहते हैं?",["सेवम्","दाडिमम्","कदलीफलम्","आम्रम्"],3,"5"],["संस्कृत में 'अनार' को क्या कहते हैं?",["दाडिमम्","आम्रम्","द्राक्षाफलम्","नारङ्गम्"],0,"5"],["संस्कृत में 'अंगूर' को क्या कहते हैं?",["आम्रम्","नारिकेलम्","द्राक्षाफलम्","कदलीफलम्"],2,"5"],["संस्कृत में 'केला' को क्या कहा जाता है?",["द्राक्षाफलम्","सेवम्","दाडिमम्","कदलीफलम्"],3,"5"],["संस्कृत में 'आँख' को क्या कहते हैं?",["नासिका","हस्तः","कर्णः","नेत्रम् / नयनम्"],3,"5"],["संस्कृत में 'कान' को क्या कहते हैं?",["कर्णः / श्रोत्रम्","मुखम्","नेत्रम्","पादः"],0,"5"],["संस्कृत में 'विद्यालय' या 'पाठशाला' का लिंग क्या है?",["नपुंसकलिंग","अव्यय","स्त्रीलिंग","पुल्लिंग (विद्यालयः)"],3,"5"],["संस्कृत में 'पुस्तकम्' और 'फलम्' किस लिंग के शब्द हैं?",["उभयलिंग","स्त्रीलिंग","पुल्लिंग","नपुंसकलिंग"],3,"5"],["'बालक' शब्द की प्रथमा विभक्ति बहुवचन का रूप क्या है?",["बालकौ","बालकः","बालकान्","बालकाः"],3,"5"],["'राम' शब्द की तृतीया विभक्ति एकवचन का रूप क्या होगा?",["रामस्य","रामात्","रामाय","रामेण"],3,"8"],["'राम' शब्द की चतुर्थी विभक्ति एकवचन का रूप क्या है?",["रामे","रामेण","रामाय","रामस्य"],2,"8"],["'बालक' शब्द की पंचमी विभक्ति एकवचन क्या होती है?",["बालकात्","बालके","बालकस्य","बालकेन"],0,"8"],["'राम' शब्द की षष्ठी विभक्ति एकवचन का रूप क्या है?",["रामे","रामम्","रामस्य","रामात्"],2,"5"],["'वृक्ष' शब्द की सप्तमी विभक्ति एकवचन (वृक्ष पर) क्या होगी?",["वृक्षस्य","वृक्षात्","वृक्षेण","वृक्षे"],3,"8"],["'रमा' (आकारान्त स्त्रीलिंग) शब्द की प्रथमा बहुवचन का रूप क्या है?",["रमे","रमाम्","रमया","रमाः"],3,"8"],["'लता' शब्द की तृतीया विभक्ति एकवचन का सही रूप क्या है?",["लताम्","लतासु","लतया","लतायाः"],2,"8"],["'फलम्' (नपुंसकलिंग) शब्द का प्रथमा बहुवचन रूप क्या है?",["फलम्","फलैः","फले","फलानि"],3,"5"],["'अस्मद्' (मैं) शब्द का प्रथमा एकवचन रूप क्या है?",["आवाम्","माम्","वयम्","अहम्"],3,"5"],["'अस्मद्' शब्द का प्रथमा बहुवचन (हम सब) रूप क्या है?",["अहम्","आवाम्","वयम्","अस्माकम्"],2,"5"],["'युष्मद्' (तुम) शब्द का प्रथमा एकवचन रूप क्या है?",["त्वम्","तव","यूयम्","युवाम्"],0,"5"],["'तत्' (वह) पुल्लिंग का प्रथमा बहुवचन (वे सब) रूप क्या है?",["ते","ताः","सः","तौ"],0,"5"],["'तत्' (वह) स्त्रीलिंग का प्रथमा एकवचन रूप क्या है?",["तत्","सः","सा","ताः"],2,"5"],["'किम्' (क्या/कौन) पुल्लिंग प्रथमा एकवचन का रूप क्या है?",["के","का","किम्","कः"],3,"5"],["'पठ्' धातु लट् लकार (वर्तमान काल) प्रथम पुरुष एकवचन रूप क्या है?",["पठति","पठसि","पठन्ति","पठामि"],0,"5"],["'पठ्' धातु लट् लकार प्रथम पुरुष बहुवचन रूप क्या होगा?",["पठथ","पठन्ति","पठामः","पठतः"],1,"5"],["'पठ्' धातु लट् लकार उत्तम पुरुष एकवचन (अहम् के साथ) क्या आएगा?",["पठति","पठसि","पठामि","पठावः"],2,"5"],["'गम्' (जाना) धातु का लट् लकार प्रथम पुरुष एकवचन रूप क्या है?",["गच्छति","गमिष्यति","गमति","अगच्छत्"],0,"5"],["'गम्' धातु का लृट् लकार (भविष्यत् काल) प्रथम पुरुष एकवचन क्या होगा?",["गच्छतु","गच्छति","गमिष्यति","अगच्छत्"],2,"8"],["'पठ्' धातु का लङ् लकार (भूतकाल) प्रथम पुरुष एकवचन रूप क्या है?",["पठतु","पठति","अपठत्","पठिष्यति"],2,"8"],["'अस्' (होना) धातु का लट् लकार प्रथम पुरुष एकवचन रूप क्या है?",["अस्ति","सन्ति","अस्मि","स्तः"],0,"5"],["'अस्' धातु का लट् लकार प्रथम पुरुष बहुवचन रूप क्या है?",["अस्ति","स्तः","सन्ति","स्मः"],2,"5"],["'लिख्' धातु लट् लकार मध्यम पुरुष एकवचन (त्वम् के साथ) क्या होगा?",["लिखथ","लिखामि","लिखसि","लिखति"],2,"5"],["'पा' (पीना) धातु का लट् लकार प्रथम पुरुष एकवचन रूप क्या है?",["पास्यति","पाति","पिबति","अपिबत्"],2,"8"],["'दृश्' (देखना) धातु का लट् लकार प्रथम पुरुष एकवचन रूप क्या है?",["दृशति","पश्यति","द्रक्ष्यति","अपश्यत्"],1,"8"],["'कृ' (करना) धातु लट् लकार प्रथम पुरुष एकवचन रूप क्या है?",["कुर्वन्ति","करोति","कुरुतः","करोमि"],1,"8"],["'अद्यापि' का सही संधि-विच्छेद क्या होगा?",["अद्य + पि","अद्या + अपि","अद्य + अपि","अद् + यापि"],2,"8"],["'सहसैव' का सही संधि-विच्छेद क्या है?",["सहसा + एव","सहस + एव","स + हसैव","सह + सैव"],0,"8"],["'तथैव' (तथा + एव) में कौन-सी संधि है?",["यण संधि","गुण संधि","दीर्घ संधि","वृद्धि संधि"],3,"8"],["'महेशः' (महा + ईशः) में कौन-सी संधि है?",["दीर्घ संधि","वृद्धि संधि","गुण संधि","अयादि संधि"],2,"8"],["'पठित्वा' शब्द में कौन-सा प्रत्यय लगा है?",["ल्यप्","तुमुन्","क्त्वा (पठ् + क्त्वा)","क्त"],2,"8"],["'पठितुम्' (पढ़ने के लिए) शब्द में कौन-सा प्रत्यय है?",["शतृ","क्त्वा","तुमुन्","ल्यप्"],2,"8"],["'आगत्य' (आ + गम् + ल्यप्) में कौन-सा प्रत्यय है?",["ल्यप्","क्त्वा","तुमुन्","क्तवतु"],0,"8"],["'दृष्ट्वा' शब्द में धातु और प्रत्यय क्या हैं?",["दृश् + ल्यप्","दृश् + क्त्वा","दृश् + तुमुन्","दृष्ट् + वा"],1,"8"],["संस्कृत में कुल कितने उपसर्ग (प्रादयः) माने जाते हैं?",["22","18","12","10"],0,"8"],["'अनुगच्छति' पद में कौन-सा उपसर्ग है?",["गच्छ","अन्","अनु","अ"],2,"8"],["'उपवनम्' में कौन-सा उपसर्ग है?",["अव","उप","वन","उ"],1,"5"],["'सह' (साथ) के योग में किस विभक्ति का प्रयोग होता है?",["चतुर्थी विभक्ति","षष्ठी विभक्ति","द्वितीया विभक्ति","तृतीया विभक्ति"],3,"8"],["'नमः' के योग में किस विभक्ति का प्रयोग होता है? (जैसे: गुरवे नमः)",["पंचमी विभक्ति","तृतीया विभक्ति","चतुर्थी विभक्ति","सप्तमी विभक्ति"],2,"8"],["'परितः' और 'उभयतः' के योग में कौन-सी विभक्ति लगती है?",["चतुर्थी विभक्ति","पंचमी विभक्ति","तृतीया विभक्ति","द्वितीया विभक्ति"],3,"8"],["'अद्य' अव्यय शब्द का हिंदी अर्थ क्या है?",["अभी","कल (बीता हुआ)","कल (आने वाला)","आज"],3,"5"],["'श्वः' अव्यय शब्द का हिंदी अर्थ क्या होता है?",["हमेशा","आने वाला कल","बीता हुआ कल","आज"],1,"8"],["'ह्यः' अव्यय शब्द का क्या अर्थ है?",["यहाँ","बीता हुआ कल","आज","आने वाला कल"],1,"8"],["'अत्र' और 'तत्र' अव्यय शब्दों का क्रमशः अर्थ क्या है?",["कहाँ और जहाँ","यहाँ और वहाँ","आज और कल","कब और तब"],1,"5"],["'बिलस्य वाणी न कदापि मे श्रुता' पाठ किस प्रसिद्ध ग्रंथ से संकलित है?",["अभिज्ञानशाकुन्तलम्","रामायणम्","हितोपदेशः","पञ्चतन्त्रम् (विष्णु शर्मा)"],3,"8"],["'बिलस्य वाणी न कदापि मे श्रुता' पाठ में सिंह का नाम क्या था?",["भासुरकः","दधिपुच्छः","चञ्चलः","खरनखरः"],3,"8"],["'बिलस्य वाणी न कदापि मे श्रुता' पाठ में शृगाल (सियार) का नाम क्या था?",["दधिपुच्छः","कम्बुग्रीवः","संकटः","खरनखरः"],0,"8"],["'सदैव पुरतो निधेहि चरणम्' गीत के रचयिता कौन हैं?",["भारविः","कालिदासः","श्रीधर भास्कर वर्णेकर","विष्णु शर्मा"],2,"8"],["'सप्तभगिन्यः' (सात बहनें) भारत के किस क्षेत्र के राज्यों को कहा जाता है?",["पश्चिमी भारत के राज्य","मध्य भारत के राज्य","दक्षिण भारत के राज्य","उत्तर-पूर्वी भारत के सात राज्य"],3,"8"],["'क्षितौ राजते भारतस्वर्णभूमिः' पाठ के लेखक कौन हैं?",["विष्णु शर्मा","महाकवि भासः","डॉ. कृष्णचन्द्र त्रिपाठी","श्रीधर भास्कर वर्णेकर"],2,"8"],["'आर्यभटः' पाठ के अनुसार सूर्य किस दिशा में उदय होता है?",["पूर्व दिशा में","दक्षिण दिशा में","पश्चिम दिशा में","उत्तर दिशा में"],0,"8"],["प्रसिद्ध संस्कृत सूक्ति 'विद्या ददाति ___' का रिक्त स्थान क्या होगा?",["धनम्","आलस्यम्","विनयम्","क्रोधम्"],2,"5"],["'जननी जन्मभूमिश्च ___ गरीयसी' — इस प्रसिद्ध सूक्ति का सही शब्द क्या है?",["धनादपि","पर्वतादपि","सागरादपि","स्वर्गादपि"],3,"8"]]};
 
-function startQuiz() {
-  const cls = Number(document.getElementById('qClass').value);
-  const sub = document.getElementById('qSubject').value;
-  let pool = Q_BANK.filter(x => x.c === cls && (sub === 'ALL' || x.s === sub));
-  if (pool.length < 3) pool = Q_BANK.filter(x => sub === 'ALL' || x.s === sub);
-  curQuiz = pool.sort(() => Math.random() - 0.5).slice(0, 10);
-  qIdx = 0; qScore = 0;
-  document.getElementById('quizStartWrap').style.display = 'none';
-  document.getElementById('quizPlayArea').style.display = 'block';
-  renderQuestion();
+const STATS_KEY = 'gyanora_quiz_stats_v2';
+const SEEN_KEY  = 'gyanora_quiz_seen_v2';
+
+let selectedSub = 'math';
+let quizList = [];
+let curIdx = 0;
+let score = 0;
+let answered = false;
+let resultsLog = [];
+let startTimeMs = 0;
+let timerInterval = null;
+let secLeft = 0;
+let perQSec = 0;
+
+function loadJSON(key, def){
+  try{ const r = localStorage.getItem(key); return r ? JSON.parse(r) : def; }catch(e){ return def; }
+}
+function saveJSON(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){}
 }
 
-function renderQuestion() {
-  const area = document.getElementById('quizPlayArea');
-  if (qIdx >= curQuiz.length) {
-    const stu = (document.getElementById('qStuName').value || 'प्रिय विद्यार्थी').trim();
-    const pct = Math.round((qScore / curQuiz.length) * 100);
-    area.innerHTML = `
-      <div style="border:3px double var(--navy);border-radius:16px;padding:22px;text-align:center;background:var(--sky);">
-        <div style="font-size:38px;">🏆</div>
-        <h3 style="margin:6px 0;color:var(--navy);font-size:21px;">बधाई हो, ${stu}!</h3>
-        <p style="font-size:16px;font-weight:800;">आपका स्कोर: <span style="color:var(--green);">${qScore} / ${curQuiz.length} (${pct}%)</span></p>
-        <p style="color:var(--muted);font-size:13px;">${pct >= 80 ? 'उत्कृष्ट प्रदर्शन! इसी तरह अभ्यास जारी रखें।' : 'अच्छा प्रयास! सूत्र शीट पढ़कर फिर अभ्यास करें।'}</p>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;" class="no-print">
-          <button type="button" class="btn btn-orange" onclick="startQuiz()">🔄 पुनः अभ्यास करें</button>
-          <button type="button" class="btn btn-navy" onclick="window.print()">🖨️ परिणाम प्रिंट करें</button>
-        </div>
-      </div>`;
+let userStats = loadJSON(STATS_KEY, { played: 0, bestPct: 0 });
+let seenPools = loadJSON(SEEN_KEY, {});
+
+function showToast(msg){
+  const r = document.getElementById('toast-root');
+  r.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+  clearTimeout(window._tT);
+  window._tT = setTimeout(() => { r.innerHTML = ''; }, 2400);
+}
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Cryptographically strong Fisher-Yates shuffle when available
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    let j;
+    if(window.crypto && window.crypto.getRandomValues){
+      const buf = new Uint32Array(1);
+      window.crypto.getRandomValues(buf);
+      j = buf[0] % (i + 1);
+    } else {
+      j = Math.floor(Math.random() * (i + 1));
+    }
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function getPoolForSubject(subId, level){
+  let items = [];
+  const subIds = subId === 'mixed' ? Object.keys(QUESTION_BANK) : [subId];
+  for(const sid of subIds){
+    const arr = QUESTION_BANK[sid] || [];
+    const subMeta = SUBJECTS.find(s => s.id === sid);
+    const subLabel = subMeta ? subMeta.name : sid;
+    arr.forEach((item, idx) => {
+      if(level === 'all' || item[3] === level){
+        items.push({
+          uid: sid + '_' + idx,
+          subName: subLabel,
+          q: item[0],
+          opts: item[1],
+          ans: item[2],
+          lvl: item[3]
+        });
+      }
+    });
+  }
+  return items;
+}
+
+function getTotalBankCount(){
+  return Object.values(QUESTION_BANK).reduce((a, b) => a + b.length, 0);
+}
+
+function renderSubjectGrid(){
+  const grid = document.getElementById('subject-grid');
+  const totalAll = getTotalBankCount();
+  document.getElementById('st-total').textContent = totalAll;
+  document.getElementById('st-played').textContent = userStats.played || 0;
+  document.getElementById('st-best').textContent = (userStats.bestPct || 0) + '%';
+
+  grid.innerHTML = SUBJECTS.map(s => {
+    const cnt = s.id === 'mixed' ? totalAll : (QUESTION_BANK[s.id] ? QUESTION_BANK[s.id].length : 0);
+    const seenCnt = Array.isArray(seenPools[s.id]) ? seenPools[s.id].length : 0;
+    const isAct = selectedSub === s.id;
+    return `
+      <button type="button" class="sub-card ${isAct ? 'active' : ''}" onclick="selectSubject('${s.id}')">
+        <div class="sub-ico">${s.icon}</div>
+        <div class="sub-name">${esc(s.name)}</div>
+        <div class="sub-meta">${cnt} प्रश्न • ${esc(s.desc)}</div>
+        <div class="sub-seen">${seenCnt > 0 ? `✓ ${Math.min(seenCnt, cnt)}/${cnt} अभ्यास हो चुके` : '🆕 सभी प्रश्न नए हैं'}</div>
+      </button>`;
+  }).join('');
+  updatePoolInfo();
+}
+
+window.selectSubject = function(id){
+  selectedSub = id;
+  renderSubjectGrid();
+};
+
+window.updatePoolInfo = function(){
+  const subMeta = SUBJECTS.find(s => s.id === selectedSub);
+  const lvl = document.getElementById('q-level').value;
+  const pool = getPoolForSubject(selectedSub, lvl);
+  const seenSet = new Set(Array.isArray(seenPools[selectedSub]) ? seenPools[selectedSub] : []);
+  const unseenCount = pool.filter(x => !seenSet.has(x.uid)).length;
+  document.getElementById('sel-sub-badge').textContent = `चयनित: ${subMeta ? subMeta.name : selectedSub} (${pool.length} प्रश्न)`;
+  document.getElementById('pool-status-txt').textContent = `उपलब्ध: ${pool.length} | अनदेखे नए प्रश्न: ${unseenCount}`;
+};
+
+window.resetSeenPools = function(){
+  seenPools = {};
+  saveJSON(SEEN_KEY, seenPools);
+  renderSubjectGrid();
+  showToast('सभी विषयों का देखा गया पूल रीसेट हो गया ✓');
+};
+
+window.switchTab = function(tab){
+  ['quiz','formula','scholar'].forEach(t => {
+    document.getElementById('panel-' + t).style.display = (t === tab) ? 'block' : 'none';
+    document.getElementById('tb-' + t).classList.toggle('active', t === tab);
+  });
+  if(tab === 'quiz') renderSubjectGrid();
+};
+
+window.startQuiz = function(){
+  const lvl = document.getElementById('q-level').value;
+  const countVal = document.getElementById('q-count').value;
+  perQSec = parseInt(document.getElementById('q-timer').value, 10) || 0;
+  const doShuffleOpts = document.getElementById('opt-shuffle').checked;
+  const doNoRepeat = document.getElementById('opt-norepeat').checked;
+
+  const fullPool = getPoolForSubject(selectedSub, lvl);
+  if(!fullPool.length){
+    showToast('इस फ़िल्टर में कोई प्रश्न उपलब्ध नहीं है');
     return;
   }
-  qAnswered = false;
-  const item = curQuiz[qIdx];
-  area.innerHTML = `
-    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px;">
-      <span>प्रश्न ${qIdx+1} / ${curQuiz.length} (${item.s})</span>
-      <span style="color:var(--green);">स्कोर: ${qScore}</span>
-    </div>
-    <h3 style="margin:0 0 12px;font-size:16.5px;color:var(--royal);">${item.q}</h3>
-    <div>${item.o.map((opt, oi) => `<button type="button" class="q-opt" id="qopt-${oi}" onclick="answerQ(${oi})">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')}</div>
-    <div id="qExp" class="hint" style="display:none;"></div>
-    <div id="qNextWrap" style="display:none;margin-top:10px;">
-      <button type="button" class="btn btn-navy" onclick="nextQ()">अगला प्रश्न ▶</button>
-    </div>`;
-}
 
-function answerQ(oi) {
-  if (qAnswered) return;
-  qAnswered = true;
-  const item = curQuiz[qIdx];
-  document.querySelectorAll('.q-opt').forEach(b => b.disabled = true);
-  if (oi === item.a) {
-    qScore++;
-    document.getElementById('qopt-' + oi).classList.add('correct');
+  const targetCount = countVal === 'all' ? fullPool.length : Math.min(parseInt(countVal, 10) || 20, fullPool.length);
+
+  let chosen = [];
+  if(doNoRepeat){
+    let seenArr = Array.isArray(seenPools[selectedSub]) ? seenPools[selectedSub] : [];
+    const seenSet = new Set(seenArr);
+    let unseen = shuffleArray(fullPool.filter(x => !seenSet.has(x.uid)));
+    let seen = shuffleArray(fullPool.filter(x => seenSet.has(x.uid)));
+
+    if(unseen.length >= targetCount){
+      chosen = unseen.slice(0, targetCount);
+    } else {
+      // Take all remaining unseen first, then reset pool and fill remainder randomly from seen
+      chosen = unseen.concat(seen.slice(0, targetCount - unseen.length));
+      seenArr = [];
+    }
+    const newSeen = new Set(seenArr);
+    chosen.forEach(item => newSeen.add(item.uid));
+    if(newSeen.size >= fullPool.length){
+      seenPools[selectedSub] = [];
+    } else {
+      seenPools[selectedSub] = Array.from(newSeen);
+    }
+    saveJSON(SEEN_KEY, seenPools);
   } else {
-    document.getElementById('qopt-' + oi).classList.add('wrong');
-    document.getElementById('qopt-' + item.a).classList.add('correct');
+    chosen = shuffleArray(fullPool).slice(0, targetCount);
   }
-  const exp = document.getElementById('qExp');
-  exp.style.display = 'block';
-  exp.innerHTML = `<strong>${oi === item.a ? '✅ सही उत्तर!' : '❌ गलत उत्तर!'}</strong> ${item.e}`;
-  document.getElementById('qNextWrap').style.display = 'block';
+
+  // Shuffle chosen order again & shuffle options per question
+  quizList = shuffleArray(chosen).map(item => {
+    let opts = item.opts.slice();
+    let ans = item.ans;
+    if(doShuffleOpts){
+      const correctTxt = opts[ans];
+      opts = shuffleArray(opts);
+      ans = opts.indexOf(correctTxt);
+    }
+    return { ...item, opts, ans };
+  });
+
+  curIdx = 0;
+  score = 0;
+  resultsLog = [];
+  startTimeMs = Date.now();
+
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-play').style.display = 'block';
+  renderCurrentQuestion();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+};
+
+function clearQTimer(){
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
 }
 
-function nextQ() { qIdx++; renderQuestion(); }
+function renderCurrentQuestion(){
+  clearQTimer();
+  answered = false;
+  const item = quizList[curIdx];
+  const total = quizList.length;
+  const subMeta = SUBJECTS.find(s => s.id === selectedSub);
 
-function checkScholarship() {
-  const cls = document.getElementById('elClass').value;
-  const gen = document.getElementById('elGender').value;
-  const cat = document.getElementById('elCat').value;
-  const marks = Number(document.getElementById('elMarks').value) || 0;
-  const list = [];
+  document.getElementById('play-sub').textContent = selectedSub === 'mixed' ? `${item.subName} (कक्षा ${item.lvl})` : `${subMeta ? subMeta.name : ''} • कक्षा ${item.lvl}`;
+  document.getElementById('play-qno').textContent = `प्रश्न ${curIdx + 1} / ${total}`;
+  document.getElementById('play-score').textContent = `सही: ${score}`;
+  document.getElementById('play-prog').style.width = `${Math.round(((curIdx) / total) * 100)}%`;
+  document.getElementById('play-qtext').textContent = `प्र. ${curIdx + 1}: ${item.q}`;
 
-  if (cls === '1-5' || cls === '6-8') {
-    list.push({ n:'🍲 PM POSHAN (मिड-डे मील) व बाल गोपाल दूध', d:'कक्षा 1 से 8 के सभी राजकीय विद्यालय विद्यार्थियों के लिए निःशुल्क पौष्टिक भोजन व दूध।' });
-    list.push({ n:'👔 विद्यार्थी गणवेश सहायता एवं निःशुल्क पाठ्यपुस्तक', d:'राजकीय विद्यालय में अध्ययनरत पात्र विद्यार्थियों के लिए निःशुल्क पुस्तकें व यूनिफॉर्म सहायता।' });
-  }
-  if (gen === 'F') {
-    list.push({ n:'👧 लाडो प्रोत्साहन योजना (कुल ₹1.5 लाख)', d:'कक्षा 1, 6, 10, 12 प्रवेश तथा स्नातक पूर्ण करने पर चरणबद्ध आर्थिक सहायता (पात्र बालिकाएँ)।' });
-  }
-  if (cls === '9' && gen === 'F') {
-    list.push({ n:'🚲 निःशुल्क साइकिल वितरण योजना', d:'राजकीय विद्यालय की कक्षा 9 में अध्ययनरत छात्राओं के लिए निःशुल्क साइकिल।' });
-  }
-  if (cls === '6-8' && marks >= 55) {
-    list.push({ n:'🏆 NMMS राष्ट्रीय छात्रवृत्ति (₹12,000 प्रतिवर्ष)', d:'कक्षा 8 में अध्ययनरत (आर्थिक सीमा व चयन परीक्षा उत्तीर्ण करने पर कक्षा 9 से 12 तक ₹12,000/वर्ष)।' });
-  }
-  if ((cls === '10' || cls === '11-12') && gen === 'F' && marks >= 75) {
-    list.push({ n:'🏅 गार्गी पुरस्कार / बालिका प्रोत्साहन पुरस्कार', d:'RBSE कक्षा 10 या 12 में 75% या अधिक अंक प्राप्त करने वाली छात्राओं को पुरस्कार राशि।' });
-  }
-  if ((cls === '6-8' || cls === '10' || cls === '11-12') && marks >= 75) {
-    list.push({ n:'💻 मेधावी विद्यार्थी टैबलेट / लैपटॉप सहायता (₹20,000 तक e-Voucher)', d:'बजट 2026-27 घोषणा अनुसार कक्षा 8, 10 व 12 के चयनित मेधावी विद्यार्थियों हेतु (नवीनतम विभागीय आदेश देखें)।' });
-  }
-  if (cat === 'SC' || cat === 'ST' || cat === 'OBC') {
-    list.push({ n:'🎓 प्री-मैट्रिक / पोस्ट-मैट्रिक छात्रवृत्ति (SJMS / NSP)', d:'पात्र SC, ST एवं OBC विद्यार्थियों हेतु राज्य व केंद्र सरकार की छात्रवृत्तियाँ।' });
-  }
-  list.push({ n:'🚌 ट्रांसपोर्ट वाउचर योजना', d:'निर्धारित दूरी से अधिक दूर से विद्यालय आने वाले पात्र विद्यार्थियों हेतु परिवहन सहायता।' });
+  const letters = ['A', 'B', 'C', 'D'];
+  document.getElementById('play-opts').innerHTML = item.opts.map((opt, idx) => `
+    <button type="button" class="opt-btn" id="opt-${idx}" onclick="selectOption(${idx})">
+      <span class="opt-tag">${letters[idx]}</span>
+      <span>${esc(opt)}</span>
+    </button>`).join('');
 
-  document.getElementById('eligOut').innerHTML = list.map(s =>
-    `<div class="sch-card"><h4>${s.n}</h4><div style="font-size:13px;color:var(--muted);">${s.d}</div></div>`
-  ).join('');
+  const fb = document.getElementById('play-fb');
+  fb.className = 'feedback';
+  fb.textContent = '';
+
+  document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('btn-skip').style.display = 'inline-flex';
+  document.getElementById('btn-next').textContent = (curIdx === total - 1) ? 'परिणाम देखें 🏆' : 'अगला प्रश्न →';
+
+  const tEl = document.getElementById('play-timer');
+  if(perQSec > 0){
+    secLeft = perQSec;
+    tEl.style.display = 'inline-flex';
+    tEl.textContent = `⏱️ ${secLeft}s`;
+    timerInterval = setInterval(() => {
+      secLeft--;
+      tEl.textContent = `⏱️ ${secLeft}s`;
+      if(secLeft <= 0){
+        clearQTimer();
+        handleTimeUp();
+      }
+    }, 1000);
+  } else {
+    tEl.style.display = 'none';
+  }
 }
 
+function handleTimeUp(){
+  if(answered) return;
+  answered = true;
+  const item = quizList[curIdx];
+  lockOptions(-1, item.ans);
+  const fb = document.getElementById('play-fb');
+  fb.className = 'feedback err';
+  fb.textContent = `⏱️ समय समाप्त! सही उत्तर: ${item.opts[item.ans]}`;
+  resultsLog.push({ q: item.q, subName: item.subName, picked: 'समय समाप्त', correct: item.opts[item.ans], ok: false });
+  document.getElementById('btn-skip').style.display = 'none';
+  document.getElementById('btn-next').style.display = 'inline-flex';
+}
+
+function lockOptions(pickedIdx, correctIdx){
+  for(let i = 0; i < 4; i++){
+    const b = document.getElementById('opt-' + i);
+    if(!b) continue;
+    b.disabled = true;
+    if(i === correctIdx) b.classList.add('correct');
+    else if(i === pickedIdx) b.classList.add('wrong');
+  }
+}
+
+window.selectOption = function(idx){
+  if(answered) return;
+  answered = true;
+  clearQTimer();
+  const item = quizList[curIdx];
+  const isOk = (idx === item.ans);
+  if(isOk) score++;
+  lockOptions(idx, item.ans);
+  document.getElementById('play-score').textContent = `सही: ${score}`;
+
+  const fb = document.getElementById('play-fb');
+  if(isOk){
+    fb.className = 'feedback ok';
+    fb.textContent = `✅ शाबाश! बिल्कुल सही उत्तर: ${item.opts[item.ans]}`;
+  } else {
+    fb.className = 'feedback err';
+    fb.textContent = `❌ गलत उत्तर! सही उत्तर है: ${item.opts[item.ans]}`;
+  }
+  resultsLog.push({ q: item.q, subName: item.subName, picked: item.opts[idx], correct: item.opts[item.ans], ok: isOk });
+  document.getElementById('btn-skip').style.display = 'none';
+  document.getElementById('btn-next').style.display = 'inline-flex';
+};
+
+window.nextQuestion = function(isSkip){
+  clearQTimer();
+  if(isSkip && !answered){
+    const item = quizList[curIdx];
+    resultsLog.push({ q: item.q, subName: item.subName, picked: 'छोड़ा गया (Skipped)', correct: item.opts[item.ans], ok: false });
+  }
+  curIdx++;
+  if(curIdx >= quizList.length){
+    finishQuiz();
+  } else {
+    renderCurrentQuestion();
+  }
+};
+
+window.quitQuiz = function(){
+  if(!confirm('क्या आप वर्तमान क्विज़ को बीच में बंद करना चाहते हैं?')) return;
+  clearQTimer();
+  backToSetup();
+};
+
+window.backToSetup = function(){
+  clearQTimer();
+  document.getElementById('quiz-play').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'none';
+  document.getElementById('quiz-setup').style.display = 'block';
+  renderSubjectGrid();
+};
+
+function finishQuiz(){
+  clearQTimer();
+  const total = quizList.length;
+  const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+  const elapsedSec = Math.max(1, Math.round((Date.now() - startTimeMs) / 1000));
+  const mins = Math.floor(elapsedSec / 60);
+  const secs = elapsedSec % 60;
+  const timeStr = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+
+  let grade = 'D (पुनः अभ्यास करें)';
+  let title = 'अच्छा प्रयास! थोड़ा और अभ्यास करें';
+  if(pct >= 90){ grade = 'A+ (उत्कृष्ट)'; title = '🏆 शानदार प्रदर्शन!'; }
+  else if(pct >= 75){ grade = 'A (अति उत्तम)'; title = '🎉 बहुत बढ़िया प्रदर्शन!'; }
+  else if(pct >= 60){ grade = 'B (उत्तम)'; title = '👍 अच्छा प्रदर्शन!'; }
+  else if(pct >= 40){ grade = 'C (संतोषजनक)'; title = '📘 सुधार की अच्छी संभावना है!'; }
+
+  userStats.played = (userStats.played || 0) + total;
+  if(pct > (userStats.bestPct || 0)) userStats.bestPct = pct;
+  saveJSON(STATS_KEY, userStats);
+
+  const subMeta = SUBJECTS.find(s => s.id === selectedSub);
+  document.getElementById('res-pct').textContent = pct + '%';
+  document.getElementById('res-grade').textContent = grade.split(' ')[0];
+  document.getElementById('res-title').textContent = title;
+  document.getElementById('res-sub').textContent = `${subMeta ? subMeta.name : ''} • कुल ${total} रैंडम प्रश्न • ग्रेड: ${grade}`;
+  document.getElementById('res-ok').textContent = score;
+  document.getElementById('res-err').textContent = total - score;
+  document.getElementById('res-time').textContent = timeStr;
+
+  // Populate Certificate
+  const sName = (document.getElementById('stu-name').value || '').trim() || 'विद्यार्थी';
+  const sSch  = (document.getElementById('stu-school').value || '').trim() || 'राजकीय विद्यालय';
+  document.getElementById('c-name').textContent = sName;
+  document.getElementById('c-school').textContent = sSch;
+  document.getElementById('c-sub').textContent = subMeta ? subMeta.name : '';
+  document.getElementById('c-tot').textContent = total;
+  document.getElementById('c-ok').textContent = score;
+  document.getElementById('c-pct').textContent = pct + '%';
+  document.getElementById('c-grd').textContent = grade;
+  document.getElementById('c-date').textContent = new Date().toLocaleDateString('hi-IN');
+
+  document.getElementById('quiz-play').style.display = 'none';
+  document.getElementById('quiz-result').style.display = 'block';
+  renderReview('all');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+window.renderReview = function(filter){
+  const list = filter === 'wrong' ? resultsLog.filter(r => !r.ok) : resultsLog;
+  const box = document.getElementById('res-review');
+  if(!list.length){
+    box.innerHTML = `<div style="text-align:center;color:var(--ok);font-weight:700;padding:12px;">🎉 कोई गलत उत्तर नहीं — 100% सटीक!</div>`;
+    return;
+  }
+  box.innerHTML = list.map((r, i) => `
+    <div class="rev-item ${r.ok ? 'r-ok' : 'r-err'}">
+      <div style="font-weight:800;color:var(--navy);margin-bottom:3px;">${i + 1}. ${esc(r.q)}</div>
+      <div>आपका उत्तर: <b style="color:${r.ok ? 'var(--ok)' : 'var(--err)'};">${esc(r.picked)}</b> ${r.ok ? '✅' : '❌'}</div>
+      ${!r.ok ? `<div>सही उत्तर: <b style="color:var(--ok);">${esc(r.correct)}</b></div>` : ''}
+    </div>`).join('');
+};
+
+window.printCertificate = function(){
+  document.body.classList.add('print-cert');
+  window.print();
+  setTimeout(() => document.body.classList.remove('print-cert'), 500);
+};
+
+window.printFormulaSheet = function(){
+  document.body.classList.remove('print-cert');
+  window.print();
+};
+
+// ================= SCHOLARSHIP CHECKER =================
+window.checkScholarship = function(){
+  const cls = parseInt(document.getElementById('sc-class').value, 10);
+  const cat = document.getElementById('sc-cat').value;
+  const gen = document.getElementById('sc-gen').value;
+  const sch = document.getElementById('sc-school').value;
+  const inc = parseFloat(document.getElementById('sc-inc').value) || 0;
+  const pct = parseFloat(document.getElementById('sc-pct').value) || 0;
+
+  const schemes = [
+    {
+      name: 'NMMS (राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति — कक्षा 8)',
+      benefit: '₹12,000 प्रति वर्ष (कक्षा 9 से 12 तक, कुल ₹48,000)',
+      ok: cls === 8 && sch === 'govt' && inc <= 350000 && pct >= (cat === 'SC' || cat === 'ST' ? 50 : 55),
+      reason: 'राजकीय विद्यालय के कक्षा 8 विद्यार्थी, पारिवारिक आय ≤ ₹3.50 लाख, कक्षा 7 में ≥55% (SC/ST: 50%) व NMMS परीक्षा उत्तीर्ण।'
+    },
+    {
+      name: 'पूर्व-मैट्रिक छात्रवृत्ति (SC / ST / OBC / MBC — शाला दर्पण)',
+      benefit: '₹500 से ₹3,500+ वार्षिक (कक्षा व श्रेणी के अनुसार)',
+      ok: cls <= 10 && ['SC','ST','OBC'].includes(cat) && inc <= 250000,
+      reason: 'SC/ST/OBC/MBC वर्ग के नियमित विद्यार्थी, पारिवारिक वार्षिक आय ≤ ₹2.50 लाख।'
+    },
+    {
+      name: 'अल्पसंख्यक पूर्व-मैट्रिक छात्रवृत्ति (NSP / राजस्थान)',
+      benefit: 'वार्षिक छात्रवृत्ति सहायता (नियमानुसार)',
+      ok: cls <= 10 && cat === 'MIN' && inc <= 100000 && pct >= 50,
+      reason: 'अल्पसंख्यक वर्ग के विद्यार्थी, पिछली कक्षा में ≥50% अंक व आय ≤ ₹1 लाख।'
+    },
+    {
+      name: 'गार्गी पुरस्कार एवं बालिका प्रोत्साहन योजना (राजस्थान)',
+      benefit: '₹3,000 (गार्गी — कक्षा 10) / ₹5,000 (बालिका प्रोत्साहन — कक्षा 12)',
+      ok: gen === 'F' && cls >= 10 && pct >= 75,
+      reason: 'राजस्थान की बालिकाएँ जिन्होंने RBSE बोर्ड कक्षा 10 या 12 में 75% या अधिक अंक प्राप्त किए हों।'
+    },
+    {
+      name: 'कालीबाई भील मेधावी छात्रा स्कूटी योजना',
+      benefit: 'निःशुल्क स्कूटी + हेलमेट व बीमा',
+      ok: gen === 'F' && cls === 12 && inc <= 250000 && pct >= 65,
+      reason: 'राजस्थान की मेधावी छात्राएँ (RBSE कक्षा 12 में ≥65% व पारिवारिक आय ≤ ₹2.50 लाख, मेरिट अनुसार)।'
+    },
+    {
+      name: 'INSPIRE Award (विज्ञान नवाचार पुरस्कार)',
+      benefit: '₹10,000 विज्ञान मॉडल निर्माण हेतु',
+      ok: cls >= 8 && cls <= 10,
+      reason: 'कक्षा 6 से 10 के सभी वर्गों के छात्र-छात्राएँ विद्यालय द्वारा श्रेष्ठ नवाचार आइडिया नामांकन पर पात्र।'
+    }
+  ];
+
+  const eligible = schemes.filter(s => s.ok);
+  const others = schemes.filter(s => !s.ok);
+
+  let html = `<div style="font-weight:800;color:var(--ok);margin-bottom:8px;">✅ संभावित पात्र योजनाएँ (${eligible.length})</div>`;
+  if(eligible.length){
+    html += eligible.map(s => `
+      <div class="sch-card">
+        <div style="font-weight:800;color:var(--navy);font-size:14.5px;">🏅 ${esc(s.name)}</div>
+        <div style="font-size:13px;color:var(--ok);font-weight:700;margin:2px 0;">लाभ: ${esc(s.benefit)}</div>
+        <div style="font-size:12px;color:var(--muted);">${esc(s.reason)}</div>
+      </div>`).join('');
+  } else {
+    html += `<div class="sch-card no">वर्तमान चयनित विवरण के अनुसार कोई सीधी योजना मैच नहीं हुई। कृपया आय, कक्षा व श्रेणी दोबारा जाँचें।</div>`;
+  }
+
+  if(others.length){
+    html += `<div style="font-weight:800;color:var(--muted);margin:12px 0 6px;font-size:13px;">अन्य योजनाएँ (शर्तें पूरी होने पर)</div>`;
+    html += others.map(s => `
+      <div class="sch-card no">
+        <div style="font-weight:700;color:var(--text);font-size:13.5px;">${esc(s.name)}</div>
+        <div style="font-size:12px;color:var(--muted);">${esc(s.reason)}</div>
+      </div>`).join('');
+  }
+  html += `<div style="font-size:11.5px;color:var(--muted);margin-top:6px;">* अंतिम पात्रता विभागीय नवीनतम विज्ञप्ति (शाला दर्पण / SJE / NSP पोर्टल) के अनुसार मान्य होगी।</div>`;
+  document.getElementById('sc-results').innerHTML = html;
+};
+
+// Boot
+renderSubjectGrid();
+})();
 </script>
 </body>
 </html>
