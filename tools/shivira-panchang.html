@@ -287,6 +287,22 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
   body { background: #fff !important; color: #000 !important; }
   .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
 }
+
+.annual-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+.mini-month { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 11px; box-shadow: var(--shadow); page-break-inside: avoid; }
+.mini-head { background: linear-gradient(90deg, var(--navy), var(--royal)); color: #fff; padding: 7px 10px; border-radius: 9px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; border-bottom: 2.5px solid var(--orange); margin-bottom: 7px; }
+.mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: 11px; }
+.mini-dow { font-weight: 800; color: var(--royal); background: var(--sky); padding: 3px 1px; border-radius: 5px; font-size: 10px; }
+.mini-day { padding: 4px 1px; border-radius: 6px; font-weight: 700; border: 1px solid transparent; cursor: pointer; }
+.mini-day.sun { background: rgba(220,38,38,.12); color: var(--red); }
+.mini-day.hol { background: rgba(255,107,0,.18); color: #C2410C; border-color: rgba(255,107,0,.4); }
+.mini-day.nbd { background: rgba(37,99,235,.12); color: var(--blue); }
+.mini-day.evt { background: rgba(15,118,110,.12); color: var(--teal); border-color: rgba(15,118,110,.3); }
+.mini-ev-list { margin-top: 7px; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10.8px; color: var(--ink); max-height: 120px; overflow-y: auto; line-height: 1.45; }
+.info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.info-pill { background: var(--sky); border: 1px solid var(--line); border-left: 4px solid var(--orange); border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.4; }
+.info-pill strong { color: var(--navy); display: block; font-size: 12.2px; }
+
 </style>
 </head>
 <body>
@@ -297,7 +313,7 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
       <div class="brand-ico">📅</div>
       <div>
         <h1>शिविरा पंचांग 2026-27 — डिजिटल कैलेंडर व PDF/फोटो ऑटो-सिंक</h1>
-        <small>माहवार PDF / फोटो अपलोड, ऑटो-सिंक डिजिटल कैलेंडर, MDM कार्यदिवस व राजस्थान सरकार कैलेंडर</small>
+        <small>सत्रारंभ 01 अप्रैल 2026 से 31 मार्च 2027 • आधिकारिक शिविरा पंचांग 2026-27 • MDM कार्यदिवस व ऑटो-सिंक</small>
       </div>
     </div>
     <div class="nav-acts">
@@ -324,11 +340,12 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
     </div>
   </div>
 
-  <!-- Main 3-Tab Navigation -->
+  <!-- Main 4-Tab Navigation -->
   <div class="tabs no-print">
-    <button type="button" class="tab-btn active" id="tabBtnCal" onclick="switchMainTab('cal', this)">📅 डिजिटल कैलेंडर व MDM कार्यदिवस</button>
-    <button type="button" class="tab-btn" id="tabBtnDoc" onclick="switchMainTab('doc', this)">📖 माहवार शिविरा पंचांग (PDF / फोटो अपलोड व ऑटो-सिंक)</button>
-    <button type="button" class="tab-btn" id="tabBtnGov" onclick="switchMainTab('gov', this)">🏛️ राजस्थान सरकार कैलेंडर (लाइव)</button>
+    <button type="button" class="tab-btn active" id="tabBtnCal" onclick="switchMainTab('cal', this)">📅 माहवार डिजिटल कैलेंडर</button>
+    <button type="button" class="tab-btn" id="tabBtnYear" onclick="switchMainTab('year', this)">📆 पूर्ण वार्षिक कैलेंडर (अप्रैल 26 – मार्च 27)</button>
+    <button type="button" class="tab-btn" id="tabBtnDoc" onclick="switchMainTab('doc', this)">📖 माहवार PDF / फोटो ऑटो-सिंक</button>
+    <button type="button" class="tab-btn" id="tabBtnGov" onclick="switchMainTab('gov', this)">🏛️ राजस्थान सरकार कैलेंडर</button>
   </div>
 
   <!-- Shared Month Control Bar -->
@@ -355,6 +372,11 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
         </span>
       </h2>
 
+      <div class="info-strip">
+        <div class="info-pill"><strong>🏫 सत्रारंभ 2026-27 (01 अप्रैल से 31 मार्च)</strong>ग्रीष्मावकाश: 17 मई – 20 जून • मध्यावधि: 04–15 नवम्बर • शीतकालीन: 31 दिसम्बर – 10 जनवरी</div>
+        <div class="info-pill"><strong>⏰ विद्यालय समय (एक पारी / दो पारी)</strong>01 अप्रैल–30 सितम्बर: 7:30 AM – 1:00 PM • 01 अक्टूबर–31 मार्च: 10:00 AM – 4:00 PM</div>
+        <div class="info-pill"><strong>🎒 नियमित दिवस निर्देश</strong>2 व 4 शनिवार: No Bag Day • प्रथम सोमवार: तम्बाकू निषेध शपथ • हर मंगलवार: शक्ति दिवस (IFA गोली)</div>
+      </div>
       <div class="stat-grid">
         <div class="stat-box"><small>माह के कुल दिन</small><strong id="stDays">0</strong></div>
         <div class="stat-box"><small>रविवार</small><strong id="stSun" style="color:var(--red);">0</strong></div>
@@ -370,7 +392,7 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
         <span><span class="lg-dot" style="background:rgba(255,107,0,.48);"></span>राजकीय / शिविरा अवकाश</span>
         <span><span class="lg-dot" style="background:rgba(124,58,237,.48);"></span>स्थानीय / कलेक्टर अवकाश (तिथि पर क्लिक करें)</span>
         <span><span class="lg-dot" style="background:rgba(15,118,110,.38);"></span>PDF/फोटो से सिंक्ड उत्सव/गतिविधि</span>
-        <span><span class="lg-dot" style="background:rgba(37,99,235,.28);"></span>शनिवार (नो-बैग-डे)</span>
+        <span><span class="lg-dot" style="background:rgba(37,99,235,.28);"></span>द्वितीय व चतुर्थ शनिवार (नो-बैग-डे)</span>
       </div>
 
       <div id="calDocQuickBar" class="hint no-print" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"></div>
@@ -395,6 +417,25 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
         <button type="button" class="btn btn-green btn-sm" onclick="shareMonthWa()">📲 इस माह का विवरण WhatsApp करें</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="resetCurrentMonthSynced()">↺ इस माह के सिंक्ड/स्थानीय बदलाव रीसेट</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB: FULL 12-MONTH ANNUAL CALENDAR (APR 2026 - MAR 2027) ==================== -->
+  <section id="pane-year" style="display:none;">
+    <div class="card">
+      <h2>
+        <span>📆 शिविरा पंचांग 2026-27 — पूर्ण वार्षिक कैलेंडर (01 अप्रैल 2026 से 31 मार्च 2027)</span>
+        <span class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-orange btn-sm" onclick="window.print()">🖨️ पूरा 12-माह कैलेंडर प्रिंट / PDF</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="sendHolidaysToMdm()">🍲 MDM में सभी अवकाश सिंक करें</button>
+        </span>
+      </h2>
+      <div class="info-strip">
+        <div class="info-pill"><strong>📅 कुल वार्षिक कार्यदिवस</strong>244 दिन (आधिकारिक शिविरा पंचांग 2026-27 अनुसार; 26 जन. उत्सव अनिवार्य)</div>
+        <div class="info-pill"><strong>📝 प्रमुख परीक्षाएँ</strong>प्रथम परख: 13–15 मई • द्वितीय: 17–19 अगस्त • अर्द्धवार्षिक: 15–29 अक्टूबर • तृतीय: 17–19 दिसम्बर • वार्षिक: 08–20 मार्च • परिणाम: 25 मार्च 2027</div>
+        <div class="info-pill"><strong>🧼 स्वच्छता व प्रवेशोत्सव</strong>प्रवेशोत्सव: 01–25 अप्रैल (चरण-1), 04 मई–11 जुलाई (चरण-2) • स्वच्छता पखवाड़ा: 01–15 सितम्बर 2026</div>
+      </div>
+      <div class="annual-grid" id="annualGrid"></div>
     </div>
   </section>
 
@@ -601,77 +642,938 @@ const FIREBASE_CONFIG = {
 };
 
 const SESSION_MONTHS = [
-  { y:2026, m:6,  key:'2026-07', short:'जुलाई 26',  name:'जुलाई 2026 (सत्र प्रारंभ)' },
-  { y:2026, m:7,  key:'2026-08', short:'अगस्त 26',  name:'अगस्त 2026' },
-  { y:2026, m:8,  key:'2026-09', short:'सितम्बर 26', name:'सितम्बर 2026' },
-  { y:2026, m:9,  key:'2026-10', short:'अक्टूबर 26', name:'अक्टूबर 2026' },
-  { y:2026, m:10, key:'2026-11', short:'नवम्बर 26', name:'नवम्बर 2026' },
-  { y:2026, m:11, key:'2026-12', short:'दिसम्बर 26', name:'दिसम्बर 2026' },
-  { y:2027, m:0,  key:'2027-01', short:'जनवरी 27',  name:'जनवरी 2027' },
-  { y:2027, m:1,  key:'2027-02', short:'फरवरी 27',  name:'फरवरी 2027' },
-  { y:2027, m:2,  key:'2027-03', short:'मार्च 27',   name:'मार्च 2027' },
-  { y:2027, m:3,  key:'2027-04', short:'अप्रैल 27',  name:'अप्रैल 2027' },
-  { y:2027, m:4,  key:'2027-05', short:'मई 27',     name:'मई 2027' },
-  { y:2027, m:5,  key:'2027-06', short:'जून 27',    name:'जून 2027 (ग्रीष्मावकाश)' }
+  {
+    "y": 2026,
+    "m": 3,
+    "key": "2026-04",
+    "short": "अप्रैल 26",
+    "name": "अप्रैल 2026 (सत्रारंभ)",
+    "pdf": {
+      "work": 23,
+      "sun": 4,
+      "hol": 4,
+      "utsav": 1
+    }
+  },
+  {
+    "y": 2026,
+    "m": 4,
+    "key": "2026-05",
+    "short": "मई 26",
+    "name": "मई 2026",
+    "pdf": {
+      "work": 14,
+      "sun": 5,
+      "hol": 15,
+      "utsav": 1
+    }
+  },
+  {
+    "y": 2026,
+    "m": 5,
+    "key": "2026-06",
+    "short": "जून 26",
+    "name": "जून 2026 (ग्रीष्मावकाश)",
+    "pdf": {
+      "work": 7,
+      "sun": 4,
+      "hol": 21,
+      "utsav": 1
+    }
+  },
+  {
+    "y": 2026,
+    "m": 6,
+    "key": "2026-07",
+    "short": "जुलाई 26",
+    "name": "जुलाई 2026",
+    "pdf": {
+      "work": 27,
+      "sun": 4,
+      "hol": 0,
+      "utsav": 3
+    }
+  },
+  {
+    "y": 2026,
+    "m": 7,
+    "key": "2026-08",
+    "short": "अगस्त 26",
+    "name": "अगस्त 2026",
+    "pdf": {
+      "work": 23,
+      "sun": 5,
+      "hol": 4,
+      "utsav": 4
+    }
+  },
+  {
+    "y": 2026,
+    "m": 8,
+    "key": "2026-09",
+    "short": "सितम्बर 26",
+    "name": "सितम्बर 2026",
+    "pdf": {
+      "work": 24,
+      "sun": 4,
+      "hol": 2,
+      "utsav": 3
+    }
+  },
+  {
+    "y": 2026,
+    "m": 9,
+    "key": "2026-10",
+    "short": "अक्टूबर 26",
+    "name": "अक्टूबर 2026",
+    "pdf": {
+      "work": 24,
+      "sun": 4,
+      "hol": 4,
+      "utsav": 2
+    }
+  },
+  {
+    "y": 2026,
+    "m": 10,
+    "key": "2026-11",
+    "short": "नवम्बर 26",
+    "name": "नवम्बर 2026",
+    "pdf": {
+      "work": 14,
+      "sun": 5,
+      "hol": 13,
+      "utsav": 2
+    }
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "key": "2026-12",
+    "short": "दिसम्बर 26",
+    "name": "दिसम्बर 2026",
+    "pdf": {
+      "work": 25,
+      "sun": 4,
+      "hol": 2,
+      "utsav": 2
+    }
+  },
+  {
+    "y": 2027,
+    "m": 0,
+    "key": "2027-01",
+    "short": "जनवरी 27",
+    "name": "जनवरी 2027",
+    "pdf": {
+      "work": 17,
+      "sun": 5,
+      "hol": 11,
+      "utsav": 8
+    }
+  },
+  {
+    "y": 2027,
+    "m": 1,
+    "key": "2027-02",
+    "short": "फरवरी 27",
+    "name": "फरवरी 2027",
+    "pdf": {
+      "work": 23,
+      "sun": 4,
+      "hol": 1,
+      "utsav": 3
+    }
+  },
+  {
+    "y": 2027,
+    "m": 2,
+    "key": "2027-03",
+    "short": "मार्च 27",
+    "name": "मार्च 2027 (सत्रान्त)",
+    "pdf": {
+      "work": 23,
+      "sun": 4,
+      "hol": 5,
+      "utsav": 2
+    }
+  }
 ];
 
 const BASE_EVENTS = {
-  '2026-07-01': { hol:false, text:'नवीन सत्र प्रारंभ / प्रवेशोत्सव' },
-  '2026-07-29': { hol:false, text:'गुरु पूर्णिमा उत्सव' },
-  '2026-08-09': { hol:true,  text:'विश्व आदिवासी दिवस (रविवार)' },
-  '2026-08-15': { hol:false, text:'स्वतंत्रता दिवस उत्सव (विद्यालय में)' },
-  '2026-08-21': { hol:false, text:'प्रथम परख (संभावित)' },
-  '2026-08-28': { hol:true,  text:'रक्षाबंधन अवकाश' },
-  '2026-09-04': { hol:true,  text:'श्री कृष्ण जन्माष्टमी' },
-  '2026-09-05': { hol:false, text:'शिक्षक दिवस उत्सव' },
-  '2026-09-21': { hol:true,  text:'रामदेव जयंती / तेजा दशमी' },
-  '2026-10-01': { hol:false, text:'शीतकालीन समय प्रारंभ (10 AM - 4 PM)' },
-  '2026-10-02': { hol:true,  text:'गांधी एवं शास्त्री जयंती' },
-  '2026-10-15': { hol:false, text:'द्वितीय परख (संभावित)' },
-  '2026-10-20': { hol:true,  text:'विजयादशमी (दशहरा)' },
-  '2026-11-02': { hol:true,  text:'मध्यावधि (दीपावली) अवकाश' },
-  '2026-11-03': { hol:true,  text:'मध्यावधि अवकाश' },
-  '2026-11-04': { hol:true,  text:'मध्यावधि अवकाश' },
-  '2026-11-05': { hol:true,  text:'मध्यावधि अवकाश' },
-  '2026-11-06': { hol:true,  text:'मध्यावधि अवकाश' },
-  '2026-11-07': { hol:true,  text:'मध्यावधि अवकाश' },
-  '2026-11-08': { hol:true,  text:'दीपावली' },
-  '2026-11-09': { hol:true,  text:'गोवर्धन पूजा (मध्यावधि)' },
-  '2026-11-10': { hol:true,  text:'भाई दूज (मध्यावधि)' },
-  '2026-11-11': { hol:true,  text:'मध्यावधि अवकाश' },
-  '2026-11-12': { hol:true,  text:'मध्यावधि अवकाश' },
-  '2026-11-13': { hol:true,  text:'मध्यावधि अवकाश' },
-  '2026-11-14': { hol:false, text:'बाल दिवस उत्सव' },
-  '2026-11-24': { hol:true,  text:'गुरु नानक जयंती' },
-  '2026-12-14': { hol:false, text:'अर्धवार्षिक परीक्षा (संभावित)' },
-  '2026-12-25': { hol:true,  text:'शीतकालीन अवकाश प्रारंभ / क्रिसमस डे' },
-  '2026-12-26': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2026-12-27': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2026-12-28': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2026-12-29': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2026-12-30': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2026-12-31': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2027-01-01': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2027-01-02': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2027-01-03': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2027-01-04': { hol:true,  text:'शीतकालीन अवकाश' },
-  '2027-01-05': { hol:true,  text:'शीतकालीन अवकाश समाप्त' },
-  '2027-01-12': { hol:false, text:'स्वामी विवेकानंद जयंती (करियर डे)' },
-  '2027-01-26': { hol:false, text:'गणतंत्र दिवस उत्सव (विद्यालय में)' },
-  '2027-02-11': { hol:false, text:'बसंत पंचमी / गार्गी पुरस्कार' },
-  '2027-02-18': { hol:false, text:'तृतीय परख (संभावित)' },
-  '2027-03-06': { hol:true,  text:'महाशिवरात्रि अवकाश' },
-  '2027-03-22': { hol:true,  text:'होलिका दहन' },
-  '2027-03-23': { hol:true,  text:'धुलंडी (होली अवकाश)' },
-  '2027-03-30': { hol:false, text:'राजस्थान दिवस उत्सव' },
-  '2027-04-01': { hol:false, text:'ग्रीष्मकालीन समय (7:30 AM - 1:00 PM)' },
-  '2027-04-14': { hol:true,  text:'डॉ. अम्बेडकर जयंती' },
-  '2027-04-15': { hol:true,  text:'राम नवमी' },
-  '2027-04-19': { hol:true,  text:'महावीर जयंती' },
-  '2027-05-16': { hol:false, text:'सत्र समापन / परिणाम वितरण' }
+  "2026-04-01": {
+    "hol": false,
+    "text": "सत्रारंभ 2026-27 व प्रवेशोत्सव प्रथम चरण (01–25 अप्रैल) / ग्रीष्मकालीन समय (7:30 AM – 1:00 PM) / नामांकन अभियान (CSR)"
+  },
+  "2026-04-02": {
+    "hol": false,
+    "text": "श्री हनुमान जन्मोत्सव (उत्सव) / विश्व ऑटिज्म जागरूकता दिवस"
+  },
+  "2026-04-03": {
+    "hol": true,
+    "text": "गुड फ्राईडे (अवकाश)"
+  },
+  "2026-04-04": {
+    "hol": false,
+    "text": "स्टाफ बैठक व SDMC/SMC संयुक्त साधारण सभा"
+  },
+  "2026-04-07": {
+    "hol": false,
+    "text": "विश्व स्वास्थ्य दिवस (RSCERT)"
+  },
+  "2026-04-08": {
+    "hol": false,
+    "text": "स्थानीय पूरक परीक्षाएँ प्रारंभ (08–10 अप्रैल)"
+  },
+  "2026-04-09": {
+    "hol": false,
+    "text": "स्थानीय पूरक परीक्षाएँ जारी"
+  },
+  "2026-04-10": {
+    "hol": false,
+    "text": "स्थानीय पूरक परीक्षाएँ"
+  },
+  "2026-04-11": {
+    "hol": true,
+    "text": "महात्मा ज्योतिबा फुले जयन्ती (अवकाश)"
+  },
+  "2026-04-14": {
+    "hol": true,
+    "text": "डॉ. भीमराव अम्बेडकर जयन्ती (अवकाश)"
+  },
+  "2026-04-15": {
+    "hol": false,
+    "text": "स्थानीय पूरक परीक्षा परिणाम घोषणा"
+  },
+  "2026-04-18": {
+    "hol": false,
+    "text": "सामुदायिक बाल सभा (विद्यालय स्तर)"
+  },
+  "2026-04-19": {
+    "hol": true,
+    "text": "श्री परशुराम जन्मोत्सव (अवकाश - रविवार)"
+  },
+  "2026-04-20": {
+    "hol": false,
+    "text": "सत्रारंभ संस्था प्रधान वाक्पीठ (दिवस 1)"
+  },
+  "2026-04-21": {
+    "hol": false,
+    "text": "सत्रारंभ संस्था प्रधान वाक्पीठ (दिवस 2)"
+  },
+  "2026-04-23": {
+    "hol": false,
+    "text": "खेल छात्रावास / प्रशिक्षण केन्द्र प्रवेश (23–25 अप्रैल)"
+  },
+  "2026-04-25": {
+    "hol": false,
+    "text": "प्रवेशोत्सव प्रथम चरण पूर्ण / खेल छात्रावास प्रवेश"
+  },
+  "2026-05-04": {
+    "hol": false,
+    "text": "प्रवेशोत्सव द्वितीय चरण प्रारंभ (हाउस होल्ड सर्वे 04 मई–04 जुलाई व CSR नामांकन 11 जुलाई तक)"
+  },
+  "2026-05-07": {
+    "hol": false,
+    "text": "रवीन्द्र नाथ टैगोर जयन्ती (उत्सव)"
+  },
+  "2026-05-13": {
+    "hol": false,
+    "text": "प्रथम परख प्रारंभ (13–15 मई)"
+  },
+  "2026-05-14": {
+    "hol": false,
+    "text": "प्रथम परख जारी"
+  },
+  "2026-05-15": {
+    "hol": false,
+    "text": "प्रथम परख समापन"
+  },
+  "2026-05-16": {
+    "hol": false,
+    "text": "PTM-I / सामुदायिक बाल सभा (विद्यालय स्तर)"
+  },
+  "2026-05-17": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश (प्रारंभ)"
+  },
+  "2026-05-18": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-19": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-20": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-21": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-22": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-23": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-24": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-25": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-26": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-27": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-28": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश / वीर सावरकर जयन्ती / ईद-उल-जुहा (चाँद अनुसार)"
+  },
+  "2026-05-29": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-30": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-05-31": {
+    "hol": true,
+    "text": "ग्रीष्मावकाश"
+  },
+  "2026-06-01": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-02": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-03": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-04": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-05": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-06": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-07": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-08": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-09": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-10": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-11": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-12": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-13": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-14": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-15": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-16": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-17": {
+    "hol": true,
+    "text": "महाराणा प्रताप जयन्ती (अवकाश / ग्रीष्मावकाश)"
+  },
+  "2026-06-18": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-19": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश"
+  },
+  "2026-06-20": {
+    "hol": true,
+    "text": "ग्रीष्मकालीन अवकाश (समापन)"
+  },
+  "2026-06-21": {
+    "hol": false,
+    "text": "अन्तर्राष्ट्रीय योग दिवस (रविवार — प्रातः 7–8 बजे उत्सव) / व्यावसायिक शिक्षा काउंसलिंग (21–30 जून)"
+  },
+  "2026-06-22": {
+    "hol": false,
+    "text": "ग्रीष्मावकाश पश्चात विद्यालय पुनः प्रारंभ / व्यावसायिक शिक्षा काउंसलिंग"
+  },
+  "2026-06-26": {
+    "hol": true,
+    "text": "मोहर्रम (अवकाश)"
+  },
+  "2026-06-28": {
+    "hol": false,
+    "text": "भामाशाह जयन्ती (उत्सव - रविवार)"
+  },
+  "2026-07-01": {
+    "hol": false,
+    "text": "प्रवेशोत्सव द्वितीय चरण जारी (हाउस होल्ड सर्वे 01–04 जुलाई व नामांकन अभियान 11 जुलाई तक)"
+  },
+  "2026-07-11": {
+    "hol": false,
+    "text": "प्रवेश अंतिम तिथि (कक्षा 9–12) / विश्व जनसंख्या दिवस (उत्सव) / सामुदायिक बाल सभा / काउंसलिंग"
+  },
+  "2026-07-23": {
+    "hol": false,
+    "text": "लोकमान्य बाल गंगाधर तिलक जयन्ती (उत्सव)"
+  },
+  "2026-07-28": {
+    "hol": false,
+    "text": "प्रकृति संरक्षण दिवस"
+  },
+  "2026-07-29": {
+    "hol": false,
+    "text": "गुरु पूर्णिमा (उत्सव) / वृक्षारोपण दिवस (प्रथम चरण)"
+  },
+  "2026-08-05": {
+    "hol": false,
+    "text": "स्वर्णमुकुट मस्तक दिवस (उत्सव)"
+  },
+  "2026-08-08": {
+    "hol": false,
+    "text": "कृमि मुक्ति दिवस (एल्बेंडाजॉल) / सामुदायिक बाल सभा"
+  },
+  "2026-08-09": {
+    "hol": true,
+    "text": "विश्व आदिवासी दिवस (अवकाश - रविवार)"
+  },
+  "2026-08-13": {
+    "hol": false,
+    "text": "वीर दुर्गादास राठौड़ जयन्ती (उत्सव)"
+  },
+  "2026-08-15": {
+    "hol": true,
+    "text": "स्वतंत्रता दिवस (अवकाश - उत्सव अनिवार्य) / मतदाता शपथ"
+  },
+  "2026-08-17": {
+    "hol": false,
+    "text": "द्वितीय परख प्रारंभ (17–19 अगस्त)"
+  },
+  "2026-08-18": {
+    "hol": false,
+    "text": "द्वितीय परख जारी"
+  },
+  "2026-08-19": {
+    "hol": false,
+    "text": "द्वितीय परख समापन"
+  },
+  "2026-08-20": {
+    "hol": false,
+    "text": "सद्भावना दिवस / राजीव गांधी जयन्ती / 43वीं जिला नेहरू हॉकी (20–21 अगस्त)"
+  },
+  "2026-08-22": {
+    "hol": false,
+    "text": "रोल प्ले एवं लोक नृत्य प्रतियोगिता (विद्यालय स्तर)"
+  },
+  "2026-08-24": {
+    "hol": false,
+    "text": "तहसील स्तरीय शिक्षक क्रीड़ा एवं सांस्कृतिक प्रतियोगिता (24–25 अगस्त)"
+  },
+  "2026-08-26": {
+    "hol": true,
+    "text": "बारावफात (अवकाश)"
+  },
+  "2026-08-27": {
+    "hol": false,
+    "text": "रक्षा सूत्र बन्धन दिवस (उत्सव) / 43वीं राज्य स्तरीय नेहरू हॉकी (27–29 अगस्त)"
+  },
+  "2026-08-28": {
+    "hol": true,
+    "text": "रक्षा बन्धन (अवकाश) / संस्कृत दिवस (उत्सव)"
+  },
+  "2026-08-29": {
+    "hol": false,
+    "text": "खेल दिवस (मेजर ध्यानचन्द जयन्ती) / SA-1 आकलन (कक्षा 1–5 अंतिम सप्ताह)"
+  },
+  "2026-08-30": {
+    "hol": false,
+    "text": "जिला स्तरीय विद्यालयी खेलकूद प्रतियोगिता प्रथम चरण (30 अगस्त–03 सितम्बर)"
+  },
+  "2026-09-01": {
+    "hol": false,
+    "text": "स्वच्छता पखवाड़ा प्रारंभ (01–15 सितम्बर अनिवार्य)"
+  },
+  "2026-09-04": {
+    "hol": true,
+    "text": "श्री कृष्ण जन्माष्टमी (अवकाश)"
+  },
+  "2026-09-05": {
+    "hol": false,
+    "text": "शिक्षक दिवस (उत्सव) / राज्य स्तरीय शिक्षक सम्मान समारोह"
+  },
+  "2026-09-08": {
+    "hol": false,
+    "text": "विश्व साक्षरता दिवस (उत्सव) / निबंध प्रतियोगिता / जिला शिक्षक क्रीड़ा (08–09 सितम्बर)"
+  },
+  "2026-09-09": {
+    "hol": false,
+    "text": "राज्य स्तरीय विद्यालयी खेलकूद प्रथम चरण (09–15 सितम्बर)"
+  },
+  "2026-09-12": {
+    "hol": false,
+    "text": "जिला स्तरीय विद्यालयी खेलकूद द्वितीय चरण (12–16 सितम्बर)"
+  },
+  "2026-09-14": {
+    "hol": false,
+    "text": "हिन्दी दिवस (उत्सव) / गणेश चतुर्थी (उत्सव)"
+  },
+  "2026-09-15": {
+    "hol": false,
+    "text": "स्वच्छता पखवाड़ा समापन / जिला स्तरीय रोल प्ले व लोक नृत्य (RSCERT)"
+  },
+  "2026-09-18": {
+    "hol": false,
+    "text": "जिला स्तरीय शिक्षक सम्मेलन (18–19 सितम्बर)"
+  },
+  "2026-09-19": {
+    "hol": false,
+    "text": "जिला स्तरीय शिक्षक सम्मेलन (दिवस 2)"
+  },
+  "2026-09-21": {
+    "hol": true,
+    "text": "श्री रामदेव जयन्ती / श्री तेजा दशमी एवं खेजड़ली शहीद दिवस (अवकाश)"
+  },
+  "2026-09-22": {
+    "hol": false,
+    "text": "राज्य खेलकूद द्वितीय चरण (22–28 सितम्बर) / प्राथमिक खेलकूद (22–24 सितम्बर)"
+  },
+  "2026-09-23": {
+    "hol": false,
+    "text": "किशोरी जागृति दिवस (RSCERT)"
+  },
+  "2026-09-24": {
+    "hol": false,
+    "text": "जिला खेलकूद तृतीय चरण (24–28 सितम्बर)"
+  },
+  "2026-09-26": {
+    "hol": false,
+    "text": "विद्यालय स्तरीय विज्ञान मेला (RSCERT)"
+  },
+  "2026-09-30": {
+    "hol": false,
+    "text": "यू-डाइस संकलन आधार तिथि / शिक्षक कल्याण प्रतिष्ठान ड्राफ्ट प्रेषण"
+  },
+  "2026-10-01": {
+    "hol": false,
+    "text": "शीतकालीन समय प्रारंभ (एक पारी 10:00 AM–4:00 PM / दो पारी 7:30 AM–5:30 PM)"
+  },
+  "2026-10-02": {
+    "hol": true,
+    "text": "महात्मा गांधी जयन्ती (अवकाश - उत्सव अनिवार्य) / लाल बहादुर शास्त्री जयन्ती"
+  },
+  "2026-10-04": {
+    "hol": false,
+    "text": "राज्य खेलकूद तृतीय चरण (04–10 अक्टूबर)"
+  },
+  "2026-10-06": {
+    "hol": false,
+    "text": "राज्य स्तरीय रोल प्ले व लोक नृत्य प्रतियोगिता (06–07 अक्टूबर)"
+  },
+  "2026-10-10": {
+    "hol": false,
+    "text": "विश्व मानसिक स्वास्थ्य दिवस"
+  },
+  "2026-10-11": {
+    "hol": true,
+    "text": "नवरात्रा स्थापना एवं अग्रसेन जयन्ती (अवकाश - रविवार) / अन्तर्राष्ट्रीय बालिका दिवस (उत्सव)"
+  },
+  "2026-10-12": {
+    "hol": false,
+    "text": "जिला स्तरीय विज्ञान मेला (12–14 अक्टूबर, RSCERT)"
+  },
+  "2026-10-13": {
+    "hol": false,
+    "text": "जिला खेलकूद तृतीय समूह व चतुर्थ चरण (13–17 अक्टूबर)"
+  },
+  "2026-10-15": {
+    "hol": false,
+    "text": "अर्द्धवार्षिक परीक्षा / CBA-प्रथम (SA-2) प्रारंभ (15–29 अक्टूबर)"
+  },
+  "2026-10-19": {
+    "hol": true,
+    "text": "दुर्गाष्टमी (अवकाश)"
+  },
+  "2026-10-20": {
+    "hol": true,
+    "text": "विजयदशमी / दशहरा (अवकाश)"
+  },
+  "2026-10-23": {
+    "hol": false,
+    "text": "अर्द्धवार्षिक परीक्षा जारी / राज्य खेलकूद तृतीय समूह व चतुर्थ चरण (23–29 अक्टूबर)"
+  },
+  "2026-10-29": {
+    "hol": false,
+    "text": "अर्द्धवार्षिक परीक्षा / CBA-प्रथम (SA-2) समापन"
+  },
+  "2026-10-31": {
+    "hol": false,
+    "text": "सरदार वल्लभभाई पटेल जयन्ती (राष्ट्रीय एकता दिवस) / इन्दिरा गांधी पुण्यतिथि"
+  },
+  "2026-11-04": {
+    "hol": true,
+    "text": "मध्यावधि अवकाश (प्रारंभ)"
+  },
+  "2026-11-05": {
+    "hol": true,
+    "text": "मध्यावधि अवकाश"
+  },
+  "2026-11-06": {
+    "hol": true,
+    "text": "मध्यावधि अवकाश"
+  },
+  "2026-11-07": {
+    "hol": true,
+    "text": "मध्यावधि अवकाश"
+  },
+  "2026-11-08": {
+    "hol": true,
+    "text": "दीपावली (अवकाश / मध्यावधि)"
+  },
+  "2026-11-09": {
+    "hol": true,
+    "text": "गोवर्धन पूजा (अवकाश / मध्यावधि)"
+  },
+  "2026-11-10": {
+    "hol": true,
+    "text": "मध्यावधि अवकाश"
+  },
+  "2026-11-11": {
+    "hol": true,
+    "text": "भाई दूज (अवकाश / मध्यावधि) / राष्ट्रीय शिक्षा दिवस (उत्सव)"
+  },
+  "2026-11-12": {
+    "hol": true,
+    "text": "मध्यावधि अवकाश"
+  },
+  "2026-11-13": {
+    "hol": true,
+    "text": "मध्यावधि अवकाश"
+  },
+  "2026-11-14": {
+    "hol": true,
+    "text": "मध्यावधि अवकाश / बाल दिवस व पं. नेहरू जयन्ती"
+  },
+  "2026-11-15": {
+    "hol": true,
+    "text": "मध्यावधि अवकाश (समापन)"
+  },
+  "2026-11-18": {
+    "hol": false,
+    "text": "राज्य स्तरीय विज्ञान मेला (18–21 नवम्बर, RSCERT)"
+  },
+  "2026-11-19": {
+    "hol": false,
+    "text": "समरसता सप्ताह प्रारंभ (19–25 नवम्बर)"
+  },
+  "2026-11-21": {
+    "hol": false,
+    "text": "कालिदास जयन्ती / PTM-II व सामुदायिक बाल सभा"
+  },
+  "2026-11-24": {
+    "hol": true,
+    "text": "गुरुनानक जयन्ती (अवकाश)"
+  },
+  "2026-11-26": {
+    "hol": false,
+    "text": "राष्ट्रीय संविधान दिवस (उत्सव) / मतदाता जागरूकता"
+  },
+  "2026-11-27": {
+    "hol": false,
+    "text": "राज्य स्तरीय शिक्षक सम्मेलन (27–28 नवम्बर) / द्वितीय योगात्मक आकलन (कक्षा 1–5)"
+  },
+  "2026-11-28": {
+    "hol": false,
+    "text": "राज्य स्तरीय शिक्षक सम्मेलन (दिवस 2)"
+  },
+  "2026-12-01": {
+    "hol": false,
+    "text": "विश्व एकता दिवस (उत्सव) / विश्व एड्स दिवस (RSCERT)"
+  },
+  "2026-12-03": {
+    "hol": false,
+    "text": "विश्व विशेष योग्यजन दिवस"
+  },
+  "2026-12-08": {
+    "hol": false,
+    "text": "53वीं मंत्रालयिक कर्मचारी खेलकूद प्रतियोगिता — जिला स्तर (08–09 दिसम्बर)"
+  },
+  "2026-12-10": {
+    "hol": false,
+    "text": "अन्तर्राष्ट्रीय मानवाधिकार दिवस (उत्सव) / भाषण प्रतियोगिता"
+  },
+  "2026-12-12": {
+    "hol": false,
+    "text": "सामुदायिक बाल सभा (विद्यालय स्तर)"
+  },
+  "2026-12-15": {
+    "hol": false,
+    "text": "53वीं मंत्रालयिक कर्मचारी खेलकूद — मण्डल स्तर (15–16 दिसम्बर)"
+  },
+  "2026-12-16": {
+    "hol": false,
+    "text": "राज्य स्तरीय मंत्रालयिक एवं सहायक कर्मचारी सम्मान समारोह"
+  },
+  "2026-12-17": {
+    "hol": false,
+    "text": "तृतीय परख प्रारंभ (17–19 दिसम्बर)"
+  },
+  "2026-12-18": {
+    "hol": false,
+    "text": "तृतीय परख जारी"
+  },
+  "2026-12-19": {
+    "hol": false,
+    "text": "तृतीय परख समापन / मंत्रालयिक खेलकूद मण्डल प्रशिक्षण (19–24 दिसम्बर)"
+  },
+  "2026-12-20": {
+    "hol": false,
+    "text": "NMMSS राज्य स्तरीय चयन परीक्षा-2026 (रविवार)"
+  },
+  "2026-12-25": {
+    "hol": true,
+    "text": "क्रिसमस डे (अवकाश)"
+  },
+  "2026-12-26": {
+    "hol": false,
+    "text": "वीर बाल दिवस / राज्य शिक्षक खेलकूद पूर्व प्रशिक्षण (26–27 दिसम्बर)"
+  },
+  "2026-12-27": {
+    "hol": false,
+    "text": "मंत्रालयिक खेलकूद राज्य स्तरीय प्रशिक्षण (27–30 दिसम्बर)"
+  },
+  "2026-12-30": {
+    "hol": false,
+    "text": "राज्य स्तरीय शिक्षक क्रीड़ा व सांस्कृतिक प्रतियोगिता (30–31 दिसम्बर)"
+  },
+  "2026-12-31": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश प्रारंभ (31 दिसम्बर से 10 जनवरी तक)"
+  },
+  "2027-01-01": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश"
+  },
+  "2027-01-02": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश"
+  },
+  "2027-01-03": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश"
+  },
+  "2027-01-04": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश / लुई ब्रेल दिवस (SMC/SDMC प्रशिक्षण प्रोत्साहन)"
+  },
+  "2027-01-05": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश"
+  },
+  "2027-01-06": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश"
+  },
+  "2027-01-07": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश"
+  },
+  "2027-01-08": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश"
+  },
+  "2027-01-09": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश"
+  },
+  "2027-01-10": {
+    "hol": true,
+    "text": "शीतकालीन अवकाश समापन / विश्व हिन्दी दिवस (रविवार)"
+  },
+  "2027-01-11": {
+    "hol": false,
+    "text": "शीतकालीन अवकाश के पश्चात विद्यालय पुनः प्रारंभ"
+  },
+  "2027-01-12": {
+    "hol": false,
+    "text": "स्वामी विवेकानन्द जयन्ती / राष्ट्रीय युवा दिवस (उत्सव)"
+  },
+  "2027-01-13": {
+    "hol": false,
+    "text": "लोहड़ी पर्व (उत्सव)"
+  },
+  "2027-01-14": {
+    "hol": false,
+    "text": "मकर संक्रान्ति (उत्सव)"
+  },
+  "2027-01-15": {
+    "hol": true,
+    "text": "गुरु गोविन्द सिंह जयन्ती (अवकाश) / कैरियर डे (उत्सव)"
+  },
+  "2027-01-16": {
+    "hol": false,
+    "text": "PTM-III / सामुदायिक बाल सभा (विद्यालय स्तर)"
+  },
+  "2027-01-22": {
+    "hol": false,
+    "text": "प्रभु श्रीरामलला प्राण प्रतिष्ठा दिवस (उत्सव)"
+  },
+  "2027-01-23": {
+    "hol": false,
+    "text": "नेताजी सुभाष चन्द्र बोस जयन्ती (उत्सव)"
+  },
+  "2027-01-24": {
+    "hol": false,
+    "text": "राष्ट्रीय बालिका दिवस (उत्सव - रविवार)"
+  },
+  "2027-01-25": {
+    "hol": false,
+    "text": "राष्ट्रीय मतदाता दिवस (नाटक, पोस्टर, रंगोली, वाद-विवाद व प्रश्नोत्तरी)"
+  },
+  "2027-01-26": {
+    "hol": true,
+    "text": "गणतंत्र दिवस (अवकाश - उत्सव अनिवार्य) / मतदाता शपथ"
+  },
+  "2027-01-30": {
+    "hol": false,
+    "text": "शहीद दिवस (प्रातः 11:00 बजे 2 मिनट मौन / महात्मा गांधी पुण्यतिथि)"
+  },
+  "2027-02-09": {
+    "hol": false,
+    "text": "सुरक्षित इन्टरनेट दिवस (RSCERT)"
+  },
+  "2027-02-11": {
+    "hol": false,
+    "text": "बसन्त पंचमी / सरस्वती जयन्ती (उत्सव) / गार्गी पुरस्कार वितरण"
+  },
+  "2027-02-12": {
+    "hol": false,
+    "text": "सूर्य नमस्कार उत्सव (सूर्य सप्तमी के पूर्व दिवस)"
+  },
+  "2027-02-13": {
+    "hol": true,
+    "text": "देवनारायण जयन्ती (अवकाश) / सूर्य सप्तमी / मातृ-पितृ पूजन दिवस आयोजन"
+  },
+  "2027-02-14": {
+    "hol": false,
+    "text": "मातृ-पितृ पूजन दिवस (रविवार — 13 फरवरी को आयोज्य)"
+  },
+  "2027-02-19": {
+    "hol": false,
+    "text": "छत्रपति शिवाजी महाराज जयन्ती (उत्सव)"
+  },
+  "2027-02-20": {
+    "hol": false,
+    "text": "सन्त रविदास जयन्ती / सामुदायिक बाल सभा (विद्यालय स्तर)"
+  },
+  "2027-02-28": {
+    "hol": false,
+    "text": "राष्ट्रीय विज्ञान दिवस / महाराणा प्रताप राज्यारोहण दिवस (रविवार)"
+  },
+  "2027-03-02": {
+    "hol": false,
+    "text": "स्वामी दयानन्द सरस्वती जयन्ती (उत्सव)"
+  },
+  "2027-03-06": {
+    "hol": true,
+    "text": "महाशिवरात्रि (अवकाश)"
+  },
+  "2027-03-08": {
+    "hol": false,
+    "text": "अन्तर्राष्ट्रीय महिला दिवस (उत्सव) / वार्षिक परीक्षा व SA-3 आकलन प्रारंभ (08–20 मार्च)"
+  },
+  "2027-03-10": {
+    "hol": true,
+    "text": "ईदुलफितर (अवकाश)"
+  },
+  "2027-03-13": {
+    "hol": false,
+    "text": "सामुदायिक बाल सभा (विद्यालय स्तर)"
+  },
+  "2027-03-15": {
+    "hol": false,
+    "text": "विश्व उपभोक्ता दिवस"
+  },
+  "2027-03-17": {
+    "hol": false,
+    "text": "विश्व दिव्यांग दिवस"
+  },
+  "2027-03-20": {
+    "hol": false,
+    "text": "वार्षिक परीक्षा / SA-3 आकलन समापन (प्रस्तावित)"
+  },
+  "2027-03-21": {
+    "hol": true,
+    "text": "होलिका दहन (अवकाश - रविवार)"
+  },
+  "2027-03-22": {
+    "hol": true,
+    "text": "धुलेण्डी (अवकाश)"
+  },
+  "2027-03-25": {
+    "hol": false,
+    "text": "स्थानीय वार्षिक परीक्षा परिणाम घोषणा एवं प्रगति पत्र वितरण"
+  },
+  "2027-03-26": {
+    "hol": true,
+    "text": "गुड फ्राईडे (अवकाश)"
+  },
+  "2027-03-29": {
+    "hol": false,
+    "text": "सत्रान्त की संस्था प्रधान वाक्पीठ (दिवस 1)"
+  },
+  "2027-03-30": {
+    "hol": false,
+    "text": "सत्रान्त की संस्था प्रधान वाक्पीठ (दिवस 2) / राजस्थान दिवस"
+  },
+  "2027-03-31": {
+    "hol": false,
+    "text": "शैक्षणिक सत्र 2026-27 समापन दिवस"
+  }
 };
-for (let d = 17; d <= 31; d++) BASE_EVENTS['2027-05-' + String(d).padStart(2,'0')] = { hol:true, text:'ग्रीष्मावकाश' };
-for (let d = 1; d <= 30; d++) BASE_EVENTS['2027-06-' + String(d).padStart(2,'0')] = { hol:true, text:'ग्रीष्मावकाश' };
 
 const DOW = ['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'];
 const LS_CUST = 'gyanora_shivira_custom_hols_v1';
@@ -795,13 +1697,16 @@ function currentMonthObj() {
 }
 function switchMainTab(name, btn) {
   activeTab = name;
-  ['cal','doc','gov'].forEach(t => {
-    document.getElementById('pane-' + t).style.display = (t === name) ? 'block' : 'none';
+  ['cal','year','doc','gov'].forEach(t => {
+    const el = document.getElementById('pane-' + t);
+    if (el) el.style.display = (t === name) ? 'block' : 'none';
   });
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
-  document.getElementById('sharedMonthBar').style.display = (name === 'gov') ? 'none' : 'flex';
-  document.getElementById('monthPills').style.display = (name === 'gov') ? 'none' : 'flex';
+  const hideMonthBar = (name === 'gov' || name === 'year');
+  document.getElementById('sharedMonthBar').style.display = hideMonthBar ? 'none' : 'flex';
+  document.getElementById('monthPills').style.display = hideMonthBar ? 'none' : 'flex';
+  if (name === 'year') renderAnnualCal();
   if (name === 'doc') renderMonthDocPane();
   if (name === 'gov' && !govIframeLoaded) {
     govIframeLoaded = true;
@@ -809,11 +1714,67 @@ function switchMainTab(name, btn) {
   }
 }
 
+function isSecondOrFourthSat(y, m, d) {
+  const dow = new Date(y, m, d).getDay();
+  if (dow !== 6) return false;
+  const occ = Math.ceil(d / 7);
+  return occ === 2 || occ === 4;
+}
+
+function renderAnnualCal() {
+  const grid = document.getElementById('annualGrid');
+  if (!grid) return;
+  let out = '';
+  SESSION_MONTHS.forEach((mo, idx) => {
+    const { y, m, name } = mo;
+    const firstDow = new Date(y, m, 1).getDay();
+    const dim = new Date(y, m + 1, 0).getDate();
+    let work = 0, sun = 0, hol = 0;
+    const evItems = [];
+    let cells = DOW.map(dw => `<div class="mini-dow">${dw}</div>`).join('');
+    for (let i = 0; i < firstDow; i++) cells += '<div></div>';
+    for (let d = 1; d <= dim; d++) {
+      const dow = new Date(y, m, d).getDay();
+      const k = keyOf(y, m, d);
+      const syncedEv = shiviraStore.syncedEvents[k];
+      const baseEv = BASE_EVENTS[k];
+      const custEv = customHols[k];
+      const activeEv = syncedEv || baseEv || null;
+      const isSun = dow === 0;
+      const isHol = Boolean(custEv || (activeEv && activeEv.hol));
+      const isNbd = isSecondOrFourthSat(y, m, d);
+      if (isSun) sun++;
+      else if (isHol) hol++;
+      else work++;
+
+      let cls = 'mini-day';
+      if (isSun) cls += ' sun';
+      else if (isHol) cls += ' hol';
+      else if (activeEv) cls += ' evt';
+      else if (isNbd) cls += ' nbd';
+      const tip = custEv || (activeEv ? activeEv.text : (isNbd ? 'नो-बैग-डे (बस्ता मुक्त दिवस)' : ''));
+      cells += `<div class="${cls}" title="${safe(tip)}" onclick="selectMonthByIndex(${idx});switchMainTab('cal', document.getElementById('tabBtnCal'));">${d}</div>`;
+      if ((activeEv || custEv) && !(/^(ग्रीष्मावकाश|ग्रीष्मकालीन अवकाश|मध्यावधि अवकाश|शीतकालीन अवकाश)$/.test(custEv || activeEv.text))) {
+        evItems.push(`<div><strong>${String(d).padStart(2,'0')}:</strong> ${safe(custEv || activeEv.text)}</div>`);
+      }
+    }
+    out += `<div class="mini-month">
+      <div class="mini-head">
+        <span>${safe(name)}</span>
+        <span style="font-size:11px;font-weight:700;opacity:.95;">कार्यदिवस: ${work} | रवि: ${sun}</span>
+      </div>
+      <div class="mini-grid">${cells}</div>
+      <div class="mini-ev-list">${evItems.length ? evItems.join('') : '<span style="color:var(--muted);">नियमित शिक्षण दिवस</span>'}</div>
+    </div>`;
+  });
+  grid.innerHTML = out;
+}
+
 /* ==================== Month Selection & Pills ==================== */
 function getCurrentSessionMonthIndex() {
   const now = new Date();
   const idx = SESSION_MONTHS.findIndex(o => o.y === now.getFullYear() && o.m === now.getMonth());
-  return idx >= 0 ? idx : 5;
+  return idx >= 0 ? idx : 0;
 }
 function initMonths() {
   const sel = document.getElementById('monthSel');
@@ -922,7 +1883,7 @@ function renderCal() {
     const baseEv = BASE_EVENTS[k];
     const custEv = customHols[k];
     const isSun = dow === 0;
-    const isSat = dow === 6;
+    const isSat = isSecondOrFourthSat(y, m, d);
 
     const activeEv = syncedEv || baseEv || null;
     const isHol = Boolean(custEv || (activeEv && activeEv.hol));
