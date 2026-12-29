@@ -616,6 +616,10 @@ function defaultState(){
     cooks: {
       defaultCount: 1,
       defaultRate: 2467,
+      ccDueMonths: [],   // ['YYYY-MM', ...]
+      ccDueUpto: true,
+      cchDueMonths: [],  // ['YYYY-MM', ...]
+      cchDueUpto: true,
       list: [] // {id, name, gender, category, aadhaar, bpl, paymentMode, honorarium}
     },
     openingBalance: {
@@ -668,6 +672,10 @@ function loadState(){
       monthlyMeta: parsed.monthlyMeta || {},
       adcf: parsed.adcf || {}
     };
+    if(!Array.isArray(merged.cooks.ccDueMonths)) merged.cooks.ccDueMonths = [];
+    if(!Array.isArray(merged.cooks.cchDueMonths)) merged.cooks.cchDueMonths = [];
+    if(typeof merged.cooks.ccDueUpto !== 'boolean') merged.cooks.ccDueUpto = true;
+    if(typeof merged.cooks.cchDueUpto !== 'boolean') merged.cooks.cchDueUpto = true;
     if(Array.isArray(merged.cooks.list)){
       merged.cooks.list = merged.cooks.list.map(c => ({
         ...c,
@@ -3358,6 +3366,17 @@ function renderBill(){
         <div class="field" style="margin-bottom:0;">
           <label>अंतिम शेष राशि (माह अंत में ₹)</label>
           <div style="background:#dcfce7;color:#166534;font-weight:800;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid #bbf7d0;">${f2(bClose)}</div>
+          ${(()=>{
+            const ccD = getDueMonthsDisplay('cc');
+            const cchD = getDueMonthsDisplay('cch');
+            return `<div class="row-between" style="margin-top:7px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:7px 10px;gap:8px;">
+              <div class="small" style="color:#991b1b;line-height:1.4;">
+                <b>UC पेज-2 बकाया माह:</b><br>
+                कुकिंग कन्वर्जन: <b>${ccD ? esc(ccD) : 'दर्ज नहीं'}</b> • कुक मानदेय: <b>${cchD ? esc(cchD) : 'दर्ज नहीं'}</b>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:4px 9px;font-size:11.5px;white-space:nowrap;" onclick="window._go('cooks')">✏️ माह बदलें</button>
+            </div>`;
+          })()}
         </div>
       </div>`;
       })()}
@@ -3574,7 +3593,7 @@ function renderMore(){
       <div class="card">
         <div class="list-item" onclick="window._go('setup',1)"><div class="row"><span>🏫</span><div><div class="bold">हमारा विद्यालय</div><div class="small muted">नाम, MDM कोड, नामांकन व बैंक विवरण</div></div></div><span>›</span></div>
         <div class="list-item" onclick="window._go('rates')"><div class="row"><span>⚙️</span><div><div class="bold">दरें व साप्ताहिक अनाज</div><div class="small muted">पकाने की लागत, मात्राएँ व सोम–शनि अनाज</div></div></div><span>›</span></div>
-        <div class="list-item" onclick="window._go('cooks')"><div class="row"><span>👩‍🍳</span><div><div class="bold">कुक-कम-हेल्पर</div><div class="small muted">डिफ़ॉल्ट संख्या, मानदेय व नाम सूची</div></div></div><span>›</span></div>
+        <div class="list-item" onclick="window._go('cooks')"><div class="row"><span>👩‍🍳</span><div><div class="bold">कुक-कम-हेल्पर</div><div class="small muted">डिफ़ॉल्ट संख्या, मानदेय, बकाया माह व नाम सूची</div></div></div><span>›</span></div>
         <div class="list-item" onclick="window._go('holidays')"><div class="row"><span>📅</span><div><div class="bold">अवकाश (शिविरा पंचांग)</div><div class="small muted">ग्रीष्म, शीतकालीन, मध्यावधि व स्थानीय अवकाश</div></div></div><span>›</span></div>
         <div class="list-item" onclick="window._go('adcfEntry')"><div class="row"><span>📝</span><div><div class="bold">ADCF Entry (${esc(fy)})</div><div class="small muted">वार्षिक ADCF का आवश्यक डेटा भरें व ऑटो-सिंक PDF निकालें</div></div></div><span>›</span></div>
         <a href="https://sso.rajasthan.gov.in/signin" target="_blank" rel="noopener noreferrer" class="list-item" style="text-decoration:none;"><div class="row"><span>🌐</span><div><div class="bold">Rajsims लॉगिन</div><div class="small muted">Rajasthan SSO पोर्टल (sso.rajasthan.gov.in/signin)</div></div></div><span>↗</span></a>
@@ -3667,9 +3686,89 @@ window._resetRates = function(){
   saveState(); showToast('डिफ़ॉल्ट दरें लागू हो गईं ✓'); render();
 };
 
+function formatYMHi(ym){
+  if(!ym || typeof ym !== 'string') return '';
+  const parts = ym.split('-');
+  if(parts.length !== 2) return ym;
+  const y = parseInt(parts[0], 10);
+  const mIdx = parseInt(parts[1], 10) - 1;
+  if(isNaN(y) || isNaN(mIdx) || mIdx < 0 || mIdx > 11) return ym;
+  return `${MONTHS_HI[mIdx]} ${y}`;
+}
+
+function getDueMonthsDisplay(kind){
+  const ck = state.cooks || {};
+  const arr = kind === 'cc'
+    ? (Array.isArray(ck.ccDueMonths) ? ck.ccDueMonths : [])
+    : (Array.isArray(ck.cchDueMonths) ? ck.cchDueMonths : []);
+  if(!arr.length) return '';
+  const upto = kind === 'cc' ? (ck.ccDueUpto !== false) : (ck.cchDueUpto !== false);
+  const labels = arr.map(formatYMHi).filter(Boolean);
+  if(!labels.length) return '';
+  return labels.join(', ') + (upto ? ' तक' : '');
+}
+
+window._addDueMonth = function(kind){
+  const mEl = document.getElementById(kind === 'cc' ? 'ck_cc_m' : 'ck_cch_m');
+  const yEl = document.getElementById(kind === 'cc' ? 'ck_cc_y' : 'ck_cch_y');
+  if(!mEl || !yEl) return;
+  const mIdx = parseInt(mEl.value, 10);
+  const yr = parseInt(yEl.value, 10);
+  if(isNaN(mIdx) || mIdx < 0 || mIdx > 11 || isNaN(yr)) return;
+  const ym = `${yr}-${String(mIdx + 1).padStart(2, '0')}`;
+  const key = kind === 'cc' ? 'ccDueMonths' : 'cchDueMonths';
+  if(!Array.isArray(state.cooks[key])) state.cooks[key] = [];
+  if(state.cooks[key].includes(ym)){
+    showToast(`${formatYMHi(ym)} पहले से जुड़ा हुआ है`);
+    return;
+  }
+  state.cooks[key].push(ym);
+  state.cooks[key].sort();
+  saveState();
+  const lbl = kind === 'cc' ? 'कुकिंग कन्वर्जन बकाया माह' : 'कुक-कम-हेल्पर मानदेय बकाया माह';
+  showInAppPushNotification(`${lbl} जोड़ा गया`, `${formatYMHi(ym)} • UC पेज-2 में ऑटो-सिंक ✓`);
+  render();
+};
+
+window._removeDueMonth = function(kind, ym){
+  const key = kind === 'cc' ? 'ccDueMonths' : 'cchDueMonths';
+  if(!Array.isArray(state.cooks[key])) return;
+  state.cooks[key] = state.cooks[key].filter(x => x !== ym);
+  saveState();
+  showToast(`${formatYMHi(ym)} हटा दिया गया`);
+  render();
+};
+
+window._clearDueMonths = function(kind){
+  const key = kind === 'cc' ? 'ccDueMonths' : 'cchDueMonths';
+  state.cooks[key] = [];
+  saveState();
+  showToast('बकाया माह सूची साफ़ हो गई ✓');
+  render();
+};
+
+window._toggleDueUpto = function(kind, checked){
+  const key = kind === 'cc' ? 'ccDueUpto' : 'cchDueUpto';
+  state.cooks[key] = !!checked;
+  saveState();
+  render();
+};
+
 function renderCooks(){
   const totEn = getTotalSchoolEnrollment();
   const autoCCH = totEn > 0 ? calcAutoCCHCount(totEn) : state.cooks.defaultCount;
+  const sum = calcMonthSummary(activeYear, activeMonth);
+  const bankPrev = getBankPrevBal(activeYear, activeMonth);
+  const bankRec = num(sum.meta.bankRecAmt);
+  const col10 = sum.costP + sum.costU + sum.cookHonTotal;
+  const bankClose = bankPrev + bankRec - col10;
+  const ccList = Array.isArray(state.cooks.ccDueMonths) ? state.cooks.ccDueMonths : [];
+  const cchList = Array.isArray(state.cooks.cchDueMonths) ? state.cooks.cchDueMonths : [];
+  const ccDueDisp = getDueMonthsDisplay('cc');
+  const cchDueDisp = getDueMonthsDisplay('cch');
+  const dueYears = [2024, 2025, 2026, 2027, 2028, 2029];
+  if(!dueYears.includes(activeYear)) dueYears.push(activeYear);
+  dueYears.sort();
   return `
     <div class="topbar">
       <div class="topbar-left">
@@ -3693,6 +3792,81 @@ function renderCooks(){
         </div>
         <button class="btn btn-primary" onclick="window._saveCookDefaults()">✓ सहेजें</button>
       </div>
+
+      <div class="card" style="border-top:4px solid var(--pink);">
+        <div class="bold" style="color:var(--blue-dark);margin-bottom:4px;font-size:15px;">💰 कुकिंग कन्वर्जन / कुक कम हेल्पर बकाया भुगतान (अंतिम शेष)</div>
+        <div class="small muted" style="margin-bottom:10px;">यहाँ जोड़े गए बकाया माह मासिक उपयोगिता प्रमाण पत्र (UC पेज-2) में अंतिम शेष राशि के साथ स्वतः दिखेंगे।</div>
+
+        <div class="row-between" style="background:var(--blue-soft);border:1px solid #bfdbfe;border-radius:11px;padding:9px 11px;margin-bottom:12px;">
+          <div>
+            <div class="small muted">अंतिम शेष राशि (${MONTHS_HI[activeMonth]} ${activeYear})</div>
+            <div class="bold" style="font-size:17px;color:${bankClose<0?'var(--err)':'var(--ok)'};">₹${f2(bankClose)}</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" style="padding:5px 10px;font-size:12px;" onclick="window._go('bill')">बिल में देखें →</button>
+        </div>
+
+        <div style="border-bottom:1px dashed var(--border);padding-bottom:12px;margin-bottom:12px;">
+          <div class="row-between" style="margin-bottom:6px;">
+            <div class="bold small" style="color:var(--blue-dark);">1. कुकिंग कन्वर्जन किस माह तक बकाया है (माह जोड़ें)</div>
+            ${ccList.length ? `<a href="javascript:void(0)" onclick="window._clearDueMonths('cc')" style="font-size:11.5px;color:var(--err);font-weight:700;">सभी हटाएँ</a>` : ''}
+          </div>
+          <div class="row" style="gap:6px;margin-bottom:8px;">
+            <select id="ck_cc_m" class="input" style="padding:8px;flex:1.2;">
+              ${MONTHS_HI.map((mn, i) => `<option value="${i}" ${i===activeMonth?'selected':''}>${mn}</option>`).join('')}
+            </select>
+            <select id="ck_cc_y" class="input" style="padding:8px;flex:0.85;">
+              ${dueYears.map(yr => `<option value="${yr}" ${yr===activeYear?'selected':''}>${yr}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;padding:9px 12px;" onclick="window._addDueMonth('cc')">＋ जोड़ें</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
+            ${ccList.length ? ccList.map(ym => `
+              <span class="badge badge-pink" style="font-size:12.5px;padding:5px 10px;gap:6px;">
+                📅 ${esc(formatYMHi(ym))}
+                <span onclick="window._removeDueMonth('cc','${esc(ym)}')" style="cursor:pointer;font-weight:800;color:var(--err);padding:0 2px;">✕</span>
+              </span>`).join('') : `<span class="small muted">अभी कोई कुकिंग कन्वर्जन बकाया माह नहीं जोड़ा गया।</span>`}
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;">
+            <input type="checkbox" ${state.cooks.ccDueUpto!==false?'checked':''} onchange="window._toggleDueUpto('cc',this.checked)" style="width:15px;height:15px;accent-color:var(--btn-bg);"> माह के साथ "तक" जोड़कर दिखाएँ (जैसे: ${MONTHS_HI[activeMonth]} ${activeYear} तक)
+          </label>
+        </div>
+
+        <div style="border-bottom:1px dashed var(--border);padding-bottom:12px;margin-bottom:12px;">
+          <div class="row-between" style="margin-bottom:6px;">
+            <div class="bold small" style="color:var(--pink-dark);">2. कुक-कम-हेल्पर मानदेय किस माह तक बकाया है (माह जोड़ें)</div>
+            ${cchList.length ? `<a href="javascript:void(0)" onclick="window._clearDueMonths('cch')" style="font-size:11.5px;color:var(--err);font-weight:700;">सभी हटाएँ</a>` : ''}
+          </div>
+          <div class="row" style="gap:6px;margin-bottom:8px;">
+            <select id="ck_cch_m" class="input" style="padding:8px;flex:1.2;">
+              ${MONTHS_HI.map((mn, i) => `<option value="${i}" ${i===activeMonth?'selected':''}>${mn}</option>`).join('')}
+            </select>
+            <select id="ck_cch_y" class="input" style="padding:8px;flex:0.85;">
+              ${dueYears.map(yr => `<option value="${yr}" ${yr===activeYear?'selected':''}>${yr}</option>`).join('')}
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;padding:9px 12px;" onclick="window._addDueMonth('cch')">＋ जोड़ें</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
+            ${cchList.length ? cchList.map(ym => `
+              <span class="badge badge-blue" style="font-size:12.5px;padding:5px 10px;gap:6px;">
+                📅 ${esc(formatYMHi(ym))}
+                <span onclick="window._removeDueMonth('cch','${esc(ym)}')" style="cursor:pointer;font-weight:800;color:var(--err);padding:0 2px;">✕</span>
+              </span>`).join('') : `<span class="small muted">अभी कोई कुक-कम-हेल्पर मानदेय बकाया माह नहीं जोड़ा गया।</span>`}
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;">
+            <input type="checkbox" ${state.cooks.cchDueUpto!==false?'checked':''} onchange="window._toggleDueUpto('cch',this.checked)" style="width:15px;height:15px;accent-color:var(--btn-bg);"> माह के साथ "तक" जोड़कर दिखाएँ (जैसे: ${MONTHS_HI[activeMonth]} ${activeYear} तक)
+          </label>
+        </div>
+
+        <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:11px;padding:9px 11px;margin-bottom:10px;">
+          <div class="bold small" style="color:#991b1b;margin-bottom:4px;">📄 मासिक UC (पेज-2 — वित्तीय सूचना) में इस प्रकार दिखेगा:</div>
+          <div class="bold" style="font-size:15px;color:${bankClose<0?'#dc2626':'#059669'};">₹${f2(bankClose)}</div>
+          <div class="small" style="color:#b91c1c;margin-top:2px;"><b>कुकिंग कन्वर्जन बकाया:</b> ${ccDueDisp ? esc(ccDueDisp) : '<span style="color:#64748b;font-weight:400;">दर्ज नहीं</span>'}</div>
+          <div class="small" style="color:#b91c1c;margin-top:1px;"><b>कुक मानदेय बकाया:</b> ${cchDueDisp ? esc(cchDueDisp) : '<span style="color:#64748b;font-weight:400;">दर्ज नहीं</span>'}</div>
+        </div>
+
+        <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="window._openPrint('uc')">📄 मासिक UC (पेज-2) प्रीव्यू देखें</button>
+      </div>
+
       <div class="card">
         <div class="bold" style="margin-bottom:8px;">कुक-कम-हेल्पर सूची (UC व ADCF के लिए)</div>
         <div class="grid2" style="margin-bottom:8px;">
@@ -3861,7 +4035,18 @@ window._importBackup = function(ev){
     try{
       const data = JSON.parse(reader.result);
       if(!data || typeof data !== 'object' || !data.school) throw new Error('invalid');
-      state = {...defaultState(), ...data, onboarded:true};
+      const defSt = defaultState();
+      state = {
+        ...defSt,
+        ...data,
+        cooks: {
+          ...defSt.cooks,
+          ...(data.cooks || {}),
+          ccDueMonths: Array.isArray(data.cooks && data.cooks.ccDueMonths) ? data.cooks.ccDueMonths : [],
+          cchDueMonths: Array.isArray(data.cooks && data.cooks.cchDueMonths) ? data.cooks.cchDueMonths : []
+        },
+        onboarded: true
+      };
       applyTheme(state.theme);
       saveState();
       showToast('डेटा सफलतापूर्वक वापस आ गया ✓');
@@ -4144,7 +4329,18 @@ function buildUCPrintHTML(){
               <td class="bold">₹${f2(bankPrev)}</td>
               <td class="bold">₹${f2(bankRec)}</td>
               <td class="bold">₹${f2(bankTotAdv)}</td>
-              <td class="bold" style="color:${bankClose<0?'#dc2626':'#059669'};">₹${f2(bankClose)}<br><span style="font-size:8.5px;color:#dc2626;font-weight:400;">नोट: (लाल स्याही से अंकित करें)</span></td>
+              <td class="bold" style="color:${bankClose<0?'#dc2626':'#059669'};line-height:1.3;">
+                <div>₹${f2(bankClose)}</div>
+                ${(()=>{
+                  const ccD = getDueMonthsDisplay('cc');
+                  const cchD = getDueMonthsDisplay('cch');
+                  let html = '';
+                  if(ccD) html += `<div style="font-size:8.1px;color:#dc2626;font-weight:700;margin-top:2px;">कुकिंग कन्वर्जन बकाया: ${esc(ccD)}</div>`;
+                  if(cchD) html += `<div style="font-size:8.1px;color:#dc2626;font-weight:700;margin-top:1px;">कुक मानदेय बकाया: ${esc(cchD)}</div>`;
+                  return html;
+                })()}
+                <div style="font-size:7.8px;color:#dc2626;font-weight:400;margin-top:1px;">नोट: (लाल स्याही से अंकित करें)</div>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -5903,6 +6099,18 @@ function buildAllLinkedSheets(){
     {f:`I${s3ValR}+J${s3ValR}`, v:+bankTotAdv.toFixed(2), s:12},
     {f:'J5', v:col10, s:8},
     {f:`K${s3ValR}-L${s3ValR}`, v:+bankClose.toFixed(2), s:12}
+  ]});
+
+  // Sec 6 बकाया भुगतान माह (कुक-कम-हेल्पर मेनू से ऑटो-सिंक)
+  const s6DueR = p2Rows.length + 1;
+  const xlCcDue = getDueMonthsDisplay('cc');
+  const xlCchDue = getDueMonthsDisplay('cch');
+  p2Merges.push(`A${s6DueR}:C${s6DueR}`, `D${s6DueR}:F${s6DueR}`, `G${s6DueR}:I${s6DueR}`, `J${s6DueR}:M${s6DueR}`);
+  p2Rows.push({ height: 18, cells: [
+    {v:'कुकिंग कन्वर्जन बकाया माह', s:13}, null, null,
+    {v:xlCcDue || 'कोई नहीं', s:4}, null, null,
+    {v:'कुक-कम-हेल्पर मानदेय बकाया माह', s:13}, null, null,
+    {v:xlCchDue || 'कोई नहीं', s:4}, null, null, null
   ]});
 
   // Sec 4: कुक कम हेल्पर की सूचना (आधार कार्ड संख्या सहित ऑटो-सिंक)
