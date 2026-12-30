@@ -365,6 +365,187 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
     color: #92400e;
     border: 1px solid #f59e0b;
 }
+.badge-pin {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 1px solid #c4b5fd;
+}
+.circ-card.is-pinned {
+    border-left-color: #7c3aed;
+    background: linear-gradient(90deg, rgba(124, 58, 237, 0.05), var(--bg) 35%);
+}
+
+/* Storage Meter & Auto-Cleanup Box */
+.storage-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--navy-mid);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+.storage-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 7px;
+}
+body.dark .storage-head { color: #fde68a; }
+.storage-bar-track {
+    width: 100%;
+    height: 11px;
+    background: var(--border-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.storage-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #16a34a, #2563eb);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+.storage-bar-fill.warn { background: linear-gradient(90deg, #f59e0b, #f97316); }
+.storage-bar-fill.danger { background: linear-gradient(90deg, #ea580c, #dc2626); }
+.storage-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 700;
+}
+.cleanup-settings-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.2px;
+    font-weight: 700;
+}
+.cleanup-settings-row input[type="number"] {
+    width: 82px;
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 12.5px;
+}
+
+/* Upload Mode Tabs (Single vs Bulk) */
+.up-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.up-tab {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.16s;
+}
+.up-tab.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--saffron);
+    box-shadow: 0 4px 12px rgba(15, 43, 91, 0.22);
+}
+
+/* Bulk Dropzone & Editable Queue Table */
+.bulk-dropzone {
+    border: 2px dashed var(--saffron);
+    background: rgba(249, 115, 22, 0.06);
+    border-radius: 13px;
+    padding: 20px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.18s;
+    margin-bottom: 12px;
+}
+.bulk-dropzone.dragover {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: var(--navy);
+    transform: scale(1.005);
+}
+.bulk-queue-wrap {
+    overflow-x: auto;
+    margin-top: 10px;
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+}
+.bulk-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 720px;
+}
+.bulk-tbl th, .bulk-tbl td {
+    border-bottom: 1px solid var(--border-soft);
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: middle;
+}
+.bulk-tbl th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.bulk-tbl input[type="text"], .bulk-tbl input[type="date"], .bulk-tbl select {
+    padding: 5px 7px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.2px;
+    width: 100%;
+}
+.bulk-progress-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    background: var(--bg);
+    border: 1.5px solid var(--saffron);
+}
+.bulk-progress-box.show { display: block; }
+.bulk-prog-track {
+    width: 100%;
+    height: 10px;
+    background: var(--border-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 7px;
+}
+.bulk-prog-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--navy-mid), var(--saffron));
+    transition: width 0.2s;
+}
+.btn-purple { background: #7c3aed; color: #fff; }
 </style>
 </head>
 <body>
@@ -396,14 +577,14 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         </div>
         <div class="btn-group">
             <button type="button" id="btn-refresh" class="btn btn-ghost">🔄 रिफ्रेश करें</button>
-            <button type="button" id="btn-toggle-admin" class="btn btn-saffron admin-only">⬆️ नया Circular / Order अपलोड करें</button>
+            <button type="button" id="btn-toggle-admin" class="btn btn-saffron admin-only">⬆️ नया / Bulk PDF अपलोड करें</button>
         </div>
     </div>
 
-    <!-- Admin Upload Panel (GitHub Storage) -->
+    <!-- Admin Upload Panel (GitHub Storage + Bulk Upload + Auto-Cleanup) -->
     <section class="panel admin-panel admin-only" id="admin-panel">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px solid var(--border-soft);">
-            <h2 style="margin:0;font-size:17px;color:var(--navy);">☁️ GitHub पर नई PDF अपलोड करें (स्थायी लिंक)</h2>
+            <h2 style="margin:0;font-size:17px;color:var(--navy);">☁️ GitHub आदेश / परिपत्र अपलोड केंद्र (Bulk + Auto-Cleanup)</h2>
             <div class="btn-group">
                 <button type="button" id="btn-toggle-guide" class="btn btn-sm btn-outline">❓ GitHub सेटअप गाइड</button>
                 <button type="button" id="btn-close-admin" class="btn btn-sm btn-outline">✖ बंद करें</button>
@@ -428,7 +609,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
                 </div>
                 <div class="field">
                     <label>GitHub Personal Access Token (PAT) *</label>
-                    <input type="password" id="gh-token" class="input" placeholder="ghp_xxxxxxxxxxxx">
+                    <input type="password" id="gh-token" class="input" placeholder="ghp_xxxxxxxxxxxx / github_pat_...">
                 </div>
             </div>
             <div class="btn-group" style="margin-top:10px;">
@@ -436,59 +617,168 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
                 <span id="gh-cfg-status" style="font-size:12px;font-weight:700;color:var(--text-muted);"></span>
             </div>
             <div class="guide-box" id="guide-box">
-                <strong>📌 2 मिनट में फ्री GitHub स्टोरेज कैसे सेट करें (ताकि लिंक कभी न टूटे):</strong>
+                <strong>📌 2 मिनट में फ्री GitHub स्टोरेज व Auto-Delete कैसे काम करता है:</strong>
                 <ol>
                     <li>आपकी रिपॉजिटरी पहले से <strong><code>gyanora/gyanora.github.io</code></strong> (Branch: <code>main</code>) पर सेट है।</li>
-                    <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:underline;">GitHub Fine-grained Token</a> बनाएँ → Repository access में केवल <strong>gyanora.github.io</strong> चुनें → Permissions में केवल <strong>Contents: Read and write</strong> चालू करें → <strong>Generate token</strong> पर क्लिक करें।</li>
-                    <li>मिले हुए Token (<code>github_pat_...</code> या <code>ghp_...</code>) को ऊपर Token बॉक्स में भरें और <strong>GitHub सेटिंग सेव करें</strong> दबाएँ।</li>
-                    <li>अब आप सीधे यहीं से PDF / फ़ोटो अपलोड कर सकते हैं — वे अपने आप <code>circulars/</code> फ़ोल्डर में सेव होकर सभी यूज़र्स को लाइव दिखेंगी।</li>
+                    <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" style="color:#2563eb;text-decoration:underline;">GitHub Fine-grained Token</a> बनाएँ → Repository access में केवल <strong>gyanora.github.io</strong> चुनें → Permissions में <strong>Contents: Read and write</strong> चालू करें → <strong>Generate token</strong> पर क्लिक करें।</li>
+                    <li><strong>GitHub Pages की फ्री सीमा:</strong> कुल लाइव साइट <strong>1 GB (1024 MB)</strong>, बैंडविड्थ 100 GB/माह, बिल्ड 10/घंटा, प्रति फ़ाइल 25 MB (अनुशंसित)।</li>
+                    <li><strong>Bulk Single-Commit + Auto-Delete:</strong> एक साथ 20–50 PDF चुनने पर भी सभी फ़ाइलें केवल <b>1 कमिट</b> में लाइव होती हैं। जैसे ही स्टोरेज आपकी सुरक्षित सीमा (डिफ़ॉल्ट <b>750 MB</b>) के पार जाने लगे, सबसे पुराने (बिना 📌 पिन वाले) PDF अपने-आप GitHub से डिलीट होकर जगह खाली कर देते हैं।</li>
                 </ol>
             </div>
         </div>
 
-        <!-- Upload Form -->
-        <form id="upload-form">
-            <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:var(--navy);">📄 2. Circular / Order PDF अपलोड करें</div>
-            <div class="form-grid">
-                <div class="field full">
-                    <label>आदेश / परिपत्र का शीर्षक (Title) *</label>
-                    <input type="text" id="up-title" class="input" required placeholder="उदा. अर्द्धवार्षिक परीक्षा 2026-27 समय विभाग चक्र आदेश">
-                </div>
-                <div class="field">
-                    <label>श्रेणी (Category)</label>
-                    <select id="up-cat" class="select">
-                        <option value="आदेश">📜 आदेश (Order)</option>
-                        <option value="परिपत्र">📋 परिपत्र (Circular)</option>
-                        <option value="सूचना">📢 सूचना (Notification)</option>
-                        <option value="परीक्षा">📝 परीक्षा (Exam)</option>
-                        <option value="स्लाइडशो फ़ोटो">🖼️ स्लाइडशो फ़ोटो (Home Slideshow)</option>
-                        <option value="अन्य">📁 अन्य (Other)</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label>दिनांक (Date) *</label>
-                    <input type="date" id="up-date" class="input" required>
-                </div>
-                <div class="field">
-                    <label>आदेश क्रमांक (वैकल्पिक)</label>
-                    <input type="text" id="up-orderno" class="input" placeholder="उदा. शिविरा/प्रारं/2026/124">
-                </div>
-                <div class="field full">
-                    <label>PDF या फ़ोटो चुनें (PDF, JPG, PNG, WebP — अधिकतम 25 MB) *</label>
-                    <input type="file" id="up-file" class="input" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,image/*" required>
-                </div>
-                <div class="field full" id="up-slideshow-wrap" style="display:none;background:var(--bg);padding:10px 12px;border-radius:10px;border:1.5px dashed var(--saffron);">
-                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);font-size:13px;">
-                        <input type="checkbox" id="up-slideshow" checked style="width:18px;height:18px;accent-color:var(--saffron);">
-                        <span>🖼️ <strong>होम पेज स्लाइडशो में दिखाएं</strong> (🔒 अन्य यूज़र इस फ़ोटो को डाउनलोड नहीं कर सकेंगे)</span>
-                    </label>
-                </div>
+        <!-- Live GitHub Storage Meter & Auto-Delete Old PDFs Controls -->
+        <div class="storage-box" id="storage-box">
+            <div class="storage-head">
+                <span>📊 GitHub क्लाउड स्टोरेज व ऑटो-डिलीट सुरक्षा (GitHub Pages फ्री लिमिट: 1 GB)</span>
+                <span id="storage-pct-badge" class="badge badge-cat">जाँच हो रही है...</span>
             </div>
-            <div class="btn-group" style="margin-top:14px;">
-                <button type="submit" id="btn-do-upload" class="btn btn-saffron">🚀 GitHub पर अपलोड व लाइव करें</button>
-                <span id="upload-progress" style="font-size:13px;font-weight:700;color:var(--navy);"></span>
+            <div class="storage-bar-track">
+                <div class="storage-bar-fill" id="storage-bar-fill"></div>
             </div>
-        </form>
+            <div class="storage-meta-row">
+                <span id="storage-circ-txt">📁 Circulars फ़ोल्डर: 0 MB</span>
+                <span id="storage-repo-txt">🗄️ कुल Repo साइज़: जाँच...</span>
+                <span id="storage-pinned-txt">📌 पिन (सुरक्षित): 0</span>
+                <span id="storage-idx-txt">🗂️ Index: 0 KB</span>
+            </div>
+            <div class="cleanup-settings-row">
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--text);">
+                    <input type="checkbox" id="cfg-auto-cleanup" checked style="width:17px;height:17px;accent-color:var(--saffron);">
+                    <span>🧹 सीमा भरने पर सबसे पुराने PDF स्वतः डिलीट करें (Auto-Delete)</span>
+                </label>
+                <label style="display:inline-flex;align-items:center;gap:6px;">
+                    <span>सुरक्षित सीमा (MB):</span>
+                    <input type="number" id="cfg-limit-mb" min="20" max="900" value="750" title="GitHub Pages की हार्ड लिमिट 1024 MB (1 GB) है — 750 MB सुरक्षित सीमा है">
+                </label>
+                <label style="display:inline-flex;align-items:center;gap:6px;">
+                    <span>अधिकतम PDF संख्या (0=असीमित):</span>
+                    <input type="number" id="cfg-max-files" min="0" max="2000" value="0" title="यदि 0 रखें तो केवल MB सीमा के आधार पर पुराने PDF हटेंगे">
+                </label>
+                <button type="button" id="btn-save-cleanup-cfg" class="btn btn-sm btn-navy">💾 नियम सेव</button>
+                <button type="button" id="btn-run-cleanup-now" class="btn btn-sm btn-outline" title="अभी सीमा के अनुसार सबसे पुराने PDF साफ़ करें">🧹 अभी चेक/क्लीन करें</button>
+            </div>
+        </div>
+
+        <!-- Upload Mode Switcher (Bulk vs Single) -->
+        <div class="up-tabs">
+            <button type="button" class="up-tab active" id="tab-bulk-up">📦 बल्क PDF / फ़ोटो अपलोड (एक साथ अनेक — 1 क्लिक लाइव)</button>
+            <button type="button" class="up-tab" id="tab-single-up">📄 सिंगल अपलोड (1 PDF / फ़ोटो)</button>
+        </div>
+
+        <!-- ==================== BULK UPLOAD VIEW ==================== -->
+        <div id="view-bulk-up">
+            <div class="bulk-dropzone" id="bulk-dropzone">
+                <div style="font-size:32px;margin-bottom:4px;">📚 📄 🖼️</div>
+                <strong style="display:block;font-size:15px;color:var(--navy);">एक साथ अनेक PDF या फ़ोटो यहाँ Drag &amp; Drop करें या चुनें</strong>
+                <div style="font-size:12.2px;color:var(--text-muted);margin:4px 0 10px;">
+                    एक बार में 10, 20 या 50 PDF चुनें — फ़ाइल नाम से शीर्षक, दिनांक व श्रेणी स्वतः भर जाएँगी और सभी PDF <b>केवल 1 GitHub Commit</b> में लाइव होंगी! (प्रति फ़ाइल अधिकतम 25 MB)
+                </div>
+                <input type="file" id="bulk-file-input" multiple accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,image/*" style="display:none;">
+                <button type="button" id="btn-pick-bulk" class="btn btn-saffron">📂 अनेक PDF / फ़ोटो चुनें (Bulk Select)</button>
+            </div>
+
+            <!-- Bulk Default Apply Toolbar -->
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:9px 11px;border-radius:10px;border:1px solid var(--border-soft);margin-bottom:10px;">
+                <span style="font-size:12px;font-weight:800;color:var(--navy);">⚡ सभी पर लागू करें:</span>
+                <select id="bulk-def-cat" class="select" style="width:auto;min-width:155px;padding:6px 9px;font-size:12.5px;">
+                    <option value="आदेश">📜 आदेश (Order)</option>
+                    <option value="परिपत्र">📋 परिपत्र (Circular)</option>
+                    <option value="सूचना">📢 सूचना (Notification)</option>
+                    <option value="परीक्षा">📝 परीक्षा (Exam)</option>
+                    <option value="स्लाइडशो फ़ोटो">🖼️ स्लाइडशो फ़ोटो</option>
+                    <option value="अन्य">📁 अन्य (Other)</option>
+                </select>
+                <input type="date" id="bulk-def-date" class="input" style="width:auto;padding:6px 9px;font-size:12.5px;">
+                <button type="button" id="btn-bulk-apply-all" class="btn btn-sm btn-outline">✓ सभी पंक्तियों पर लागू</button>
+                <button type="button" id="btn-bulk-clear" class="btn btn-sm btn-outline" style="color:var(--danger);border-color:#fca5a5;">🗑️ सूची साफ़ करें</button>
+                <span id="bulk-queue-summary" style="margin-left:auto;font-size:12.2px;font-weight:800;color:var(--navy);">कतार में: 0 फ़ाइलें (0 MB)</span>
+            </div>
+
+            <!-- Editable Bulk Queue Table -->
+            <div class="bulk-queue-wrap" id="bulk-queue-wrap" style="display:none;">
+                <table class="bulk-tbl">
+                    <thead>
+                        <tr>
+                            <th style="width:34px;">#</th>
+                            <th style="min-width:220px;">आदेश / परिपत्र का शीर्षक *</th>
+                            <th style="width:135px;">श्रेणी</th>
+                            <th style="width:130px;">दिनांक</th>
+                            <th style="width:115px;">आदेश क्र.</th>
+                            <th style="width:52px;text-align:center;" title="पिन करने पर यह फ़ाइल ऑटो-डिलीट से सुरक्षित रहेगी">📌 पिन</th>
+                            <th style="width:76px;">साइज़</th>
+                            <th style="width:42px;">हटाएँ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bulk-queue-body"></tbody>
+                </table>
+            </div>
+
+            <div class="btn-group" style="margin-top:12px;">
+                <button type="button" id="btn-do-bulk-upload" class="btn btn-saffron" disabled>🚀 सभी PDF एक साथ GitHub पर लाइव करें (1 Commit)</button>
+                <span id="bulk-cleanup-preview" style="font-size:12.2px;font-weight:700;color:var(--text-muted);"></span>
+            </div>
+
+            <div class="bulk-progress-box" id="bulk-progress-box">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.8px;font-weight:800;color:var(--navy);">
+                    <span id="bulk-prog-msg">⏳ अपलोड प्रारंभ हो रहा है...</span>
+                    <span id="bulk-prog-pct">0%</span>
+                </div>
+                <div class="bulk-prog-track"><div class="bulk-prog-fill" id="bulk-prog-fill"></div></div>
+            </div>
+        </div>
+
+        <!-- ==================== SINGLE UPLOAD VIEW ==================== -->
+        <div id="view-single-up" style="display:none;">
+            <form id="upload-form">
+                <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:var(--navy);">📄 2. एक Circular / Order PDF या फ़ोटो अपलोड करें</div>
+                <div class="form-grid">
+                    <div class="field full">
+                        <label>आदेश / परिपत्र का शीर्षक (Title) *</label>
+                        <input type="text" id="up-title" class="input" required placeholder="उदा. अर्द्धवार्षिक परीक्षा 2026-27 समय विभाग चक्र आदेश">
+                    </div>
+                    <div class="field">
+                        <label>श्रेणी (Category)</label>
+                        <select id="up-cat" class="select">
+                            <option value="आदेश">📜 आदेश (Order)</option>
+                            <option value="परिपत्र">📋 परिपत्र (Circular)</option>
+                            <option value="सूचना">📢 सूचना (Notification)</option>
+                            <option value="परीक्षा">📝 परीक्षा (Exam)</option>
+                            <option value="स्लाइडशो फ़ोटो">🖼️ स्लाइडशो फ़ोटो (Home Slideshow)</option>
+                            <option value="अन्य">📁 अन्य (Other)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>दिनांक (Date) *</label>
+                        <input type="date" id="up-date" class="input" required>
+                    </div>
+                    <div class="field">
+                        <label>आदेश क्रमांक (वैकल्पिक)</label>
+                        <input type="text" id="up-orderno" class="input" placeholder="उदा. शिविरा/प्रारं/2026/124">
+                    </div>
+                    <div class="field full">
+                        <label>PDF या फ़ोटो चुनें (PDF, JPG, PNG, WebP — अधिकतम 25 MB) *</label>
+                        <input type="file" id="up-file" class="input" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,image/*" required>
+                    </div>
+                    <div class="field full" style="background:var(--bg);padding:9px 12px;border-radius:10px;border:1px solid var(--border-soft);">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);font-size:12.8px;">
+                            <input type="checkbox" id="up-pinned" style="width:17px;height:17px;accent-color:#7c3aed;">
+                            <span>📌 <strong>स्थायी पिन (Pin) करें</strong> — स्टोरेज भरने पर भी यह आदेश ऑटो-डिलीट नहीं होगा</span>
+                        </label>
+                    </div>
+                    <div class="field full" id="up-slideshow-wrap" style="display:none;background:var(--bg);padding:10px 12px;border-radius:10px;border:1.5px dashed var(--saffron);">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);font-size:13px;">
+                            <input type="checkbox" id="up-slideshow" checked style="width:18px;height:18px;accent-color:var(--saffron);">
+                            <span>🖼️ <strong>होम पेज स्लाइडशो में दिखाएं</strong> (🔒 अन्य यूज़र इस फ़ोटो को डाउनलोड नहीं कर सकेंगे)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="btn-group" style="margin-top:14px;">
+                    <button type="submit" id="btn-do-upload" class="btn btn-saffron">🚀 GitHub पर अपलोड व लाइव करें</button>
+                    <span id="upload-progress" style="font-size:13px;font-weight:700;color:var(--navy);"></span>
+                </div>
+            </form>
+        </div>
     </section>
 
     <!-- Live Updates Section -->
@@ -593,7 +883,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
     'use strict';
 
     /* =====================================================================
-       🔧 यहाँ अपना GitHub Username व Public Repo Name लिखें (सभी व्यूअर्स के लिए)
+       🔧 GitHub Cloud Storage + Bulk Single-Commit + Auto-Cleanup Engine
        ===================================================================== */
     var DEFAULT_GH_OWNER  = 'gyanora';
     var DEFAULT_GH_REPO   = 'gyanora.github.io';
@@ -601,14 +891,19 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
     var FOLDER_PATH       = 'circulars';
     var INDEX_FILE        = 'circulars/index.json';
 
-    var LS_CFG_KEY = 'gyanora_gh_circular_cfg_v1';
-    var THEME_KEY  = 'gyanora_theme_v1';
-    var MONS       = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var LS_CFG_KEY        = 'gyanora_gh_circular_cfg_v1';
+    var LS_CLEANUP_KEY    = 'gyanora_gh_circular_cleanup_v1';
+    var THEME_KEY         = 'gyanora_theme_v1';
+    var MONS              = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var MAX_SINGLE_BYTES  = 25 * 1024 * 1024; // 25 MB per file
+    var MAX_INDEX_BYTES   = 850 * 1024;       // 850 KB safe cap for index.json
 
     var circulars = [];
     var activeCat = '';
     var isLoggedIn = false;
     var fbAuth = null;
+    var bulkQueue = []; // [{ uid, file, title, cat, date, orderNo, pinned, isImage, showInSlideshow }]
+    var repoTotalKb = null;
 
     function $(id) { return document.getElementById(id); }
     function esc(s) {
@@ -624,7 +919,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTmr);
-        toastTmr = setTimeout(function () { el.classList.remove('show'); }, ms || 3500);
+        toastTmr = setTimeout(function () { el.classList.remove('show'); }, ms || 3800);
     }
 
     /* Theme Sync */
@@ -641,7 +936,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         updThemeBtn();
     };
 
-    /* Config Load/Save */
+    /* Config & Auto-Cleanup Settings */
     function getConfig() {
         var saved = {};
         try { saved = JSON.parse(localStorage.getItem(LS_CFG_KEY) || '{}') || {}; } catch (e) {}
@@ -650,6 +945,20 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
             repo: (saved.repo || DEFAULT_GH_REPO || '').trim(),
             branch: (saved.branch || DEFAULT_GH_BRANCH || 'main').trim(),
             token: (saved.token || '').trim()
+        };
+    }
+
+    function getCleanupCfg() {
+        var saved = {};
+        try { saved = JSON.parse(localStorage.getItem(LS_CLEANUP_KEY) || '{}') || {}; } catch (e) {}
+        var limitMb = Number(saved.limitMb);
+        if (!limitMb || limitMb < 20 || limitMb > 950) limitMb = 750;
+        var maxFiles = Number(saved.maxFiles);
+        if (isNaN(maxFiles) || maxFiles < 0) maxFiles = 0;
+        return {
+            autoCleanup: saved.autoCleanup !== false,
+            limitMb: limitMb,
+            maxFiles: maxFiles
         };
     }
 
@@ -662,6 +971,11 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         $('gh-cfg-status').textContent = (cfg.owner && cfg.repo)
             ? ('✅ कनेक्टेड: ' + cfg.owner + '/' + cfg.repo + (cfg.token ? ' (अपलोड तैयार)' : ' (केवल रीड मोड)'))
             : '⚠️ कृपया GitHub Username और Repo Name भरें';
+
+        var cc = getCleanupCfg();
+        if ($('cfg-auto-cleanup')) $('cfg-auto-cleanup').checked = cc.autoCleanup;
+        if ($('cfg-limit-mb')) $('cfg-limit-mb').value = String(cc.limitMb);
+        if ($('cfg-max-files')) $('cfg-max-files').value = String(cc.maxFiles);
     }
 
     /* Permanent Unbreakable GitHub URLs */
@@ -672,14 +986,13 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         return 'https://raw.githubusercontent.com/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/' + encodeURIComponent(cfg.branch) + '/' + filePath;
     }
 
-    /* UTF-8 Safe Base64 for JSON */
+    /* UTF-8 Safe Base64 */
     function utf8ToBase64(str) {
         return btoa(unescape(encodeURIComponent(str)));
     }
     function base64ToUtf8(b64) {
         return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
     }
-
     function fileToBase64(file) {
         return new Promise(function (resolve, reject) {
             var reader = new FileReader();
@@ -705,16 +1018,144 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
     }
 
     function formatSize(bytes) {
-        if (!bytes) return '';
-        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+        if (!bytes) return '0 KB';
+        if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + ' KB';
         return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
     }
 
-    /* Fetch Live Circulars from GitHub */
+    /* ==================== LIVE STORAGE METER & AUTO-DELETE PLANNER ==================== */
+    function getItemAgeTs(item) {
+        var dtTs = item && item.date ? new Date(item.date + 'T00:00:00').getTime() : NaN;
+        if (!isNaN(dtTs)) return dtTs;
+        var upTs = item && item.uploadedAt ? new Date(item.uploadedAt).getTime() : NaN;
+        if (!isNaN(upTs)) return upTs;
+        var idNum = Number(item && item.id);
+        return isNaN(idNum) ? 0 : idNum;
+    }
+
+    /**
+     * Computes which OLDEST non-pinned circulars must be auto-deleted so storage & count stay within safe limits.
+     * Protects newly added IDs and all pinned (`c.pinned === true`) circulars.
+     */
+    function computeAutoCleanupPlan(list, incomingBytes, protectIdsSet) {
+        var cc = getCleanupCfg();
+        var limitBytes = cc.limitMb * 1024 * 1024;
+        var maxFiles = cc.maxFiles;
+
+        var totalBytes = Number(incomingBytes) || 0;
+        for (var i = 0; i < list.length; i++) {
+            totalBytes += Number(list[i].size) || 0;
+        }
+        var jsonSizeEst = new Blob([JSON.stringify(list)]).size;
+
+        if (!cc.autoCleanup) {
+            return { toRemove: [], remaining: list.slice(), freedBytes: 0, projectedBytes: totalBytes };
+        }
+
+        var needTrim = function (curArr, curBytes, curJsonBytes) {
+            if (curBytes > limitBytes) return true;
+            if (maxFiles > 0 && curArr.length > maxFiles) return true;
+            if (curJsonBytes > MAX_INDEX_BYTES) return true;
+            return false;
+        };
+
+        if (!needTrim(list, totalBytes, jsonSizeEst)) {
+            return { toRemove: [], remaining: list.slice(), freedBytes: 0, projectedBytes: totalBytes };
+        }
+
+        // Eligible candidates: non-pinned and not in newly uploaded batch
+        var candidates = list.filter(function (c) {
+            if (c.pinned) return false;
+            if (protectIdsSet && protectIdsSet[String(c.id)]) return false;
+            return true;
+        });
+
+        // Sort oldest first (FIFO)
+        candidates.sort(function (a, b) {
+            var diff = getItemAgeTs(a) - getItemAgeTs(b);
+            if (diff !== 0) return diff;
+            return String(a.id || '').localeCompare(String(b.id || ''));
+        });
+
+        var removeMap = {};
+        var toRemove = [];
+        var curBytes = totalBytes;
+        var curCount = list.length;
+        var curJson = jsonSizeEst;
+
+        for (var j = 0; j < candidates.length; j++) {
+            if (!needTrim({ length: curCount }, curBytes, curJson)) break;
+            var victim = candidates[j];
+            removeMap[String(victim.id)] = true;
+            toRemove.push(victim);
+            curBytes = Math.max(0, curBytes - (Number(victim.size) || 0));
+            curCount--;
+            curJson = Math.max(0, curJson - 420);
+        }
+
+        var remaining = list.filter(function (c) { return !removeMap[String(c.id)]; });
+        var freedBytes = totalBytes - curBytes;
+        return { toRemove: toRemove, remaining: remaining, freedBytes: freedBytes, projectedBytes: curBytes };
+    }
+
+    function updateStorageMeter() {
+        var cc = getCleanupCfg();
+        var limitBytes = cc.limitMb * 1024 * 1024;
+        var circBytes = 0;
+        var pinCount = 0;
+        for (var i = 0; i < circulars.length; i++) {
+            circBytes += Number(circulars[i].size) || 0;
+            if (circulars[i].pinned) pinCount++;
+        }
+        var idxBytes = new Blob([JSON.stringify(circulars)]).size;
+        var usedMb = circBytes / (1024 * 1024);
+        var pct = Math.min(100, Math.round((circBytes / Math.max(1, limitBytes)) * 100));
+
+        var fill = $('storage-bar-fill');
+        if (fill) {
+            fill.style.width = Math.max(circBytes > 0 ? 2 : 0, pct) + '%';
+            fill.classList.remove('warn', 'danger');
+            if (pct >= 90) fill.classList.add('danger');
+            else if (pct >= 75) fill.classList.add('warn');
+        }
+        var badge = $('storage-pct-badge');
+        if (badge) {
+            badge.textContent = usedMb.toFixed(1) + ' MB / ' + cc.limitMb + ' MB (' + pct + '%)';
+            badge.style.background = pct >= 90 ? '#fee2e2' : (pct >= 75 ? '#ffedd5' : '#dbeafe');
+            badge.style.color = pct >= 90 ? '#b91c1c' : (pct >= 75 ? '#c2410c' : '#1e3a8a');
+        }
+        if ($('storage-circ-txt')) $('storage-circ-txt').textContent = '📁 Circulars फ़ोल्डर: ' + usedMb.toFixed(2) + ' MB (' + circulars.length + ' फ़ाइलें)';
+        if ($('storage-repo-txt')) {
+            $('storage-repo-txt').textContent = repoTotalKb != null
+                ? ('🗄️ कुल GitHub Repo: ' + (repoTotalKb / 1024).toFixed(1) + ' MB / 1024 MB')
+                : '🗄️ कुल GitHub Repo: —';
+        }
+        if ($('storage-pinned-txt')) $('storage-pinned-txt').textContent = '📌 पिन (स्थायी सुरक्षित): ' + pinCount;
+        if ($('storage-idx-txt')) $('storage-idx-txt').textContent = '🗂️ Index साइज़: ' + Math.max(1, Math.round(idxBytes / 1024)) + ' KB / 850 KB';
+
+        updateBulkCleanupPreview();
+    }
+
+    function fetchRepoStorageMeta() {
+        var cfg = getConfig();
+        if (!cfg.owner || !cfg.repo) return;
+        var headers = { 'Accept': 'application/vnd.github+json' };
+        if (cfg.token) headers['Authorization'] = 'Bearer ' + cfg.token;
+        fetch('https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo), { headers: headers, cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) {
+                if (j && typeof j.size === 'number') {
+                    repoTotalKb = j.size;
+                    updateStorageMeter();
+                }
+            }).catch(function () {});
+    }
+
+    /* ==================== FETCH LIVE CIRCULARS ==================== */
     function loadCirculars() {
         var cfg = getConfig();
         if (!cfg.owner || !cfg.repo) {
-            $('live-status').textContent = '⚙️ GitHub रिपॉजिटरी सेट नहीं है — ऊपर "नया Circular अपलोड करें" पर क्लिक करके सेट करें।';
+            $('live-status').textContent = '⚙️ GitHub रिपॉजिटरी सेट नहीं है — ऊपर "नया / Bulk PDF अपलोड करें" पर क्लिक करके सेट करें।';
             $('circular-list').innerHTML =
                 '<div style="text-align:center;padding:30px 16px;color:var(--text-muted);">' +
                 '<div style="font-size:38px;margin-bottom:8px;">☁️</div>' +
@@ -736,9 +1177,10 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
                 circulars = Array.isArray(data) ? data : [];
                 $('live-status').textContent = '🟢 GitHub लाइव सिंक सक्रिय (' + cfg.owner + '/' + cfg.repo + ')';
                 renderList();
+                updateStorageMeter();
+                fetchRepoStorageMeta();
             })
             .catch(function () {
-                /* Fallback: GitHub API से circulars फ़ोल्डर की PDF सीधे पढ़ें */
                 var apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + FOLDER_PATH + '?ref=' + encodeURIComponent(cfg.branch);
                 fetch(apiUrl)
                     .then(function (r) {
@@ -746,7 +1188,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
                         return r.json();
                     })
                     .then(function (files) {
-                        if (!Array.isArray(files)) { circulars = []; renderList(); return; }
+                        if (!Array.isArray(files)) { circulars = []; renderList(); updateStorageMeter(); return; }
                         circulars = files
                             .filter(function (f) { return f.type === 'file' && /\.(pdf|jpe?g|png|webp|gif)$/i.test(f.name); })
                             .map(function (f) {
@@ -758,6 +1200,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
                                     showInSlideshow: /\.(jpe?g|png|webp|gif)$/i.test(f.name),
                                     date: new Date().toISOString().slice(0, 10),
                                     orderNo: '',
+                                    pinned: false,
                                     fileName: f.name,
                                     filePath: f.path,
                                     size: f.size || 0,
@@ -766,11 +1209,15 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
                             });
                         $('live-status').textContent = '🟢 GitHub लाइव सिंक सक्रिय (' + cfg.owner + '/' + cfg.repo + ')';
                         renderList();
+                        updateStorageMeter();
+                        fetchRepoStorageMeta();
                     })
                     .catch(function () {
                         circulars = [];
                         $('live-status').textContent = '🟢 GitHub कनेक्टेड — अभी कोई PDF अपलोड नहीं है।';
                         renderList();
+                        updateStorageMeter();
+                        fetchRepoStorageMeta();
                     });
             });
     }
@@ -787,6 +1234,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
             return true;
         });
 
+        // Show pinned first only visually if desired? Keep newest-first order with clear 📌 badge so dates stay chronological!
         $('total-count').textContent = 'कुल: ' + filtered.length;
 
         if (!filtered.length) {
@@ -798,7 +1246,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         }
 
         var nowTs = Date.now();
-        var canDelete = isLoggedIn && !!cfg.token;
+        var canAdminMutate = isLoggedIn && !!cfg.token;
 
         $('circular-list').innerHTML = filtered.map(function (c) {
             var dp = parseDateParts(c.date);
@@ -818,22 +1266,31 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
                     '<span class="date-yr">' + esc(dp.yr) + '</span>' +
                   '</div>';
 
+            var pinBtnHtml = canAdminMutate
+                ? '<button type="button" class="btn btn-sm ' + (c.pinned ? 'btn-purple' : 'btn-outline') + '" data-pin-id="' + esc(c.id) + '" title="' + (c.pinned ? 'पिन हटाएँ (ऑटो-डिलीट नियम लागू होगा)' : 'स्थायी पिन करें (ऑटो-डिलीट से सुरक्षित)') + '">' + (c.pinned ? '📌 पिन है' : '📌 पिन') + '</button>'
+                : '';
+
+            var delBtnHtml = canAdminMutate
+                ? '<button type="button" class="btn btn-sm btn-danger" data-del-id="' + esc(c.id) + '">🗑️ हटाएं</button>'
+                : '';
+
             var actionsHtml = isImg
                 ? '<button type="button" class="btn btn-sm btn-navy" data-view-img="' + esc(cdnUrl) + '" data-view-title="' + esc(c.title) + '" data-dl-img="' + esc(rawUrl) + '">👁️ फ़ोटो देखें</button>' +
                   '<a href="' + esc(rawUrl) + '" target="_blank" rel="noopener" download="' + esc(c.fileName || 'photo.jpg') + '" class="btn btn-sm btn-saffron admin-only">⬇️ डाउनलोड</a>' +
                   '<button type="button" class="btn btn-sm btn-outline admin-only" data-copy-url="' + esc(cdnUrl) + '">📋 लिंक कॉपी</button>' +
-                  (canDelete ? '<button type="button" class="btn btn-sm btn-danger" data-del-id="' + esc(c.id) + '">🗑️ हटाएं</button>' : '')
+                  pinBtnHtml + delBtnHtml
                 : '<button type="button" class="btn btn-sm btn-navy" data-view-pdf="' + esc(cdnUrl) + '" data-view-title="' + esc(c.title) + '" data-dl-pdf="' + esc(rawUrl) + '">👁️ PDF देखें</button>' +
                   '<a href="' + esc(rawUrl) + '" target="_blank" rel="noopener" download="' + esc(c.fileName || 'circular.pdf') + '" class="btn btn-sm btn-saffron">⬇️ डाउनलोड</a>' +
                   '<a href="https://wa.me/?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener" class="btn btn-sm btn-success">📲 WhatsApp</a>' +
                   '<button type="button" class="btn btn-sm btn-outline" data-copy-url="' + esc(cdnUrl) + '">📋 लिंक कॉपी</button>' +
-                  (canDelete ? '<button type="button" class="btn btn-sm btn-danger" data-del-id="' + esc(c.id) + '">🗑️ हटाएं</button>' : '');
+                  pinBtnHtml + delBtnHtml;
 
-            return '<div class="circ-card">' +
+            return '<div class="circ-card' + (c.pinned ? ' is-pinned' : '') + '">' +
                 leftThumb +
                 '<div class="circ-body">' +
                     '<div class="circ-top">' +
                         '<span class="badge badge-cat">' + esc(c.cat || (isImg ? 'स्लाइडशो फ़ोटो' : 'आदेश')) + '</span>' +
+                        (c.pinned ? '<span class="badge badge-pin">📌 स्थायी / महत्वपूर्ण</span>' : '') +
                         (isImg ? '<span class="badge badge-lock">🔒 डाउनलोड लॉक</span>' : '') +
                         (isImg && c.showInSlideshow !== false ? '<span class="badge" style="background:#dcfce7;color:#166534;">🖼️ स्लाइडशो में लाइव</span>' : '') +
                         (isNew ? '<span class="badge badge-new">● NEW</span>' : '') +
@@ -847,10 +1304,10 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         }).join('');
     }
 
-    /* GitHub API Helper (No-Cache for fresh SHA) */
-    async function ghApi(cfg, path, method, bodyObj) {
+    /* ==================== GITHUB REST + GIT DATA API (ATOMIC SINGLE COMMIT) ==================== */
+    async function ghRequest(cfg, endpointPath, method, bodyObj) {
         var m = (method || 'GET').toUpperCase();
-        var url = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + '/contents/' + path;
+        var url = 'https://api.github.com/repos/' + encodeURIComponent(cfg.owner) + '/' + encodeURIComponent(cfg.repo) + endpointPath;
         if (m === 'GET') {
             url += (url.indexOf('?') === -1 ? '?' : '&') + '_ts=' + Date.now();
         }
@@ -874,7 +1331,344 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         return json;
     }
 
-    /* Upload PDF + Update circulars/index.json on GitHub */
+    async function ghApi(cfg, path, method, bodyObj) {
+        return ghRequest(cfg, '/contents/' + path, method, bodyObj);
+    }
+
+    async function fetchLatestIndexFromGitHub(cfg) {
+        try {
+            var idxRes = await ghApi(cfg, INDEX_FILE + '?ref=' + encodeURIComponent(cfg.branch), 'GET');
+            var parsed = JSON.parse(base64ToUtf8(idxRes.content || ''));
+            return { list: Array.isArray(parsed) ? parsed : [], sha: idxRes.sha || null };
+        } catch (e) {
+            return { list: [], sha: null };
+        }
+    }
+
+    /**
+     * Atomic Single-Commit Engine using GitHub Git Data API:
+     * - Uploads all `filesToAdd` [{ filePath, base64 }] as blobs
+     * - Deletes all `pathsToDelete` [filePath, ...] via { path, mode: '100644', type: 'blob', sha: null }
+     * - Updates `circulars/index.json`
+     * ALL IN ONE SINGLE COMMIT (= 1 GitHub Pages build even for 30+ PDFs!)
+     */
+    async function commitAtomicToGitHub(cfg, filesToAdd, pathsToDelete, newIndexList, commitMessage, progressCb) {
+        if (progressCb) progressCb('🔗 GitHub ब्रांच की वर्तमान स्थिति प्राप्त की जा रही है...', 8);
+        var refData = await ghRequest(cfg, '/git/ref/heads/' + encodeURIComponent(cfg.branch), 'GET');
+        var parentCommitSha = refData.object && refData.object.sha;
+        if (!parentCommitSha) throw new Error('Branch ref नहीं मिला');
+
+        var commitData = await ghRequest(cfg, '/git/commits/' + parentCommitSha, 'GET');
+        var baseTreeSha = commitData.tree && commitData.tree.sha;
+        if (!baseTreeSha) throw new Error('Base tree नहीं मिला');
+
+        var treeItems = [];
+        var blobShasByPath = {};
+
+        // 1. Create blobs for all added files
+        var totalAdd = filesToAdd.length;
+        for (var i = 0; i < totalAdd; i++) {
+            var item = filesToAdd[i];
+            if (progressCb) {
+                var pct = 12 + Math.round(((i + 0.5) / Math.max(1, totalAdd)) * 66);
+                progressCb('⬆️ अपलोड (' + (i + 1) + '/' + totalAdd + '): ' + item.displayName + '...', pct);
+            }
+            var blobRes = await ghRequest(cfg, '/git/blobs', 'POST', {
+                content: item.base64,
+                encoding: 'base64'
+            });
+            blobShasByPath[item.filePath] = blobRes.sha;
+            treeItems.push({
+                path: item.filePath,
+                mode: '100644',
+                type: 'blob',
+                sha: blobRes.sha
+            });
+        }
+
+        // Fill real blob SHAs into newIndexList entries
+        for (var k = 0; k < newIndexList.length; k++) {
+            var p = newIndexList[k].filePath;
+            if (p && blobShasByPath[p]) newIndexList[k].sha = blobShasByPath[p];
+        }
+
+        // 2. Mark deleted old files (sha: null removes file from GitHub tree!)
+        var seenDel = {};
+        for (var d = 0; d < pathsToDelete.length; d++) {
+            var dp = String(pathsToDelete[d] || '').replace(/^\/+/, '');
+            if (!dp || seenDel[dp] || blobShasByPath[dp]) continue;
+            seenDel[dp] = true;
+            treeItems.push({
+                path: dp,
+                mode: '100644',
+                type: 'blob',
+                sha: null
+            });
+        }
+
+        // 3. Create blob for updated circulars/index.json
+        if (progressCb) progressCb('🗂️ circulars/index.json तैयार किया जा रहा है...', 82);
+        var idxBlob = await ghRequest(cfg, '/git/blobs', 'POST', {
+            content: utf8ToBase64(JSON.stringify(newIndexList, null, 2)),
+            encoding: 'base64'
+        });
+        treeItems.push({
+            path: INDEX_FILE,
+            mode: '100644',
+            type: 'blob',
+            sha: idxBlob.sha
+        });
+
+        // 4. Create new tree, commit & update branch ref
+        if (progressCb) progressCb('🌳 GitHub पर 1 सिंगल कमिट बनाया जा रहा है...', 90);
+        var newTree = await ghRequest(cfg, '/git/trees', 'POST', {
+            base_tree: baseTreeSha,
+            tree: treeItems
+        });
+
+        var newCommit = await ghRequest(cfg, '/git/commits', 'POST', {
+            message: commitMessage,
+            tree: newTree.sha,
+            parents: [parentCommitSha]
+        });
+
+        if (progressCb) progressCb('🚀 लाइव पब्लिश किया जा रहा है...', 96);
+        await ghRequest(cfg, '/git/refs/heads/' + encodeURIComponent(cfg.branch), 'PATCH', {
+            sha: newCommit.sha,
+            force: false
+        });
+
+        return { commitSha: newCommit.sha, blobShasByPath: blobShasByPath };
+    }
+
+    /* ==================== BULK UPLOAD QUEUE LOGIC ==================== */
+    function guessMetadataFromFilename(file) {
+        var rawName = String(file.name || '');
+        var isImg = /^image\//i.test(file.type) || /\.(jpe?g|png|webp|gif)$/i.test(rawName);
+        var base = rawName.replace(/\.[^.]+$/, '');
+
+        // Auto-detect date in filename (YYYY-MM-DD or DD-MM-YYYY or DD.MM.YYYY)
+        var detectedDate = $('bulk-def-date').value || new Date().toISOString().slice(0, 10);
+        var mIso = base.match(/\b(20\d{2})[-._](\d{1,2})[-._](\d{1,2})\b/);
+        var mDmy = base.match(/\b(\d{1,2})[-._](\d{1,2})[-._](20\d{2})\b/);
+        if (mIso) {
+            var mo1 = Number(mIso[2]), dy1 = Number(mIso[3]);
+            if (mo1 >= 1 && mo1 <= 12 && dy1 >= 1 && dy1 <= 31) {
+                detectedDate = mIso[1] + '-' + String(mo1).padStart(2, '0') + '-' + String(dy1).padStart(2, '0');
+            }
+        } else if (mDmy) {
+            var dy2 = Number(mDmy[1]), mo2 = Number(mDmy[2]);
+            if (mo2 >= 1 && mo2 <= 12 && dy2 >= 1 && dy2 <= 31) {
+                detectedDate = mDmy[3] + '-' + String(mo2).padStart(2, '0') + '-' + String(dy2).padStart(2, '0');
+            }
+        }
+
+        // Clean title
+        var title = base.replace(/^\d{10,14}[_-]?/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim() || rawName;
+
+        // Auto-detect category
+        var defCat = $('bulk-def-cat') ? $('bulk-def-cat').value : 'आदेश';
+        var cat = isImg ? 'स्लाइडशो फ़ोटो' : defCat;
+        if (!isImg) {
+            var lower = base.toLowerCase();
+            if (/परीक्षा|exam|time.?table|परख|प्रश्नपत्र/.test(lower)) cat = 'परीक्षा';
+            else if (/परिपत्र|circular/.test(lower)) cat = 'परिपत्र';
+            else if (/सूचना|notice|notification/.test(lower)) cat = 'सूचना';
+            else if (/आदेश|order/.test(lower)) cat = 'आदेश';
+        }
+
+        return {
+            uid: 'bq_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            file: file,
+            title: title,
+            cat: cat,
+            date: detectedDate,
+            orderNo: '',
+            pinned: false,
+            isImage: isImg,
+            showInSlideshow: isImg
+        };
+    }
+
+    function addFilesToBulkQueue(fileList) {
+        if (!fileList || !fileList.length) return;
+        var added = 0, skippedBig = 0, skippedType = 0;
+        for (var i = 0; i < fileList.length; i++) {
+            var f = fileList[i];
+            var okType = (f.type === 'application/pdf') || /\.pdf$/i.test(f.name) || /^image\//i.test(f.type) || /\.(jpe?g|png|webp|gif)$/i.test(f.name);
+            if (!okType) { skippedType++; continue; }
+            if (f.size > MAX_SINGLE_BYTES) { skippedBig++; continue; }
+            bulkQueue.push(guessMetadataFromFilename(f));
+            added++;
+        }
+        renderBulkQueue();
+        if (added) showToast('➕ ' + added + ' फ़ाइलें बल्क कतार में जुड़ गईं!');
+        if (skippedBig) showToast('⚠️ ' + skippedBig + ' फ़ाइलें 25 MB से बड़ी होने के कारण छोड़ी गईं।', 4500);
+        if (skippedType) showToast('⚠️ ' + skippedType + ' अमान्य फ़ाइलें छोड़ी गईं (केवल PDF/फ़ोटो मान्य)।', 4000);
+    }
+
+    function updateBulkCleanupPreview() {
+        var el = $('bulk-cleanup-preview');
+        if (!el) return;
+        if (!bulkQueue.length) { el.textContent = ''; return; }
+        var inBytes = 0;
+        for (var i = 0; i < bulkQueue.length; i++) inBytes += bulkQueue[i].file.size || 0;
+        var simList = bulkQueue.map(function (b) { return { id: b.uid, size: b.file.size, pinned: b.pinned }; }).concat(circulars);
+        var protect = {};
+        bulkQueue.forEach(function (b) { protect[b.uid] = true; });
+        var plan = computeAutoCleanupPlan(simList, 0, protect);
+        if (plan.toRemove.length > 0) {
+            el.style.color = '#c2410c';
+            el.textContent = '🧹 ऑटो-डिलीट सक्रिय: सीमा सुरक्षित रखने हेतु ' + plan.toRemove.length + ' सबसे पुराने PDF (' + formatSize(plan.freedBytes) + ') स्वतः हट जाएँगे।';
+        } else {
+            el.style.color = 'var(--success)';
+            el.textContent = '✅ स्टोरेज सीमा के भीतर है (' + formatSize(inBytes) + ' नया डेटा जुड़ेगा)';
+        }
+    }
+
+    function renderBulkQueue() {
+        var wrap = $('bulk-queue-wrap');
+        var body = $('bulk-queue-body');
+        var sumEl = $('bulk-queue-summary');
+        var btn = $('btn-do-bulk-upload');
+
+        var totalBytes = 0;
+        for (var i = 0; i < bulkQueue.length; i++) totalBytes += bulkQueue[i].file.size || 0;
+        sumEl.textContent = 'कतार में: ' + bulkQueue.length + ' फ़ाइलें (' + formatSize(totalBytes) + ')';
+        btn.disabled = (bulkQueue.length === 0);
+
+        if (!bulkQueue.length) {
+            wrap.style.display = 'none';
+            body.innerHTML = '';
+            updateBulkCleanupPreview();
+            return;
+        }
+
+        wrap.style.display = 'block';
+        var cats = ['आदेश', 'परिपत्र', 'सूचना', 'परीक्षा', 'स्लाइडशो फ़ोटो', 'अन्य'];
+        body.innerHTML = bulkQueue.map(function (item, idx) {
+            var catOpts = cats.map(function (c) {
+                return '<option value="' + esc(c) + '"' + (item.cat === c ? ' selected' : '') + '>' + esc(c) + '</option>';
+            }).join('');
+            return '<tr data-bq-idx="' + idx + '">' +
+                '<td style="font-weight:800;text-align:center;">' + (idx + 1) + '</td>' +
+                '<td><input type="text" data-bq-field="title" value="' + esc(item.title) + '" placeholder="शीर्षक लिखें">' +
+                    '<div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">' + (item.isImage ? '🖼️ ' : '📄 ') + esc(item.file.name) + '</div></td>' +
+                '<td><select data-bq-field="cat">' + catOpts + '</select></td>' +
+                '<td><input type="date" data-bq-field="date" value="' + esc(item.date) + '"></td>' +
+                '<td><input type="text" data-bq-field="orderNo" value="' + esc(item.orderNo) + '" placeholder="क्रमांक"></td>' +
+                '<td style="text-align:center;"><input type="checkbox" data-bq-field="pinned"' + (item.pinned ? ' checked' : '') + ' style="width:16px;height:16px;accent-color:#7c3aed;"></td>' +
+                '<td style="white-space:nowrap;font-weight:700;">' + esc(formatSize(item.file.size)) + '</td>' +
+                '<td style="text-align:center;"><button type="button" class="btn btn-sm btn-danger" data-bq-rm="' + idx + '" style="padding:3px 7px;min-height:26px;">✕</button></td>' +
+            '</tr>';
+        }).join('');
+        updateBulkCleanupPreview();
+    }
+
+    function setBulkProgress(show, msg, pct) {
+        var box = $('bulk-progress-box');
+        if (!box) return;
+        if (!show) { box.classList.remove('show'); return; }
+        box.classList.add('show');
+        $('bulk-prog-msg').textContent = msg || '⏳ प्रोसेसिंग...';
+        var p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+        $('bulk-prog-pct').textContent = p + '%';
+        $('bulk-prog-fill').style.width = p + '%';
+    }
+
+    async function runBulkUpload() {
+        if (!isLoggedIn) { showToast('⚠️ बिना शिक्षक लॉगिन के Bulk Upload नहीं किया जा सकता।'); return; }
+        var cfg = getConfig();
+        if (!cfg.owner || !cfg.repo || !cfg.token) {
+            showToast('⚠️ पहले ऊपर GitHub Username, Repo Name और Token सेव करें।');
+            return;
+        }
+        if (!bulkQueue.length) { showToast('⚠️ कृपया कम से कम 1 PDF या फ़ोटो चुनें।'); return; }
+
+        var btn = $('btn-do-bulk-upload');
+        btn.disabled = true;
+        setBulkProgress(true, '⏳ GitHub से वर्तमान सूची पढ़ी जा रही है...', 4);
+
+        try {
+            var latest = await fetchLatestIndexFromGitHub(cfg);
+            var currentList = latest.list;
+
+            var filesToAdd = [];
+            var newEntries = [];
+            var protectIds = {};
+            var baseTs = Date.now();
+
+            for (var i = 0; i < bulkQueue.length; i++) {
+                var item = bulkQueue[i];
+                setBulkProgress(true, '📖 फ़ाइल पढ़ी जा रही है (' + (i + 1) + '/' + bulkQueue.length + '): ' + item.file.name, 5 + Math.round(((i + 1) / bulkQueue.length) * 6));
+                var b64 = await fileToBase64(item.file);
+                var cleanName = item.file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+                if (!item.isImage && !/\.pdf$/i.test(cleanName)) cleanName += '.pdf';
+                var uniqId = String(baseTs + i);
+                var uniqueName = uniqId + '_' + cleanName;
+                var filePath = FOLDER_PATH + '/' + uniqueName;
+
+                filesToAdd.push({
+                    filePath: filePath,
+                    base64: b64,
+                    displayName: item.title || item.file.name
+                });
+
+                var entry = {
+                    id: uniqId,
+                    title: (item.title || '').trim() || item.file.name,
+                    cat: item.cat || (item.isImage ? 'स्लाइडशो फ़ोटो' : 'आदेश'),
+                    fileType: item.isImage ? 'image' : 'pdf',
+                    showInSlideshow: item.isImage ? true : false,
+                    date: item.date || new Date().toISOString().slice(0, 10),
+                    orderNo: (item.orderNo || '').trim(),
+                    pinned: Boolean(item.pinned),
+                    fileName: uniqueName,
+                    filePath: filePath,
+                    size: item.file.size || 0,
+                    sha: '',
+                    cdnUrl: getCdnPdfUrl(cfg, filePath),
+                    rawUrl: getRawPdfUrl(cfg, filePath),
+                    uploadedAt: new Date().toISOString()
+                };
+                newEntries.push(entry);
+                protectIds[uniqId] = true;
+            }
+
+            // Combine newest first, then run Auto-Cleanup planner
+            var combined = newEntries.concat(currentList);
+            var cleanupPlan = computeAutoCleanupPlan(combined, 0, protectIds);
+            var pathsToDelete = cleanupPlan.toRemove.map(function (v) {
+                return v.filePath || (FOLDER_PATH + '/' + v.fileName);
+            }).filter(Boolean);
+
+            var msg = 'Bulk upload ' + newEntries.length + ' circulars' + (pathsToDelete.length ? (' + auto-cleanup ' + pathsToDelete.length + ' oldest') : '');
+            await commitAtomicToGitHub(cfg, filesToAdd, pathsToDelete, cleanupPlan.remaining, msg, function (txt, pct) {
+                setBulkProgress(true, txt, pct);
+            });
+
+            circulars = cleanupPlan.remaining;
+            bulkQueue = [];
+            renderBulkQueue();
+            renderList();
+            updateStorageMeter();
+            fetchRepoStorageMeta();
+            setBulkProgress(false);
+
+            var doneMsg = '🚀 ' + newEntries.length + ' फ़ाइलें 1 सिंगल कमिट में GitHub पर लाइव हो गईं!';
+            if (pathsToDelete.length) {
+                doneMsg += ' (🧹 ऑटो-डिलीट: ' + pathsToDelete.length + ' सबसे पुराने PDF हटाकर ' + formatSize(cleanupPlan.freedBytes) + ' जगह खाली की गई)';
+            }
+            showToast(doneMsg, 6000);
+        } catch (err) {
+            setBulkProgress(false);
+            showToast('❌ बल्क अपलोड विफल: ' + err.message, 5500);
+        } finally {
+            btn.disabled = (bulkQueue.length === 0);
+        }
+    }
+
+    /* ==================== SINGLE UPLOAD (WITH AUTO-CLEANUP + SINGLE COMMIT) ==================== */
     $('upload-form').onsubmit = async function (e) {
         e.preventDefault();
         if (!isLoggedIn) {
@@ -889,7 +1683,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         var fileIn = $('up-file');
         var file = fileIn.files && fileIn.files[0];
         if (!file) { showToast('⚠️ कृपया PDF फ़ाइल चुनें।'); return; }
-        if (file.size > 25 * 1024 * 1024) {
+        if (file.size > MAX_SINGLE_BYTES) {
             showToast('⚠️ फ़ाइल 25 MB से बड़ी है। कृपया छोटी PDF चुनें।');
             return;
         }
@@ -898,11 +1692,12 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         var cat = $('up-cat').value;
         var dt = $('up-date').value || new Date().toISOString().slice(0, 10);
         var orderNo = $('up-orderno').value.trim();
+        var isPinned = $('up-pinned') ? $('up-pinned').checked : false;
 
         var btn = $('btn-do-upload');
         var prog = $('upload-progress');
         btn.disabled = true;
-        prog.textContent = '⏳ 1/3 PDF पढ़ी जा रही है...';
+        prog.textContent = '⏳ 1/3 फ़ाइल पढ़ी जा रही है...';
 
         var isImageFile = /^image\//i.test(file.type) || /\.(jpe?g|png|webp|gif)$/i.test(file.name);
         var showInSlide = isImageFile && $('up-slideshow') ? $('up-slideshow').checked : false;
@@ -911,61 +1706,58 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
             var b64 = await fileToBase64(file);
             var cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
             if (!isImageFile && !/\.pdf$/i.test(cleanName)) cleanName += '.pdf';
-            var uniqueName = Date.now() + '_' + cleanName;
+            var uniqId = String(Date.now());
+            var uniqueName = uniqId + '_' + cleanName;
             var filePath = FOLDER_PATH + '/' + uniqueName;
 
-            prog.textContent = isImageFile ? '⏳ 2/3 GitHub पर फ़ोटो अपलोड हो रही है...' : '⏳ 2/3 GitHub पर PDF अपलोड हो रही है...';
-            var putPdf = await ghApi(cfg, filePath, 'PUT', {
-                message: 'Add ' + (isImageFile ? 'photo' : 'circular PDF') + ': ' + title,
-                content: b64,
-                branch: cfg.branch
-            });
-
-            prog.textContent = '⏳ 3/3 लाइव अपडेट सूची (index.json) अपडेट हो रही है...';
-            var currentList = [];
-            var indexSha = null;
-            try {
-                var idxRes = await ghApi(cfg, INDEX_FILE + '?ref=' + encodeURIComponent(cfg.branch), 'GET');
-                indexSha = idxRes.sha;
-                currentList = JSON.parse(base64ToUtf8(idxRes.content || ''));
-                if (!Array.isArray(currentList)) currentList = [];
-            } catch (errIdx) {
-                currentList = [];
-            }
-
+            var latest = await fetchLatestIndexFromGitHub(cfg);
             var newEntry = {
-                id: String(Date.now()),
+                id: uniqId,
                 title: title,
                 cat: cat,
                 fileType: isImageFile ? 'image' : 'pdf',
                 showInSlideshow: showInSlide,
                 date: dt,
                 orderNo: orderNo,
+                pinned: isPinned,
                 fileName: uniqueName,
                 filePath: filePath,
                 size: file.size,
-                sha: (putPdf.content && putPdf.content.sha) || '',
+                sha: '',
                 cdnUrl: getCdnPdfUrl(cfg, filePath),
                 rawUrl: getRawPdfUrl(cfg, filePath),
                 uploadedAt: new Date().toISOString()
             };
-            currentList.unshift(newEntry);
 
-            var idxPayload = {
-                message: 'Update circulars index: ' + title,
-                content: utf8ToBase64(JSON.stringify(currentList, null, 2)),
-                branch: cfg.branch
-            };
-            if (indexSha) idxPayload.sha = indexSha;
-            await ghApi(cfg, INDEX_FILE, 'PUT', idxPayload);
+            var combined = [newEntry].concat(latest.list);
+            var protectIds = {};
+            protectIds[uniqId] = true;
+            var plan = computeAutoCleanupPlan(combined, 0, protectIds);
+            var pathsToDelete = plan.toRemove.map(function (v) {
+                return v.filePath || (FOLDER_PATH + '/' + v.fileName);
+            }).filter(Boolean);
 
-            circulars = currentList;
+            var msg = 'Add circular: ' + title + (pathsToDelete.length ? (' + auto-cleanup ' + pathsToDelete.length) : '');
+            await commitAtomicToGitHub(
+                cfg,
+                [{ filePath: filePath, base64: b64, displayName: title }],
+                pathsToDelete,
+                plan.remaining,
+                msg,
+                function (txt) { prog.textContent = txt; }
+            );
+
+            circulars = plan.remaining;
             renderList();
+            updateStorageMeter();
+            fetchRepoStorageMeta();
             $('upload-form').reset();
             $('up-date').value = new Date().toISOString().slice(0, 10);
             if ($('up-slideshow-wrap')) $('up-slideshow-wrap').style.display = 'none';
-            prog.textContent = '✅ सफलतापूर्वक अपलोड व लाइव हो गया!';
-            showToast('🚀 Circular PDF GitHub पर लाइव हो गई!');
+            var okMsg = '✅ सफलतापूर्वक अपलोड व लाइव हो गया!';
+            if (pathsToDelete.length) okMsg += ' (🧹 ' + pathsToDelete.length + ' पुराने PDF स्वतः हटाए गए)';
+            prog.textContent = okMsg;
+            showToast('🚀 ' + okMsg, 4800);
         } catch (err) {
             prog.textContent = '❌ त्रुटि: ' + err.message;
             showToast('❌ अपलोड विफल: ' + err.message, 5000);
@@ -974,7 +1766,60 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         }
     };
 
-    /* Delete Circular from index.json */
+    /* ==================== MANUAL CLEANUP, PIN TOGGLE & REAL FILE DELETE ==================== */
+    async function runManualCleanupNow() {
+        if (!isLoggedIn) { showToast('⚠️ पहले शिक्षक लॉगिन करें।'); return; }
+        var cfg = getConfig();
+        if (!cfg.token) { showToast('⚠️ इसके लिए GitHub Token आवश्यक है।'); return; }
+        try {
+            showToast('⏳ स्टोरेज जाँचा जा रहा है...');
+            var latest = await fetchLatestIndexFromGitHub(cfg);
+            var plan = computeAutoCleanupPlan(latest.list, 0, {});
+            if (!plan.toRemove.length) {
+                showToast('✅ स्टोरेज पहले से आपकी सुरक्षित सीमा के भीतर है — कोई पुराना PDF हटाने की ज़रूरत नहीं।');
+                return;
+            }
+            var ok = confirm('सीमा सुरक्षित रखने हेतु ' + plan.toRemove.length + ' सबसे पुराने (बिना पिन) PDF (' + formatSize(plan.freedBytes) + ') GitHub से हटाए जाएँगे।\n\nक्या आप आगे बढ़ना चाहते हैं?');
+            if (!ok) return;
+
+            var pathsToDelete = plan.toRemove.map(function (v) { return v.filePath || (FOLDER_PATH + '/' + v.fileName); }).filter(Boolean);
+            await commitAtomicToGitHub(cfg, [], pathsToDelete, plan.remaining, 'Manual storage cleanup: remove ' + pathsToDelete.length + ' oldest PDFs', null);
+            circulars = plan.remaining;
+            renderList();
+            updateStorageMeter();
+            fetchRepoStorageMeta();
+            showToast('🧹 ' + pathsToDelete.length + ' पुराने PDF हटाकर ' + formatSize(plan.freedBytes) + ' जगह खाली कर दी गई!');
+        } catch (err) {
+            showToast('❌ क्लीनअप त्रुटि: ' + err.message, 4500);
+        }
+    }
+
+    async function togglePinCircular(id) {
+        if (!isLoggedIn) { showToast('⚠️ पहले शिक्षक लॉगिन करें।'); return; }
+        var cfg = getConfig();
+        if (!cfg.token) { showToast('⚠️ इसके लिए GitHub Token आवश्यक है।'); return; }
+        try {
+            showToast('⏳ पिन स्थिति अपडेट हो रही है...');
+            var latest = await fetchLatestIndexFromGitHub(cfg);
+            var newState = false;
+            var updated = latest.list.map(function (x) {
+                if (String(x.id) === String(id)) {
+                    newState = !x.pinned;
+                    return Object.assign({}, x, { pinned: newState });
+                }
+                return x;
+            });
+            await commitAtomicToGitHub(cfg, [], [], updated, (newState ? 'Pin' : 'Unpin') + ' circular ' + id, null);
+            circulars = updated;
+            renderList();
+            updateStorageMeter();
+            showToast(newState ? '📌 पिन किया गया — अब यह ऑटो-डिलीट से सुरक्षित है!' : '📌 पिन हटाया गया');
+        } catch (err) {
+            showToast('❌ त्रुटि: ' + err.message, 4500);
+        }
+    }
+
+    /* Delete BOTH the actual PDF file on GitHub AND its entry in circulars/index.json */
     async function deleteCircular(id) {
         if (!isLoggedIn) {
             showToast('⚠️ बिना शिक्षक लॉगिन के Circular हटाया नहीं जा सकता।');
@@ -982,31 +1827,42 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         }
         var cfg = getConfig();
         if (!cfg.token) { showToast('⚠️ हटाने के लिए GitHub Token आवश्यक है।'); return; }
-        if (!confirm('क्या आप वाकई इस Circular को सूची से हटाना चाहते हैं?')) return;
+        if (!confirm('क्या आप वाकई इस Circular और इसकी PDF फ़ाइल को GitHub क्लाउड से स्थायी रूप से हटाना चाहते हैं?')) return;
         try {
-            showToast('⏳ हटाया जा रहा है...');
-            var idxRes = await ghApi(cfg, INDEX_FILE + '?ref=' + encodeURIComponent(cfg.branch), 'GET');
-            var list = JSON.parse(base64ToUtf8(idxRes.content || ''));
-            var updated = (Array.isArray(list) ? list : []).filter(function (x) { return String(x.id) !== String(id); });
-            await ghApi(cfg, INDEX_FILE, 'PUT', {
-                message: 'Remove circular ' + id,
-                content: utf8ToBase64(JSON.stringify(updated, null, 2)),
-                sha: idxRes.sha,
-                branch: cfg.branch
-            });
+            showToast('⏳ फ़ाइल व प्रविष्टि GitHub से हटाई जा रही है...');
+            var latest = await fetchLatestIndexFromGitHub(cfg);
+            var target = latest.list.find(function (x) { return String(x.id) === String(id); });
+            var updated = latest.list.filter(function (x) { return String(x.id) !== String(id); });
+            var delPaths = target ? [target.filePath || (FOLDER_PATH + '/' + target.fileName)] : [];
+            await commitAtomicToGitHub(cfg, [], delPaths, updated, 'Delete circular & PDF ' + id, null);
             circulars = updated;
             renderList();
-            showToast('🗑️ Circular सफलतापूर्वक हटा दिया गया।');
+            updateStorageMeter();
+            fetchRepoStorageMeta();
+            showToast('🗑️ Circular और PDF फ़ाइल दोनों GitHub से हटा दी गईं (स्टोरेज खाली हुई)!');
         } catch (err) {
             showToast('❌ त्रुटि: ' + err.message, 4500);
         }
     }
 
-    /* Events */
+    /* ==================== UI EVENTS ==================== */
     $('btn-toggle-admin').onclick = function () { $('admin-panel').classList.toggle('open'); };
     $('btn-close-admin').onclick = function () { $('admin-panel').classList.remove('open'); };
     $('btn-toggle-guide').onclick = function () { $('guide-box').classList.toggle('open'); };
     $('btn-refresh').onclick = function () { loadCirculars(); showToast('🔄 रिफ्रेश किया गया!'); };
+
+    $('tab-bulk-up').onclick = function () {
+        $('tab-bulk-up').classList.add('active');
+        $('tab-single-up').classList.remove('active');
+        $('view-bulk-up').style.display = 'block';
+        $('view-single-up').style.display = 'none';
+    };
+    $('tab-single-up').onclick = function () {
+        $('tab-single-up').classList.add('active');
+        $('tab-bulk-up').classList.remove('active');
+        $('view-single-up').style.display = 'block';
+        $('view-bulk-up').style.display = 'none';
+    };
 
     $('btn-save-gh').onclick = function () {
         var cfg = {
@@ -1025,6 +1881,96 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         loadCirculars();
     };
 
+    $('btn-save-cleanup-cfg').onclick = function () {
+        var limitMb = Math.max(20, Math.min(900, Number($('cfg-limit-mb').value) || 750));
+        var maxFiles = Math.max(0, Math.min(2000, Number($('cfg-max-files').value) || 0));
+        var autoCleanup = $('cfg-auto-cleanup').checked;
+        try {
+            localStorage.setItem(LS_CLEANUP_KEY, JSON.stringify({
+                autoCleanup: autoCleanup,
+                limitMb: limitMb,
+                maxFiles: maxFiles
+            }));
+        } catch (e) {}
+        $('cfg-limit-mb').value = String(limitMb);
+        $('cfg-max-files').value = String(maxFiles);
+        updateStorageMeter();
+        showToast('✅ ऑटो-डिलीट नियम सेव हो गए (' + limitMb + ' MB सीमा)!');
+    };
+    $('btn-run-cleanup-now').onclick = runManualCleanupNow;
+
+    /* Bulk Dropzone & Queue Events */
+    $('btn-pick-bulk').onclick = function (e) { e.stopPropagation(); $('bulk-file-input').click(); };
+    $('bulk-dropzone').onclick = function () { $('bulk-file-input').click(); };
+    $('bulk-file-input').onchange = function () {
+        if (this.files && this.files.length) addFilesToBulkQueue(this.files);
+        this.value = '';
+    };
+    $('bulk-dropzone').addEventListener('dragover', function (e) {
+        e.preventDefault();
+        $('bulk-dropzone').classList.add('dragover');
+    });
+    $('bulk-dropzone').addEventListener('dragleave', function () {
+        $('bulk-dropzone').classList.remove('dragover');
+    });
+    $('bulk-dropzone').addEventListener('drop', function (e) {
+        e.preventDefault();
+        $('bulk-dropzone').classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+            addFilesToBulkQueue(e.dataTransfer.files);
+        }
+    });
+
+    $('btn-bulk-apply-all').onclick = function () {
+        if (!bulkQueue.length) return;
+        var defCat = $('bulk-def-cat').value;
+        var defDate = $('bulk-def-date').value;
+        bulkQueue.forEach(function (it) {
+            if (!it.isImage) it.cat = defCat;
+            if (defDate) it.date = defDate;
+        });
+        renderBulkQueue();
+        showToast('✅ सभी ' + bulkQueue.length + ' फ़ाइलों पर श्रेणी व दिनांक लागू हो गए!');
+    };
+    $('btn-bulk-clear').onclick = function () {
+        if (!bulkQueue.length) return;
+        bulkQueue = [];
+        renderBulkQueue();
+        showToast('🗑️ बल्क कतार साफ़ की गई');
+    };
+    $('bulk-queue-body').addEventListener('input', function (e) {
+        var tr = e.target.closest('tr[data-bq-idx]');
+        if (!tr) return;
+        var idx = Number(tr.getAttribute('data-bq-idx'));
+        var field = e.target.getAttribute('data-bq-field');
+        if (!bulkQueue[idx] || !field) return;
+        if (field === 'pinned') bulkQueue[idx].pinned = e.target.checked;
+        else bulkQueue[idx][field] = e.target.value;
+    });
+    $('bulk-queue-body').addEventListener('change', function (e) {
+        var tr = e.target.closest('tr[data-bq-idx]');
+        if (!tr) return;
+        var idx = Number(tr.getAttribute('data-bq-idx'));
+        var field = e.target.getAttribute('data-bq-field');
+        if (!bulkQueue[idx] || !field) return;
+        if (field === 'pinned') {
+            bulkQueue[idx].pinned = e.target.checked;
+            updateBulkCleanupPreview();
+        } else {
+            bulkQueue[idx][field] = e.target.value;
+        }
+    });
+    $('bulk-queue-body').addEventListener('click', function (e) {
+        var rm = e.target.closest('[data-bq-rm]');
+        if (!rm) return;
+        var idx = Number(rm.getAttribute('data-bq-rm'));
+        if (!isNaN(idx)) {
+            bulkQueue.splice(idx, 1);
+            renderBulkQueue();
+        }
+    });
+    $('btn-do-bulk-upload').onclick = runBulkUpload;
+
     $('search-input').oninput = renderList;
     $('cat-pills').addEventListener('click', function (e) {
         var btn = e.target.closest('.pill');
@@ -1041,6 +1987,9 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         var isImg = f && (/^image\//i.test(f.type) || /\.(jpe?g|png|webp|gif)$/i.test(f.name));
         if ($('up-slideshow-wrap')) $('up-slideshow-wrap').style.display = isImg ? 'block' : 'none';
         if (isImg && $('up-slideshow')) $('up-slideshow').checked = true;
+        if (f && !$('up-title').value.trim()) {
+            $('up-title').value = f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+        }
     };
 
     $('circular-list').addEventListener('click', function (e) {
@@ -1079,6 +2028,11 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
             showToast('📋 स्थायी PDF लिंक कॉपी हो गया!');
             return;
         }
+        var pBtn = e.target.closest('[data-pin-id]');
+        if (pBtn) {
+            togglePinCircular(pBtn.getAttribute('data-pin-id'));
+            return;
+        }
         var dBtn = e.target.closest('[data-del-id]');
         if (dBtn) {
             deleteCircular(dBtn.getAttribute('data-del-id'));
@@ -1107,7 +2061,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         });
     });
 
-    /* Firebase Auth (index.html के समान लॉगिन सिस्टम) */
+    /* Firebase Auth */
     function updateAuthUI(user) {
         isLoggedIn = !!user;
         document.body.classList.toggle('admin-logged-in', isLoggedIn);
@@ -1123,6 +2077,7 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
             }
         }
         renderList();
+        if (isLoggedIn) updateStorageMeter();
     }
 
     try {
@@ -1174,11 +2129,11 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
         btn.disabled = true;
         $('err-login').textContent = '⏳ लॉगिन हो रहा है...';
         fbAuth.signInWithEmailAndPassword(em, pw)
-            .then(function (cred) {
+            .then(function () {
                 $('modal-login').classList.remove('open');
-                showToast('✅ शिक्षक लॉगिन सफल! अब आप Circular अपलोड कर सकते हैं।');
+                showToast('✅ शिक्षक लॉगिन सफल! अब आप Single या Bulk PDF अपलोड कर सकते हैं।');
             })
-            .catch(function (err) {
+            .catch(function () {
                 $('err-login').textContent = '❌ ईमेल या पासवर्ड गलत है।';
             })
             .finally(function () {
@@ -1187,7 +2142,9 @@ body:not(.admin-logged-in) .img-shield-wrap::after {
     };
 
     /* Init */
-    $('up-date').value = new Date().toISOString().slice(0, 10);
+    var todayIso = new Date().toISOString().slice(0, 10);
+    $('up-date').value = todayIso;
+    if ($('bulk-def-date')) $('bulk-def-date').value = todayIso;
     fillConfigInputs();
     loadCirculars();
 })();
