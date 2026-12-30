@@ -310,19 +310,22 @@ body.dark .viewer-wrap { background: #0F172A; }
   border-bottom: 2px solid var(--orange);
 }
 .pdf-canvas-stack {
-  display: flex; flex-direction: column; align-items: center; gap: 12px;
-  padding: 10px; max-height: 78vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: block; width: 100%; padding: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch;
 }
 .pdf-page-card {
-  width: 100%; max-width: 820px; background: #fff; border-radius: 8px;
-  overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, .18); border: 1px solid #CBD5E1;
+  width: 100%; max-width: 860px; margin: 0 auto 14px; background: #fff; border-radius: 9px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .18); border: 1px solid #CBD5E1;
+  flex-shrink: 0; overflow: visible;
 }
+.pdf-page-card:last-child { margin-bottom: 0; }
 .pdf-page-lbl {
   background: #F1F5F9; color: #0F2B5B; font-size: 11px; font-weight: 800;
-  padding: 4px 10px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between;
+  padding: 5px 10px; border-bottom: 1px solid #E2E8F0; border-radius: 8px 8px 0 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
 }
 .pdf-page-img, .pdf-canvas-stack canvas {
-  width: 100%; max-width: 100%; height: auto !important; display: block; background: #fff;
+  width: 100% !important; max-width: 100% !important; height: auto !important;
+  display: block; background: #fff; border-radius: 0 0 8px 8px;
 }
 .gov-ctrl-bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
@@ -709,15 +712,59 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
     </div>
   </section>
 
-  <!-- ==================== TAB 3: RAJASTHAN GOVT CALENDAR (NATIVE, CLEAN, AD-FREE) ==================== -->
+  <!-- ==================== TAB 3: RAJASTHAN GOVT CALENDAR (AUTO-UPDATING, UNLIMITED YEARS, AD-FREE) ==================== -->
   <section id="pane-gov" style="display:none;">
+    <!-- Admin-Only Rajasthan Govt Calendar (GAD) Upload & Auto-Sync Card -->
+    <div class="card no-print" id="adminGovUploadCard" style="display:none;border-left:5px solid var(--navy);">
+      <h2>
+        <span>📤 एडमिन: नया राजस्थान सरकार कैलेंडर (GAD आदेश PDF / फोटो) अपलोड व ऑटो-सिंक</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-green btn-sm" onclick="openGovAddHolidayModal()">➕ अवकाश जोड़ें</button>
+          <button type="button" class="btn btn-purple btn-sm" id="btnPublishGovJson" onclick="publishGovCalendarLive()">☁️ GitHub व क्लाउड पर लाइव करें</button>
+        </span>
+      </h2>
+      <div style="font-size:12.2px;color:var(--muted);margin-bottom:10px;">
+        जब भी राजस्थान सरकार (GAD) द्वारा <b>2027, 2028, 2029, 2030...</b> का नया राजपत्रित/ऐच्छिक अवकाश आदेश PDF या फोटो जारी हो, यहाँ अपलोड करें — वर्ष अपने-आप पहचानकर <b>राजस्थान सरकार कैलेंडर व शिविरा पंचांग दोनों में ऑटो-अपडेट</b> हो जाएगा।
+      </div>
+      <div class="grid-2">
+        <div class="upload-zone" id="govDropZone" style="padding:12px;">
+          <strong style="display:block;font-size:13.5px;color:var(--navy);margin-bottom:4px;">📄 राजस्थान GAD अवकाश आदेश PDF या फोटो चुनें</strong>
+          <div style="font-size:11.6px;color:var(--muted);margin-bottom:8px;">Kruti Dev / Unicode PDF या फोटो (JPG, PNG) — वर्ष व सभी राजपत्रित/ऐच्छिक अवकाश स्वतः पढ़े जाएँगे</div>
+          <input type="file" id="govFileInput" accept="application/pdf,.pdf,image/*" onchange="handleGovCalendarUpload(event)" style="max-width:340px;margin:auto;background:var(--card);">
+          <div style="margin-top:8px;">
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.8px;font-weight:700;cursor:pointer;">
+              <input type="checkbox" id="chkSyncGovToShivira" checked style="width:auto;"> शिविरा पंचांग व MDM कैलेंडर में भी राजपत्रित अवकाश ऑटो-अपडेट करें
+            </label>
+          </div>
+          <div class="progress-box" id="govSyncProgressBox">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--royal);">
+              <span id="govSyncProgressMsg">⏳ GAD कैलेंडर पढ़ा जा रहा है...</span>
+              <span id="govSyncProgressPct">0%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="govSyncProgressFill"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="field" style="margin-bottom:6px;">
+            <label for="govPasteText">📝 या नए वर्ष की अवकाश सूची पेस्ट कर तुरंत ऑटो-अपडेट करें:</label>
+            <textarea id="govPasteText" rows="3" placeholder="जैसे (वर्ष 2028):&#10;26 जनवरी 2028 गणतंत्र दिवस (राजपत्रित)&#10;14 जनवरी 2028 मकर संक्रान्ति (ऐच्छिक)"></textarea>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-green btn-sm" onclick="runGovTextAutoSync()">⚡ टेक्स्ट से ऑटो-अपडेट करें</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetGovYearCustom()">↺ इस वर्ष के कस्टम बदलाव रीसेट</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <h2>
         <span id="govCalHeading">🏛️ राजस्थान सरकार कैलेंडर — राजपत्रित व ऐच्छिक अवकाश</span>
         <span class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <div class="gov-yr-group">
-            <button type="button" class="gov-yr-btn active" id="govYr2026" onclick="setGovYear(2026)">2026</button>
-            <button type="button" class="gov-yr-btn" id="govYr2027" onclick="setGovYear(2027)">2027</button>
+          <div class="gov-yr-group" style="align-items:center;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepGovYear(-1)" title="पिछला वर्ष">◀</button>
+            <select id="govYearSel" style="width:auto;min-width:92px;padding:6px 10px;font-weight:800;font-size:13px;" onchange="onGovYearSelectChange()"></select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="stepGovYear(1)" title="अगला वर्ष">▶</button>
           </div>
           <div class="gov-yr-group">
             <button type="button" class="gov-yr-btn active" id="govViewMonth" onclick="setGovView('month')">📅 माहवार</button>
@@ -727,6 +774,9 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
         </span>
       </h2>
 
+      <!-- Quick Year Pills (Auto-expands for future years 2026, 2027, 2028, 2029, 2030+) -->
+      <div class="m-pills no-print" id="govYearPills" style="margin-bottom:8px;"></div>
+
       <!-- Month Selector for Month View -->
       <div class="gov-ctrl-bar no-print" id="govMonthNavBar">
         <div class="month-controls">
@@ -735,7 +785,7 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
           <button type="button" class="btn btn-outline btn-sm" onclick="stepGovMonth(1)">अगला ▶</button>
           <button type="button" class="btn btn-blue btn-sm" onclick="jumpGovToday()">📍 वर्तमान माह</button>
         </div>
-        <div id="govMonthStatsBadge" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+        <div id="govMonthStatsBadge" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
       </div>
 
       <!-- 12-Month Quick Pills -->
@@ -746,7 +796,7 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
 
       <div class="legend">
         <span style="color:#DC2626;"><span class="lg-dot" style="background:#FEF2F2;border:1.5px solid #DC2626;"></span>रविवारीय अवकाश (रवि)</span>
-        <span style="color:#DC2626;"><span class="lg-dot" style="background:#FEE2E2;border:1.5px solid #DC2626;"></span>राजपत्रित अवकाश (राजपत्रित)</span>
+        <span style="color:#DC2626;"><span class="lg-dot" style="background:#FEE2E2;border:1.5px solid #DC2626;"></span>राजपत्रित अवकाश (अवकाश)</span>
         <span><span class="lg-dot" style="background:#FFFFFF;border:1.5px solid #94A3B8;"></span>कार्यदिवस (नीला डॉट = ऐच्छिक अवकाश विवरण नीचे)</span>
       </div>
     </div>
@@ -754,20 +804,21 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
     <!-- Clean Annual Holiday Details Table (ONLY Calendar & Holiday Details — No Play Store / App Download Ads) -->
     <div class="card">
       <h2>
-        <span id="govListHeading">📋 राजस्थान सरकार अवकाश विवरण — वर्ष 2026</span>
+        <span id="govListHeading">📋 राजस्थान सरकार अवकाश विवरण</span>
         <span class="no-print filter-pills" style="margin:0;">
           <button type="button" class="f-pill active" id="govFltAll" onclick="setGovHolidayFilter('all')">सभी</button>
           <button type="button" class="f-pill" id="govFltGaz" onclick="setGovHolidayFilter('gaz')" style="color:#DC2626;">🔴 राजपत्रित</button>
           <button type="button" class="f-pill" id="govFltRh" onclick="setGovHolidayFilter('rh')" style="color:var(--blue);">🔵 ऐच्छिक</button>
         </span>
       </h2>
+      <div id="govSourceNote" style="font-size:11.8px;color:var(--muted);margin-bottom:6px;font-weight:700;"></div>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>दिनांक</th><th>वार</th><th>प्रकार</th><th>अवकाश विवरण</th></tr></thead>
+          <thead><tr><th>दिनांक</th><th>वार</th><th>प्रकार</th><th>अवकाश विवरण</th><th class="no-print" id="thGovAction" style="display:none;">क्रिया</th></tr></thead>
           <tbody id="govHolidayRows"></tbody>
         </table>
       </div>
-      <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">नोट: मुस्लिम त्यौहार (ईद-उल-फितर, ईद-उल-जुहा, मोहर्रम, बारावफात) चाँद दिखाई देने के अनुसार परिवर्तनीय हैं। स्थानीय अवकाश जिला कलक्टर द्वारा पृथक से घोषित किए जाते हैं।</div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:8px;">नोट: मुस्लिम त्यौहार (ईद-उल-फितर, ईद-उल-जुहा, मोहर्रम, बारावफात) चाँद दिखाई देने के अनुसार परिवर्तनीय हैं। स्थानीय अवकाश जिला कलक्टर द्वारा पृथक से घोषित किए जाते हैं। आगामी वर्षों का नया GAD आदेश अपलोड होते ही यह कैलेंडर व शिविरा पंचांग स्वतः अपडेट हो जाते हैं।</div>
     </div>
   </section>
 </main>
@@ -817,6 +868,42 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
           <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('eventModal')">रद्द करें</button>
           <button type="submit" class="btn btn-green btn-sm">💾 संशोधन सेव करें</button>
         </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Add/Edit Rajasthan Govt Calendar Holiday Modal -->
+<div id="govHolModal" class="modal-bg no-print">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="govHolModalTitle">➕ राजस्थान सरकार अवकाश जोड़ें / एडिट</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('govHolModal')">✕</button>
+    </div>
+    <form onsubmit="submitGovHolidayForm(event)">
+      <div class="field">
+        <label for="govHolDate">दिनांक *</label>
+        <input type="date" id="govHolDate" required>
+      </div>
+      <div class="field">
+        <label for="govHolType">अवकाश प्रकार *</label>
+        <select id="govHolType">
+          <option value="gaz">🔴 राजपत्रित अवकाश (Gazetted Holiday)</option>
+          <option value="rh">🔵 ऐच्छिक अवकाश (Restricted Holiday)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="govHolName">अवकाश विवरण *</label>
+        <input type="text" id="govHolName" required placeholder="जैसे: महाशिवरात्रि / दीपावली / होली">
+      </div>
+      <div style="margin:8px 0;">
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="chkGovSingleToShivira" checked style="width:auto;"> राजपत्रित अवकाश को शिविरा पंचांग में भी सिंक करें
+        </label>
+      </div>
+      <div style="display:flex;gap:7px;justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('govHolModal')">रद्द करें</button>
+        <button type="submit" class="btn btn-green btn-sm">💾 सेव करें</button>
       </div>
     </form>
   </div>
@@ -1834,7 +1921,7 @@ const LS_STATE = 'gyanora_shivira_synced_v2';
 const LS_GH = 'gyanora_shivira_gh_cfg_v1';
 
 let customHols = {};
-let shiviraStore = { syncedEvents: {}, monthDocs: {} };
+let shiviraStore = { syncedEvents: {}, monthDocs: {}, govCalendarCustom: {} };
 let localDocCache = {};
 let activeTab = 'cal';
 let fbApp = null, fbAuth = null, fbDb = null, currentAdmin = null;
@@ -1846,6 +1933,7 @@ try {
   if (s && typeof s === 'object') {
     shiviraStore.syncedEvents = s.syncedEvents || {};
     shiviraStore.monthDocs = s.monthDocs || {};
+    shiviraStore.govCalendarCustom = s.govCalendarCustom || {};
   }
 } catch (e) {}
 
@@ -1995,6 +2083,8 @@ function applyAdminUiVisibility() {
   if (emailLbl) emailLbl.textContent = isAdm ? (currentAdmin.email || '') : '';
 
   setDisp('adminUploadCard', isAdm ? 'block' : 'none');
+  setDisp('adminGovUploadCard', isAdm ? 'block' : 'none');
+  setDisp('thGovAction', isAdm ? '' : 'none');
   setDisp('publicDocLockNotice', isAdm ? 'none' : 'flex');
   setDisp('btnAddEventCal', isAdm ? 'inline-flex' : 'none');
   setDisp('btnResetMonthCal', isAdm ? 'inline-flex' : 'none');
@@ -2010,6 +2100,7 @@ function applyAdminUiVisibility() {
   if (!isAdm) {
     closeModal('eventModal');
     closeModal('ghModal');
+    closeModal('govHolModal');
     setDisp('syncReviewWrap', 'none');
   }
 }
@@ -3222,10 +3313,12 @@ async function handleFullShiviraPdfUpload(ev) {
       }
     }
 
+    syncShiviraHolidaysToGovCalendar(parsed.items);
     persistLocalStore();
     renderMonthPills();
     renderCal();
     renderAnnualCal();
+    if (activeTab === 'gov') renderGovCalendar();
     await renderMonthDocPane(true);
 
     lastDraftSyncItems = parsed.items;
@@ -3708,13 +3801,57 @@ async function removeMonthDoc() {
 
 let docRenderSeq = 0;
 let activeDocBlobUrl = '';
-let activePdfState = null; // { blob, totalPages, curStart, curEnd, showAll }
+let activePdfState = null; // { blob, totalPages, minPage, maxPage, curStart, curEnd, isStandaloneMonthly }
+let docViewerZoomPct = 100;
 
 function revokePrevDocBlobUrl() {
   if (activeDocBlobUrl) {
     try { URL.revokeObjectURL(activeDocBlobUrl); } catch (e) {}
     activeDocBlobUrl = '';
   }
+}
+
+function adjustDocViewerZoom(deltaOrExact, isExact) {
+  docViewerZoomPct = isExact ? Number(deltaOrExact) : (docViewerZoomPct + Number(deltaOrExact));
+  docViewerZoomPct = Math.max(50, Math.min(200, docViewerZoomPct));
+  const lbl = document.getElementById('docZoomLbl');
+  if (lbl) lbl.textContent = docViewerZoomPct + '%';
+  document.querySelectorAll('#docViewerWrap .pdf-page-card').forEach(card => {
+    if (docViewerZoomPct === 100) {
+      card.style.width = '100%';
+      card.style.maxWidth = '860px';
+    } else {
+      card.style.width = docViewerZoomPct + '%';
+      card.style.maxWidth = (docViewerZoomPct > 100 ? 'none' : '860px');
+    }
+  });
+}
+
+async function fetchPdfBlobSmart(url) {
+  const cleanUrl = String(url || '').trim();
+  const candidates = [cleanUrl];
+  const ghMatch = cleanUrl.match(/^https?:\/\/([a-zA-Z0-9-]+)\.github\.io\/(.+)$/i);
+  if (ghMatch) {
+    const owner = ghMatch[1];
+    const relPath = ghMatch[2].split('?')[0];
+    const cfg = getGhCfg();
+    const repo = (cfg && cfg.repo) ? cfg.repo : `${owner}.github.io`;
+    const branch = (cfg && cfg.branch) ? cfg.branch : 'main';
+    candidates.push(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${relPath}`);
+  }
+  let lastErr = null;
+  for (const u of candidates) {
+    try {
+      const sep = u.includes('?') ? '&' : '?';
+      const resp = await fetch(`${u}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const b = await resp.blob();
+      if (b && b.size > 200) return b;
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr || new Error('PDF लोड नहीं हो सकी');
 }
 
 async function openPdfDocumentRobust(bytes) {
@@ -3733,7 +3870,7 @@ async function openPdfDocumentRobust(bytes) {
   }
 }
 
-async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqId) {
+async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqId, isStandaloneMonthly) {
   const mySeq = (typeof seqId === 'number') ? seqId : ++docRenderSeq;
   const bytes = await blob.arrayBuffer();
   if (mySeq !== docRenderSeq) return;
@@ -3742,18 +3879,17 @@ async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqI
   if (mySeq !== docRenderSeq) { try { await pdf.destroy(); } catch (e) {} return; }
 
   const totalPages = Math.max(1, pdf.numPages || 1);
-  let pFrom = Number(pageStart) || 1;
-  if (pFrom < 1 || pFrom > totalPages) pFrom = 1;
-  let pTo = Number(pageEnd) || Math.min(totalPages, pFrom + 2);
-  if (pTo < pFrom) pTo = pFrom;
-  if (pTo > totalPages) pTo = totalPages;
-  // Cap single batch to 5 pages so mobile RAM stays smooth
-  if (pTo - pFrom > 4) pTo = pFrom + 4;
+  let minP = isStandaloneMonthly ? 1 : Math.max(1, Number(pageStart) || 1);
+  let maxP = isStandaloneMonthly ? totalPages : ((Number(pageEnd) && Number(pageEnd) >= minP) ? Math.min(totalPages, Number(pageEnd)) : totalPages);
+  if (minP > totalPages) minP = 1;
+  if (maxP < minP) maxP = totalPages;
 
-  const minP = Math.max(1, Number(pageStart) || 1);
-  const maxP = Math.min(totalPages, Number(pageEnd) || totalPages);
+  let pFrom = minP;
+  let pTo = Math.min(maxP, pFrom + 5);
+
   const monthPageCount = Math.max(1, maxP - minP + 1);
-  activePdfState = { blob, totalPages, minPage: minP, maxPage: maxP, curStart: pFrom, curEnd: pTo };
+  activePdfState = { blob, totalPages, minPage: minP, maxPage: maxP, curStart: pFrom, curEnd: pTo, isStandaloneMonthly: Boolean(isStandaloneMonthly) };
+  docViewerZoomPct = 100;
 
   container.innerHTML = '';
 
@@ -3762,13 +3898,16 @@ async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqI
   const navBar = document.createElement('div');
   navBar.className = 'pdf-nav-bar no-print';
   navBar.innerHTML = `
-    <span>📄 इस माह की PDF — पेज ${relFrom}${relTo > relFrom ? '–' + relTo : ''} / ${monthPageCount}</span>
-    <div style="display:flex;gap:5px;flex-wrap:wrap;">
-      ${monthPageCount > 1 ? `
-        <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11.5px;" onclick="stepDocViewerPage(-1)" ${pFrom <= minP ? 'disabled' : ''}>◀ पिछला पेज</button>
-        <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11.5px;" onclick="stepDocViewerPage(1)" ${pTo >= maxP ? 'disabled' : ''}>अगला पेज ▶</button>
+    <span>📄 इस माह की PDF — कुल ${monthPageCount} पेज (${relFrom}${relTo > relFrom ? '–' + relTo : ''})</span>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="adjustDocViewerZoom(-15, false)" title="ज़ूम आउट">➖</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:11px;" id="docZoomLbl" onclick="adjustDocViewerZoom(100, true)" title="स्क्रीन फिट करें">100%</button>
+      <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="adjustDocViewerZoom(15, false)" title="ज़ूम इन">➕</button>
+      ${monthPageCount > 6 ? `
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="stepDocViewerPage(-1)" ${pFrom <= minP ? 'disabled' : ''}>◀</button>
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:3px 7px;font-size:11.5px;" onclick="stepDocViewerPage(1)" ${pTo >= maxP ? 'disabled' : ''}>▶</button>
       ` : ''}
-      <button type="button" class="btn btn-orange btn-sm" style="padding:4px 8px;font-size:11.5px;" onclick="renderMonthDocPane(true)">🔄 रिफ्रेश</button>
+      <button type="button" class="btn btn-orange btn-sm" style="padding:3px 8px;font-size:11.5px;" onclick="renderMonthDocPane(true)">🔄 रिफ्रेश</button>
     </div>
   `;
   container.appendChild(navBar);
@@ -3777,9 +3916,9 @@ async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqI
   stack.className = 'pdf-canvas-stack';
   container.appendChild(stack);
 
-  const availW = Math.max(container.clientWidth || window.innerWidth || 360, 320);
+  const availW = Math.max(container.clientWidth || document.documentElement.clientWidth || 360, 320);
   const dpr = Math.min(window.devicePixelRatio || 1.5, 2);
-  const targetPxW = Math.min(Math.max(availW * dpr, 760), 1350);
+  const targetPxW = Math.min(Math.max(availW * dpr, 900), 1500);
 
   let renderedAny = false;
   try {
@@ -3787,7 +3926,7 @@ async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqI
       if (mySeq !== docRenderSeq) return;
       const page = await pdf.getPage(p);
       const baseVp = page.getViewport({ scale: 1 });
-      const scale = Math.min(2.2, Math.max(1.25, targetPxW / Math.max(200, baseVp.width)));
+      const scale = Math.min(2.4, Math.max(1.35, targetPxW / Math.max(200, baseVp.width)));
       const vp = page.getViewport({ scale });
 
       const canvas = document.createElement('canvas');
@@ -3803,17 +3942,16 @@ async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqI
 
       const card = document.createElement('div');
       card.className = 'pdf-page-card';
-      card.innerHTML = `<div class="pdf-page-lbl"><span>शिविरा पंचांग — पेज ${(p - minP) + 1} / ${monthPageCount}</span><span>ज़ूम करने हेतु पिंच करें</span></div>`;
+      card.innerHTML = `<div class="pdf-page-lbl"><span>शिविरा पंचांग — पेज ${(p - minP) + 1} / ${monthPageCount}</span><span>स्क्रीन फिट (100%)</span></div>`;
 
-      // Convert offscreen canvas to crisp <img> — prevents Android Chrome blank GPU canvas bug!
       let usedImg = false;
       try {
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.93);
         if (dataUrl && dataUrl.length > 200) {
           const img = document.createElement('img');
           img.className = 'pdf-page-img';
           img.src = dataUrl;
-          img.alt = `शिविरा पंचांग पेज ${p}`;
+          img.alt = `शिविरा पंचांग पेज ${(p - minP) + 1}`;
           card.appendChild(img);
           canvas.width = 0;
           canvas.height = 0;
@@ -3838,18 +3976,19 @@ async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqI
   if (!renderedAny && mySeq === docRenderSeq) {
     throw new Error('PDF पेज रेंडर नहीं हो सका');
   }
+  return totalPages;
 }
 
 async function stepDocViewerPage(delta) {
   if (!activePdfState || !activePdfState.blob) return;
-  const { blob, minPage, maxPage, curStart, curEnd } = activePdfState;
+  const { blob, minPage, maxPage, curStart, curEnd, isStandaloneMonthly } = activePdfState;
   const nextPage = delta > 0 ? Math.min(maxPage, curEnd + 1) : Math.max(minPage, curStart - 1);
   const viewer = document.getElementById('docViewerWrap');
   const mySeq = ++docRenderSeq;
   viewer.innerHTML = `<div class="viewer-empty">⏳ पेज ${(nextPage - minPage) + 1} लोड हो रहा है...</div>`;
   try {
-    await renderPdfBlobOnCanvases(blob, viewer, nextPage, nextPage, mySeq);
-    if (activePdfState) { activePdfState.minPage = minPage; activePdfState.maxPage = maxPage; }
+    await renderPdfBlobOnCanvases(blob, viewer, nextPage, nextPage, mySeq, false);
+    if (activePdfState) { activePdfState.minPage = minPage; activePdfState.maxPage = maxPage; activePdfState.isStandaloneMonthly = isStandaloneMonthly; }
   } catch (e) {
     viewer.innerHTML = `<div class="viewer-empty">⚠️ पेज लोड करने में समस्या आई। <br><button type="button" class="btn btn-orange btn-sm" style="margin-top:8px;" onclick="renderMonthDocPane(true)">🔄 पुनः प्रयास करें</button></div>`;
   }
@@ -3880,8 +4019,20 @@ async function downloadMonthPdfDirect(mKey) {
     return;
   }
   if (meta && meta.url) {
-    window.open(meta.url.replace('/preview', '/view'), '_blank', 'noopener');
-    return;
+    try {
+      const b = await fetchPdfBlobSmart(meta.url);
+      const u = URL.createObjectURL(b);
+      const a = document.createElement('a');
+      a.href = u;
+      a.download = meta.name || `shivira-${mKey}.pdf`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(u), 2000);
+      showToast(`⬇️ ${a.download} डाउनलोड हो गई ✓`);
+      return;
+    } catch (e) {
+      window.open(meta.url.replace('/preview', '/view'), '_blank', 'noopener');
+      return;
+    }
   }
   showToast('इस माह की PDF अभी उपलब्ध नहीं है');
 }
@@ -3897,7 +4048,7 @@ function renderMonthlyPdfDirectory() {
     const meta = shiviraStore.monthDocs[mo.key];
     const hasDoc = Boolean(meta);
     if (hasDoc) availCount++;
-    const pgCnt = (meta && meta.pageCount) ? meta.pageCount : ((meta && meta.pageStart && meta.pageEnd) ? (meta.pageEnd - meta.pageStart + 1) : 0);
+    const pgCnt = (meta && meta.pageCount) ? meta.pageCount : ((meta && meta.pageStart && meta.pageEnd && meta.pageEnd >= meta.pageStart) ? (meta.pageEnd - meta.pageStart + 1) : 0);
     const metaTxt = hasDoc
       ? (meta.type === 'image' ? '🖼️ फोटो उपलब्ध' : `📄 अलग PDF${pgCnt ? ` (${pgCnt} पेज)` : ''}`)
       : 'अभी अपलोड नहीं';
@@ -3924,14 +4075,16 @@ async function renderMonthDocPane(forceRender) {
   document.getElementById('uploadHeading').textContent = `📤 ${mo.name} — शिविरा पंचांग PDF / फोटो अपलोड व ऑटो-सिंक (एडमिन)`;
   renderMonthlyPdfDirectory();
   const meta = shiviraStore.monthDocs[mo.key];
-  const pgCnt = (meta && meta.pageCount) ? meta.pageCount : ((meta && meta.pageStart && meta.pageEnd) ? (meta.pageEnd - meta.pageStart + 1) : 0);
+  const pgCnt = (meta && meta.pageCount) ? meta.pageCount : ((meta && meta.pageStart && meta.pageEnd && meta.pageEnd >= meta.pageStart) ? (meta.pageEnd - meta.pageStart + 1) : 0);
   const pgInfo = pgCnt ? ` (${pgCnt} पेज PDF)` : '';
   document.getElementById('viewerHeading').textContent = `📖 ${mo.name} — अलग शिविरा पंचांग${pgInfo}`;
 
   let localObj = await idbGetFile(mo.key);
+  let usingFullBackup = false;
   let hasAnySplitLocal = Boolean(localObj && localObj.blob && (localObj.splitFromFull || (meta && meta.splitFromFull)));
   if ((!localObj || !localObj.blob) && meta && meta.fullPdfRef) {
     localObj = await idbGetFile(meta.fullPdfRef);
+    if (localObj && localObj.blob) usingFullBackup = true;
   }
   if (!hasAnySplitLocal) {
     const fCheck = await idbGetFile('full_shivira_pdf');
@@ -3947,7 +4100,6 @@ async function renderMonthDocPane(forceRender) {
   const btnPushFull = document.getElementById('btnPushFullPdfGh');
   if (btnPushFull) btnPushFull.style.display = (isAdm && hasFullPdfLocal) ? 'inline-flex' : 'none';
 
-  // Skip heavy PDF rendering while #pane-doc is hidden — renders crisply the moment user opens the tab!
   if (!forceRender && activeTab !== 'doc') return;
 
   const mySeq = ++docRenderSeq;
@@ -3977,9 +4129,15 @@ async function renderMonthDocPane(forceRender) {
       <button type="button" class="btn btn-red btn-sm" onclick="removeMonthDoc()">🗑️</button>` : ''}
     `;
     if (isPdf) {
-      viewer.innerHTML = '<div class="viewer-empty">⏳ PDF पेज रेंडर हो रहा है (कृपया 1–2 सेकंड प्रतीक्षा करें)...</div>';
+      viewer.innerHTML = '<div class="viewer-empty">⏳ PDF पेज रेंडर हो रहा है...</div>';
       try {
-        await renderPdfBlobOnCanvases(localObj.blob, viewer, meta && meta.pageStart, meta && meta.pageEnd, mySeq);
+        const isStandalone = !usingFullBackup;
+        const totP = await renderPdfBlobOnCanvases(localObj.blob, viewer, isStandalone ? 1 : (meta && meta.pageStart), isStandalone ? 0 : (meta && meta.pageEnd), mySeq, isStandalone);
+        if (isStandalone && totP && meta && meta.pageCount !== totP) {
+          meta.pageCount = totP; meta.pageStart = 1; meta.pageEnd = 0;
+          persistLocalStore();
+          renderMonthlyPdfDirectory();
+        }
       } catch (e) {
         if (mySeq !== docRenderSeq) return;
         viewer.innerHTML = `<div class="viewer-empty">
@@ -4001,7 +4159,7 @@ async function renderMonthDocPane(forceRender) {
     const openUrl = meta.url.replace('/preview', '/view');
     tb.innerHTML = `
       <a href="${safe(openUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-blue btn-sm">🔍 फुल स्क्रीन</a>
-      <a href="${safe(openUrl)}" download class="btn btn-green btn-sm">⬇️ डाउनलोड</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="downloadMonthPdfDirect('${mo.key}')">⬇️ डाउनलोड</button>
       ${isAdm ? `<button type="button" class="btn btn-red btn-sm" onclick="removeMonthDoc()">🗑️</button>` : ''}
     `;
     if (meta.type === 'image') {
@@ -4009,13 +4167,17 @@ async function renderMonthDocPane(forceRender) {
     } else if (meta.type === 'drive') {
       viewer.innerHTML = `<iframe class="iframe-viewer" src="${safe(meta.url)}" allow="autoplay" title="${safe(mo.name)} शिविरा पंचांग"></iframe>`;
     } else {
-      viewer.innerHTML = '<div class="viewer-empty">⏳ ऑनलाइन PDF प्रीव्यू लोड हो रहा है...</div>';
+      viewer.innerHTML = '<div class="viewer-empty">⏳ लाइव PDF लोड हो रही है...</div>';
       try {
-        const resp = await fetch(meta.url);
-        if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        const b = await resp.blob();
+        const b = await fetchPdfBlobSmart(meta.url);
         if (mySeq !== docRenderSeq) return;
-        await renderPdfBlobOnCanvases(b, viewer, meta && meta.pageStart, meta && meta.pageEnd, mySeq);
+        const isFullRemote = /full\.pdf/i.test(meta.url);
+        const totP = await renderPdfBlobOnCanvases(b, viewer, isFullRemote ? (meta.pageStart || 1) : 1, isFullRemote ? (meta.pageEnd || 0) : 0, mySeq, !isFullRemote);
+        if (!isFullRemote && totP && meta.pageCount !== totP) {
+          meta.pageCount = totP;
+          document.getElementById('viewerHeading').textContent = `📖 ${mo.name} — अलग शिविरा पंचांग (${totP} पेज PDF)`;
+          renderMonthlyPdfDirectory();
+        }
       } catch (e) {
         if (mySeq !== docRenderSeq) return;
         viewer.innerHTML = `<iframe class="iframe-viewer" src="https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(meta.url)}"></iframe>`;
@@ -4024,9 +4186,9 @@ async function renderMonthDocPane(forceRender) {
   }
 }
 
-/* ==================== NATIVE RAJASTHAN GOVT CALENDAR (2026 & 2027 — AD-FREE, CLEAN) ==================== */
+/* ==================== NATIVE RAJASTHAN GOVT CALENDAR (UNLIMITED FUTURE YEARS + AUTO-UPDATE + 2-WAY SHIVIRA SYNC) ==================== */
 const GOV_MONTH_NAMES = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
-const GOV_HOLIDAYS_DB = {
+const GOV_BASE_HOLIDAYS_DB = {
   2026: [
     { d:'2026-01-01', t:'rh',  n:'नववर्ष दिवस' },
     { d:'2026-01-14', t:'rh',  n:'मकर संक्रान्ति / लोहड़ी' },
@@ -4112,16 +4274,110 @@ const GOV_HOLIDAYS_DB = {
   ]
 };
 
-let govYear = (new Date().getFullYear() === 2027) ? 2027 : 2026;
-let govMonth = new Date().getMonth(); // 0..11
-let govViewMode = 'month'; // 'month' | 'year'
-let govHolFilter = 'all';  // 'all' | 'gaz' | 'rh'
+let govRepoHolidaysDb = {}; // Auto-loaded from ../shivira/raj-govt-calendar.json (GitHub Pages)
+let govYear = Math.max(2026, new Date().getFullYear());
+let govMonth = new Date().getMonth();
+let govViewMode = 'month';
+let govHolFilter = 'all';
+
+function computeGoodFridayDateKey(year) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  const dt = new Date(year, month - 1, day);
+  dt.setDate(dt.getDate() - 2);
+  return keyOf(dt.getFullYear(), dt.getMonth(), dt.getDate());
+}
+
+function buildAutoFutureYearGovHolidays(year) {
+  const y = Number(year);
+  const gf = computeGoodFridayDateKey(y);
+  const list = [
+    { d: `${y}-01-01`, t: 'rh',  n: 'नववर्ष दिवस' },
+    { d: `${y}-01-14`, t: 'rh',  n: 'मकर संक्रान्ति' },
+    { d: `${y}-01-26`, t: 'gaz', n: 'गणतंत्र दिवस' },
+    { d: `${y}-04-11`, t: 'gaz', n: 'महात्मा ज्योतिबा फुले जयन्ती' },
+    { d: `${y}-04-14`, t: 'gaz', n: 'डॉ. भीमराव अम्बेडकर जयन्ती' },
+    { d: `${y}-08-09`, t: 'gaz', n: 'विश्व आदिवासी दिवस' },
+    { d: `${y}-08-15`, t: 'gaz', n: 'स्वतंत्रता दिवस' },
+    { d: `${y}-10-02`, t: 'gaz', n: 'महात्मा गाँधी जयन्ती' },
+    { d: `${y}-12-25`, t: 'gaz', n: 'क्रिसमस डे' }
+  ];
+  const existingGf = list.find(x => x.d === gf);
+  if (existingGf) existingGf.n += ' / गुड फ्राईडे';
+  else list.push({ d: gf, t: 'gaz', n: 'गुड फ्राईडे' });
+  return list.sort((a, b) => a.d.localeCompare(b.d));
+}
+
+function getGovYearChoices() {
+  const curY = new Date().getFullYear();
+  const maxDefault = Math.max(2030, curY + 2, govYear);
+  const yrSet = new Set();
+  for (let y = 2026; y <= maxDefault; y++) yrSet.add(y);
+  Object.keys(GOV_BASE_HOLIDAYS_DB).forEach(y => yrSet.add(Number(y)));
+  Object.keys(govRepoHolidaysDb || {}).forEach(y => yrSet.add(Number(y)));
+  Object.keys(shiviraStore.govCalendarCustom || {}).forEach(y => yrSet.add(Number(y)));
+  return Array.from(yrSet).filter(y => y >= 2025 && y <= 2050).sort((a, b) => a - b);
+}
+
+function getEffectiveGovHolidaysForYear(year) {
+  const yKey = String(year);
+  const customArr = (shiviraStore.govCalendarCustom && Array.isArray(shiviraStore.govCalendarCustom[yKey]) && shiviraStore.govCalendarCustom[yKey].length)
+    ? shiviraStore.govCalendarCustom[yKey] : null;
+  const repoArr = (govRepoHolidaysDb && Array.isArray(govRepoHolidaysDb[yKey]) && govRepoHolidaysDb[yKey].length)
+    ? govRepoHolidaysDb[yKey] : null;
+  const baseArr = GOV_BASE_HOLIDAYS_DB[year] || null;
+
+  let sourceLabel = '';
+  let primaryList = [];
+  if (customArr) {
+    primaryList = customArr.map(x => ({ d: x.d, t: x.t || 'gaz', n: x.n }));
+    sourceLabel = '✅ क्लाउड / एडमिन GAD आदेश से ऑटो-अपडेटेड';
+  } else if (repoArr) {
+    primaryList = repoArr.map(x => ({ d: x.d, t: x.t || 'gaz', n: x.n }));
+    sourceLabel = '✅ GitHub लाइव GAD कैलेंडर डेटा से सिंक्ड';
+  } else if (baseArr) {
+    primaryList = baseArr.map(x => ({ d: x.d, t: x.t || 'gaz', n: x.n }));
+    sourceLabel = `✅ आधिकारिक राजस्थान सरकार कैलेंडर ${year}`;
+  } else {
+    primaryList = buildAutoFutureYearGovHolidays(year);
+    sourceLabel = `🗓️ आगामी वर्ष ${year} (स्थायी राजपत्रित अवकाश ऑटो-जनरेटेड • नया GAD आदेश अपलोड होते ही पूर्ण सूची ऑटो-अपडेट होगी)`;
+  }
+
+  const byDate = {};
+  primaryList.forEach(item => { byDate[item.d] = { d: item.d, t: item.t, n: item.n }; });
+  Object.keys(shiviraStore.syncedEvents || {}).forEach(dk => {
+    if (!dk.startsWith(yKey + '-')) return;
+    const ev = shiviraStore.syncedEvents[dk];
+    if (ev && ev.hol && ev.holType === 'holiday' && !byDate[dk]) {
+      byDate[dk] = { d: dk, t: 'gaz', n: ev.text || 'राजपत्रित अवकाश' };
+    }
+  });
+
+  const merged = Object.values(byDate).sort((a, b) => a.d.localeCompare(b.d));
+  return { list: merged, sourceLabel, hasCustom: Boolean(customArr) };
+}
 
 function setGovYear(yr) {
-  govYear = yr;
-  document.getElementById('govYr2026').classList.toggle('active', yr === 2026);
-  document.getElementById('govYr2027').classList.toggle('active', yr === 2027);
+  govYear = Math.max(2025, Math.min(2050, Number(yr) || 2026));
   renderGovCalendar();
+}
+function stepGovYear(delta) {
+  setGovYear(govYear + delta);
+}
+function onGovYearSelectChange() {
+  setGovYear(Number(document.getElementById('govYearSel').value) || 2026);
 }
 function setGovView(mode) {
   govViewMode = mode;
@@ -4131,11 +4387,9 @@ function setGovView(mode) {
 }
 function stepGovMonth(delta) {
   let m = govMonth + delta;
-  if (m < 0) { if (govYear > 2026) { govYear--; m = 11; } else m = 0; }
-  if (m > 11) { if (govYear < 2027) { govYear++; m = 0; } else m = 11; }
+  if (m < 0) { if (govYear > 2025) { govYear--; m = 11; } else m = 0; }
+  if (m > 11) { if (govYear < 2050) { govYear++; m = 0; } else m = 11; }
   govMonth = m;
-  document.getElementById('govYr2026').classList.toggle('active', govYear === 2026);
-  document.getElementById('govYr2027').classList.toggle('active', govYear === 2027);
   renderGovCalendar();
 }
 function onGovMonthChange() {
@@ -4151,10 +4405,8 @@ function selectGovMonth(mIdx) {
 }
 function jumpGovToday() {
   const now = new Date();
-  govYear = (now.getFullYear() === 2027) ? 2027 : 2026;
+  govYear = Math.max(2026, now.getFullYear());
   govMonth = now.getMonth();
-  document.getElementById('govYr2026').classList.toggle('active', govYear === 2026);
-  document.getElementById('govYr2027').classList.toggle('active', govYear === 2027);
   renderGovCalendar();
 }
 function setGovHolidayFilter(flt) {
@@ -4166,8 +4418,8 @@ function setGovHolidayFilter(flt) {
   renderGovHolidayTable();
 }
 
-function buildGovMonthCardHtml(y, m, compact) {
-  const list = GOV_HOLIDAYS_DB[y] || [];
+function buildGovMonthCardHtml(y, m, compact, yearList) {
+  const list = yearList || getEffectiveGovHolidaysForYear(y).list;
   const byDate = {};
   list.forEach(item => { byDate[item.d] = item; });
 
@@ -4199,15 +4451,15 @@ function buildGovMonthCardHtml(y, m, compact) {
     if (k === todayKey) cls += (cls ? ' ' : '') + 'is-today';
 
     const tip = item ? `${item.t === 'gaz' ? 'राजपत्रित अवकाश' : 'ऐच्छिक अवकाश'}: ${item.n}` : (isSun ? 'रविवारीय अवकाश' : 'कार्यदिवस');
-    wk.push(`<td class="${cls}" title="${safe(tip)}" onclick="showToast('${safe(`${String(d).padStart(2,'0')}-${String(m+1).padStart(2,'0')}-${y} (${DOW[dow]}): ${tip}`)}')">
+    wk.push(`<td class="${cls}" title="${safe(tip)}" onclick="onGovDateClick('${k}')">
       <span class="dnum">${d}</span>
       ${tag ? `<span class="dtag">${tag}</span>` : ''}
       ${isRh ? '<span class="ev-dot"></span>' : ''}
     </td>`);
     if (wk.length === 7) { rowsHtml += `<tr>${wk.join('')}</tr>`; wk = []; }
 
-    if (isGaz) gazList.push({ d, dow, n: item.n });
-    else if (isRh) rhList.push({ d, dow, n: item.n });
+    if (isGaz) gazList.push({ d, k, dow, n: item.n });
+    else if (isRh) rhList.push({ d, k, dow, n: item.n });
   }
   if (wk.length) {
     while (wk.length < 7) wk.push('<td class="empty"></td>');
@@ -4249,14 +4501,37 @@ function buildGovMonthCardHtml(y, m, compact) {
   };
 }
 
+function onGovDateClick(dateKey) {
+  if (isAdminLoggedIn()) {
+    openGovAddHolidayModal(dateKey);
+    return;
+  }
+  const yr = Number(dateKey.slice(0, 4));
+  const eff = getEffectiveGovHolidaysForYear(yr).list;
+  const found = eff.find(x => x.d === dateKey);
+  const p = dateKey.split('-').map(Number);
+  const dow = new Date(p[0], p[1] - 1, p[2]).getDay();
+  const nice = `${String(p[2]).padStart(2,'0')}-${String(p[1]).padStart(2,'0')}-${p[0]} (${DOW[dow]})`;
+  if (found) showToast(`${found.t === 'gaz' ? '🔴 राजपत्रित' : '🔵 ऐच्छिक'} — ${nice}: ${found.n}`);
+  else if (dow === 0) showToast(`🔴 ${nice}: रविवारीय अवकाश`);
+  else showToast(`⬜ ${nice}: सामान्य कार्यदिवस`);
+}
+
 function renderGovHolidayTable() {
-  const list = GOV_HOLIDAYS_DB[govYear] || [];
-  const filtered = list.filter(x => govHolFilter === 'all' || x.t === govHolFilter);
+  const eff = getEffectiveGovHolidaysForYear(govYear);
+  const filtered = eff.list.filter(x => govHolFilter === 'all' || x.t === govHolFilter);
   const hdg = document.getElementById('govListHeading');
   if (hdg) hdg.textContent = `📋 राजस्थान सरकार अवकाश विवरण — वर्ष ${govYear} (${filtered.length} अवकाश)`;
+  const noteEl = document.getElementById('govSourceNote');
+  if (noteEl) noteEl.textContent = eff.sourceLabel;
+
+  const isAdm = isAdminLoggedIn();
+  const thAct = document.getElementById('thGovAction');
+  if (thAct) thAct.style.display = isAdm ? '' : 'none';
+
   const tbody = document.getElementById('govHolidayRows');
   if (!tbody) return;
-  tbody.innerHTML = filtered.map(item => {
+  tbody.innerHTML = filtered.length ? filtered.map(item => {
     const p = item.d.split('-').map(Number);
     const dow = new Date(p[0], p[1] - 1, p[2]).getDay();
     const isGaz = (item.t === 'gaz');
@@ -4265,13 +4540,31 @@ function renderGovHolidayTable() {
       <td>${DOW_EN[dow]} (${DOW[dow]})</td>
       <td style="${isGaz ? 'color:#DC2626;' : 'color:var(--blue);'}"><strong>${isGaz ? '🔴 राजपत्रित अवकाश' : '🔵 ऐच्छिक अवकाश'}</strong></td>
       <td style="${isGaz ? 'color:#B91C1C;font-weight:700;' : ''}">${safe(item.n)}</td>
+      ${isAdm ? `<td class="no-print" style="white-space:nowrap;">
+        <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;" onclick="openGovAddHolidayModal('${item.d}')">✏️</button>
+        <button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="deleteGovHoliday('${item.d}')">🗑️</button>
+      </td>` : ''}
     </tr>`;
-  }).join('');
+  }).join('') : `<tr><td colspan="${isAdm ? 5 : 4}" style="text-align:center;color:var(--muted);">कोई अवकाश दर्ज नहीं है।</td></tr>`;
 }
 
 function renderGovCalendar() {
   const hdg = document.getElementById('govCalHeading');
   if (hdg) hdg.textContent = `🏛️ राजस्थान सरकार कैलेंडर ${govYear} (राजपत्रित व ऐच्छिक अवकाश)`;
+
+  const years = getGovYearChoices();
+  const yrSel = document.getElementById('govYearSel');
+  if (yrSel) {
+    yrSel.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+    yrSel.value = String(govYear);
+  }
+  const yrPills = document.getElementById('govYearPills');
+  if (yrPills) {
+    yrPills.innerHTML = years.map(y => {
+      const hasFull = Boolean(GOV_BASE_HOLIDAYS_DB[y] || (govRepoHolidaysDb && govRepoHolidaysDb[String(y)]) || (shiviraStore.govCalendarCustom && shiviraStore.govCalendarCustom[String(y)]));
+      return `<button type="button" class="m-pill ${y === govYear ? 'active' : ''} ${hasFull ? 'has-doc' : ''}" onclick="setGovYear(${y})"><span class="dot"></span>${y}</button>`;
+    }).join('');
+  }
 
   const sel = document.getElementById('govMonthSel');
   if (sel) {
@@ -4286,9 +4579,10 @@ function renderGovCalendar() {
   const navBar = document.getElementById('govMonthNavBar');
   if (navBar) navBar.style.display = (govViewMode === 'month') ? 'flex' : 'none';
 
+  const eff = getEffectiveGovHolidaysForYear(govYear);
   const wrap = document.getElementById('govCalWrap');
   if (govViewMode === 'month') {
-    const built = buildGovMonthCardHtml(govYear, govMonth, false);
+    const built = buildGovMonthCardHtml(govYear, govMonth, false, eff.list);
     wrap.innerHTML = built.html;
     const badgeEl = document.getElementById('govMonthStatsBadge');
     if (badgeEl) {
@@ -4297,11 +4591,317 @@ function renderGovCalendar() {
   } else {
     let cards = '';
     for (let m = 0; m < 12; m++) {
-      cards += buildGovMonthCardHtml(govYear, m, true).html;
+      cards += buildGovMonthCardHtml(govYear, m, true, eff.list).html;
     }
     wrap.innerHTML = `<div class="annual-grid">${cards}</div>`;
   }
   renderGovHolidayTable();
+}
+
+/* ==================== ADMIN GAD CALENDAR AUTO-SYNC & 2-WAY SHIVIRA INTEGRATION ==================== */
+function setGovSyncProgress(show, msg, pct) {
+  const box = document.getElementById('govSyncProgressBox');
+  if (!box) return;
+  if (!show) { box.classList.remove('show'); return; }
+  box.classList.add('show');
+  document.getElementById('govSyncProgressMsg').textContent = msg || '⏳ प्रोसेसिंग...';
+  const p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  document.getElementById('govSyncProgressPct').textContent = p + '%';
+  document.getElementById('govSyncProgressFill').style.width = p + '%';
+}
+
+function parseGovCalendarOrderText(rawText, fallbackYear) {
+  const clean = normalizeDevanagariDigits(maybeConvertKrutiDev(rawText || ''));
+  const lines = clean.split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(l => l.length >= 3);
+
+  const yrCounts = {};
+  (clean.match(/\b(20[2-4]\d)\b/g) || []).forEach(y => { yrCounts[y] = (yrCounts[y] || 0) + 1; });
+  let detectedYear = Number(fallbackYear) || govYear;
+  let maxC = 0;
+  Object.keys(yrCounts).forEach(y => { if (yrCounts[y] > maxC) { maxC = yrCounts[y]; detectedYear = Number(y); } });
+
+  const DAY_P = '(?:3[01]|[12]\\d|0?[1-9])';
+  const hiDateRe = new RegExp('(' + DAY_P + ')\\s*(' + SH_ANY_MONTH_SRC + ')(?:[,\\s\\-]+(20\\d{2}))?', 'i');
+  const numDateRe = /(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2}|\d{2})/;
+
+  let currentSection = 'gaz';
+  const byDate = {};
+
+  for (const ln of lines) {
+    if (/ऐच्छिक\s*अवकाश|restricted\s*holiday/i.test(ln) && !hiDateRe.test(ln) && !numDateRe.test(ln)) {
+      currentSection = 'rh';
+      continue;
+    }
+    if (/सार्वजनिक\s*अवकाश|राजपत्रित\s*अवकाश|gazetted\s*holiday|general\s*holiday/i.test(ln) && !hiDateRe.test(ln) && !numDateRe.test(ln)) {
+      currentSection = 'gaz';
+      continue;
+    }
+
+    let y = detectedYear, m = -1, d = 0, matchStr = '';
+    const mNum = ln.match(numDateRe);
+    const mHi = ln.match(hiDateRe);
+    if (mNum) {
+      d = parseInt(mNum[1], 10);
+      m = parseInt(mNum[2], 10) - 1;
+      y = mNum[3].length === 2 ? (2000 + parseInt(mNum[3], 10)) : parseInt(mNum[3], 10);
+      matchStr = mNum[0];
+    } else if (mHi) {
+      d = parseInt(mHi[1], 10);
+      m = detectMonthIndexFromToken(mHi[2]);
+      if (mHi[3]) y = parseInt(mHi[3], 10);
+      matchStr = mHi[0];
+    }
+    if (m < 0 || m > 11 || d < 1 || d > 31) continue;
+    const dt = new Date(y, m, d);
+    if (dt.getMonth() !== m) continue;
+
+    let name = ln.replace(matchStr, ' ')
+      .replace(/^\d{1,2}\s*[.)]\s*/, '')
+      .replace(/\b(रविवार|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/gi, ' ')
+      .replace(/\(?(?:राजपत्रित|ऐच्छिक|अवकाश|gazetted|restricted)\)?/gi, ' ')
+      .replace(/[|,:\-–—]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+    if (name.length < 2) continue;
+
+    const lineType = /ऐच्छिक|restricted/i.test(ln) ? 'rh' : (/राजपत्रित|gazetted/i.test(ln) ? 'gaz' : currentSection);
+    const dk = keyOf(y, m, d);
+    byDate[dk] = { d: dk, t: lineType, n: name.slice(0, 120) };
+  }
+
+  return { year: detectedYear, items: Object.values(byDate).sort((a, b) => a.d.localeCompare(b.d)) };
+}
+
+function syncGovGazettedToShivira(items) {
+  let cnt = 0;
+  (items || []).forEach(it => {
+    if (it.t === 'gaz' && it.d) {
+      shiviraStore.syncedEvents[it.d] = {
+        hol: true,
+        holType: 'holiday',
+        text: `${it.n} (राजपत्रित अवकाश)`,
+        src: 'gov-cal',
+        monthOwner: it.d.slice(0, 7)
+      };
+      cnt++;
+    }
+  });
+  return cnt;
+}
+
+function syncShiviraHolidaysToGovCalendar(items) {
+  if (!shiviraStore.govCalendarCustom) shiviraStore.govCalendarCustom = {};
+  const byYr = {};
+  (items || []).forEach(it => {
+    if (!it.hol || it.holType !== 'holiday' || !it.startKey) return;
+    if (it.endKey && it.endKey !== it.startKey) return;
+    const y = it.startKey.slice(0, 4);
+    if (!byYr[y]) byYr[y] = [];
+    byYr[y].push({ d: it.startKey, t: 'gaz', n: String(it.text || 'अवकाश').replace(/\s*\(अवकाश[^)]*\)/g, '').trim() });
+  });
+  Object.keys(byYr).forEach(yKey => {
+    const existing = getEffectiveGovHolidaysForYear(Number(yKey)).list;
+    const map = {};
+    existing.forEach(x => { map[x.d] = x; });
+    byYr[yKey].forEach(x => { map[x.d] = x; });
+    shiviraStore.govCalendarCustom[yKey] = Object.values(map).sort((a, b) => a.d.localeCompare(b.d));
+  });
+}
+
+async function handleGovCalendarUpload(ev) {
+  if (!requireAdmin('राजस्थान सरकार कैलेंडर अपलोड')) { if (ev && ev.target) ev.target.value = ''; return; }
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  const isImg = file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp)$/i.test(file.name);
+  if (!isPdf && !isImg) { showToast('⚠️ कृपया केवल PDF या फोटो चुनें'); ev.target.value = ''; return; }
+
+  try {
+    setGovSyncProgress(true, '⏳ GAD अवकाश आदेश पढ़ा जा रहा है...', 20);
+    let rawText = '';
+    if (isPdf) {
+      const res = await extractPagesTextFromPdfBlob(file, 10, (done, tot) => {
+        setGovSyncProgress(true, `📄 GAD PDF पेज ${done}/${tot} पढ़ा जा रहा है...`, 20 + (done / tot) * 60);
+      });
+      rawText = res.pages.map(p => p.text).join('\n');
+    } else {
+      const out = await extractTextFromImageBlob(file);
+      rawText = out.text;
+    }
+
+    setGovSyncProgress(true, '📅 वर्ष व राजपत्रित/ऐच्छिक अवकाश पहचाने जा रहे हैं...', 88);
+    const parsed = parseGovCalendarOrderText(rawText, govYear);
+    setGovSyncProgress(false);
+
+    if (!parsed.items.length) {
+      document.getElementById('govPasteText').value = rawText.slice(0, 2000);
+      showToast('⚠️ स्पष्ट तिथियाँ नहीं मिलीं — ऊपर बॉक्स में टेक्स्ट जांचकर ऑटो-अपडेट करें');
+      ev.target.value = '';
+      return;
+    }
+
+    if (!shiviraStore.govCalendarCustom) shiviraStore.govCalendarCustom = {};
+    shiviraStore.govCalendarCustom[String(parsed.year)] = parsed.items;
+    govYear = parsed.year;
+
+    let shivCnt = 0;
+    if (document.getElementById('chkSyncGovToShivira') && document.getElementById('chkSyncGovToShivira').checked) {
+      shivCnt = syncGovGazettedToShivira(parsed.items);
+    }
+
+    persistLocalStore();
+    renderGovCalendar();
+    renderCal();
+    renderAnnualCal();
+    showToast(`🎉 वर्ष ${parsed.year} का राजस्थान कैलेंडर अपडेट (${parsed.items.length} अवकाश${shivCnt ? ` • ${shivCnt} शिविरा में भी सिंक` : ''})! अब क्लाउड पर लाइव सेव करें।`);
+  } catch (e) {
+    setGovSyncProgress(false);
+    showToast('❌ GAD कैलेंडर सिंक त्रुटि: ' + (e.message || ''));
+  }
+  ev.target.value = '';
+}
+
+function runGovTextAutoSync() {
+  if (!requireAdmin('राजस्थान सरकार कैलेंडर टेक्स्ट सिंक')) return;
+  const raw = document.getElementById('govPasteText').value.trim();
+  if (!raw) { showToast('कृपया पहले बॉक्स में अवकाश सूची पेस्ट करें'); return; }
+  const parsed = parseGovCalendarOrderText(raw, govYear);
+  if (!parsed.items.length) { showToast('⚠️ मान्य तिथि फॉर्मेट नहीं मिला (जैसे: 26 जनवरी 2028 गणतंत्र दिवस)'); return; }
+
+  if (!shiviraStore.govCalendarCustom) shiviraStore.govCalendarCustom = {};
+  const existing = getEffectiveGovHolidaysForYear(parsed.year).list;
+  const map = {};
+  existing.forEach(x => { map[x.d] = x; });
+  parsed.items.forEach(x => { map[x.d] = x; });
+  shiviraStore.govCalendarCustom[String(parsed.year)] = Object.values(map).sort((a, b) => a.d.localeCompare(b.d));
+  govYear = parsed.year;
+
+  let shivCnt = 0;
+  if (document.getElementById('chkSyncGovToShivira') && document.getElementById('chkSyncGovToShivira').checked) {
+    shivCnt = syncGovGazettedToShivira(parsed.items);
+  }
+  persistLocalStore();
+  renderGovCalendar();
+  renderCal();
+  renderAnnualCal();
+  showToast(`✅ वर्ष ${parsed.year}: ${parsed.items.length} अवकाश अपडेट${shivCnt ? ` व ${shivCnt} शिविरा में सिंक` : ''} हो गए!`);
+}
+
+function openGovAddHolidayModal(dateKey) {
+  if (!requireAdmin('राजस्थान सरकार अवकाश एडिट')) return;
+  const defDate = dateKey || keyOf(govYear, govMonth, 1);
+  const eff = getEffectiveGovHolidaysForYear(Number(defDate.slice(0, 4))).list;
+  const found = eff.find(x => x.d === defDate);
+  document.getElementById('govHolDate').value = defDate;
+  document.getElementById('govHolType').value = found ? found.t : 'gaz';
+  document.getElementById('govHolName').value = found ? found.n : '';
+  document.getElementById('govHolModalTitle').textContent = found ? `✏️ अवकाश संशोधन (${defDate})` : '➕ राजस्थान सरकार अवकाश जोड़ें';
+  document.getElementById('govHolModal').classList.add('open');
+}
+
+function submitGovHolidayForm(ev) {
+  ev.preventDefault();
+  if (!requireAdmin('अवकाश सेव करना')) return;
+  const d = document.getElementById('govHolDate').value;
+  const t = document.getElementById('govHolType').value;
+  const n = document.getElementById('govHolName').value.trim();
+  if (!d || !n) return;
+  const yKey = d.slice(0, 4);
+  if (!shiviraStore.govCalendarCustom) shiviraStore.govCalendarCustom = {};
+  const list = getEffectiveGovHolidaysForYear(Number(yKey)).list.filter(x => x.d !== d);
+  list.push({ d, t, n });
+  list.sort((a, b) => a.d.localeCompare(b.d));
+  shiviraStore.govCalendarCustom[yKey] = list;
+  govYear = Number(yKey);
+
+  if (t === 'gaz' && document.getElementById('chkGovSingleToShivira').checked) {
+    syncGovGazettedToShivira([{ d, t, n }]);
+  }
+  persistLocalStore();
+  closeModal('govHolModal');
+  renderGovCalendar();
+  renderCal();
+  renderAnnualCal();
+  showToast('✅ अवकाश सेव हो गया!');
+}
+
+function deleteGovHoliday(dateKey) {
+  if (!requireAdmin('अवकाश हटाना')) return;
+  if (!confirm(`${dateKey} का अवकाश राजस्थान सरकार कैलेंडर से हटाएँ?`)) return;
+  const yKey = dateKey.slice(0, 4);
+  if (!shiviraStore.govCalendarCustom) shiviraStore.govCalendarCustom = {};
+  shiviraStore.govCalendarCustom[yKey] = getEffectiveGovHolidaysForYear(Number(yKey)).list.filter(x => x.d !== dateKey);
+  persistLocalStore();
+  renderGovCalendar();
+  showToast('🗑️ अवकाश हटाया गया');
+}
+
+function resetGovYearCustom() {
+  if (!requireAdmin('कस्टम बदलाव रीसेट')) return;
+  if (!confirm(`वर्ष ${govYear} के कस्टम बदलाव रीसेट करें?`)) return;
+  if (shiviraStore.govCalendarCustom) delete shiviraStore.govCalendarCustom[String(govYear)];
+  persistLocalStore();
+  renderGovCalendar();
+  showToast(`↺ वर्ष ${govYear} डिफ़ॉल्ट पर रीसेट हो गया`);
+}
+
+async function loadGovCalendarFromRepoJson() {
+  const urls = ['../shivira/raj-govt-calendar.json', './shivira/raj-govt-calendar.json'];
+  for (const u of urls) {
+    try {
+      const r = await fetch(`${u}?_t=${Date.now()}`, { cache: 'no-store' });
+      if (!r.ok) continue;
+      const data = await r.json();
+      const yearsObj = (data && data.years && typeof data.years === 'object') ? data.years : data;
+      if (yearsObj && typeof yearsObj === 'object') {
+        Object.keys(yearsObj).forEach(y => {
+          if (/^20\d{2}$/.test(y) && Array.isArray(yearsObj[y]) && yearsObj[y].length) {
+            govRepoHolidaysDb[y] = yearsObj[y];
+          }
+        });
+        if (activeTab === 'gov') renderGovCalendar();
+        return;
+      }
+    } catch (e) {}
+  }
+}
+
+async function publishGovCalendarLive() {
+  if (!requireAdmin('राजस्थान सरकार कैलेंडर लाइव सेव')) return;
+  const btn = document.getElementById('btnPublishGovJson');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ लाइव हो रहा है...'; }
+  try {
+    await saveToCloudFirestore();
+    const cfg = getGhCfg();
+    if (cfg && cfg.token) {
+      const mergedYears = Object.assign({}, GOV_BASE_HOLIDAYS_DB, govRepoHolidaysDb, shiviraStore.govCalendarCustom || {});
+      const jsonStr = JSON.stringify({ updatedAt: new Date().toISOString(), years: mergedYears }, null, 2);
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const ghPath = 'shivira/raj-govt-calendar.json';
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${ghPath}`;
+      let sha;
+      const chk = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
+        headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' }
+      });
+      if (chk.ok) { const j = await chk.json(); sha = j.sha; }
+      const put = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: `Auto-update Rajasthan Govt Calendar (${Object.keys(mergedYears).sort().join(', ')})`,
+          content: b64,
+          branch: cfg.branch,
+          ...(sha ? { sha } : {})
+        })
+      });
+      if (put.ok) {
+        showToast('✅ राजस्थान सरकार कैलेंडर व शिविरा पंचांग दोनों GitHub + क्लाउड पर लाइव अपडेट हो गए!');
+      }
+    }
+  } catch (e) {
+    showToast('❌ लाइव सेव त्रुटि: ' + (e.message || ''));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '☁️ GitHub व क्लाउड पर लाइव करें'; }
+  }
 }
 
 /* ==================== WhatsApp Share ==================== */
@@ -4338,6 +4938,7 @@ async function initFirebase() {
       applyAdminUiVisibility();
       renderCal();
       renderAnnualCal();
+      if (activeTab === 'gov') renderGovCalendar();
       renderMonthDocPane();
     });
     return true;
@@ -4359,6 +4960,9 @@ async function loadCloudShiviraData() {
     if (parsed.customHols) {
       customHols = Object.assign({}, parsed.customHols, customHols);
     }
+    if (parsed.govCalendarCustom && typeof parsed.govCalendarCustom === 'object') {
+      shiviraStore.govCalendarCustom = Object.assign({}, parsed.govCalendarCustom, shiviraStore.govCalendarCustom || {});
+    }
     if (parsed.monthDocs) {
       Object.keys(parsed.monthDocs).forEach(k => {
         if (!shiviraStore.monthDocs[k] || !shiviraStore.monthDocs[k].localIdb) {
@@ -4370,6 +4974,7 @@ async function loadCloudShiviraData() {
     }
     renderMonthPills();
     renderCal();
+    if (activeTab === 'gov') renderGovCalendar();
     renderMonthDocPane();
   } catch (e) {}
 }
@@ -4411,6 +5016,7 @@ async function adminLogout() {
   applyAdminUiVisibility();
   renderCal();
   renderAnnualCal();
+  if (activeTab === 'gov') renderGovCalendar();
   renderMonthDocPane();
   showToast('🚪 लॉगआउट हो गया — अब पब्लिक रीड-ओनली मोड चालू है');
 }
@@ -4425,7 +5031,7 @@ async function saveToCloudFirestore() {
       const m = shiviraStore.monthDocs[k];
       if (m && m.url) cloudMonthDocs[k] = { type: m.type, name: m.name, url: m.url, pageCount: m.pageCount || 0, pageStart: m.pageStart || 0, pageEnd: m.pageEnd || 0, splitFromFull: Boolean(m.splitFromFull), syncedCount: m.syncedCount || 0, updatedAt: m.updatedAt || '' };
     });
-    const payloadObj = { syncedEvents: shiviraStore.syncedEvents, customHols: customHols, monthDocs: cloudMonthDocs, updatedAtTs: Date.now() };
+    const payloadObj = { syncedEvents: shiviraStore.syncedEvents, customHols: customHols, monthDocs: cloudMonthDocs, govCalendarCustom: shiviraStore.govCalendarCustom || {}, updatedAtTs: Date.now() };
     await fbDb.collection('gyanora_data').doc('shivira_panchang').set({
       payload: JSON.stringify(payloadObj),
       updatedBy: currentAdmin.email || currentAdmin.uid,
@@ -4523,8 +5129,10 @@ async function uploadAllSplitMonthlyPdfsToGitHub() {
       const liveUrl = `https://${cfg.owner}.github.io/${ghPath}`;
       if (!shiviraStore.monthDocs[mo.key]) shiviraStore.monthDocs[mo.key] = { type: 'pdf', name: `shivira-${mo.key}.pdf`, localIdb: true };
       shiviraStore.monthDocs[mo.key].url = liveUrl;
+      shiviraStore.monthDocs[mo.key].pageCount = obj.pageCount || shiviraStore.monthDocs[mo.key].pageCount || 0;
       shiviraStore.monthDocs[mo.key].pageStart = 1;
-      shiviraStore.monthDocs[mo.key].pageEnd = shiviraStore.monthDocs[mo.key].pageCount || 1;
+      shiviraStore.monthDocs[mo.key].pageEnd = 0; // 0 = Render ALL pages of this standalone monthly PDF
+      delete shiviraStore.monthDocs[mo.key].fullPdfRef;
       uploaded++;
     }
 
@@ -4699,6 +5307,7 @@ document.addEventListener('DOMContentLoaded', () => {
   applyAdminUiVisibility();
   initMonths();
   loadCloudShiviraData();
+  loadGovCalendarFromRepoJson();
 
   const fdz = document.getElementById('fullDropZone');
   if (fdz) {
