@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "29 दिसंबर 2026, 06:15 PM IST",
+    "lastUpdated": "30 दिसंबर 2026, 08:05 PM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -26,7 +26,7 @@
     "notices": [
       {
         "icon": "✨",
-        "text": "नया अपडेट: PDF to JSON Pro (टेबल/OCR/Kruti Dev), शिविरा पंचांग 2026-27 (01 अप्रैल सत्रारंभ), 737 रैंडम RBSE क्विज़ (संस्कृत सहित) व Image/PDF KB कंप्रेसर अब लाइव!",
+        "text": "सभी 11 नए स्मार्ट टूल्स लाइव: PDF-to-JSON, ग्रीन शीट, प्रार्थना सभा/No Bag Day, पेंशन/TA बिल, FLN वर्कशीट, NMMS/नवोदय/सैनिक 15-15 सेट, करियर गाइड, सीटिंग प्लान, Clash-Free टाइम-टेबल, पुस्तक रजिस्टर व SDMC/बाल संसद!",
         "url": "#tools"
       },
       {
@@ -265,7 +265,129 @@
       "search": "pdf to json pro converter table seniority ocr kruti dev unicode csv पीडीएफ जेसन कन्वर्टर",
       "url": "./tools/pdf-to-json-pro.html",
       "status": "खोलें",
-      "live": true
+      "live": true,
+      "iconSvg": "./tools/icons/pdf-to-json-pro.svg",
+      "iconPng": "./tools/icons/pdf-to-json-pro.png"
+    },
+    {
+      "id": "result-greensheet",
+      "icon": "📊",
+      "title": "स्थानीय परीक्षा ग्रीन शीट व रिपोर्ट कार्ड मेकर",
+      "description": "कक्षा 1–4 व 6–7 के परख/अर्द्धवार्षिक/वार्षिक अंकों से ऑटो ग्रीन शीट, रैंक लिस्ट, ग्रेडिंग, CSV अपलोड व बैच A4 प्रगति-पत्र।",
+      "search": "result green sheet report card marksheet local exam कक्षा 1 2 3 4 6 7 ग्रीन शीट प्रगति पत्र परिणाम",
+      "url": "./tools/result-greensheet.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/result-greensheet.svg",
+      "iconPng": "./tools/icons/result-greensheet.png"
+    },
+    {
+      "id": "assembly-nobagday",
+      "icon": "🌅",
+      "title": "दैनिक प्रार्थना सभा + No Bag Day बैंक",
+      "description": "तारीख अनुसार सुविचार, इतिहास, 5 GK प्रश्न, नया शब्द, विस्तृत प्रेरक प्रसंग/कहानी एवं 5 शनिवार No Bag Day (खेल, 30 पहेलियाँ, प्रयोग, बाल गीत व रिपोर्ट)।",
+      "search": "prayer morning assembly thought gk story no bag day saturday प्रार्थना सभा सुविचार बाल सभा नो बैग डे",
+      "url": "./tools/assembly-nobagday.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/assembly-nobagday.svg",
+      "iconPng": "./tools/icons/assembly-nobagday.png"
+    },
+    {
+      "id": "pension-ta-calculator",
+      "icon": "👴",
+      "title": "पेंशन / ग्रेच्युटी (OPS/NPS/UPS) + GA-102 TA बिल",
+      "description": "राजस्थान OPS (न्यूनतम ₹8,850 • 25 वर्ष पूर्ण पेंशन • 1/3 कम्यूटेशन • 14 वर्ष बहाली • आज तक सेवा अवधि) + NPS/UPS तुलना एवं GA-102 TA बिल।",
+      "search": "pension gratuity commutation ops nps ups ta bill ga 102 da travelling allowance पेंशन ग्रेच्युटी यात्रा भत्ता",
+      "url": "./tools/pension-ta-calculator.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/pension-ta-calculator.svg",
+      "iconPng": "./tools/icons/pension-ta-calculator.png"
+    },
+    {
+      "id": "fln-worksheet-maker",
+      "icon": "📝",
+      "title": "FLN / RKSMBK 10-वर्कबुक सेट व A4 वर्कशीट मेकर (कक्षा 1–5)",
+      "description": "गणित (जोड़, बाकी, गुणा, भाग, स्थानीय मान, पहाड़े), हिंदी व अंग्रेज़ी के 10 कार्यपत्रक वर्कबुक सेट, कवर पेज व समेकित उत्तर-कुंजी।",
+      "search": "fln rksmbk worksheet generator primary class 1 2 3 4 5 math hindi english वर्कशीट कार्यपत्रक pahade tables workbook 10 set पहाड़े वर्कबुक",
+      "url": "./tools/fln-worksheet-maker.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/fln-worksheet-maker.svg",
+      "iconPng": "./tools/icons/fln-worksheet-maker.png"
+    },
+    {
+      "id": "nmms-jnvst-sainik-test",
+      "icon": "🏆",
+      "title": "NMMS, नवोदय (JNVST) व सैनिक स्कूल प्रैक्टिस टेस्ट",
+      "description": "प्रत्येक परीक्षा हेतु 15-15 नॉन-रिपीट पेपर सेट (कुल 45 सेट • 1,125 प्रश्न), विगत 3 वर्षों (2023–25) के 9 हल PYQ पेपर, लाइव टाइमर व A4 प्रमाण-पत्र।",
+      "search": "nmms jnvst navodaya sainik school aissee mock test mat sat pyq नवोदय सैनिक स्कूल छात्रवृत्ति परीक्षा",
+      "url": "./tools/nmms-jnvst-sainik-test.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/nmms-jnvst-sainik-test.svg",
+      "iconPng": "./tools/icons/nmms-jnvst-sainik-test.png"
+    },
+    {
+      "id": "career-guide-10-12",
+      "icon": "🧭",
+      "title": "कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका",
+      "description": "संकाय चयन, ITI, पॉलिटेक्निक, BSTC/PTET, कृषि, नर्सिंग, रक्षा, राजस्थान CET व इंटरैक्टिव 'मेरा करियर खोजें' विज़ार्ड।",
+      "search": "career guide after 10th 12th iti polytechnic bstc ptet nursing agriculture defence cet करियर मार्गदर्शिका",
+      "url": "./tools/career-guide-10-12.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/career-guide-10-12.svg",
+      "iconPng": "./tools/icons/career-guide-10-12.png"
+    },
+    {
+      "id": "exam-seating-plan",
+      "icon": "🪑",
+      "title": "परीक्षा बैठक व्यवस्था प्लानर (Exam Seating Plan)",
+      "description": "कक्ष क्षमता व रोल नंबर से एंटी-चीटिंग सीटिंग चार्ट, कमरावार छात्र संख्या सारणी एवं कक्ष वीक्षक व विद्यार्थी उपस्थिति पत्रक।",
+      "search": "exam seating plan chart room roll number invigilator attendance परीक्षा बैठक व्यवस्था सीटिंग प्लान",
+      "url": "./tools/exam-seating-plan.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/exam-seating-plan.svg",
+      "iconPng": "./tools/icons/exam-seating-plan.png"
+    },
+    {
+      "id": "timetable-generator",
+      "icon": "⏰",
+      "title": "स्मार्ट टाइम-टेबल जनरेटर (Clash-Free)",
+      "description": "बिना कालांश टकराव (Zero Clash) कक्षावार, शिक्षकवार व मास्टर साप्ताहिक समय-विभाग चक्र (शीत/ग्रीष्मकालीन टंकोर व Excel)।",
+      "search": "smart timetable generator clash free class teacher weekly schedule समय विभाग चक्र टाइम टेबल",
+      "url": "./tools/timetable-generator.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/timetable-generator.svg",
+      "iconPng": "./tools/icons/timetable-generator.png"
+    },
+    {
+      "id": "textbook-library-register",
+      "icon": "📚",
+      "title": "निशुल्क पाठ्यपुस्तक व पुस्तकालय रजिस्टर",
+      "description": "कक्षा 1–8 नई/पुरानी पुस्तक स्टॉक, विद्यार्थी वितरण रजिस्टर व पुस्तकालय इश्यू-रिटर्न का ऑफलाइन डिजिटल रजिस्टर।",
+      "search": "free textbook stock distribution library issue return register निशुल्क पाठ्यपुस्तक पुस्तकालय रजिस्टर",
+      "url": "./tools/textbook-library-register.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/textbook-library-register.svg",
+      "iconPng": "./tools/icons/textbook-library-register.png"
+    },
+    {
+      "id": "sdmc-smc-balsansad",
+      "icon": "🤝",
+      "title": "SDMC / SMC व बाल संसद कार्यवाही रजिस्टर",
+      "description": "मासिक बैठक सूचना, एजेंडा बिंदु, तैयार कार्यवाही विवरण (Minutes of Meeting) व बाल संसद मंत्रिमण्डल के A4/Word फॉर्मेट।",
+      "search": "sdmc smc ptm bal sansad meeting notice agenda minutes register कार्यवाही रजिस्टर बाल संसद",
+      "url": "./tools/sdmc-smc-balsansad.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/sdmc-smc-balsansad.svg",
+      "iconPng": "./tools/icons/sdmc-smc-balsansad.png"
     }
   ],
   "teacherLinks": [
@@ -363,7 +485,64 @@
       "icon": "🧾",
       "title": "PDF to JSON Pro (टेबल, OCR व Kruti Dev कन्वर्टर)",
       "url": "./tools/pdf-to-json-pro.html",
-      "status": "खोलें"
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/pdf-to-json-pro.svg"
+    },
+    {
+      "icon": "📊",
+      "title": "स्थानीय परीक्षा ग्रीन शीट व प्रगति-पत्र मेकर",
+      "url": "./tools/result-greensheet.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/result-greensheet.svg"
+    },
+    {
+      "icon": "🌅",
+      "title": "दैनिक प्रार्थना सभा + No Bag Day बैंक",
+      "url": "./tools/assembly-nobagday.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/assembly-nobagday.svg"
+    },
+    {
+      "icon": "👴",
+      "title": "पेंशन / ग्रेच्युटी (OPS/NPS) व GA-102 TA बिल",
+      "url": "./tools/pension-ta-calculator.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/pension-ta-calculator.svg"
+    },
+    {
+      "icon": "📝",
+      "title": "FLN / RKSMBK रैंडम A4 वर्कशीट मेकर (कक्षा 1–5)",
+      "url": "./tools/fln-worksheet-maker.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/fln-worksheet-maker.svg"
+    },
+    {
+      "icon": "🪑",
+      "title": "परीक्षा बैठक व्यवस्था प्लानर (Exam Seating Plan)",
+      "url": "./tools/exam-seating-plan.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/exam-seating-plan.svg"
+    },
+    {
+      "icon": "⏰",
+      "title": "स्मार्ट टाइम-टेबल जनरेटर (Clash-Free)",
+      "url": "./tools/timetable-generator.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/timetable-generator.svg"
+    },
+    {
+      "icon": "📚",
+      "title": "निशुल्क पाठ्यपुस्तक व पुस्तकालय डिजिटल रजिस्टर",
+      "url": "./tools/textbook-library-register.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/textbook-library-register.svg"
+    },
+    {
+      "icon": "🤝",
+      "title": "SDMC / SMC व बाल संसद कार्यवाही रजिस्टर",
+      "url": "./tools/sdmc-smc-balsansad.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/sdmc-smc-balsansad.svg"
     }
   ],
   "studentLinks": [
@@ -402,6 +581,34 @@
       "title": "फोटो KB कंप्रेसर एवं PDF मेकर (ऑनलाइन फॉर्म हेतु)",
       "url": "./tools/image-pdf-tools.html",
       "status": "खोलें"
+    },
+    {
+      "icon": "🌅",
+      "title": "दैनिक प्रार्थना सभा GK, सुविचार व No Bag Day बैंक",
+      "url": "./tools/assembly-nobagday.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/assembly-nobagday.svg"
+    },
+    {
+      "icon": "📝",
+      "title": "FLN / RKSMBK रैंडम A4 वर्कशीट अभ्यास (कक्षा 1–5)",
+      "url": "./tools/fln-worksheet-maker.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/fln-worksheet-maker.svg"
+    },
+    {
+      "icon": "🏆",
+      "title": "NMMS, नवोदय (JNVST) व सैनिक स्कूल मॉक टेस्ट + PYQ",
+      "url": "./tools/nmms-jnvst-sainik-test.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/nmms-jnvst-sainik-test.svg"
+    },
+    {
+      "icon": "🧭",
+      "title": "कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका (सरल हिंदी)",
+      "url": "./tools/career-guide-10-12.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/career-guide-10-12.svg"
     }
   ],
   "usefulLinks": [
