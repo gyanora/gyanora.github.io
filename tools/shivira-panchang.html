@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
 :root {
@@ -334,6 +335,21 @@ body.dark .viewer-wrap { background: #0F172A; }
   background: var(--card); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
 }
 .gov-yr-btn.active { background: var(--navy); color: #fff; border-color: var(--orange); }
+.mpdf-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 9px; margin-top: 8px;
+}
+.mpdf-card {
+  background: var(--card); border: 1.4px solid var(--line); border-radius: 11px; padding: 9px 10px;
+  display: flex; flex-direction: column; gap: 6px; transition: .14s;
+}
+.mpdf-card.active { border-color: var(--orange); background: var(--sky); box-shadow: 0 3px 12px rgba(255,107,0,.15); }
+.mpdf-card.has-pdf { border-left: 4px solid var(--green); }
+.mpdf-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+.mpdf-name { font-size: 12.6px; font-weight: 800; color: var(--navy); }
+body.dark .mpdf-name { color: #FDE68A; }
+.mpdf-meta { font-size: 10.6px; color: var(--muted); font-weight: 700; }
+.mpdf-acts { display: flex; gap: 5px; flex-wrap: wrap; }
+.mpdf-acts .btn { flex: 1; padding: 4px 6px; font-size: 11.2px; }
 .photo-preview-box {
   padding: 12px; text-align: center; max-height: 760px; overflow-y: auto;
 }
@@ -592,8 +608,8 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
       <div class="full-pdf-box" id="fullDropZone">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
           <div>
-            <strong style="font-size:15px;color:#B91C1C;display:block;">📚 विकल्प 1: एक साथ पूरा शिविरा पंचांग PDF अपलोड करें (सभी 12 माह एक क्लिक में सिंक!)</strong>
-            <div style="font-size:12.2px;color:var(--muted);margin-top:2px;">अलग-अलग माह की PDF Split करने की कोई ज़रूरत नहीं — पूरा 33-पेज का Kruti Dev / Unicode शिविरा पंचांग PDF डालें; सभी 12 माह ऑटो-पार्स होकर डिजिटल कैलेंडर व माहवार प्रीव्यू में जुड़ जाएँगे।</div>
+            <strong style="font-size:15px;color:#B91C1C;display:block;">📚 विकल्प 1: पूरा शिविरा पंचांग PDF अपलोड करें (ऑटो-स्प्लिट → 12 माह की अलग-अलग PDF!)</strong>
+            <div style="font-size:12.2px;color:var(--muted);margin-top:2px;">अलग-अलग PDF काटने की ज़रूरत नहीं — पूरा 33-पेज का शिविरा पंचांग PDF डालें; टूल अपने-आप <b>हर माह की अलग-अलग PDF फाइल</b> (अप्रैल से मार्च) बना देगा और सभी 12 माह का डिजिटल कैलेंडर ऑटो-सिंक कर देगा।</div>
           </div>
           <span class="badge badge-orange" style="background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5;">🔴 Strict Holiday-Only Rule लागू</span>
         </div>
@@ -601,7 +617,7 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
           <input type="file" id="fullPdfInput" accept="application/pdf,.pdf" onchange="handleFullShiviraPdfUpload(event)" style="flex:1;min-width:220px;max-width:420px;background:var(--card);">
           <button type="button" class="btn btn-red btn-sm" onclick="document.getElementById('fullPdfInput').click()">📂 पूरा शिविरा PDF चुनें (12 माह)</button>
-          <button type="button" class="btn btn-purple btn-sm" id="btnPushFullPdfGh" style="display:none;" onclick="uploadCurrentDocToGitHub()">🐙 पूरा PDF GitHub व क्लाउड पर लाइव करें</button>
+          <button type="button" class="btn btn-purple btn-sm" id="btnPushFullPdfGh" style="display:none;" onclick="uploadAllSplitMonthlyPdfsToGitHub()">🐙 सभी 12 माह की अलग-अलग PDF GitHub व क्लाउड पर लाइव करें</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="resetAllSyncedSession()">↺ पूरे सत्र के सिंक्ड बदलाव रीसेट</button>
         </div>
 
@@ -668,8 +684,17 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
       <div id="syncReviewWrap" class="sync-review-box" style="display:none;"></div>
     </div>
 
-    <!-- Live Monthly PDF / Photo Preview Viewer (Just like the video!) -->
-    <div class="card">
+    <!-- Monthly Separate PDF Directory (Shows all 12 separate month-wise PDFs!) -->
+    <div class="card no-print" id="monthlyPdfDirCard">
+      <h2>
+        <span>📚 माहवार अलग-अलग शिविरा पंचांग PDF (सभी 12 माह)</span>
+        <span id="mpdfSummaryBadge" class="badge badge-blue">0 / 12 माह उपलब्ध</span>
+      </h2>
+      <div class="mpdf-grid" id="monthlyPdfGrid"></div>
+    </div>
+
+    <!-- Live Monthly PDF / Photo Preview Viewer -->
+    <div class="card" id="docViewerCard">
       <h2>
         <span id="viewerHeading">📖 इस माह का शिविरा पंचांग (लाइव व्यू)</span>
         <span class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;" id="viewerToolbar"></span>
@@ -3029,6 +3054,57 @@ function parseFullShiviraPdfPages(pages) {
   return { monthRanges, items: allItems, monthsCount: byMonthKey.size };
 }
 
+async function ensurePdfLibLoaded() {
+  if (window.PDFLib && window.PDFLib.PDFDocument) return true;
+  const cdns = [
+    'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+    'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+  ];
+  for (const u of cdns) {
+    try { await loadScript(u); if (window.PDFLib && window.PDFLib.PDFDocument) return true; } catch (e) {}
+  }
+  return Boolean(window.PDFLib && window.PDFLib.PDFDocument);
+}
+
+/**
+ * Splits a full multi-month Shivira PDF into separate standalone monthly PDF Blobs
+ * (e.g. shivira-2026-04.pdf, shivira-2026-05.pdf ... shivira-2027-03.pdf)
+ */
+async function splitFullPdfIntoMonthlyBlobs(fullFile, monthRanges, progressCb) {
+  const ok = await ensurePdfLibLoaded();
+  if (!ok) return null;
+  const srcBytes = await fullFile.arrayBuffer();
+  const srcDoc = await window.PDFLib.PDFDocument.load(srcBytes, { ignoreEncryption: true });
+  const totalSrcPages = srcDoc.getPageCount();
+  const keys = Object.keys(monthRanges).sort();
+  const outMap = {};
+
+  for (let i = 0; i < keys.length; i++) {
+    const mKey = keys[i];
+    const mr = monthRanges[mKey];
+    const pFrom = Math.max(1, Math.min(totalSrcPages, Number(mr.pageStart) || 1));
+    const pTo = Math.max(pFrom, Math.min(totalSrcPages, Number(mr.pageEnd) || pFrom));
+    const pageIndices = [];
+    for (let p = pFrom; p <= pTo; p++) pageIndices.push(p - 1);
+
+    const newDoc = await window.PDFLib.PDFDocument.create();
+    const copied = await newDoc.copyPages(srcDoc, pageIndices);
+    copied.forEach(pg => newDoc.addPage(pg));
+    const outBytes = await newDoc.save();
+    const blob = new Blob([outBytes], { type: 'application/pdf' });
+    outMap[mKey] = {
+      blob,
+      name: `shivira-${mKey}.pdf`,
+      pageCount: pageIndices.length,
+      srcPageStart: pFrom,
+      srcPageEnd: pTo
+    };
+    if (progressCb) progressCb(i + 1, keys.length, mKey);
+    await new Promise(r => setTimeout(r, 0));
+  }
+  return outMap;
+}
+
 async function handleFullShiviraPdfUpload(ev) {
   if (!requireAdmin('पूरा शिविरा PDF अपलोड व सिंक')) { if (ev && ev.target) ev.target.value = ''; return; }
   const file = ev.target.files && ev.target.files[0];
@@ -3043,10 +3119,10 @@ async function handleFullShiviraPdfUpload(ev) {
   try {
     setSyncProgress(true, `📚 पूरा PDF (${file.name}) पढ़ा जा रहा है...`, 6, true);
     const res = await extractPagesTextFromPdfBlob(file, null, (done, tot) => {
-      setSyncProgress(true, `⚡ पेज ${done}/${tot} पढ़ा जा रहा है (Kruti Dev/DevLys → Unicode)...`, 10 + (done / tot) * 75, true);
+      setSyncProgress(true, `⚡ पेज ${done}/${tot} पढ़ा जा रहा है (Kruti Dev/DevLys → Unicode)...`, 10 + (done / tot) * 52, true);
     });
 
-    setSyncProgress(true, '📅 सभी 12 माह के अवकाश व गतिविधियाँ अलग की जा रही हैं...', 90, true);
+    setSyncProgress(true, '📅 सभी 12 माह के अवकाश व पेज रेंज पहचाने जा रहे हैं...', 66, true);
     const parsed = parseFullShiviraPdfPages(res.pages);
 
     if (!parsed.items.length || parsed.monthsCount === 0) {
@@ -3057,6 +3133,18 @@ async function handleFullShiviraPdfUpload(ev) {
       return;
     }
 
+    // Automatically split full PDF into 12 separate standalone monthly PDF files!
+    setSyncProgress(true, `✂️ पूरे PDF से ${parsed.monthsCount} माह की अलग-अलग PDF फाइलें बनाई जा रही हैं...`, 72, true);
+    let splitMap = null;
+    try {
+      splitMap = await splitFullPdfIntoMonthlyBlobs(file, parsed.monthRanges, (done, tot) => {
+        setSyncProgress(true, `✂️ माहवार अलग-अलग PDF तैयार हो रही हैं (${done}/${tot})...`, 72 + (done / tot) * 20, true);
+      });
+    } catch (splitErr) {
+      splitMap = null;
+    }
+
+    // Keep full PDF backup for re-sync, while storing EACH month's own standalone PDF under its mKey!
     await idbPutFile('full_shivira_pdf', { blob: file, mime: 'application/pdf', name: file.name });
     const todayHi = new Date().toLocaleDateString('hi-IN');
 
@@ -3090,26 +3178,55 @@ async function handleFullShiviraPdfUpload(ev) {
       }
     }
 
-    Object.keys(parsed.monthRanges).forEach(mKey => {
+    const mKeys = Object.keys(parsed.monthRanges);
+    for (const mKey of mKeys) {
       const mr = parsed.monthRanges[mKey];
-      shiviraStore.monthDocs[mKey] = {
-        type: 'pdf',
-        name: file.name,
-        fullPdfRef: 'full_shivira_pdf',
-        pageStart: mr.pageStart,
-        pageEnd: mr.pageEnd,
-        url: (shiviraStore.monthDocs[mKey] && shiviraStore.monthDocs[mKey].url) || '',
-        localIdb: true,
-        syncedCount: monthDayCounts[mKey] || 0,
-        updatedAt: todayHi
-      };
-    });
+      const sp = splitMap && splitMap[mKey];
+      if (sp && sp.blob) {
+        // Save real standalone monthly PDF in IndexedDB under mKey!
+        await idbPutFile(mKey, {
+          blob: sp.blob,
+          mime: 'application/pdf',
+          name: sp.name,
+          pageCount: sp.pageCount,
+          splitFromFull: true
+        });
+        shiviraStore.monthDocs[mKey] = {
+          type: 'pdf',
+          name: sp.name,
+          pageCount: sp.pageCount,
+          pageStart: 1,
+          pageEnd: sp.pageCount,
+          srcPageStart: sp.srcPageStart,
+          srcPageEnd: sp.srcPageEnd,
+          splitFromFull: true,
+          url: (shiviraStore.monthDocs[mKey] && shiviraStore.monthDocs[mKey].url) || '',
+          localIdb: true,
+          syncedCount: monthDayCounts[mKey] || 0,
+          updatedAt: todayHi
+        };
+      } else {
+        // Fallback if pdf-lib unavailable offline: slice view strictly to month's pages
+        shiviraStore.monthDocs[mKey] = {
+          type: 'pdf',
+          name: `shivira-${mKey}.pdf`,
+          fullPdfRef: 'full_shivira_pdf',
+          pageCount: Math.max(1, mr.pageEnd - mr.pageStart + 1),
+          pageStart: mr.pageStart,
+          pageEnd: mr.pageEnd,
+          url: (shiviraStore.monthDocs[mKey] && shiviraStore.monthDocs[mKey].url) || '',
+          localIdb: true,
+          syncedCount: monthDayCounts[mKey] || 0,
+          updatedAt: todayHi
+        };
+      }
+    }
 
     persistLocalStore();
     renderMonthPills();
     renderCal();
     renderAnnualCal();
-    await renderMonthDocPane();
+    await renderMonthDocPane(true);
 
     lastDraftSyncItems = parsed.items;
     lastDraftSyncScope = 'full';
@@ -3117,7 +3234,9 @@ async function handleFullShiviraPdfUpload(ev) {
 
     setSyncProgress(false, '', 0, true);
     const holItemsCnt = parsed.items.filter(x => x.hol).length;
-    showToast(`🎉 पूरा शिविरा पंचांग सिंक! ${parsed.monthsCount} माह • ${holItemsCnt} अवकाश/अधिवेशन लाल रंग में सेट!`);
+    showToast(splitMap
+      ? `🎉 सफल! ${parsed.monthsCount} माह की अलग-अलग PDF फाइलें बन गईं और ${holItemsCnt} अवकाश कैलेंडर में सिंक हुए!`
+      : `🎉 पूरा शिविरा पंचांग सिंक! ${parsed.monthsCount} माह • ${holItemsCnt} अवकाश लाल रंग में सेट!`);
   } catch (err) {
     setSyncProgress(false, '', 0, true);
     showToast('❌ पूरा PDF सिंक त्रुटि: ' + (err.message || err));
@@ -3631,19 +3750,23 @@ async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqI
   // Cap single batch to 5 pages so mobile RAM stays smooth
   if (pTo - pFrom > 4) pTo = pFrom + 4;
 
-  activePdfState = { blob, totalPages, curStart: pFrom, curEnd: pTo };
+  const minP = Math.max(1, Number(pageStart) || 1);
+  const maxP = Math.min(totalPages, Number(pageEnd) || totalPages);
+  const monthPageCount = Math.max(1, maxP - minP + 1);
+  activePdfState = { blob, totalPages, minPage: minP, maxPage: maxP, curStart: pFrom, curEnd: pTo };
 
   container.innerHTML = '';
 
-  // Navigation bar inside normal-screen viewer (so users can flip pages easily!)
+  const relFrom = (pFrom - minP) + 1;
+  const relTo = (pTo - minP) + 1;
   const navBar = document.createElement('div');
   navBar.className = 'pdf-nav-bar no-print';
   navBar.innerHTML = `
-    <span>📄 पेज ${pFrom}${pTo > pFrom ? '–' + pTo : ''} / ${totalPages}</span>
+    <span>📄 इस माह की PDF — पेज ${relFrom}${relTo > relFrom ? '–' + relTo : ''} / ${monthPageCount}</span>
     <div style="display:flex;gap:5px;flex-wrap:wrap;">
-      ${totalPages > 1 ? `
-        <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11.5px;" onclick="stepDocViewerPage(-1)" ${pFrom <= 1 ? 'disabled' : ''}>◀ पिछला पेज</button>
-        <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11.5px;" onclick="stepDocViewerPage(1)" ${pTo >= totalPages ? 'disabled' : ''}>अगला पेज ▶</button>
+      ${monthPageCount > 1 ? `
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11.5px;" onclick="stepDocViewerPage(-1)" ${pFrom <= minP ? 'disabled' : ''}>◀ पिछला पेज</button>
+        <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 8px;font-size:11.5px;" onclick="stepDocViewerPage(1)" ${pTo >= maxP ? 'disabled' : ''}>अगला पेज ▶</button>
       ` : ''}
       <button type="button" class="btn btn-orange btn-sm" style="padding:4px 8px;font-size:11.5px;" onclick="renderMonthDocPane(true)">🔄 रिफ्रेश</button>
     </div>
@@ -3680,7 +3803,7 @@ async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqI
 
       const card = document.createElement('div');
       card.className = 'pdf-page-card';
-      card.innerHTML = `<div class="pdf-page-lbl"><span>शिविरा पंचांग — पेज ${p} / ${totalPages}</span><span>ज़ूम करने हेतु पिंच करें</span></div>`;
+      card.innerHTML = `<div class="pdf-page-lbl"><span>शिविरा पंचांग — पेज ${(p - minP) + 1} / ${monthPageCount}</span><span>ज़ूम करने हेतु पिंच करें</span></div>`;
 
       // Convert offscreen canvas to crisp <img> — prevents Android Chrome blank GPU canvas bug!
       let usedImg = false;
@@ -3719,35 +3842,102 @@ async function renderPdfBlobOnCanvases(blob, container, pageStart, pageEnd, seqI
 
 async function stepDocViewerPage(delta) {
   if (!activePdfState || !activePdfState.blob) return;
-  const { blob, totalPages, curStart, curEnd } = activePdfState;
-  const nextPage = delta > 0 ? Math.min(totalPages, curEnd + 1) : Math.max(1, curStart - 1);
+  const { blob, minPage, maxPage, curStart, curEnd } = activePdfState;
+  const nextPage = delta > 0 ? Math.min(maxPage, curEnd + 1) : Math.max(minPage, curStart - 1);
   const viewer = document.getElementById('docViewerWrap');
   const mySeq = ++docRenderSeq;
-  viewer.innerHTML = `<div class="viewer-empty">⏳ पेज ${nextPage} लोड हो रहा है...</div>`;
+  viewer.innerHTML = `<div class="viewer-empty">⏳ पेज ${(nextPage - minPage) + 1} लोड हो रहा है...</div>`;
   try {
     await renderPdfBlobOnCanvases(blob, viewer, nextPage, nextPage, mySeq);
+    if (activePdfState) { activePdfState.minPage = minPage; activePdfState.maxPage = maxPage; }
   } catch (e) {
     viewer.innerHTML = `<div class="viewer-empty">⚠️ पेज लोड करने में समस्या आई। <br><button type="button" class="btn btn-orange btn-sm" style="margin-top:8px;" onclick="renderMonthDocPane(true)">🔄 पुनः प्रयास करें</button></div>`;
   }
+}
+
+async function openMonthDocFromGrid(idx) {
+  selectMonthByIndex(idx);
+  if (activeTab !== 'doc') {
+    switchMainTab('doc', document.getElementById('tabBtnDoc'));
+  } else {
+    await renderMonthDocPane(true);
+  }
+  const card = document.getElementById('docViewerCard');
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function downloadMonthPdfDirect(mKey) {
+  const meta = shiviraStore.monthDocs[mKey];
+  const localObj = await idbGetFile(mKey);
+  if (localObj && localObj.blob) {
+    const u = URL.createObjectURL(localObj.blob);
+    const a = document.createElement('a');
+    a.href = u;
+    a.download = localObj.name || `shivira-${mKey}.pdf`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 2000);
+    showToast(`⬇️ ${a.download} डाउनलोड हो गई ✓`);
+    return;
+  }
+  if (meta && meta.url) {
+    window.open(meta.url.replace('/preview', '/view'), '_blank', 'noopener');
+    return;
+  }
+  showToast('इस माह की PDF अभी उपलब्ध नहीं है');
+}
+
+function renderMonthlyPdfDirectory() {
+  const grid = document.getElementById('monthlyPdfGrid');
+  const badge = document.getElementById('mpdfSummaryBadge');
+  if (!grid) return;
+  const curIdx = Number(document.getElementById('monthSel').value) || 0;
+  let availCount = 0;
+
+  grid.innerHTML = SESSION_MONTHS.map((mo, idx) => {
+    const meta = shiviraStore.monthDocs[mo.key];
+    const hasDoc = Boolean(meta);
+    if (hasDoc) availCount++;
+    const pgCnt = (meta && meta.pageCount) ? meta.pageCount : ((meta && meta.pageStart && meta.pageEnd) ? (meta.pageEnd - meta.pageStart + 1) : 0);
+    const metaTxt = hasDoc
+      ? (meta.type === 'image' ? '🖼️ फोटो उपलब्ध' : `📄 अलग PDF${pgCnt ? ` (${pgCnt} पेज)` : ''}`)
+      : 'अभी अपलोड नहीं';
+
+    return `<div class="mpdf-card ${idx === curIdx ? 'active' : ''} ${hasDoc ? 'has-pdf' : ''}">
+      <div class="mpdf-top">
+        <span class="mpdf-name">${safe(mo.short)}</span>
+        <span style="font-size:11px;">${hasDoc ? '✅' : '⏳'}</span>
+      </div>
+      <div class="mpdf-meta">${metaTxt}</div>
+      <div class="mpdf-acts">
+        <button type="button" class="btn ${idx === curIdx ? 'btn-orange' : 'btn-navy'} btn-sm" onclick="openMonthDocFromGrid(${idx})">👁️ देखें</button>
+        ${hasDoc ? `<button type="button" class="btn btn-green btn-sm" onclick="downloadMonthPdfDirect('${mo.key}')">⬇️ PDF</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  if (badge) badge.textContent = `${availCount} / 12 माह की अलग PDF उपलब्ध`;
 }
 
 async function renderMonthDocPane(forceRender) {
   const mo = currentMonthObj();
   const isAdm = isAdminLoggedIn();
   document.getElementById('uploadHeading').textContent = `📤 ${mo.name} — शिविरा पंचांग PDF / फोटो अपलोड व ऑटो-सिंक (एडमिन)`;
+  renderMonthlyPdfDirectory();
   const meta = shiviraStore.monthDocs[mo.key];
-  const pgInfo = (meta && meta.pageStart) ? ` (पेज ${meta.pageStart}${meta.pageEnd > meta.pageStart ? '–' + meta.pageEnd : ''})` : '';
-  document.getElementById('viewerHeading').textContent = `📖 ${mo.name} का शिविरा पंचांग${pgInfo} (लाइव व्यू)`;
+  const pgCnt = (meta && meta.pageCount) ? meta.pageCount : ((meta && meta.pageStart && meta.pageEnd) ? (meta.pageEnd - meta.pageStart + 1) : 0);
+  const pgInfo = pgCnt ? ` (${pgCnt} पेज PDF)` : '';
+  document.getElementById('viewerHeading').textContent = `📖 ${mo.name} — अलग शिविरा पंचांग${pgInfo}`;
 
   let localObj = await idbGetFile(mo.key);
-  let hasFullPdfLocal = false;
+  let hasAnySplitLocal = Boolean(localObj && localObj.blob && (localObj.splitFromFull || (meta && meta.splitFromFull)));
   if ((!localObj || !localObj.blob) && meta && meta.fullPdfRef) {
     localObj = await idbGetFile(meta.fullPdfRef);
-    if (localObj && localObj.blob) hasFullPdfLocal = true;
-  } else {
-    const fCheck = await idbGetFile('full_shivira_pdf');
-    if (fCheck && fCheck.blob) hasFullPdfLocal = true;
   }
+  if (!hasAnySplitLocal) {
+    const fCheck = await idbGetFile('full_shivira_pdf');
+    if (fCheck && fCheck.blob) hasAnySplitLocal = true;
+  }
+  const hasFullPdfLocal = hasAnySplitLocal;
 
   const viewer = document.getElementById('docViewerWrap');
   const tb = document.getElementById('viewerToolbar');
@@ -4233,7 +4423,7 @@ async function saveToCloudFirestore() {
     const cloudMonthDocs = {};
     Object.keys(shiviraStore.monthDocs).forEach(k => {
       const m = shiviraStore.monthDocs[k];
-      if (m && m.url) cloudMonthDocs[k] = { type: m.type, name: m.name, url: m.url, pageStart: m.pageStart || 0, pageEnd: m.pageEnd || 0, syncedCount: m.syncedCount || 0, updatedAt: m.updatedAt || '' };
+      if (m && m.url) cloudMonthDocs[k] = { type: m.type, name: m.name, url: m.url, pageCount: m.pageCount || 0, pageStart: m.pageStart || 0, pageEnd: m.pageEnd || 0, splitFromFull: Boolean(m.splitFromFull), syncedCount: m.syncedCount || 0, updatedAt: m.updatedAt || '' };
     });
     const payloadObj = { syncedEvents: shiviraStore.syncedEvents, customHols: customHols, monthDocs: cloudMonthDocs, updatedAtTs: Date.now() };
     await fbDb.collection('gyanora_data').doc('shivira_panchang').set({
@@ -4280,6 +4470,75 @@ function saveGhCfg() {
   try { localStorage.setItem(LS_GH, JSON.stringify(cfg)); } catch (e) {}
   closeModal('ghModal');
   showToast('🐙 GitHub स्टोरेज सेटिंग सेव हो गई ✓');
+}
+
+async function uploadAllSplitMonthlyPdfsToGitHub() {
+  if (!requireAdmin('सभी 12 माह की अलग-अलग PDF GitHub पर लाइव अपलोड')) return;
+  const cfg = getGhCfg();
+  if (!cfg.token) { openGithubModal(); showToast('पहले GitHub Token सेव करें'); return; }
+
+  const targets = [];
+  for (const mo of SESSION_MONTHS) {
+    const obj = await idbGetFile(mo.key);
+    if (obj && obj.blob) targets.push({ mo, obj });
+  }
+  if (!targets.length) {
+    await uploadCurrentDocToGitHub();
+    return;
+  }
+
+  let uploaded = 0;
+  try {
+    for (let i = 0; i < targets.length; i++) {
+      const { mo, obj } = targets[i];
+      const ext = (obj.name && obj.name.includes('.')) ? obj.name.split('.').pop().toLowerCase() : (obj.mime === 'application/pdf' ? 'pdf' : 'jpg');
+      const ghPath = `shivira/${mo.key}.${ext}`;
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${ghPath}`;
+      setSyncProgress(true, `🐙 अलग-अलग PDF लाइव अपलोड (${i + 1}/${targets.length}): ${mo.short} (${ghPath})...`, ((i + 0.3) / targets.length) * 90, true);
+
+      const b64 = await new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result).split(',')[1]);
+        r.onerror = reject;
+        r.readAsDataURL(obj.blob);
+      });
+      let sha;
+      const chk = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
+        headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' }
+      });
+      if (chk.ok) { const j = await chk.json(); sha = j.sha; }
+
+      const put = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: `Upload Shivira Panchang ${mo.key} (separate monthly PDF)`,
+          content: b64,
+          branch: cfg.branch,
+          ...(sha ? { sha } : {})
+        })
+      });
+      if (!put.ok) { const ej = await put.json().catch(() => ({})); throw new Error(`${mo.short}: ${ej.message || ('HTTP ' + put.status)}`); }
+
+      const liveUrl = `https://${cfg.owner}.github.io/${ghPath}`;
+      if (!shiviraStore.monthDocs[mo.key]) shiviraStore.monthDocs[mo.key] = { type: 'pdf', name: `shivira-${mo.key}.pdf`, localIdb: true };
+      shiviraStore.monthDocs[mo.key].url = liveUrl;
+      shiviraStore.monthDocs[mo.key].pageStart = 1;
+      shiviraStore.monthDocs[mo.key].pageEnd = shiviraStore.monthDocs[mo.key].pageCount || 1;
+      uploaded++;
+    }
+
+    persistLocalStore();
+    setSyncProgress(true, '☁️ सभी 12 माह के लिंक क्लाउड (Firestore) में सेव हो रहे हैं...', 96, true);
+    await saveToCloudFirestore();
+    setSyncProgress(false, '', 0, true);
+    renderMonthPills();
+    renderMonthDocPane(true);
+    showToast(`🎉 सभी ${uploaded} माह की अलग-अलग PDF फाइलें GitHub व क्लाउड पर लाइव हो गईं!`);
+  } catch (e) {
+    setSyncProgress(false, '', 0, true);
+    showToast(`❌ अपलोड त्रुटि (${uploaded}/${targets.length} अपलोड): ` + (e.message || ''));
+  }
 }
 
 async function uploadCurrentDocToGitHub() {
