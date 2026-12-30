@@ -166,39 +166,114 @@ input:focus, select:focus, textarea:focus { border-color: var(--orange); box-sha
 .stat-box strong { display: block; font-size: 19px; color: var(--navy); margin-top: 2px; }
 body.dark .stat-box strong { color: #FDE68A; }
 
-/* Calendar Grid — Strict Holiday-Only Rule (Red Holidays / White Working Days) */
-.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
-.cal-dow { text-align: center; font-size: 11.8px; font-weight: 800; padding: 7px 3px; background: var(--navy); color: #fff; border-radius: 8px; }
-.cal-dow.sun-h { background: #B91C1C; color: #fff; }
-.cal-cell {
-  min-height: 82px; border: 1.2px solid var(--line); border-radius: 10px; padding: 6px;
-  background: var(--card); cursor: pointer; display: flex; flex-direction: column; gap: 3px; transition: .14s;
+/* Calendar Card — Crisp PDF-to-JSON-Pro Style (Red Holidays ONLY, Details Below) */
+.sh-mcard {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 14px;
+  overflow: hidden; box-shadow: 0 4px 16px rgba(15, 43, 91, .07);
+  display: flex; flex-direction: column; margin-top: 8px;
 }
-.cal-cell:hover { border-color: var(--orange); transform: translateY(-1px); }
-.cal-cell.empty { background: transparent; border: none; cursor: default; }
-.cal-cell.empty:hover { transform: none; }
-/* ALL Holidays = Crisp Red */
-.cal-cell.sun { background: #FEF2F2; border-color: #FCA5A5; }
-.cal-cell.hol, .cal-cell.custom-hol { background: #FEE2E2; border-color: #F87171; }
-.cal-cell.conf { background: #FEE2E2; border-color: #DC2626; box-shadow: inset 0 0 0 1.5px #DC2626; }
-body.dark .cal-cell.sun, body.dark .cal-cell.hol, body.dark .cal-cell.custom-hol, body.dark .cal-cell.conf { background: #3A1219; border-color: #EF4444; }
-/* Normal Working Days (including events, exams, utsav, no-bag-day) = Clean White */
-.cal-cell.synced-ev, .cal-cell.sat { background: var(--card); border-color: var(--line); }
-.cal-cell.today { box-shadow: inset 0 0 0 2px var(--blue); }
-.cal-num { font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; gap: 3px; }
-.cal-cell.sun .cal-num, .cal-cell.hol .cal-num, .cal-cell.custom-hol .cal-num, .cal-cell.conf .cal-num { color: #DC2626; }
-body.dark .cal-cell.sun .cal-num, body.dark .cal-cell.hol .cal-num, body.dark .cal-cell.custom-hol .cal-num, body.dark .cal-cell.conf .cal-num { color: #FCA5A5; }
-.cal-hol-pill {
-  font-size: 9.2px; font-weight: 800; padding: 1px 5px; border-radius: 5px;
-  background: #DC2626; color: #fff; line-height: 1.3; white-space: nowrap;
+.sh-mhead {
+  background: linear-gradient(90deg, var(--navy), var(--royal)); color: #fff;
+  padding: 9px 12px; border-bottom: 3px solid var(--orange);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
 }
-.cal-hol-pill.p-sun { background: rgba(220,38,38,.14); color: #DC2626; border: 1px solid #FCA5A5; }
-.cal-hol-pill.p-conf { background: #991B1B; color: #fff; }
-.cal-tag { font-size: 10px; font-weight: 700; line-height: 1.25; color: var(--muted); overflow-wrap: anywhere; }
-.cal-cell.sun .cal-tag, .cal-cell.hol .cal-tag, .cal-cell.custom-hol .cal-tag, .cal-cell.conf .cal-tag { color: #B91C1C; }
-body.dark .cal-tag { color: #CBD5E1; }
-body.dark .cal-cell.sun .cal-tag, body.dark .cal-cell.hol .cal-tag, body.dark .cal-cell.custom-hol .cal-tag, body.dark .cal-cell.conf .cal-tag { color: #FCA5A5; }
-.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.8px; font-weight: 700; margin-top: 10px; }
+.sh-mhead h3 { margin: 0; font-size: 14.8px; font-weight: 800; letter-spacing: .2px; cursor: pointer; }
+.sh-mbadges { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 800; }
+.sh-mbadges span { background: rgba(255,255,255,.18); padding: 3px 8px; border-radius: 999px; }
+.sh-mbadges span.hol-b { background: #DC2626; color: #fff; }
+
+table.sh-cal-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; margin: 0; }
+table.sh-cal-tbl th {
+  padding: 8px 2px; font-size: 12px; font-weight: 800;
+  background: #F1F5F9; color: var(--navy); border: none; border-bottom: 1.5px solid var(--line);
+  text-align: center;
+}
+body.dark table.sh-cal-tbl th { background: #182848; color: #E2E8F0; }
+table.sh-cal-tbl th.sun-h { color: #DC2626; background: #FEF2F2; }
+body.dark table.sh-cal-tbl th.sun-h { background: #3B1218; color: #FCA5A5; }
+table.sh-cal-tbl td {
+  height: 52px; padding: 5px 2px; border: 1px solid #E2E8F0;
+  vertical-align: middle; text-align: center; cursor: pointer; position: relative;
+  background: var(--card); color: var(--ink); transition: background .12s, box-shadow .12s;
+}
+body.dark table.sh-cal-tbl td { border-color: #26385C; }
+table.sh-cal-tbl td.empty { background: rgba(148,163,184,.06); cursor: default; }
+table.sh-cal-tbl td:not(.empty):hover { outline: 2px solid var(--orange); outline-offset: -2px; z-index: 2; }
+table.sh-cal-tbl td .dnum { font-size: 14.5px; font-weight: 800; line-height: 1.15; display: block; }
+table.sh-cal-tbl td .dtag {
+  font-size: 9.2px; font-weight: 800; line-height: 1.1; display: block; margin-top: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px;
+}
+/* ONLY Holidays get Red Highlight */
+table.sh-cal-tbl td.is-hol { background: #FEF2F2; color: #DC2626; }
+table.sh-cal-tbl td.is-hol .dnum { color: #DC2626; }
+table.sh-cal-tbl td.is-hol-gaz, table.sh-cal-tbl td.is-hol-loc { background: #FEE2E2; color: #B91C1C; border-color: #FECACA; }
+table.sh-cal-tbl td.is-hol-conf { background: #FEE2E2; color: #991B1B; box-shadow: inset 0 0 0 1.6px #DC2626; }
+table.sh-cal-tbl td.is-hol-vac { background: #FFF1F2; color: #DC2626; border-color: #FECDD3; }
+body.dark table.sh-cal-tbl td.is-hol,
+body.dark table.sh-cal-tbl td.is-hol-gaz,
+body.dark table.sh-cal-tbl td.is-hol-loc,
+body.dark table.sh-cal-tbl td.is-hol-conf,
+body.dark table.sh-cal-tbl td.is-hol-vac { background: #3A1219; color: #FCA5A5; border-color: #7F1D1D; }
+body.dark table.sh-cal-tbl td.is-hol .dnum { color: #FCA5A5; }
+table.sh-cal-tbl td.is-today { box-shadow: inset 0 0 0 2.2px var(--blue); }
+table.sh-cal-tbl td.has-ev .ev-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--blue);
+  position: absolute; top: 4px; right: 4px;
+}
+
+/* Holiday Details List Below Calendar (Exact PDF-to-JSON-Pro Look + Edit Button) */
+.sh-hlist {
+  padding: 10px 12px; background: #FFFBFB; border-top: 1.5px dashed #FECACA;
+  font-size: 12.2px; line-height: 1.5; flex: 1;
+}
+body.dark .sh-hlist { background: #181424; border-top-color: #5C2630; }
+.sh-hlist-title {
+  font-size: 11.4px; font-weight: 800; color: #991B1B; margin-bottom: 6px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+}
+body.dark .sh-hlist-title { color: #FCA5A5; }
+.sh-hitem {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  color: #B91C1C; font-weight: 700; padding: 4px 0; border-bottom: 1px dashed rgba(220,38,38,.14);
+}
+.sh-hitem:last-child { border-bottom: none; }
+body.dark .sh-hitem { color: #FCA5A5; border-bottom-color: rgba(252,165,165,.14); }
+.sh-hitem-txt { flex: 1; min-width: 0; }
+.sh-badge {
+  display: inline-block; font-size: 10px; padding: 1.5px 6px; border-radius: 5px;
+  margin-right: 5px; font-weight: 800; background: #FEE2E2; color: #991B1B;
+  border: 1px solid #FCA5A5; vertical-align: middle;
+}
+.sh-badge-conf { background: #DC2626; color: #fff; border-color: #991B1B; }
+.sh-badge-vac { background: #FFF1F2; color: #BE123C; border-color: #FDA4AF; }
+.sh-badge-loc { background: #FEF2F2; color: #B91C1C; border-color: #F87171; }
+.sh-edit-btn {
+  border: 1px solid #FCA5A5; background: var(--card); color: #B91C1C;
+  border-radius: 6px; padding: 2px 7px; font-size: 10.8px; font-weight: 800;
+  cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0;
+}
+.sh-edit-btn:hover { background: #DC2626; color: #fff; border-color: #DC2626; }
+body.dark .sh-edit-btn { background: #2A1620; color: #FCA5A5; border-color: #7F1D1D; }
+
+/* Working-day Activities Summary Strip Below Holidays (Optional / Clean) */
+.sh-wlist {
+  padding: 9px 12px; background: var(--card); border-top: 1px solid var(--line);
+  font-size: 11.8px; line-height: 1.48; color: var(--muted);
+}
+.sh-witem {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding: 3px 0; border-bottom: 1px dashed var(--line);
+}
+.sh-witem:last-child { border-bottom: none; }
+.sh-wbadge {
+  display: inline-block; font-size: 9.8px; padding: 1px 5px; border-radius: 4px;
+  margin-right: 5px; font-weight: 800; background: var(--sky); color: var(--navy);
+  border: 1px solid var(--line);
+}
+body.dark .sh-wbadge { color: #93C5FD; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.8px; font-weight: 700; margin-top: 11px; }
 .lg-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
 
 /* Upload Dropzone & Progress */
@@ -290,8 +365,10 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
   .iframe-viewer { height: 520px; }
 }
 @media (max-width: 650px) {
-  .cal-cell { min-height: 58px; padding: 4px; }
-  .cal-tag { font-size: 8.8px; }
+  table.sh-cal-tbl td { height: 45px; padding: 4px 1px; }
+  table.sh-cal-tbl td .dnum { font-size: 13.5px; }
+  table.sh-cal-tbl td .dtag { font-size: 8.4px; }
+  .sh-hlist { font-size: 11.6px; padding: 8px 9px; }
   .month-bar { padding: 10px; }
 }
 @media print {
@@ -300,21 +377,12 @@ footer { background: #091A3A; color: #DBE8FF; text-align: center; padding: 15px 
   .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
 }
 
-.annual-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
-.mini-month { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 11px; box-shadow: var(--shadow); page-break-inside: avoid; }
-.mini-head { background: linear-gradient(90deg, var(--navy), var(--royal)); color: #fff; padding: 7px 10px; border-radius: 9px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; border-bottom: 2.5px solid var(--orange); margin-bottom: 7px; }
-.mini-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; font-size: 11px; }
-.mini-dow { font-weight: 800; color: var(--royal); background: var(--sky); padding: 3px 1px; border-radius: 5px; font-size: 10px; }
-.mini-dow.sun-h { color: #DC2626; background: #FEF2F2; }
-body.dark .mini-dow.sun-h { background: #3B1218; color: #FCA5A5; }
-.mini-day { padding: 3px 1px; border-radius: 6px; font-weight: 800; border: 1px solid #E2E8F0; background: var(--card); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 31px; line-height: 1.1; }
-body.dark .mini-day { border-color: #26385C; }
-.mini-day .m-tag { font-size: 7.4px; font-weight: 800; margin-top: 1px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.mini-day.sun { background: #FEF2F2; color: #DC2626; border-color: #FCA5A5; }
-.mini-day.hol { background: #FEE2E2; color: #DC2626; border-color: #F87171; }
-.mini-day.conf { background: #FEE2E2; color: #991B1B; border-color: #DC2626; box-shadow: inset 0 0 0 1.2px #DC2626; }
-body.dark .mini-day.sun, body.dark .mini-day.hol, body.dark .mini-day.conf { background: #3A1219; color: #FCA5A5; border-color: #EF4444; }
-.mini-day.nbd, .mini-day.evt { background: var(--card); color: var(--ink); border-color: var(--line); }
+.annual-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 820px) { .annual-grid { grid-template-columns: 1fr; } }
+.annual-grid .sh-mcard { margin-top: 0; }
+.annual-grid table.sh-cal-tbl td { height: 42px; }
+.annual-grid table.sh-cal-tbl td .dnum { font-size: 13px; }
+.annual-grid table.sh-cal-tbl td .dtag { font-size: 8.2px; }
 .full-pdf-box {
   border: 2px dashed #DC2626;
   background: linear-gradient(135deg, var(--sky), #FEF2F2);
@@ -417,13 +485,14 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
         <div class="stat-box"><small>अनुमानित विद्यालय / MDM कार्यदिवस</small><strong id="stWork" style="color:var(--green);">0</strong></div>
       </div>
 
-      <div class="cal-grid" id="calGrid"></div>
+      <div id="calGrid"></div>
 
       <div class="legend">
-        <span style="color:#DC2626;"><span class="lg-dot" style="background:#FEE2E2;border:1.5px solid #DC2626;"></span>रविवारीय अवकाश (रवि)</span>
-        <span style="color:#DC2626;"><span class="lg-dot" style="background:#DC2626;"></span>राजपत्रित / दीर्घ / स्थानीय अवकाश (अवकाश)</span>
-        <span style="color:#991B1B;"><span class="lg-dot" style="background:#991B1B;border:1.5px solid #DC2626;"></span>शैक्षिक अधिवेशन अवकाश (अधिवेशन)</span>
-        <span><span class="lg-dot" style="background:#FFFFFF;border:1.5px solid #94A3B8;"></span>सामान्य कार्यदिवस (उत्सव, परीक्षा, प्रवेशोत्सव, बाल सभा, खेलकूद, वाक्पीठ — अवकाश नहीं)</span>
+        <span style="color:#DC2626;"><span class="lg-dot" style="background:#FEF2F2;border:1.5px solid #DC2626;"></span>रविवार (रवि)</span>
+        <span style="color:#DC2626;"><span class="lg-dot" style="background:#FEE2E2;border:1.5px solid #DC2626;"></span>राजपत्रित / दीर्घ / स्थानीय अवकाश (अवकाश)</span>
+        <span style="color:#991B1B;"><span class="lg-dot" style="background:#FECACA;border:1.5px solid #991B1B;"></span>शैक्षिक अधिवेशन (अधिवेशन)</span>
+        <span><span class="lg-dot" style="background:#FFFFFF;border:1.5px solid #94A3B8;"></span>कार्यदिवस (नीला डॉट = गतिविधि विवरण नीचे)</span>
+        <span style="color:var(--blue);">✏️ किसी भी तिथि पर क्लिक कर अवकाश संशोधन / एडिट करें</span>
       </div>
 
       <div id="calDocQuickBar" class="hint no-print" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"></div>
@@ -605,13 +674,14 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
   शिविरा पंचांग 2026-27 • माहवार PDF/फोटो ऑटो-सिंक कैलेंडर • Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
 </footer>
 
-<!-- Add/Edit Single Date Event Modal -->
+<!-- Add/Edit/Amend Date & Holiday Modal -->
 <div id="eventModal" class="modal-bg no-print">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>📅 तिथि / अवकाश / उत्सव जोड़ें</h3>
+      <h3 id="eventModalTitle">✏️ तिथि / अवकाश संशोधन (Edit / Amend)</h3>
       <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('eventModal')">✕</button>
     </div>
+    <div id="evEditInfoBar" class="hint" style="margin-top:0;display:none;font-size:12px;"></div>
     <form id="addEventForm" onsubmit="submitCustomEvent(event)">
       <div class="grid-2">
         <div class="field">
@@ -619,26 +689,31 @@ body.dark .full-pdf-box { background: linear-gradient(135deg, #182848, #2E1216);
           <input type="date" id="evStartDate" required>
         </div>
         <div class="field">
-          <label for="evEndDate">अंतिम तिथि (एक दिन हेतु खाली छोड़ें)</label>
+          <label for="evEndDate">अंतिम तिथि (अनेक दिन हेतु — वैकल्पिक)</label>
           <input type="date" id="evEndDate">
         </div>
       </div>
       <div class="field">
-        <label for="evType">प्रकार *</label>
-        <select id="evType">
+        <label for="evType">अवकाश / कार्यदिवस स्थिति *</label>
+        <select id="evType" onchange="onEvTypeChange()">
           <option value="hol">🔴 राजपत्रित / शिविरा अवकाश (लाल + अवकाश टैग • MDM कार्यदिवस घटेगा)</option>
           <option value="conf">🔴 शैक्षिक अधिवेशन अवकाश (लाल + अधिवेशन टैग • शिक्षक सम्मेलन)</option>
-          <option value="custom_hol">🔴 स्थानीय / कलेक्टर अवकाश (लाल + अवकाश टैग • MDM कार्यदिवस घटेगा)</option>
-          <option value="utsav">⬜ सामान्य कार्यदिवस — उत्सव / परीक्षा / गतिविधि (सफ़ेद रहेगा)</option>
+          <option value="vac">🔴 दीर्घ अवकाश — ग्रीष्म / मध्यावधि / शीतकालीन (लाल + अवकाश टैग)</option>
+          <option value="custom_hol">🔴 स्थानीय / जिला कलेक्टर अवकाश (लाल + अवकाश टैग)</option>
+          <option value="work">⬜ सामान्य कार्यदिवस — अवकाश निरस्त / केवल गतिविधि (सफ़ेद रहेगा)</option>
         </select>
       </div>
       <div class="field">
-        <label for="evText">विवरण *</label>
-        <input type="text" id="evText" required placeholder="जैसे: शीतकालीन अवकाश / अर्द्धवार्षिक परीक्षा / जिला कलेक्टर अवकाश">
+        <label for="evText" id="evTextLabel">अवकाश / संशोधन विवरण *</label>
+        <input type="text" id="evText" placeholder="जैसे: शीतकालीन अवकाश / जिला कलेक्टर आदेश अवकाश / अवकाश निरस्त">
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;">💡 यदि किसी सरकारी अवकाश में बाद में संशोधन हो या वह निरस्त हो, तो यहाँ से तुरंत बदलें — कैलेंडर व MDM कार्यदिवस अपने-आप अपडेट हो जाएँगे।</div>
       </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('eventModal')">रद्द करें</button>
-        <button type="submit" class="btn btn-green btn-sm">✅ कैलेंडर में जोड़ें</button>
+      <div style="display:flex;gap:7px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:14px;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnResetSingleDate" style="display:none;color:var(--red);border-color:#FCA5A5;" onclick="resetSingleDateOverride()">↺ इस तिथि को डिफ़ॉल्ट करें</button>
+        <div style="display:flex;gap:7px;margin-left:auto;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('eventModal')">रद्द करें</button>
+          <button type="submit" class="btn btn-green btn-sm">💾 संशोधन सेव करें</button>
+        </div>
       </div>
     </form>
   </div>
@@ -1797,13 +1872,194 @@ function isSecondOrFourthSat(y, m, d) {
 }
 
 function getHolidayKindForEvent(ev, custEv, isSun) {
+  if (custEv) return 'local';
   if (ev && ev.hol) {
     if (ev.holType === 'conference' || /शिक्षक\s*सम्मेलन|शैक्षिक\s*(?:अधिवेशन|सम्मेलन)/.test(ev.text || '')) return 'conf';
-    return 'hol';
+    if (ev.holType === 'vacation' || /ग्रीष्मावकाश|ग्रीष्मकालीन\s*अवकाश|मध्यावधि\s*अवकाश|शीतकालीन\s*अवकाश|दीपावली\s*अवकाश/.test(ev.text || '')) return 'vac';
+    return 'gaz';
   }
-  if (custEv) return 'custom_hol';
   if (isSun) return 'sun';
   return 'work';
+}
+
+function getEffectiveDayData(y, m, d) {
+  const dow = new Date(y, m, d).getDay();
+  const k = keyOf(y, m, d);
+  const syncedEv = shiviraStore.syncedEvents[k];
+  const baseEv = BASE_EVENTS[k];
+  const custEv = customHols[k];
+  const activeEv = syncedEv || baseEv || null;
+  const isSun = (dow === 0);
+  const isHol = Boolean(custEv || (activeEv && activeEv.hol));
+  const isRed = Boolean(isSun || isHol);
+  const kind = getHolidayKindForEvent(activeEv, custEv, isSun);
+  const rawText = custEv ? custEv : (activeEv ? (activeEv.text || '') : '');
+  return { dow, k, syncedEv, baseEv, custEv, activeEv, isSun, isHol, isRed, kind, text: rawText };
+}
+
+/**
+ * Renders a crisp PDF-to-JSON-Pro style month calendar card:
+ * - Compact Sun–Sat table with ONLY date numbers + short red tags (रवि / अवकाश / अधिवेशन)
+ * - Clean white cells for ALL working days (blue dot only if activity exists)
+ * - Structured holiday details below the calendar with 1-tap Edit button for amendments
+ */
+function buildMonthCalendarCardHtml(mo, idx, opts) {
+  const { y, m, name } = mo;
+  const compact = Boolean(opts && opts.compact);
+  const showWorkNotes = Boolean(opts && opts.showWorkNotes);
+  const firstDow = new Date(y, m, 1).getDay();
+  const dim = new Date(y, m + 1, 0).getDate();
+  const todayKey = keyOf(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+
+  let sunCount = 0, holCount = 0, evtCount = 0, workCount = 0;
+  let rowsHtml = '';
+  let curWeek = new Array(firstDow).fill('<td class="empty"></td>');
+
+  const nonSunHols = [];
+  const workNotes = [];
+  const fullEventsList = [];
+
+  for (let d = 1; d <= dim; d++) {
+    const info = getEffectiveDayData(y, m, d);
+    const { dow, k, syncedEv, custEv, activeEv, isSun, isHol, isRed, kind, text } = info;
+    const isSat = isSecondOrFourthSat(y, m, d);
+
+    if (isSun) sunCount++;
+    else if (isHol) holCount++;
+    else workCount++;
+
+    const hasActivityText = Boolean(!isSun && !isHol && text);
+    if (hasActivityText) evtCount++;
+
+    let tdCls = '';
+    let shortTag = '';
+    if (isRed) {
+      tdCls = 'is-hol';
+      if (kind === 'conf') { tdCls += ' is-hol-conf'; shortTag = 'अधिवेशन'; }
+      else if (kind === 'local') { tdCls += ' is-hol-loc'; shortTag = 'अवकाश'; }
+      else if (kind === 'vac') { tdCls += ' is-hol-vac'; shortTag = 'अवकाश'; }
+      else if (kind === 'gaz') { tdCls += ' is-hol-gaz'; shortTag = 'अवकाश'; }
+      else { shortTag = 'रवि'; }
+    }
+    if (hasActivityText) tdCls += (tdCls ? ' ' : '') + 'has-ev';
+    if (k === todayKey) tdCls += (tdCls ? ' ' : '') + 'is-today';
+
+    const tip = text || (isSun ? 'रविवारीय अवकाश' : (isSat ? 'नो-बैग-डे (कार्यदिवस)' : 'कार्यदिवस — संशोधन हेतु क्लिक करें'));
+    curWeek.push(`<td class="${tdCls}" title="${safe(tip)}" onclick="openEditDateModal('${k}')">
+      <span class="dnum">${d}</span>
+      ${shortTag ? `<span class="dtag">${shortTag}</span>` : ''}
+      ${hasActivityText ? '<span class="ev-dot"></span>' : ''}
+    </td>`);
+
+    if (curWeek.length === 7) {
+      rowsHtml += `<tr>${curWeek.join('')}</tr>`;
+      curWeek = [];
+    }
+
+    if (isHol) {
+      nonSunHols.push({ d, k, dow, kind, text: text || 'अवकाश' });
+    } else if (hasActivityText) {
+      workNotes.push({ d, k, dow, text });
+    }
+
+    if ((activeEv && (activeEv.hol || activeEv.text)) || custEv) {
+      const srcLabel = custEv ? 'स्थानीय' : (syncedEv ? (syncedEv.src === 'full-pdf' ? '📚 पूरा PDF सिंक' : (syncedEv.src === 'photo' ? '🖼️ फोटो सिंक' : (syncedEv.src === 'pdf' ? '📄 PDF सिंक' : '✏️ संशोधित'))) : 'शिविरा डिफ़ॉल्ट');
+      const typeLabel = custEv ? '🔴 स्थानीय अवकाश'
+                      : (kind === 'conf' ? '🔴 शैक्षिक अधिवेशन अवकाश'
+                      : (kind === 'vac' ? '🔴 दीर्घ अवकाश'
+                      : (isHol ? '🔴 राजपत्रित अवकाश' : '⬜ कार्यदिवस (उत्सव/गतिविधि)')));
+      fullEventsList.push({
+        key: k,
+        date: String(d).padStart(2,'0') + '-' + String(m+1).padStart(2,'0') + '-' + y,
+        dow: DOW_EN[dow] + ' (' + DOW[dow] + ')',
+        type: typeLabel,
+        isRed: Boolean(isHol),
+        text: text || 'अवकाश',
+        src: srcLabel,
+        canDelete: Boolean(custEv || syncedEv)
+      });
+    }
+  }
+  if (curWeek.length) {
+    while (curWeek.length < 7) curWeek.push('<td class="empty"></td>');
+    rowsHtml += `<tr>${curWeek.join('')}</tr>`;
+  }
+
+  // Group continuous plain vacations cleanly just like PDF to JSON Pro!
+  const holNoteLines = [];
+  let vacRun = null;
+  const flushVacRun = () => {
+    if (!vacRun) return;
+    const rng = vacRun.start === vacRun.end ? `${vacRun.start}` : `${vacRun.start}–${vacRun.end}`;
+    holNoteLines.push(`<div class="sh-hitem">
+      <div class="sh-hitem-txt"><span class="sh-badge sh-badge-vac">दीर्घ अवकाश</span>${rng}: ${safe(vacRun.title)}</div>
+      <button type="button" class="sh-edit-btn no-print" onclick="openEditDateModal('${vacRun.startKey}', '${vacRun.endKey}')">✏️ एडिट</button>
+    </div>`);
+    vacRun = null;
+  };
+  for (const h of nonSunHols) {
+    const isPlainVac = h.kind === 'vac' && /^(ग्रीष्मावकाश|ग्रीष्मकालीन अवकाश|मध्यावधि अवकाश|शीतकालीन अवकाश)(?:\s*\((?:प्रारंभ|समापन)\))?$/.test(h.text.trim());
+    if (isPlainVac) {
+      const baseTitle = h.text.replace(/\s*\((?:प्रारंभ|समापन)\)$/, '').trim();
+      if (vacRun && vacRun.title === baseTitle && h.d === vacRun.end + 1) {
+        vacRun.end = h.d;
+        vacRun.endKey = h.k;
+      } else {
+        flushVacRun();
+        vacRun = { start: h.d, end: h.d, startKey: h.k, endKey: h.k, title: baseTitle };
+      }
+    } else {
+      flushVacRun();
+      const bCls = h.kind === 'conf' ? 'sh-badge sh-badge-conf' : (h.kind === 'vac' ? 'sh-badge sh-badge-vac' : (h.kind === 'local' ? 'sh-badge sh-badge-loc' : 'sh-badge'));
+      const bTxt = h.kind === 'conf' ? 'शैक्षिक अधिवेशन' : (h.kind === 'vac' ? 'दीर्घ अवकाश' : (h.kind === 'local' ? 'स्थानीय' : 'राजपत्रित'));
+      holNoteLines.push(`<div class="sh-hitem">
+        <div class="sh-hitem-txt"><span class="${bCls}">${bTxt}</span>${h.d} (${DOW_EN[h.dow]}): ${safe(h.text)}</div>
+        <button type="button" class="sh-edit-btn no-print" onclick="openEditDateModal('${h.k}')">✏️ एडिट</button>
+      </div>`);
+    }
+  }
+  flushVacRun();
+
+  const totalRedDays = sunCount + holCount;
+  const headerClick = compact ? ` onclick="selectMonthByIndex(${idx});switchMainTab('cal', document.getElementById('tabBtnCal'));" title="इस माह का विस्तृत व्यू खोलें"` : '';
+
+  const workNotesHtml = (showWorkNotes && workNotes.length)
+    ? `<div class="sh-wlist">
+        <div style="font-size:11.2px;font-weight:800;color:var(--navy);margin-bottom:5px;">📌 अन्य शैक्षणिक गतिविधियाँ / उत्सव (सामान्य कार्यदिवस — अवकाश नहीं)</div>
+        ${workNotes.map(w => `<div class="sh-witem">
+          <div style="flex:1;min-width:0;"><span class="sh-wbadge">${w.d} (${DOW_EN[w.dow]})</span>${safe(w.text)}</div>
+          <button type="button" class="sh-edit-btn no-print" style="color:var(--navy);border-color:var(--line);" onclick="openEditDateModal('${w.k}')">✏️ एडिट</button>
+        </div>`).join('')}
+      </div>`
+    : '';
+
+  const cardHtml = `<div class="sh-mcard">
+    <div class="sh-mhead">
+      <h3${headerClick}>📅 ${safe(name)}</h3>
+      <div class="sh-mbadges">
+        <span>कार्य: ${workCount}</span>
+        <span class="hol-b">अवकाश: ${totalRedDays}</span>
+      </div>
+    </div>
+    <table class="sh-cal-tbl">
+      <thead>
+        <tr>
+          <th class="sun-h">Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <div class="sh-hlist">
+      <div class="sh-hlist-title">
+        <span>🔴 माह के अवकाश विवरण (रविवार: ${sunCount} • अन्य अवकाश: ${holCount})</span>
+        <button type="button" class="sh-edit-btn no-print" onclick="openAddEventModal()">➕ अवकाश जोड़ें / संशोधन</button>
+      </div>
+      ${holNoteLines.length ? holNoteLines.join('') : `<div style="color:var(--muted);font-size:11.6px;">इस माह केवल रविवारीय अवकाश (${sunCount} दिन) हैं। किसी भी तिथि पर क्लिक कर अवकाश जोड़ें।</div>`}
+    </div>
+    ${workNotesHtml}
+  </div>`;
+
+  return { cardHtml, stats: { dim, sunCount, holCount, evtCount, workCount }, fullEventsList };
 }
 
 function renderAnnualCal() {
@@ -1811,56 +2067,7 @@ function renderAnnualCal() {
   if (!grid) return;
   let out = '';
   SESSION_MONTHS.forEach((mo, idx) => {
-    const { y, m, name } = mo;
-    const firstDow = new Date(y, m, 1).getDay();
-    const dim = new Date(y, m + 1, 0).getDate();
-    let work = 0, sun = 0, hol = 0;
-    const evItems = [];
-    let cells = DOW_EN.map((dw, di) => `<div class="mini-dow ${di === 0 ? 'sun-h' : ''}">${dw}</div>`).join('');
-    for (let i = 0; i < firstDow; i++) cells += '<div></div>';
-    for (let d = 1; d <= dim; d++) {
-      const dow = new Date(y, m, d).getDay();
-      const k = keyOf(y, m, d);
-      const syncedEv = shiviraStore.syncedEvents[k];
-      const baseEv = BASE_EVENTS[k];
-      const custEv = customHols[k];
-      const activeEv = syncedEv || baseEv || null;
-      const isSun = dow === 0;
-      const isHol = Boolean(custEv || (activeEv && activeEv.hol));
-      const kind = getHolidayKindForEvent(activeEv, custEv, isSun);
-      const isNbd = isSecondOrFourthSat(y, m, d);
-
-      if (isSun) sun++;
-      else if (isHol) hol++;
-      else work++;
-
-      let cls = 'mini-day';
-      let mTag = '';
-      if (kind === 'conf') { cls += ' conf'; mTag = 'अधिवेशन'; }
-      else if (kind === 'hol' || kind === 'custom_hol') { cls += ' hol'; mTag = 'अवकाश'; }
-      else if (kind === 'sun') { cls += ' sun'; mTag = 'रवि'; }
-      else if (activeEv) { cls += ' evt'; }
-      else if (isNbd) { cls += ' nbd'; }
-
-      const tip = custEv || (activeEv ? activeEv.text : (isSun ? 'रविवारीय अवकाश' : (isNbd ? 'नो-बैग-डे (कार्यदिवस)' : 'कार्यदिवस')));
-      cells += `<div class="${cls}" title="${safe(tip)}" onclick="selectMonthByIndex(${idx});switchMainTab('cal', document.getElementById('tabBtnCal'));"><span>${d}</span>${mTag ? `<span class="m-tag">${mTag}</span>` : ''}</div>`;
-      if (isHol) {
-        const txt = custEv || (activeEv && activeEv.text) || '';
-        if (txt && !(/^(ग्रीष्मावकाश|ग्रीष्मकालीन अवकाश|मध्यावधि अवकाश|शीतकालीन अवकाश)$/.test(txt))) {
-          const bLbl = kind === 'conf' ? 'अधिवेशन' : 'अवकाश';
-          evItems.push(`<div style="color:#B91C1C;font-weight:700;"><strong>${String(d).padStart(2,'0')} (${bLbl}):</strong> ${safe(txt)}</div>`);
-        }
-      }
-    }
-    const redTotal = sun + hol;
-    out += `<div class="mini-month">
-      <div class="mini-head">
-        <span>${safe(name)}</span>
-        <span style="font-size:10.8px;font-weight:800;">कार्य: ${work} | 🔴 अवकाश: ${redTotal}</span>
-      </div>
-      <div class="mini-grid">${cells}</div>
-      <div class="mini-ev-list">${evItems.length ? evItems.join('') : '<span style="color:var(--muted);">इस माह केवल रविवारीय अवकाश हैं।</span>'}</div>
-    </div>`;
+    out += buildMonthCalendarCardHtml(mo, idx, { compact: true, showWorkNotes: false }).cardHtml;
   });
   grid.innerHTML = out;
 }
@@ -1915,21 +2122,13 @@ function renderMonthPills() {
   const badges = [];
   if (curIdx === nowIdx) badges.push('<span class="badge badge-orange">✨ वर्तमान माह (ऑटो-चयनित)</span>');
   if (docMeta) badges.push(`<span class="badge badge-green">📄 ${docMeta.type === 'image' ? 'फोटो' : 'PDF'} उपलब्ध</span>`);
-  if (syncedCnt > 0) badges.push(`<span class="badge badge-blue">🔄 ${syncedCnt} तिथियाँ ऑटो-सिंक्ड</span>`);
+  if (syncedCnt > 0) badges.push(`<span class="badge badge-blue">🔄 ${syncedCnt} तिथियाँ सिंक्ड/संशोधित</span>`);
   document.getElementById('monthStatusBadges').innerHTML = badges.join('');
 }
 
-/* ==================== Digital Calendar Renderer ==================== */
+/* ==================== Digital Calendar Renderer & Date Amendment Editor ==================== */
 function toggleCustomHol(dateKey) {
-  if (customHols[dateKey]) {
-    delete customHols[dateKey];
-    showToast('स्थानीय अवकाश हटाया गया');
-  } else {
-    customHols[dateKey] = 'स्थानीय / कलेक्टर अवकाश';
-    showToast('स्थानीय अवकाश जोड़ा गया ✓');
-  }
-  persistLocalStore();
-  renderCal();
+  openEditDateModal(dateKey);
 }
 
 function resetCurrentMonthSynced() {
@@ -1944,6 +2143,7 @@ function resetCurrentMonthSynced() {
   persistLocalStore();
   renderMonthPills();
   renderCal();
+  renderAnnualCal();
   showToast('↺ इस माह के बदलाव रीसेट हो गए');
 }
 
@@ -1953,90 +2153,25 @@ function deleteSyncedEvent(dateKey) {
   persistLocalStore();
   renderMonthPills();
   renderCal();
-  showToast('तिथि हटाई गई');
+  renderAnnualCal();
+  showToast('तिथि का संशोधन हटाया गया (डिफ़ॉल्ट बहाल)');
 }
 
 function renderCal() {
+  const curIdx = Number(document.getElementById('monthSel').value) || 0;
   const mo = currentMonthObj();
-  const { y, m, name, key: mKey } = mo;
+  const { name, key: mKey } = mo;
   document.getElementById('calHeading').textContent = `📅 शिविरा पंचांग — ${name}`;
 
-  const firstDow = new Date(y, m, 1).getDay();
-  const daysInMonth = new Date(y, m + 1, 0).getDate();
-  const todayKey = keyOf(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+  const built = buildMonthCalendarCardHtml(mo, curIdx, { compact: false, showWorkNotes: true });
+  document.getElementById('calGrid').innerHTML = built.cardHtml;
+  document.getElementById('stDays').textContent = built.stats.dim;
+  document.getElementById('stSun').textContent = built.stats.sunCount;
+  document.getElementById('stHol').textContent = built.stats.holCount;
+  document.getElementById('stEvt').textContent = built.stats.evtCount;
+  document.getElementById('stWork').textContent = built.stats.workCount + ' दिन';
 
-  let html = DOW_FULL.map((d, di) => `<div class="cal-dow ${di === 0 ? 'sun-h' : ''}">${d}</div>`).join('');
-  for (let i = 0; i < firstDow; i++) html += '<div class="cal-cell empty"></div>';
-
-  let sunCount = 0, holCount = 0, evtCount = 0, workCount = 0;
-  const eventsList = [];
-
-  for (let d = 1; d <= daysInMonth; d++) {
-    const dow = new Date(y, m, d).getDay();
-    const k = keyOf(y, m, d);
-    const syncedEv = shiviraStore.syncedEvents[k];
-    const baseEv = BASE_EVENTS[k];
-    const custEv = customHols[k];
-    const isSun = dow === 0;
-    const isSat = isSecondOrFourthSat(y, m, d);
-
-    const activeEv = syncedEv || baseEv || null;
-    const isHol = Boolean(custEv || (activeEv && activeEv.hol));
-    const kind = getHolidayKindForEvent(activeEv, custEv, isSun);
-
-    if (isSun) sunCount++;
-    else if (isHol) holCount++;
-    else workCount++;
-
-    if (!isSun && !isHol && activeEv && activeEv.text) evtCount++;
-
-    let cls = 'cal-cell';
-    let pillHtml = '';
-    if (kind === 'conf') {
-      cls += ' conf';
-      pillHtml = '<span class="cal-hol-pill p-conf">अधिवेशन</span>';
-    } else if (kind === 'hol' || kind === 'custom_hol') {
-      cls += (kind === 'custom_hol' ? ' custom-hol' : ' hol');
-      pillHtml = '<span class="cal-hol-pill">अवकाश</span>';
-    } else if (kind === 'sun') {
-      cls += ' sun';
-      pillHtml = '<span class="cal-hol-pill p-sun">रवि</span>';
-    } else if (syncedEv) {
-      cls += ' synced-ev';
-    } else if (isSat) {
-      cls += ' sat';
-    }
-    if (k === todayKey) cls += ' today';
-
-    const tagText = custEv ? custEv : (activeEv ? activeEv.text : (isSun ? 'रविवारीय अवकाश' : (isSat ? 'नो-बैग-डे (कार्यदिवस)' : '')));
-    if (activeEv || custEv) {
-      const srcLabel = custEv ? 'स्थानीय' : (syncedEv ? (syncedEv.src === 'full-pdf' ? '📚 पूरा PDF सिंक' : (syncedEv.src === 'photo' ? '🖼️ फोटो सिंक' : (syncedEv.src === 'pdf' ? '📄 PDF सिंक' : '✏️ कस्टम'))) : 'शिविरा डिफ़ॉल्ट');
-      const typeLabel = custEv ? '🔴 स्थानीय अवकाश' : (kind === 'conf' ? '🔴 शैक्षिक अधिवेशन अवकाश' : (activeEv.hol ? '🔴 अवकाश' : '⬜ कार्यदिवस (उत्सव/गतिविधि)'));
-      eventsList.push({
-        key: k,
-        date: String(d).padStart(2,'0') + '-' + String(m+1).padStart(2,'0') + '-' + y,
-        dow: DOW_EN[dow] + ' (' + DOW[dow] + ')',
-        type: typeLabel,
-        isRed: Boolean(custEv || activeEv.hol),
-        text: custEv || activeEv.text,
-        src: srcLabel,
-        canDelete: Boolean(custEv || syncedEv)
-      });
-    }
-
-    html += `<div class="${cls}" onclick="toggleCustomHol('${k}')" title="स्थानीय अवकाश जोड़ने/हटाने के लिए क्लिक करें">
-      <div class="cal-num"><span>${d}</span>${pillHtml}</div>
-      ${tagText ? `<div class="cal-tag">${safe(tagText)}</div>` : ''}
-    </div>`;
-  }
-
-  document.getElementById('calGrid').innerHTML = html;
-  document.getElementById('stDays').textContent = daysInMonth;
-  document.getElementById('stSun').textContent = sunCount;
-  document.getElementById('stHol').textContent = holCount;
-  document.getElementById('stEvt').textContent = evtCount;
-  document.getElementById('stWork').textContent = workCount + ' दिन';
-
+  const eventsList = built.fullEventsList;
   document.getElementById('eventRows').innerHTML = eventsList.length
     ? eventsList.map(e => `<tr style="${e.isRed ? 'background:#FEF2F2;' : ''}">
         <td style="white-space:nowrap;${e.isRed ? 'color:#B91C1C;font-weight:700;' : ''}">${e.date}</td>
@@ -2044,7 +2179,10 @@ function renderCal() {
         <td style="${e.isRed ? 'color:#DC2626;' : ''}"><strong>${e.type}</strong></td>
         <td style="${e.isRed ? 'color:#B91C1C;font-weight:700;' : ''}">${safe(e.text)}</td>
         <td><span class="badge ${e.canDelete ? 'badge-green' : 'badge-blue'}">${e.src}</span></td>
-        <td class="no-print">${e.canDelete ? `<button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="deleteSyncedEvent('${e.key}')">✕</button>` : '—'}</td>
+        <td class="no-print" style="white-space:nowrap;">
+          <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;" onclick="openEditDateModal('${e.key}')" title="संशोधन / एडिट करें">✏️</button>
+          ${e.canDelete ? `<button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="deleteSyncedEvent('${e.key}')" title="डिफ़ॉल्ट पर रीसेट">↺</button>` : ''}
+        </td>
       </tr>`).join('')
     : '<tr><td colspan="6" style="text-align:center;color:var(--muted);">इस माह कोई विशेष अवकाश दर्ज नहीं है।</td></tr>';
 
@@ -2060,34 +2198,121 @@ function renderCal() {
   }
 }
 
-/* ==================== Add Custom Date Event Modal ==================== */
+/* ==================== Add / Edit / Amend Holiday Modal ==================== */
+function onEvTypeChange() {
+  const tp = document.getElementById('evType').value;
+  const lbl = document.getElementById('evTextLabel');
+  const inp = document.getElementById('evText');
+  if (tp === 'work') {
+    lbl.textContent = 'कार्यदिवस गतिविधि / टिप्पण (अवकाश निरस्त करने हेतु खाली भी छोड़ सकते हैं)';
+    inp.required = false;
+  } else {
+    lbl.textContent = 'अवकाश / संशोधन विवरण *';
+    inp.required = true;
+  }
+}
+
 function openAddEventModal() {
   const mo = currentMonthObj();
   const defDt = keyOf(mo.y, mo.m, 1);
+  document.getElementById('eventModalTitle').textContent = '➕ नई तिथि / अवकाश जोड़ें';
   document.getElementById('evStartDate').value = defDt;
   document.getElementById('evEndDate').value = '';
+  document.getElementById('evType').value = 'hol';
   document.getElementById('evText').value = '';
+  document.getElementById('evEditInfoBar').style.display = 'none';
+  document.getElementById('btnResetSingleDate').style.display = 'none';
+  onEvTypeChange();
   document.getElementById('eventModal').classList.add('open');
 }
+
+function openEditDateModal(dateKey, endDateKey) {
+  const parts = String(dateKey || '').split('-').map(Number);
+  if (parts.length !== 3) { openAddEventModal(); return; }
+  const info = getEffectiveDayData(parts[0], parts[1] - 1, parts[2]);
+  const niceDate = `${String(parts[2]).padStart(2,'0')}-${String(parts[1]).padStart(2,'0')}-${parts[0]} (${DOW_EN[info.dow]} / ${DOW[info.dow]})`;
+
+  document.getElementById('eventModalTitle').textContent = `✏️ अवकाश संशोधन — ${niceDate}`;
+  document.getElementById('evStartDate').value = dateKey;
+  document.getElementById('evEndDate').value = (endDateKey && endDateKey !== dateKey) ? endDateKey : '';
+
+  let selType = 'work';
+  if (info.kind === 'conf') selType = 'conf';
+  else if (info.kind === 'vac') selType = 'vac';
+  else if (info.kind === 'local') selType = 'custom_hol';
+  else if (info.kind === 'gaz') selType = 'hol';
+  else selType = info.isSun ? 'hol' : 'work';
+
+  document.getElementById('evType').value = selType;
+  document.getElementById('evText').value = info.text || '';
+
+  const infoBar = document.getElementById('evEditInfoBar');
+  const statusTxt = info.isRed ? `🔴 वर्तमान स्थिति: अवकाश (${info.text || 'रविवारीय अवकाश'})` : `⬜ वर्तमान स्थिति: सामान्य कार्यदिवस${info.text ? ' — ' + info.text : ''}`;
+  infoBar.innerHTML = `<strong>${safe(niceDate)}</strong><br>${safe(statusTxt)}`;
+  infoBar.style.display = 'block';
+
+  const hasOverride = Boolean(info.syncedEv || info.custEv);
+  document.getElementById('btnResetSingleDate').style.display = hasOverride ? 'inline-flex' : 'none';
+
+  onEvTypeChange();
+  document.getElementById('eventModal').classList.add('open');
+}
+
+function resetSingleDateOverride() {
+  const sStr = document.getElementById('evStartDate').value;
+  const eStr = document.getElementById('evEndDate').value || sStr;
+  if (!sStr) return;
+  const d1 = new Date(sStr + 'T00:00:00');
+  const d2 = new Date(eStr + 'T00:00:00');
+  let cnt = 0;
+  for (let dt = new Date(d1); dt <= d2 && cnt < 65; dt.setDate(dt.getDate() + 1)) {
+    const k = keyOf(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    delete customHols[k];
+    delete shiviraStore.syncedEvents[k];
+    cnt++;
+  }
+  persistLocalStore();
+  closeModal('eventModal');
+  renderMonthPills();
+  renderCal();
+  renderAnnualCal();
+  showToast(`↺ ${cnt} तिथि डिफ़ॉल्ट शिविरा स्थिति पर रीसेट हो गई`);
+}
+
 function submitCustomEvent(ev) {
   ev.preventDefault();
   const sStr = document.getElementById('evStartDate').value;
   const eStr = document.getElementById('evEndDate').value || sStr;
   const tp = document.getElementById('evType').value;
   const txt = document.getElementById('evText').value.trim();
-  if (!sStr || !txt) return;
+  if (!sStr) return;
+  if (tp !== 'work' && !txt) {
+    showToast('⚠️ कृपया अवकाश का विवरण लिखें');
+    document.getElementById('evText').focus();
+    return;
+  }
   const d1 = new Date(sStr + 'T00:00:00');
   const d2 = new Date(eStr + 'T00:00:00');
   if (d2 < d1) { showToast('अंतिम तिथि प्रारंभ तिथि से पहले नहीं हो सकती'); return; }
   let count = 0;
-  for (let dt = new Date(d1); dt <= d2 && count < 60; dt.setDate(dt.getDate() + 1)) {
+  for (let dt = new Date(d1); dt <= d2 && count < 65; dt.setDate(dt.getDate() + 1)) {
     const k = keyOf(dt.getFullYear(), dt.getMonth(), dt.getDate());
     if (tp === 'custom_hol') {
+      delete shiviraStore.syncedEvents[k];
       customHols[k] = txt;
     } else if (tp === 'conf') {
+      delete customHols[k];
       shiviraStore.syncedEvents[k] = { hol: true, holType: 'conference', text: txt, src: 'manual', monthOwner: k.slice(0,7) };
+    } else if (tp === 'vac') {
+      delete customHols[k];
+      shiviraStore.syncedEvents[k] = { hol: true, holType: 'vacation', text: txt, src: 'manual', monthOwner: k.slice(0,7) };
+    } else if (tp === 'hol') {
+      delete customHols[k];
+      shiviraStore.syncedEvents[k] = { hol: true, holType: 'holiday', text: txt, src: 'manual', monthOwner: k.slice(0,7) };
     } else {
-      shiviraStore.syncedEvents[k] = { hol: tp === 'hol', holType: tp === 'hol' ? 'holiday' : 'event', text: txt, src: 'manual', monthOwner: k.slice(0,7) };
+      // 'work': Cancel any holiday on this date (even a default BASE_EVENT holiday) and turn into clean white working day!
+      delete customHols[k];
+      shiviraStore.syncedEvents[k] = { hol: false, holType: 'event', text: txt, src: 'manual', monthOwner: k.slice(0,7) };
     }
     count++;
   }
@@ -2095,7 +2320,8 @@ function submitCustomEvent(ev) {
   closeModal('eventModal');
   renderMonthPills();
   renderCal();
-  showToast(`✅ ${count} दिन डिजिटल कैलेंडर में जुड़ गए!`);
+  renderAnnualCal();
+  showToast(`✅ ${count} तिथि का संशोधन डिजिटल कैलेंडर में सेव हो गया!`);
 }
 
 /* ==================== PRO FONT-AWARE KRUTI DEV / DEVLYS -> UNICODE ENGINE ==================== */
@@ -3028,41 +3254,54 @@ function buildStandaloneAnnualCalendarHtml(autoPrint) {
     const firstDow = new Date(y, m, 1).getDay();
     const dim = new Date(y, m + 1, 0).getDate();
     let work = 0, sun = 0, hol = 0;
-    const notes = [];
+    const nonSunHols = [];
     let rowsHtml = '';
     let wk = new Array(firstDow).fill('<td class="empty"></td>');
     for (let d = 1; d <= dim; d++) {
-      const dow = new Date(y, m, d).getDay();
-      const k = keyOf(y, m, d);
-      const activeEv = shiviraStore.syncedEvents[k] || BASE_EVENTS[k] || null;
-      const custEv = customHols[k];
-      const isSun = dow === 0;
-      const isHol = Boolean(custEv || (activeEv && activeEv.hol));
-      const kind = getHolidayKindForEvent(activeEv, custEv, isSun);
+      const info = getEffectiveDayData(y, m, d);
+      const { dow, isSun, isHol, isRed, kind, text } = info;
       if (isSun) sun++;
       else if (isHol) hol++;
       else work++;
 
       let cls = '', tag = '';
-      if (kind === 'conf') { cls = 'is-hol is-conf'; tag = 'अधिवेशन'; }
-      else if (kind === 'hol' || kind === 'custom_hol') { cls = 'is-hol'; tag = 'अवकाश'; }
-      else if (kind === 'sun') { cls = 'is-hol is-sun'; tag = 'रवि'; }
+      if (isRed) {
+        if (kind === 'conf') { cls = 'is-hol is-conf'; tag = 'अधिवेशन'; }
+        else if (kind === 'gaz' || kind === 'local' || kind === 'vac') { cls = 'is-hol'; tag = 'अवकाश'; }
+        else { cls = 'is-hol is-sun'; tag = 'रवि'; }
+      }
 
       wk.push(`<td class="${cls}"><span class="dnum">${d}</span>${tag ? `<span class="dtag">${tag}</span>` : ''}</td>`);
       if (wk.length === 7) { rowsHtml += `<tr>${wk.join('')}</tr>`; wk = []; }
-
-      if (isHol) {
-        const txt = custEv || (activeEv && activeEv.text) || '';
-        if (txt && !(/^(ग्रीष्मावकाश|ग्रीष्मकालीन अवकाश|मध्यावधि अवकाश|शीतकालीन अवकाश)$/.test(txt))) {
-          const bLbl = kind === 'conf' ? 'अधिवेशन' : 'अवकाश';
-          notes.push(`<div class="hitem"><span class="hb ${kind === 'conf' ? 'hb-c' : ''}">${bLbl}</span>${String(d).padStart(2,'0')} (${DOW_EN[dow]}): ${safe(txt)}</div>`);
-        }
-      }
+      if (isHol) nonSunHols.push({ d, dow, kind, text: text || 'अवकाश' });
     }
     if (wk.length) {
       while (wk.length < 7) wk.push('<td class="empty"></td>');
       rowsHtml += `<tr>${wk.join('')}</tr>`;
     }
+
+    const notes = [];
+    let vacRun = null;
+    const flushVac = () => {
+      if (!vacRun) return;
+      const rng = vacRun.start === vacRun.end ? `${vacRun.start}` : `${vacRun.start}–${vacRun.end}`;
+      notes.push(`<div class="hitem"><span class="hb">दीर्घ अवकाश</span>${rng}: ${safe(vacRun.title)}</div>`);
+      vacRun = null;
+    };
+    for (const h of nonSunHols) {
+      const isPlainVac = h.kind === 'vac' && /^(ग्रीष्मावकाश|ग्रीष्मकालीन अवकाश|मध्यावधि अवकाश|शीतकालीन अवकाश)(?:\s*\((?:प्रारंभ|समापन)\))?$/.test(h.text.trim());
+      if (isPlainVac) {
+        const baseTitle = h.text.replace(/\s*\((?:प्रारंभ|समापन)\)$/, '').trim();
+        if (vacRun && vacRun.title === baseTitle && h.d === vacRun.end + 1) { vacRun.end = h.d; }
+        else { flushVac(); vacRun = { start: h.d, end: h.d, title: baseTitle }; }
+      } else {
+        flushVac();
+        const bLbl = h.kind === 'conf' ? 'अधिवेशन' : (h.kind === 'local' ? 'स्थानीय' : 'अवकाश');
+        notes.push(`<div class="hitem"><span class="hb ${h.kind === 'conf' ? 'hb-c' : ''}">${bLbl}</span>${String(h.d).padStart(2,'0')} (${DOW_EN[h.dow]}): ${safe(h.text)}</div>`);
+      }
+    }
+    flushVac();
+
     totWork += work; totSun += sun; totHol += hol;
     cards += `<div class="mcard">
       <div class="mhead"><h3>📅 ${safe(name)}</h3><div class="mb"><span>कार्य: ${work}</span><span class="hb-top">अवकाश: ${sun + hol}</span></div></div>
