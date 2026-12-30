@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/textbook-library-register.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/textbook-library-register.png">
+<link rel="apple-touch-icon" href="./icons/textbook-library-register.png">
+<title>निशुल्क पाठ्यपुस्तक व पुस्तकालय डिजिटल रजिस्टर | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--purple:#7C3AED;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 60%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;box-shadow:0 4px 16px rgba(9,26,58,.22);}
+.topbar-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#FF6B00,#F59E0B);display:grid;place-items:center;font-size:20px;flex-shrink:0;}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.25;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn-navy{background:var(--navy);color:#fff;}.btn-blue{background:var(--blue);color:#fff;}.btn-orange{background:var(--orange);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.32);}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;}
+
+main{max-width:1240px;width:100%;margin:auto;padding:16px 14px 48px;flex:1;}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.tab-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.15s;}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 5px 14px rgba(15,43,91,.2);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 11px;font-size:16.5px;color:var(--royal);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.grid-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.6px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+input[type="text"],input[type="number"],input[type="date"],select{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;outline:none;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0 14px;}
+.stat-box{background:var(--sky);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:11px;padding:9px 12px;}
+.stat-box small{display:block;font-size:11px;color:var(--muted);font-weight:700;}
+.stat-box strong{display:block;font-size:18px;color:var(--navy);margin-top:2px;}
+body.dark .stat-box strong{color:#FDE68A;}
+
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.2px;}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:center;}
+th{background:var(--navy);color:#fff;}
+td.left{text-align:left;}
+.num-inp{width:64px !important;text-align:center;padding:4px 5px !important;font-weight:700;}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;}
+.b-ok{background:#DCFCE7;color:#14532D;}
+.b-out{background:#FEF3C7;color:#92400E;}
+.b-late{background:#FEE2E2;color:#991B1B;}
+
+.print-sheet{background:#fff;color:#0F172A;border:2px solid #0F2B5B;border-radius:10px;padding:15px 17px;}
+.print-sheet th{background:#0F2B5B;color:#fff;font-size:11.4px;}
+.print-sheet td{border:1px solid #334155;color:#0F172A;font-size:11.8px;}
+.sign-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:32px;text-align:center;font-size:12px;font-weight:700;}
+.sign-line{border-top:1.5px solid #0F172A;padding-top:4px;max-width:220px;margin:auto;}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:15px 14px;border-top:3px solid var(--orange);font-size:12.5px;}
+
+@media(max-width:860px){.grid-3,.grid-4,.grid-5{grid-template-columns:1fr;}}
+@media print{
+  @page{size:A4 landscape;margin:8mm;}
+  .no-print,.topbar,.tabs,footer{display:none !important;}
+  body{background:#fff !important;color:#000 !important;}
+  main{max-width:100% !important;padding:0 !important;}
+  .card{box-shadow:none !important;border:none !important;padding:0 !important;}
+  .print-sheet{border:1.5px solid #0F2B5B !important;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">📚</div>
+      <div>
+        <h1>निशुल्क पाठ्यपुस्तक व पुस्तकालय डिजिटल रजिस्टर</h1>
+        <small>कक्षावार नई/पुरानी पुस्तक स्टॉक व वितरण • विद्यार्थी वितरण पत्रक • पुस्तकालय इश्यू-रिटर्न (ऑफलाइन सेव + Excel + A4 प्रिंट)</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="exportActiveExcel()">📊 Excel डाउनलोड</button>
+      <button type="button" class="btn btn-red btn-sm" onclick="window.print()">🖨️ A4 प्रिंट / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card no-print" style="padding:12px 15px;">
+    <div class="grid-3">
+      <div class="field" style="margin:0;"><label>विद्यालय का नाम</label><input type="text" id="regSchool" value="राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी, रावनियाना" oninput="saveAll();renderAll();"></div>
+      <div class="field" style="margin:0;"><label>शैक्षणिक सत्र</label><input type="text" id="regSession" value="2026-27" oninput="saveAll();renderAll();"></div>
+      <div class="field" style="margin:0;"><label>प्रभारी शिक्षक का नाम</label><input type="text" id="regIncharge" value="श्री फकरुदीन (पुस्तक/पुस्तकालय प्रभारी)" oninput="saveAll();renderAll();"></div>
+    </div>
+  </div>
+
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" id="tbStock" onclick="switchTab('stock', this)">📦 1. निशुल्क पाठ्यपुस्तक स्टॉक रजिस्टर</button>
+    <button type="button" class="tab-btn" id="tbDist" onclick="switchTab('dist', this)">🎒 2. विद्यार्थीवार पुस्तक वितरण रजिस्टर</button>
+    <button type="button" class="tab-btn" id="tbLib" onclick="switchTab('lib', this)">📖 3. पुस्तकालय कैटलॉग व इश्यू-रिटर्न</button>
+  </div>
+
+  <!-- TAB 1: FREE TEXTBOOK STOCK REGISTER -->
+  <section id="pane-stock">
+    <div class="card no-print">
+      <h2>
+        <span>📦 कक्षावार निशुल्क पाठ्यपुस्तक स्टॉक प्रबंधन (नई व पुरानी पुस्तकें)</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;">
+          <select id="stockClsFilter" style="width:auto;min-width:140px;font-weight:700;" onchange="renderStock()">
+            <option value="ALL">सभी कक्षाएँ (1–8)</option>
+            <option value="कक्षा 1">कक्षा 1</option><option value="कक्षा 2">कक्षा 2</option>
+            <option value="कक्षा 3">कक्षा 3</option><option value="कक्षा 4">कक्षा 4</option>
+            <option value="कक्षा 5">कक्षा 5</option><option value="कक्षा 6">कक्षा 6</option>
+            <option value="कक्षा 7">कक्षा 7</option><option value="कक्षा 8">कक्षा 8</option>
+          </select>
+          <button type="button" class="btn btn-blue btn-sm" onclick="addStockRow()">➕ नई पुस्तक जोड़ें</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="downloadJsonBackup()">💾 JSON बैकअप</button>
+        </span>
+      </h2>
+      <div class="stat-grid" id="stockStats"></div>
+      <div class="tbl-wrap" id="stockEditorTbl"></div>
+    </div>
+    <div class="print-sheet" id="stockPrintSheet"></div>
+  </section>
+
+  <!-- TAB 2: STUDENT-WISE TEXTBOOK DISTRIBUTION -->
+  <section id="pane-dist" style="display:none;">
+    <div class="card no-print">
+      <h2><span>🎒 विद्यार्थी को निशुल्क पुस्तक सेट वितरण दर्ज करें</span></h2>
+      <div class="grid-5">
+        <div class="field"><label>SR संख्या</label><input type="text" id="dSr" placeholder="उदा. 1045"></div>
+        <div class="field"><label>विद्यार्थी का नाम *</label><input type="text" id="dName" placeholder="नाम लिखें"></div>
+        <div class="field"><label>कक्षा</label>
+          <select id="dCls"><option>कक्षा 1</option><option>कक्षा 2</option><option>कक्षा 3</option><option>कक्षा 4</option><option>कक्षा 5</option><option selected>कक्षा 6</option><option>कक्षा 7</option><option>कक्षा 8</option></select>
+        </div>
+        <div class="field"><label>वितरित पुस्तकें (नई / पुरानी)</label><input type="text" id="dDetail" value="4 नई + 2 पुरानी (कुल 6)"></div>
+        <div class="field"><label>दिनांक व जोड़ें</label><button type="button" class="btn btn-green" style="width:100%;" onclick="addDistEntry()">➕ वितरण दर्ज करें</button></div>
+      </div>
+    </div>
+    <div class="print-sheet" id="distPrintSheet"></div>
+  </section>
+
+  <!-- TAB 3: LIBRARY CATALOG & ISSUE-RETURN -->
+  <section id="pane-lib" style="display:none;">
+    <div class="card no-print">
+      <h2><span>📖 पुस्तकालय — नई पुस्तक जोड़ें / विद्यार्थी को इश्यू करें</span></h2>
+      <div class="stat-grid" id="libStats"></div>
+
+      <div style="background:var(--sky);border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:12px;">
+        <strong style="font-size:13px;color:var(--navy);display:block;margin-bottom:7px;">➕ 1. पुस्तकालय कैटलॉग में नई पुस्तक जोड़ें:</strong>
+        <div class="grid-5">
+          <div class="field" style="margin:0;"><label>परिग्रहण सं. (Acc. No.)</label><input type="text" id="lAcc" placeholder="LIB-106"></div>
+          <div class="field" style="margin:0;"><label>पुस्तक का नाम *</label><input type="text" id="lTitle" placeholder="पंचतंत्र की कहानियाँ"></div>
+          <div class="field" style="margin:0;"><label>लेखक / प्रकाशक</label><input type="text" id="lAuthor" placeholder="विष्णु शर्मा / NBT"></div>
+          <div class="field" style="margin:0;"><label>श्रेणी</label>
+            <select id="lCat"><option>कहानी / बाल साहित्य</option><option>महापुरुष जीवनी</option><option>विज्ञान व गणित</option><option>सामान्य ज्ञान / राजस्थान</option><option>कविता / व्याकरण</option></select>
+          </div>
+          <div class="field" style="margin:0;"><label>जोड़ें</label><button type="button" class="btn btn-navy" style="width:100%;" onclick="addLibBook()">➕ पुस्तक जोड़ें</button></div>
+        </div>
+      </div>
+
+      <div style="background:#FFF7ED;border:1px solid #FDBA74;border-radius:11px;padding:11px;margin-bottom:12px;">
+        <strong style="font-size:13px;color:#9A3412;display:block;margin-bottom:7px;">📤 2. पुस्तक इश्यू (Issue) करें:</strong>
+        <div class="grid-5">
+          <div class="field" style="margin:0;"><label>उपलब्ध पुस्तक चुनें</label><select id="issBookSel"></select></div>
+          <div class="field" style="margin:0;"><label>विद्यार्थी / शिक्षक का नाम *</label><input type="text" id="issPerson" placeholder="उदा. कमला (कक्षा 7)"></div>
+          <div class="field" style="margin:0;"><label>इश्यू दिनांक</label><input type="date" id="issDate"></div>
+          <div class="field" style="margin:0;"><label>वापसी देय दिनांक (Due)</label><input type="date" id="issDue"></div>
+          <div class="field" style="margin:0;"><label>जारी करें</label><button type="button" class="btn btn-orange" style="width:100%;" onclick="issueLibBook()">📤 इश्यू करें</button></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <input type="text" id="libSearch" placeholder="🔍 पुस्तक, लेखक या इश्यू नाम से खोजें..." style="flex:1;min-width:220px;" oninput="renderLib()">
+        <select id="libStatusFilter" style="width:auto;min-width:150px;" onchange="renderLib()">
+          <option value="ALL">सभी पुस्तकें</option>
+          <option value="AVAIL">केवल उपलब्ध (Available)</option>
+          <option value="ISSUED">केवल इश्यू (Issued)</option>
+        </select>
+      </div>
+    </div>
+    <div class="print-sheet" id="libPrintSheet"></div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  निशुल्क पाठ्यपुस्तक व पुस्तकालय डिजिटल रजिस्टर • Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_TB = 'gyanora_textbook_library_v1';
+let activeTabName = 'stock';
+
+let tbStock = [
+  { cls:'कक्षा 1', book:'सारंगी-1 (हिंदी)', oldOpen:6, newRec:10, distOld:5, distNew:8 },
+  { cls:'कक्षा 1', book:'आनंदमय गणित-1', oldOpen:5, newRec:10, distOld:5, distNew:8 },
+  { cls:'कक्षा 2', book:'सारंगी-2 (हिंदी)', oldOpen:7, newRec:9, distOld:6, distNew:7 },
+  { cls:'कक्षा 3', book:'वीणा / हिंदी-3', oldOpen:8, newRec:10, distOld:7, distNew:8 },
+  { cls:'कक्षा 4', book:'गणित मेला-4', oldOpen:6, newRec:11, distOld:5, distNew:9 },
+  { cls:'कक्षा 5', book:'हिंदी-5 (रिमझिम/RBSE)', oldOpen:9, newRec:12, distOld:8, distNew:10 },
+  { cls:'कक्षा 6', book:'मल्हार (हिंदी-6)', oldOpen:10, newRec:14, distOld:9, distNew:12 },
+  { cls:'कक्षा 6', book:'गणित प्रकाश-6', oldOpen:9, newRec:15, distOld:8, distNew:13 },
+  { cls:'कक्षा 7', book:'वसंत भाग-2 (हिंदी)', oldOpen:11, newRec:12, distOld:10, distNew:10 },
+  { cls:'कक्षा 7', book:'विज्ञान-7', oldOpen:10, newRec:12, distOld:9, distNew:11 },
+  { cls:'कक्षा 8', book:'वसंत भाग-3 (हिंदी)', oldOpen:12, newRec:14, distOld:10, distNew:12 },
+  { cls:'कक्षा 8', book:'गणित-8 (NCERT)', oldOpen:11, newRec:15, distOld:10, distNew:12 },
+  { cls:'कक्षा 8', book:'हमारा राजस्थान भाग-3', oldOpen:10, newRec:14, distOld:9, distNew:13 }
+];
+
+let tbDist = [
+  { sr:'1041', name:'राहुल राम', cls:'कक्षा 6', detail:'4 नई + 2 पुरानी (कुल 6)', date:'2026-07-05' },
+  { sr:'1042', name:'पूजा कुमारी', cls:'कक्षा 6', detail:'3 नई + 3 पुरानी (कुल 6)', date:'2026-07-05' },
+  { sr:'985', name:'दिनेश कुमार', cls:'कक्षा 8', detail:'5 नई + 2 पुरानी (कुल 7)', date:'2026-07-06' }
+];
+
+let libBooks = [
+  { acc:'LIB-101', title:'अग्नि की उड़ान (डॉ. कलाम)', author:'ए.पी.जे. अब्दुल कलाम', cat:'महापुरुष जीवनी', status:'ISSUED', person:'कमला (कक्षा 8)', issDate:'2026-12-20', dueDate:'2026-12-27' },
+  { acc:'LIB-102', title:'पंचतंत्र की कहानियाँ', author:'पंडित विष्णु शर्मा', cat:'कहानी / बाल साहित्य', status:'AVAIL', person:'', issDate:'', dueDate:'' },
+  { acc:'LIB-103', title:'राजस्थान के गौरवशाली महापुरुष', author:'राजस्थान हिंदी ग्रंथ अकादमी', cat:'सामान्य ज्ञान / राजस्थान', status:'ISSUED', person:'अजय सिंह (कक्षा 7)', issDate:'2026-12-26', dueDate:'2027-01-05' },
+  { acc:'LIB-104', title:'सरल विज्ञान प्रयोग 50', author:'NBT इंडिया', cat:'विज्ञान व गणित', status:'AVAIL', person:'', issDate:'', dueDate:'' },
+  { acc:'LIB-105', title:'रहीम व कबीर के दोहे', author:'बाल साहित्य प्रकाशन', cat:'कविता / व्याकरण', status:'AVAIL', person:'', issDate:'', dueDate:'' }
+];
+
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function todayIso(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function plusDaysIso(days){const d=new Date();d.setDate(d.getDate()+days);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('show'),2800);}
+function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');try{localStorage.setItem('gyanora_theme_v1',d?'dark':'light');}catch(e){}document.getElementById('themeBtn').textContent=d?'☀️ लाइट':'🌙 डार्क';}
+(function(){try{if(localStorage.getItem('gyanora_theme_v1')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ लाइट';}}catch(e){}})();
+
+function switchTab(name, btn){
+  activeTabName = name;
+  ['stock','dist','lib'].forEach(t=>document.getElementById('pane-'+t).style.display=(t===name)?'block':'none');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderAll();
+}
+
+function saveAll(){
+  try{
+    localStorage.setItem(LS_TB, JSON.stringify({
+      regSchool:document.getElementById('regSchool').value,
+      regSession:document.getElementById('regSession').value,
+      regIncharge:document.getElementById('regIncharge').value,
+      tbStock, tbDist, libBooks
+    }));
+  }catch(e){}
+}
+
+/* --- STOCK FUNCTIONS --- */
+function addStockRow(){
+  const flt = document.getElementById('stockClsFilter').value;
+  tbStock.push({ cls: flt==='ALL'?'कक्षा 6':flt, book:'नई पाठ्यपुस्तक', oldOpen:0, newRec:10, distOld:0, distNew:0 });
+  saveAll(); renderStock();
+}
+function delStockRow(i){ tbStock.splice(i,1); saveAll(); renderStock(); }
+function updStock(i,k,v){
+  tbStock[i][k] = ['oldOpen','newRec','distOld','distNew'].includes(k) ? Math.max(0, Number(v)||0) : v;
+  saveAll(); renderStockPrintAndStats();
+}
+
+function renderStock(){
+  const flt = document.getElementById('stockClsFilter').value;
+  const rows = tbStock.map((r,idx)=>({ ...r, idx })).filter(r=>flt==='ALL' || r.cls===flt);
+  document.getElementById('stockEditorTbl').innerHTML = `<table>
+    <thead>
+      <tr><th>कक्षा</th><th>पुस्तक का नाम</th><th>पुरानी शेष</th><th>नई प्राप्ति</th><th>कुल उपलब्ध</th><th>पुरानी वितरण</th><th>नई वितरण</th><th>शेष (पुरानी/नई)</th><th>✕</th></tr>
+    </thead>
+    <tbody>
+      ${rows.map(r=>{
+        const tot = r.oldOpen + r.newRec;
+        const bOld = Math.max(0, r.oldOpen - r.distOld);
+        const bNew = Math.max(0, r.newRec - r.distNew);
+        return `<tr>
+          <td><select style="width:82px;" onchange="updStock(${r.idx},'cls',this.value)">${['कक्षा 1','कक्षा 2','कक्षा 3','कक्षा 4','कक्षा 5','कक्षा 6','कक्षा 7','कक्षा 8'].map(c=>`<option ${r.cls===c?'selected':''}>${c}</option>`).join('')}</select></td>
+          <td><input type="text" value="${safe(r.book)}" style="min-width:140px;" oninput="updStock(${r.idx},'book',this.value)"></td>
+          <td><input type="number" class="num-inp" value="${r.oldOpen}" min="0" oninput="updStock(${r.idx},'oldOpen',this.value)"></td>
+          <td><input type="number" class="num-inp" value="${r.newRec}" min="0" oninput="updStock(${r.idx},'newRec',this.value)"></td>
+          <td><strong>${tot}</strong></td>
+          <td><input type="number" class="num-inp" value="${r.distOld}" min="0" oninput="updStock(${r.idx},'distOld',this.value)"></td>
+          <td><input type="number" class="num-inp" value="${r.distNew}" min="0" oninput="updStock(${r.idx},'distNew',this.value)"></td>
+          <td><strong style="color:#15803D;">${bOld+bNew}</strong> <small>(${bOld}/${bNew})</small></td>
+          <td><button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="delStockRow(${r.idx})">✕</button></td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  </table>`;
+  renderStockPrintAndStats();
+}
+
+function renderStockPrintAndStats(){
+  const flt = document.getElementById('stockClsFilter').value;
+  const rows = tbStock.filter(r=>flt==='ALL' || r.cls===flt);
+  let sOld=0, sNew=0, dOld=0, dNew=0;
+  rows.forEach(r=>{ sOld+=r.oldOpen; sNew+=r.newRec; dOld+=r.distOld; dNew+=r.distNew; });
+  const totAvail = sOld + sNew, totDist = dOld + dNew, totBal = Math.max(0, totAvail - totDist);
+
+  document.getElementById('stockStats').innerHTML = `
+    <div class="stat-box"><small>पुरानी पुस्तकें (पिछला शेष)</small><strong>${sOld}</strong></div>
+    <div class="stat-box"><small>नोडल से नई प्राप्ति</small><strong>${sNew}</strong></div>
+    <div class="stat-box" style="border-left-color:#2563EB;"><small>कुल उपलब्ध स्टॉक</small><strong style="color:#2563EB;">${totAvail}</strong></div>
+    <div class="stat-box" style="border-left-color:#15803D;"><small>कुल वितरित (पुरानी+नई)</small><strong style="color:#15803D;">${totDist}</strong></div>
+    <div class="stat-box" style="border-left-color:#7C3AED;"><small>वर्तमान शेष स्टॉक</small><strong style="color:#7C3AED;">${totBal}</strong></div>
+  `;
+
+  const sch = document.getElementById('regSchool').value;
+  const sess = document.getElementById('regSession').value;
+  const inc = document.getElementById('regIncharge').value;
+  document.getElementById('stockPrintSheet').innerHTML = `
+    <div style="text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:6px;margin-bottom:9px;">
+      <div style="font-size:16.5px;font-weight:800;color:#0F2B5B;">${safe(sch)}</div>
+      <div style="font-size:13px;font-weight:800;color:#B45309;">निशुल्क पाठ्यपुस्तक स्टॉक एवं वितरण रजिस्टर — सत्र ${safe(sess)} (${flt==='ALL'?'कक्षा 1 से 8':flt})</div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>क्र.</th><th>कक्षा</th><th>पुस्तक का नाम</th><th>पुरानी शेष</th><th>नई प्राप्ति</th><th>कुल उपलब्ध</th><th>वितरित पुरानी</th><th>वितरित नई</th><th>कुल वितरित</th><th>अंतिम शेष</th></tr></thead>
+        <tbody>
+          ${rows.map((r,i)=>{
+            const tot = r.oldOpen+r.newRec, dist = r.distOld+r.distNew, bal = Math.max(0, tot-dist);
+            return `<tr><td>${i+1}</td><td><strong>${safe(r.cls)}</strong></td><td class="left">${safe(r.book)}</td><td>${r.oldOpen}</td><td>${r.newRec}</td><td><strong>${tot}</strong></td><td>${r.distOld}</td><td>${r.distNew}</td><td><strong>${dist}</strong></td><td><strong style="color:#15803D;">${bal}</strong></td></tr>`;
+          }).join('')}
+          <tr style="background:#EAF1FF;font-weight:800;">
+            <td colspan="3"><strong>महायोग (Total)</strong></td><td>${sOld}</td><td>${sNew}</td><td>${totAvail}</td><td>${dOld}</td><td>${dNew}</td><td>${totDist}</td><td>${totBal}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sign-row">
+      <div><div class="sign-line">प्रभारी शिक्षक (${safe(inc)})</div></div>
+      <div><div class="sign-line">संस्था प्रधान (सील व हस्ताक्षर)</div></div>
+    </div>
+  `;
+}
+
+/* --- STUDENT DISTRIBUTION FUNCTIONS --- */
+function addDistEntry(){
+  const name = document.getElementById('dName').value.trim();
+  if(!name){showToast('⚠️ विद्यार्थी का नाम लिखें');return;}
+  tbDist.unshift({
+    sr: document.getElementById('dSr').value.trim() || '—',
+    name, cls: document.getElementById('dCls').value,
+    detail: document.getElementById('dDetail').value.trim() || 'पूर्ण सेट',
+    date: todayIso()
+  });
+  document.getElementById('dName').value = '';
+  document.getElementById('dSr').value = '';
+  saveAll(); renderDist(); showToast('✅ वितरण प्रविष्टि दर्ज हो गई');
+}
+function delDist(i){ tbDist.splice(i,1); saveAll(); renderDist(); }
+
+function renderDist(){
+  const sch = document.getElementById('regSchool').value;
+  const sess = document.getElementById('regSession').value;
+  const inc = document.getElementById('regIncharge').value;
+  document.getElementById('distPrintSheet').innerHTML = `
+    <div style="text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:6px;margin-bottom:9px;">
+      <div style="font-size:16.5px;font-weight:800;color:#0F2B5B;">${safe(sch)}</div>
+      <div style="font-size:13px;font-weight:800;color:#B45309;">विद्यार्थीवार निशुल्क पाठ्यपुस्तक वितरण रजिस्टर — सत्र ${safe(sess)} (कुल प्रविष्टियाँ: ${tbDist.length})</div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>क्र.</th><th>SR सं.</th><th>विद्यार्थी का नाम</th><th>कक्षा</th><th>वितरित पुस्तकें (नई / पुरानी)</th><th>दिनांक</th><th>विद्यार्थी/अभिभावक हस्ताक्षर</th><th class="no-print">हटाएँ</th></tr></thead>
+        <tbody>
+          ${tbDist.map((d,i)=>`<tr>
+            <td>${i+1}</td><td>${safe(d.sr)}</td><td class="left"><strong>${safe(d.name)}</strong></td><td>${safe(d.cls)}</td>
+            <td class="left">${safe(d.detail)}</td><td>${safe(d.date)}</td><td style="min-width:130px;"></td>
+            <td class="no-print"><button type="button" class="btn btn-red btn-sm" style="padding:2px 7px;" onclick="delDist(${i})">✕</button></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="sign-row">
+      <div><div class="sign-line">पुस्तक वितरण प्रभारी (${safe(inc)})</div></div>
+      <div><div class="sign-line">संस्था प्रधान (सील व हस्ताक्षर)</div></div>
+    </div>
+  `;
+}
+
+/* --- LIBRARY FUNCTIONS --- */
+function addLibBook(){
+  const title = document.getElementById('lTitle').value.trim();
+  if(!title){showToast('⚠️ पुस्तक का नाम लिखें');return;}
+  libBooks.unshift({
+    acc: document.getElementById('lAcc').value.trim() || ('LIB-' + (101 + libBooks.length)),
+    title, author: document.getElementById('lAuthor').value.trim() || '—',
+    cat: document.getElementById('lCat').value, status:'AVAIL', person:'', issDate:'', dueDate:''
+  });
+  document.getElementById('lAcc').value=''; document.getElementById('lTitle').value=''; document.getElementById('lAuthor').value='';
+  saveAll(); renderLib(); showToast('📚 नई पुस्तक पुस्तकालय में जुड़ गई ✓');
+}
+
+function issueLibBook(){
+  const idx = Number(document.getElementById('issBookSel').value);
+  const person = document.getElementById('issPerson').value.trim();
+  if(isNaN(idx) || !libBooks[idx]){showToast('⚠️ कोई उपलब्ध पुस्तक चुनें');return;}
+  if(!person){showToast('⚠️ विद्यार्थी या शिक्षक का नाम लिखें');return;}
+  libBooks[idx].status = 'ISSUED';
+  libBooks[idx].person = person;
+  libBooks[idx].issDate = document.getElementById('issDate').value || todayIso();
+  libBooks[idx].dueDate = document.getElementById('issDue').value || plusDaysIso(7);
+  document.getElementById('issPerson').value = '';
+  saveAll(); renderLib(); showToast('📤 पुस्तक सफलतापूर्वक इश्यू हो गई ✓');
+}
+
+function returnLibBook(idx){
+  if(!libBooks[idx]) return;
+  libBooks[idx].status = 'AVAIL';
+  libBooks[idx].person = '';
+  libBooks[idx].issDate = '';
+  libBooks[idx].dueDate = '';
+  saveAll(); renderLib(); showToast('✅ पुस्तक पुस्तकालय में वापस जमा हो गई!');
+}
+
+function delLibBook(idx){
+  if(!confirm('क्या आप इस पुस्तक को कैटलॉग से हटाना चाहते हैं?')) return;
+  libBooks.splice(idx,1); saveAll(); renderLib();
+}
+
+function renderLib(){
+  const availList = libBooks.map((b,i)=>({ ...b, i })).filter(b=>b.status==='AVAIL');
+  document.getElementById('issBookSel').innerHTML = availList.length
+    ? availList.map(b=>`<option value="${b.i}">${safe(b.acc)} — ${safe(b.title)}</option>`).join('')
+    : '<option value="">कोई उपलब्ध पुस्तक नहीं</option>';
+
+  const today = todayIso();
+  const issuedCnt = libBooks.filter(b=>b.status==='ISSUED').length;
+  const overdueCnt = libBooks.filter(b=>b.status==='ISSUED' && b.dueDate && b.dueDate < today).length;
+
+  document.getElementById('libStats').innerHTML = `
+    <div class="stat-box"><small>कुल पुस्तकालय पुस्तकें</small><strong>${libBooks.length}</strong></div>
+    <div class="stat-box" style="border-left-color:#15803D;"><small>वर्तमान में उपलब्ध</small><strong style="color:#15803D;">${libBooks.length - issuedCnt}</strong></div>
+    <div class="stat-box" style="border-left-color:#FF6B00;"><small>वर्तमान में इश्यू (Issued)</small><strong style="color:#C2410C;">${issuedCnt}</strong></div>
+    <div class="stat-box" style="border-left-color:#DC2626;"><small>देय तिथि समाप्त (Overdue)</small><strong style="color:#DC2626;">${overdueCnt}</strong></div>
+  `;
+
+  const q = (document.getElementById('libSearch').value||'').toLowerCase().trim();
+  const sf = document.getElementById('libStatusFilter').value;
+  const filtered = libBooks.map((b,i)=>({ ...b, i })).filter(b=>{
+    if(sf!=='ALL' && b.status!==sf) return false;
+    if(q && !(b.acc+b.title+b.author+b.cat+b.person).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const sch = document.getElementById('regSchool').value;
+  const sess = document.getElementById('regSession').value;
+  const inc = document.getElementById('regIncharge').value;
+  document.getElementById('libPrintSheet').innerHTML = `
+    <div style="text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:6px;margin-bottom:9px;">
+      <div style="font-size:16.5px;font-weight:800;color:#0F2B5B;">${safe(sch)}</div>
+      <div style="font-size:13px;font-weight:800;color:#B45309;">विद्यालय पुस्तकालय परिग्रहण एवं इश्यू-रिटर्न रजिस्टर — सत्र ${safe(sess)}</div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>क्र.</th><th>परिग्रहण सं.</th><th>पुस्तक का नाम</th><th>लेखक / श्रेणी</th><th>स्थिति</th><th>इश्यू नाम व दिनांक</th><th>वापसी देय तिथि</th><th class="no-print">कार्यवाही</th></tr></thead>
+        <tbody>
+          ${filtered.map((b, idx)=>{
+            const late = b.status==='ISSUED' && b.dueDate && b.dueDate < today;
+            const badge = b.status==='AVAIL'
+              ? '<span class="badge b-ok">उपलब्ध ✓</span>'
+              : (late ? '<span class="badge b-late">देय तिथि समाप्त ⚠️</span>' : '<span class="badge b-out">इश्यू (Issued)</span>');
+            return `<tr>
+              <td>${idx+1}</td><td><strong>${safe(b.acc)}</strong></td>
+              <td class="left"><strong>${safe(b.title)}</strong></td>
+              <td class="left">${safe(b.author)}<br><small style="color:#64748B;">${safe(b.cat)}</small></td>
+              <td>${badge}</td>
+              <td class="left">${b.status==='ISSUED' ? `<strong>${safe(b.person)}</strong><br><small>${safe(b.issDate)}</small>` : '—'}</td>
+              <td>${b.status==='ISSUED' ? safe(b.dueDate) : '—'}</td>
+              <td class="no-print">
+                ${b.status==='ISSUED' ? `<button type="button" class="btn btn-green btn-sm" style="padding:3px 7px;" onclick="returnLibBook(${b.i})">↩ वापस जमा</button>` : ''}
+                <button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="delLibBook(${b.i})">✕</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="sign-row">
+      <div><div class="sign-line">पुस्तकालय प्रभारी (${safe(inc)})</div></div>
+      <div><div class="sign-line">संस्था प्रधान (सील व हस्ताक्षर)</div></div>
+    </div>
+  `;
+}
+
+function renderAll(){ renderStock(); renderDist(); renderLib(); }
+
+function exportActiveExcel(){
+  const id = activeTabName==='stock' ? 'stockPrintSheet' : (activeTabName==='dist' ? 'distPrintSheet' : 'libPrintSheet');
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;}th,td{border:1px solid #333;padding:5px;}th{background:#0F2B5B;color:#fff;}</style></head><body>${document.getElementById(id).innerHTML}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF'+html],{type:'application/vnd.ms-excel;charset=utf-8'}));
+  a.download = `Gyanora-${activeTabName}-Register.xls`;
+  a.click();
+  showToast('📊 रजिस्टर Excel डाउनलोड हो गया ✓');
+}
+
+function downloadJsonBackup(){
+  const blob = new Blob([JSON.stringify({ tbStock, tbDist, libBooks }, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `textbook-library-backup-${todayIso()}.json`;
+  a.click();
+  showToast('💾 ऑफलाइन JSON बैकअप सेव हो गया ✓');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.getElementById('issDate').value = todayIso();
+  document.getElementById('issDue').value = plusDaysIso(7);
+  try{
+    const s = JSON.parse(localStorage.getItem(LS_TB)||'null');
+    if(s && typeof s==='object'){
+      ['regSchool','regSession','regIncharge'].forEach(k=>{if(s[k]) document.getElementById(k).value=s[k];});
+      if(Array.isArray(s.tbStock) && s.tbStock.length) tbStock = s.tbStock;
+      if(Array.isArray(s.tbDist)) tbDist = s.tbDist;
+      if(Array.isArray(s.libBooks)) libBooks = s.libBooks;
+    }
+  }catch(e){}
+  renderAll();
+});
+</script>
+</body>
+</html>

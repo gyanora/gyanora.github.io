@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/pension-ta-calculator.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/pension-ta-calculator.png">
+<link rel="apple-touch-icon" href="./icons/pension-ta-calculator.png">
+<title>राजस्थान पेंशन, ग्रेच्युटी (OPS डिफ़ॉल्ट) व GA-102 TA बिल मेकर | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--purple:#7C3AED;--amber:#B45309;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{
+  --bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.52;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 60%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;box-shadow:0 4px 16px rgba(9,26,58,.22);}
+.topbar-in{max-width:1220px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#FF6B00,#F59E0B);display:grid;place-items:center;font-size:20px;flex-shrink:0;}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.25;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;}
+.btn:hover:not(:disabled){opacity:.93;transform:translateY(-1px);}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-orange{background:var(--orange);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-purple{background:var(--purple);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.32);}
+.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;}
+
+main{max-width:1220px;width:100%;margin:auto;padding:16px 14px 48px;flex:1;}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.tab-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.15s;}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 5px 14px rgba(15,43,91,.2);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 11px;font-size:16.5px;color:var(--royal);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.7px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+input[type="text"],input[type="number"],input[type="date"],input[type="time"],select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13.2px;outline:none;}
+input:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,0,.14);}
+
+.plan-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.plan-pill{flex:1;min-width:175px;padding:10px 12px;border-radius:11px;border:1.8px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;text-align:left;transition:.15s;}
+.plan-pill small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px;}
+.plan-pill.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 5px 14px rgba(15,43,91,.22);}
+.plan-pill.active small{color:#FDE68A;}
+
+.preset-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;padding:8px 10px;border-radius:10px;background:var(--sky);border:1px solid var(--line);}
+.preset-btn{padding:4px 9px;border-radius:999px;border:1.2px solid var(--line);background:var(--card);color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;}
+.preset-btn:hover{border-color:var(--orange);background:#FFF7ED;}
+body.dark .preset-btn{color:#FDE68A;}
+
+.raj-banner{background:linear-gradient(90deg,#FEF3C7,#FFEDD5);color:#9A3412;border:1.5px solid #F97316;border-radius:10px;padding:9px 12px;font-size:12.4px;font-weight:700;margin-bottom:12px;}
+body.dark .raj-banner{background:#3B1E08;color:#FDBA74;}
+.warn-banner{background:#FEF2F2;color:#991B1B;border:1.5px solid #DC2626;border-radius:10px;padding:10px 13px;font-size:12.6px;font-weight:700;margin:8px 0 12px;}
+.inline-warn{background:#FEF2F2;color:#991B1B;border:1px solid #FCA5A5;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;margin-top:6px;display:none;}
+.input-err{border-color:#DC2626 !important;background:#FEF2F2 !important;box-shadow:0 0 0 3px rgba(220,38,38,.18) !important;}
+.date-sync-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:11.9px;font-weight:700;color:var(--navy);background:var(--sky);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:7px 11px;margin:6px 0 10px;}
+body.dark .date-sync-bar{color:#E2E8F0;}
+.date-box-wrap{background:linear-gradient(120deg,var(--bg),var(--sky));border:1.5px solid var(--line);border-left:5px solid var(--navy);border-radius:12px;padding:11px 12px 9px;margin:6px 0 10px;}
+.srv-mode-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:8px 0 6px;}
+.srv-mode-btn{flex:1;min-width:190px;padding:7px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:12.2px;font-weight:800;cursor:pointer;text-align:center;transition:.15s;}
+.srv-mode-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 3px 10px rgba(15,43,91,.18);}
+.date-sync-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:7px 12px;width:100%;}
+.ds-item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:11.8px;line-height:1.35;}
+.ds-item small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;}
+.ds-item strong{font-size:13px;color:var(--navy);}
+body.dark .ds-item strong{color:#FDE68A;}
+.ds-item.hl-today{border-left:4px solid var(--orange);}
+.ds-item.hl-dor{border-left:4px solid var(--green);}
+.section-subbox{background:var(--bg);border:1px dashed var(--line);border-radius:11px;padding:10px 12px;margin:8px 0 10px;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:10px 0 14px;}
+.stat-box{background:var(--sky);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:10px 12px;}
+.stat-box small{display:block;font-size:11px;color:var(--muted);font-weight:700;}
+.stat-box strong{display:block;font-size:17.5px;color:var(--navy);margin-top:2px;}
+body.dark .stat-box strong{color:#FDE68A;}
+
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.3px;}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center;}
+th{background:var(--navy);color:#fff;font-weight:700;}
+td.left{text-align:left;}
+td.right{text-align:right;font-weight:700;white-space:nowrap;}
+.hint{background:var(--sky);border-left:4px solid var(--blue);padding:9px 12px;border-radius:9px;font-size:12.2px;margin:10px 0;}
+
+/* Official Printable Sheet */
+.print-sheet{background:#fff;color:#0F172A;border:2px solid #0F2B5B;border-radius:10px;padding:16px 18px;}
+.print-sheet th{background:#0F2B5B;color:#fff;font-size:11.4px;}
+.print-sheet td{border:1px solid #334155;color:#0F172A;font-size:11.9px;}
+.print-sheet .stat-box{background:#EAF1FF;border-color:#CBD5E1;}
+.print-sheet .stat-box small{color:#475569;}
+.print-sheet .stat-box strong{color:#0F2B5B;}
+.ta-inp{min-width:72px;padding:5px 6px !important;font-size:12px !important;}
+.sign-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;text-align:center;font-size:12px;font-weight:700;}
+.sign-line{border-top:1.5px solid #0F172A;padding-top:5px;}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:15px 14px;border-top:3px solid var(--orange);font-size:12.5px;}
+
+@media(max-width:820px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+@media print{
+  .no-print,.topbar,.tabs,footer{display:none !important;}
+  body{background:#fff !important;color:#000 !important;}
+  main{max-width:100% !important;padding:0 !important;margin:0 !important;}
+  .card{box-shadow:none !important;border:none !important;padding:0 !important;margin:0 !important;}
+  .print-sheet{border:1px solid #334155 !important;padding:10px !important;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">👴</div>
+      <div>
+        <h1>राजस्थान पेंशन, ग्रेच्युटी (OPS डिफ़ॉल्ट) व GA-102 TA बिल मेकर</h1>
+        <small>राजस्थान OPS (न्यूनतम ₹8,850 • 25 वर्ष पूर्ण पेंशन • 1/3 कम्यूटेशन नीचे के रुपये में • 14 वर्ष बहाली • मृत्यु ग्रेच्युटी) • GA-102 TA बिल</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" id="tbPen" onclick="switchTab('pen', this)">👴 1. राजस्थान पेंशन व सेवानिवृत्ति लाभ (OPS / NPS / UPS)</button>
+    <button type="button" class="tab-btn" id="tbTa" onclick="switchTab('ta', this)">🚆 2. यात्रा भत्ता बिल मेकर — Rajasthan GA-102 (TA/DA)</button>
+  </div>
+
+  <!-- TAB 1: PENSION & RETIREMENT BENEFITS -->
+  <section id="pane-pen">
+    <div class="card no-print">
+      <h2>
+        <span>💼 योजना चयन एवं कार्मिक सेवा विवरण (राजस्थान सिविल सेवा पेंशन नियम)</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-green btn-sm" onclick="sharePensionWa()">📲 WhatsApp शेयर</button>
+          <button type="button" class="btn btn-red btn-sm" onclick="window.print()">🖨️ A4 प्रिंट / PDF</button>
+          <button type="button" class="btn btn-blue btn-sm" onclick="exportPensionExcel()">📊 Excel डाउनलोड</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetPensionDefaults()">↺ रीसेट</button>
+        </span>
+      </h2>
+
+      <div class="raj-banner">
+        🏛️ <strong>राजस्थान आधिकारिक पेंशन नियम (आदेश 25.07.2023 व 11.09.2024):</strong> राजस्थान में 01.04.2022 से <strong>OPS</strong> लागू है। <strong>25 वर्ष (50 छमाही)</strong> पर 50% पूर्ण पेंशन, <strong>न्यूनतम पेंशन व पारिवारिक पेंशन ₹8,850/माह</strong> (01.01.2016 से), अधिकतम <strong>1/3 कम्यूटेशन (निकटतम नीचे के रुपये में)</strong>, <strong>14 वर्ष बाद बहाली</strong>, ग्रेच्युटी अधिकतम <strong>16.5 गुना / ₹25 लाख</strong> (01.04.2024 से) तथा सेवाकाल में मृत्यु पर <strong>10 वर्ष बढ़ी पारिवारिक पेंशन</strong> लागू है।
+      </div>
+
+      <!-- Plan Selector Pills -->
+      <div class="plan-pills">
+        <button type="button" class="plan-pill active" id="planBtnOPS" onclick="setPlan('OPS')">
+          🏛️ OPS — पुरानी पेंशन योजना (राजस्थान डिफ़ॉल्ट)
+          <small>25 वर्ष पर 50% पूर्ण पेंशन • अधिकतम 1/3 कम्यूटेशन • 14 वर्ष बाद बहाली</small>
+        </button>
+        <button type="button" class="plan-pill" id="planBtnNPS" onclick="setPlan('NPS')">
+          📈 NPS — तुलनात्मक / NPS कर्मचारी हेतु
+          <small>60% एकमुश्त + 40% एन्युटी (6.5% दर) • ग्रेच्युटी हाँ/नहीं विकल्प</small>
+        </button>
+        <button type="button" class="plan-pill" id="planBtnUPS" onclick="setPlan('UPS')">
+          ⚖️ UPS — केवल तुलनात्मक अनुमान (केंद्र सरकार योजना)
+          <small>राजस्थान राज्य कर्मचारी हेतु लागू नहीं • 25 वर्ष पर 12-माह औसत 50% + 1/10 Lump Sum</small>
+        </button>
+      </div>
+
+      <!-- Quick Verification Presets -->
+      <div class="preset-bar">
+        <span style="font-size:11.8px;font-weight:800;color:var(--navy);">⚡ त्वरित उदाहरण जांचें:</span>
+        <button type="button" class="preset-btn" onclick="applyPreset('ex1')">उदा.1: OPS ₹1L • 32 वर्ष + PL 300</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ex2_25')">उदा.2: ₹1L • 25 वर्ष (50%)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ex2_20')">₹1L • 20 वर्ष (40%)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ex2_15')">₹1L • 15 वर्ष (30%)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ex2_9')">9 वर्ष (सेवा + DCRG + PL)</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ex_min')">न्यूनतम पेंशन ₹8,850 जांचें</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ex3')">उदा.3: ₹60K • 30 वर्ष + GPF/SI</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ex4')">उदा.4: NPS ₹80L</button>
+        <button type="button" class="preset-btn" onclick="applyPreset('ex5')">उदा.5: UPS ₹98K औसत</button>
+      </div>
+
+      <!-- Common Core Inputs -->
+      <div class="grid-4">
+        <div class="field"><label>कार्मिक का नाम</label><input type="text" id="pName" value="फकरुदीन" oninput="calcPension()"></div>
+        <div class="field"><label>पदनाम (Designation)</label><input type="text" id="pPost" value="अध्यापक (लेवल-10)" oninput="calcPension()"></div>
+        <div class="field"><label>अंतिम मूल वेतन (Last Basic Pay ₹) *</label><input type="number" id="pBasic" value="100000" min="17700" max="300000" step="100" oninput="onBasicInput()"></div>
+        <div class="field"><label>DA / DR प्रतिशत (%)</label><input type="number" id="pDaPct" value="63" min="0" max="150" step="1" oninput="calcPension()"></div>
+      </div>
+
+      <!-- DOB & DOJ Calendar Selection (Mandatory >= 18 Years Gap) + Today / Retirement Service Mode -->
+      <div class="date-box-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px;">
+          <span style="font-size:12.5px;font-weight:800;color:var(--navy);">📅 जन्मतिथि (DOB), कार्यग्रहण तिथि (DOJ) व आज की दिनांक में सेवा अवधि (DOB–DOJ न्यूनतम 18 वर्ष अनिवार्य)</span>
+        </div>
+
+        <div class="srv-mode-bar">
+          <button type="button" class="srv-mode-btn active" id="btnSrvToday" onclick="setServiceBasis('today')">📌 आज की दिनांक तक सेवा अवधि (वर्तमान स्थिति)</button>
+          <button type="button" class="srv-mode-btn" id="btnSrvRetire" onclick="setServiceBasis('retire')">🎯 सेवानिवृत्ति तिथि (DOR) तक कुल सेवा (अधिवार्षिकी)</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="field"><label>जन्मतिथि (DOB — कैलेंडर से चुनें) *</label><input type="date" id="pDob" value="1982-11-30" onchange="onDateInputsChange()"></div>
+          <div class="field"><label>कार्यग्रहण तिथि (DOJ — DOB से ≥18 वर्ष) *</label><input type="date" id="pDoj" value="2008-01-16" onchange="onDateInputsChange()"></div>
+          <div class="field"><label>गणना दिनांक (डिफ़ॉल्ट: आज की दिनांक) *</label><input type="date" id="pAsOnDate" onchange="onDateInputsChange()"></div>
+          <div class="field">
+            <label>सेवानिवृत्ति आयु (गुणांक अगले जन्मदिन की आयु पर)</label>
+            <select id="pRetAge" onchange="onRetAgeChange()">
+              <option value="62">आयु 62 (अगला जन्मदिन 63 • गुणांक 7.982)</option>
+              <option value="61">आयु 61 (अगला जन्मदिन 62 • गुणांक 8.093)</option>
+              <option value="60" selected>आयु 60 (अगला जन्मदिन 61 • गुणांक 8.194)</option>
+              <option value="59">आयु 59 (अगला जन्मदिन 60 • गुणांक 8.287)</option>
+              <option value="58">आयु 58 (अगला जन्मदिन 59 • गुणांक 8.371)</option>
+              <option value="57">आयु 57 (अगला जन्मदिन 58 • गुणांक 8.446)</option>
+              <option value="56">आयु 56 (अगला जन्मदिन 57 • गुणांक 8.512)</option>
+              <option value="55">आयु 55 VRS (अगला जन्मदिन 56 • गुणांक 8.572)</option>
+              <option value="54">आयु 54 VRS (अगला जन्मदिन 55 • गुणांक 8.627)</option>
+              <option value="53">आयु 53 VRS (अगला जन्मदिन 54 • गुणांक 8.678)</option>
+              <option value="52">आयु 52 VRS (अगला जन्मदिन 53 • गुणांक 8.724)</option>
+              <option value="51">आयु 51 VRS (अगला जन्मदिन 52 • गुणांक 8.768)</option>
+              <option value="50">आयु 50 VRS (अगला जन्मदिन 51 • गुणांक 8.808)</option>
+              <option value="49">आयु 49 VRS (अगला जन्मदिन 50 • गुणांक 8.846)</option>
+              <option value="48">आयु 48 VRS (अगला जन्मदिन 49 • गुणांक 8.881)</option>
+              <option value="47">आयु 47 VRS (अगला जन्मदिन 48 • गुणांक 8.913)</option>
+              <option value="46">आयु 46 VRS (अगला जन्मदिन 47 • गुणांक 8.943)</option>
+              <option value="45">आयु 45 VRS (अगला जन्मदिन 46 • गुणांक 8.971)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="inline-warn" id="dateGapErrBox"></div>
+        <div class="date-sync-bar" id="dateSyncInfo"></div>
+
+        <div class="grid-3" style="margin-top:6px;">
+          <div class="field" style="margin-bottom:2px;"><label id="lblServYrs">सेवा अवधि — वर्ष (आज की दिनांक तक स्वतः भरित)</label><input type="number" id="pServYrs" value="18" min="0" max="45" oninput="onManualServiceEdit()"></div>
+          <div class="field" style="margin-bottom:2px;"><label id="lblServMos">अतिरिक्त माह (0–11 • 3–8=1, 9–11=2 छमाही)</label><input type="number" id="pServMos" value="11" min="0" max="11" oninput="onManualServiceEdit()"></div>
+          <div class="field" style="margin-bottom:2px;"><label>वास्तविक PL शेष (0–300 दिन • 0 यदि शामिल न हो)</label><input type="number" id="pPlDays" value="0" min="0" max="300" oninput="calcPension()"></div>
+        </div>
+      </div>
+
+      <!-- Non-Qualifying Service Deduction (EOL / Suspension / Break) -->
+      <details class="section-subbox">
+        <summary style="cursor:pointer;font-size:12.4px;font-weight:800;color:var(--navy);">✂️ गैर-अर्हकारी सेवा कटौती (असाधारण अवकाश EOL / निलंबन / सेवा-भंग — यदि हो तो घटाएँ)</summary>
+        <div class="grid-2" style="margin-top:9px;align-items:end;">
+          <div class="field" style="margin:0;"><label>घटाने योग्य गैर-अर्हकारी सेवा (वर्ष)</label><input type="number" id="pNonQualYrs" value="0" min="0" max="20" oninput="calcPension()"></div>
+          <div class="field" style="margin:0;"><label>घटाने योग्य गैर-अर्हकारी सेवा (माह — EOL/निलंबन/सेवा-भंग)</label><input type="number" id="pNonQualMos" value="0" min="0" max="11" oninput="calcPension()"></div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-top:6px;">नोट: DOB व DOJ से <strong>कुल सेवा</strong> निकलती है; शुद्ध अर्हकारी सेवा (Qualifying Service) = कुल सेवा − गैर-अर्हकारी सेवा।</div>
+      </details>
+
+      <!-- OPS Specific Inputs -->
+      <div id="boxOpsInputs" class="section-subbox">
+        <div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:7px;">🏛️ OPS विकल्प (राजस्थान सिविल सेवा पेंशन नियम — अधिकतम 1/3 कम्यूटेशन, 14 वर्ष बहाली)</div>
+        <div class="grid-4">
+          <div class="field">
+            <label>कम्यूटेशन प्रतिशत (अधिकतम 1/3 = 33.33%)</label>
+            <select id="pCommMode" onchange="onCommModeChange()">
+              <option value="one_third" selected>1/3 भाग (33.33% — राजस्थान अधिकतम सीमा)</option>
+              <option value="30">30%</option>
+              <option value="25">25%</option>
+              <option value="20">20%</option>
+              <option value="10">10%</option>
+              <option value="0">0% (कम्यूटेशन नहीं लेना)</option>
+              <option value="custom">कस्टम प्रतिशत (0 से 33.33% तक)...</option>
+            </select>
+          </div>
+          <div class="field" id="wrapCommCustom" style="display:none;">
+            <label>कस्टम कम्यूटेशन % (अधिकतम 33.33% — 40% अमान्य)</label>
+            <input type="number" id="pCommCustom" value="33.33" min="0" max="40" step="0.01" oninput="calcPension()">
+          </div>
+          <div class="field">
+            <label>पूर्ण पेंशन हेतु अर्हकारी सेवा</label>
+            <select id="pFullYrs" onchange="calcPension()">
+              <option value="25" selected>25 वर्ष / 50 छमाही (राजस्थान 2023 संशोधन)</option>
+              <option value="28">28 वर्ष / 56 छमाही (पूर्व राजस्थान नियम)</option>
+              <option value="20">20 वर्ष / 40 छमाही (केवल केंद्रीय तुलना)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ग्रेच्युटी अधिकतम सीमा (DCRG Cap)</label>
+            <select id="pGratCap" onchange="calcPension()">
+              <option value="2500000" selected>₹25,00,000 (DA ≥ 50% अनुसार)</option>
+              <option value="2000000">₹20,00,000 (पूर्व सीमा)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>&lt;10 वर्ष सेवा ग्रेच्युटी आधार (नियम 54 स्पष्टता)</label>
+            <select id="pSgBasis" onchange="calcPension()">
+              <option value="basic" selected>केवल मूल वेतन (Basic Pay ÷ 2 × छमाही)</option>
+              <option value="emol">परिलब्धियाँ (Basic + DA ÷ 2 × छमाही)</option>
+            </select>
+          </div>
+        </div>
+        <div class="inline-warn" id="commWarnBox"></div>
+      </div>
+
+      <!-- NPS Specific Inputs -->
+      <div id="boxNpsInputs" class="section-subbox" style="display:none;">
+        <div style="font-size:12.5px;font-weight:800;color:var(--blue);margin-bottom:7px;">📈 NPS विवरण (राजस्थान राज्य कर्मचारी हेतु वर्तमान में OPS लागू है; यह तुलना/NPS कार्मिकों हेतु है)</div>
+        <div class="grid-4">
+          <div class="field"><label>कुल NPS Corpus (₹)</label><input type="number" id="pNpsCorpus" value="8000000" min="0" step="50000" oninput="calcPension()"></div>
+          <div class="field"><label>Annuity खरीद प्रतिशत (न्यूनतम 40%)</label><input type="number" id="pNpsAnnuityPct" value="40" min="40" max="100" step="1" oninput="calcPension()"></div>
+          <div class="field"><label>अनुमानित Annuity दर (% वार्षिक)</label><input type="number" id="pNpsRate" value="6.5" min="3" max="12" step="0.1" oninput="calcPension()"></div>
+          <div class="field">
+            <label>क्या NPS के साथ ग्रेच्युटी (DCRG) जोड़ें?</label>
+            <select id="pNpsIncludeGrat" onchange="calcPension()">
+              <option value="no" selected>नहीं (केवल NPS Corpus + PL)</option>
+              <option value="yes">हाँ (यदि नियमानुसार DCRG देय हो)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPS Specific Inputs -->
+      <div id="boxUpsInputs" class="section-subbox" style="display:none;">
+        <div style="font-size:12.5px;font-weight:800;color:var(--purple);margin-bottom:7px;">⚖️ UPS विवरण — केवल तुलनात्मक अनुमान (केंद्रीय कर्मचारी योजना • राजस्थान राज्य कर्मचारी हेतु लागू नहीं)</div>
+        <div class="grid-4">
+          <div class="field"><label>अंतिम 12 माह का औसत मूल वेतन (₹) *</label><input type="number" id="pUpsAvg12" value="98000" min="17700" max="300000" step="100" oninput="markAvgEdited();calcPension()"></div>
+          <div class="field"><label>Final Withdrawal % (0–60% — पेआउट अनुपात में घटेगा)</label><input type="number" id="pUpsWithdrawPct" value="0" min="0" max="60" step="1" oninput="calcPension()"></div>
+          <div class="field"><label>Individual ÷ Benchmark Corpus अनुपात (%)</label><input type="number" id="pUpsCorpusRatio" value="100" min="50" max="100" step="1" oninput="calcPension()" title="यदि Individual Corpus Benchmark से कम हो तो मासिक payout उसी अनुपात में घटता है"></div>
+          <div class="field"><label>अनुमानित UPS Corpus (₹ — निकासी राशि हेतु)</label><input type="number" id="pUpsCorpus" value="5000000" min="0" step="50000" oninput="calcPension()"></div>
+        </div>
+      </div>
+
+      <!-- Separate GPF, SI & Optional NCA/NPA/Special Pay -->
+      <div class="grid-3">
+        <div class="field"><label>💰 GPF वर्तमान शेष (₹ — अलग से भरें)</label><input type="number" id="pGpf" value="0" min="0" step="10000" oninput="calcPension()"></div>
+        <div class="field"><label>🛡️ SI / राज्य बीमा शेष (₹ — अलग से भरें)</label><input type="number" id="pSi" value="0" min="0" step="10000" oninput="calcPension()"></div>
+        <div class="field"><label>➕ NCA / NPA / विशेष वेतन (₹ — यदि लागू हो, अन्यथा 0)</label><input type="number" id="pNpaSpecial" value="0" min="0" step="100" oninput="calcPension()"></div>
+      </div>
+    </div>
+
+    <!-- Printable Result Output -->
+    <div class="print-sheet" id="pensionOutput"></div>
+  </section>
+
+  <!-- TAB 2: GA-102 TRAVELLING ALLOWANCE BILL MAKER -->
+  <section id="pane-ta" style="display:none;">
+    <div class="card no-print">
+      <h2>
+        <span>🚆 यात्रा भत्ता बिल विवरण (राजस्थान सामान्य वित्तीय एवं लेखा नियम — GA-102)</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-purple btn-sm" onclick="autoFillCalendarDayDa()">⏱️ कैलेंडर दिन से DA ऑटो गणना</button>
+          <button type="button" class="btn btn-blue btn-sm" onclick="addTaLeg()">➕ नई यात्रा पंक्ति जोड़ें</button>
+          <button type="button" class="btn btn-red btn-sm" onclick="printTaBill()">🖨️ A4 Landscape GA-102 प्रिंट</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="exportTaExcel()">📊 Excel डाउनलोड</button>
+        </span>
+      </h2>
+      <div class="hint" style="margin-top:0;">
+        💡 <strong>सटीक राजस्थान दैनिक भत्ता (DA) नियम:</strong>
+        मुख्यालय से अनुपस्थिति <strong>6 घंटे तक = शून्य (0%)</strong> • <strong>6 घंटे से अधिक, 12 घंटे तक = 70% (0.70 दिन)</strong> • <strong>12 घंटे से अधिक = 100% (1.00 दिन)</strong>। यदि यात्रा दो या अधिक कैलेंडर दिनों में पड़ती है, तो DA <strong>प्रत्येक कैलेंडर दिन (00:00 से 24:00)</strong> के अनुसार अलग-अलग गिना जाता है (ऊपर <strong>⏱️ कैलेंडर दिन से DA ऑटो गणना</strong> बटन दबाएँ)।
+      </div>
+      <div class="grid-4">
+        <div class="field"><label>कार्मिक का नाम *</label><input type="text" id="taName" value="फकरुदीन" oninput="saveTaAndRender()"></div>
+        <div class="field"><label>पदनाम</label><input type="text" id="taPost" value="अध्यापक (लेवल-10)" oninput="saveTaAndRender()"></div>
+        <div class="field">
+          <label>पे-लेवल (राजस्थान TA स्लैब)</label>
+          <select id="taLevel" onchange="onTaLevelChange()">
+            <option value="L-1_to_L-5|400">L-1 से L-5 (दैनिक भत्ता ₹400/दिन)</option>
+            <option value="L-6_to_L-10|600" selected>L-6 से L-10 (दैनिक भत्ता ₹600/दिन)</option>
+            <option value="L-11_to_L-14|800">L-11 से L-14 (दैनिक भत्ता ₹800/दिन)</option>
+            <option value="L-15_above|1000">L-15 व ऊपर (दैनिक भत्ता ₹1000/दिन)</option>
+          </select>
+        </div>
+        <div class="field"><label>मूल वेतन (₹)</label><input type="number" id="taBasic" value="60000" oninput="saveTaAndRender()"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>कार्यालय / विद्यालय का नाम</label><input type="text" id="taOffice" value="राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी, रावनियाना (जोधपुर)" oninput="saveTaAndRender()"></div>
+        <div class="field"><label>यात्रा का प्रयोजन (Purpose)</label><input type="text" id="taPurpose" value="ब्लॉक स्तरीय निष्ठा / शैक्षिक प्रशिक्षण एवं मूल्यांकन कार्य" oninput="saveTaAndRender()"></div>
+        <div class="field"><label>आदेश क्रमांक व दिनांक</label><input type="text" id="taOrder" value="CBEO/पीपाड़/2026/412 दिनांक 12-12-2026" oninput="saveTaAndRender()"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>बैंक खाता संख्या</label><input type="text" id="taBankAc" placeholder="उदा. 12340110056789" oninput="saveTaAndRender()"></div>
+        <div class="field"><label>IFSC कोड व बैंक नाम</label><input type="text" id="taIfsc" placeholder="उदा. UCBA0001234 (UCO Bank)" oninput="saveTaAndRender()"></div>
+        <div class="field"><label>माह / बिल संख्या</label><input type="text" id="taMonth" value="दिसम्बर 2026" oninput="saveTaAndRender()"></div>
+      </div>
+
+      <h3 style="margin:12px 0 6px;font-size:14px;color:var(--navy);">📋 यात्रा विवरण प्रविष्टि (प्रस्थान → आगमन, किराया व दैनिक भत्ता)</h3>
+      <div class="tbl-wrap" id="taLegsEditor"></div>
+      <div id="taCalDayBreakdown" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="print-sheet" id="taBillPreview"></div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  राजस्थान पेंशन/ग्रेच्युटी कैलकुलेटर (OPS डिफ़ॉल्ट) व GA-102 TA बिल मेकर • Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// Rajasthan Civil Services (Commutation of Pension) Table — Age Next Birthday (retAge + 1) -> Factor
+const COMM_FACTORS = {
+  46:8.971, 47:8.943, 48:8.913, 49:8.881, 50:8.846,
+  51:8.808, 52:8.768, 53:8.724, 54:8.678, 55:8.627, 56:8.572,
+  57:8.512, 58:8.446, 59:8.371, 60:8.287, 61:8.194, 62:8.093, 63:7.982
+};
+
+const LS_PEN = 'gyanora_raj_pension_v7';
+const LS_TA  = 'gyanora_raj_ta_v4';
+
+let activePlan = 'OPS'; // Default for Rajasthan employees: OPS
+let avg12ManuallyEdited = false;
+let lastSummaryShare = '';
+
+let taLegs = [
+  { depDate:'2026-12-15', depTime:'08:00', from:'रावनियाना', arrDate:'2026-12-15', arrTime:'09:30', to:'पीपाड़ शहर (CBEO कार्यालय)', mode:'रोडवेज बस', km:24, fare:45, daDays:0.7, daRate:600, other:50 },
+  { depDate:'2026-12-15', depTime:'17:30', from:'पीपाड़ शहर', arrDate:'2026-12-15', arrTime:'19:00', to:'रावनियाना (मुख्यालय वापसी)', mode:'रोडवेज बस', km:24, fare:45, daDays:0, daRate:600, other:50 }
+];
+
+function safe(s) { return String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+function fmtRs(n) { return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tmr);
+  window._tmr = setTimeout(() => t.classList.remove('show'), 3200);
+}
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', d ? 'dark' : 'light'); } catch (e) {}
+  document.getElementById('themeBtn').textContent = d ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function(){
+  try { if (localStorage.getItem('gyanora_theme_v1') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️ लाइट'; } } catch (e) {}
+})();
+
+function switchTab(name, btn) {
+  ['pen','ta'].forEach(t => { document.getElementById('pane-'+t).style.display = (t===name) ? 'block' : 'none'; });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (name === 'pen') calcPension();
+  if (name === 'ta') { renderTaEditor(); renderTaBill(); renderCalendarDaySummary(); }
+}
+
+function setPlan(plan) {
+  activePlan = plan;
+  ['OPS','NPS','UPS'].forEach(p => {
+    document.getElementById('planBtn' + p).classList.toggle('active', p === plan);
+  });
+  document.getElementById('boxOpsInputs').style.display = (plan === 'OPS') ? 'block' : 'none';
+  document.getElementById('boxNpsInputs').style.display = (plan === 'NPS') ? 'block' : 'none';
+  document.getElementById('boxUpsInputs').style.display = (plan === 'UPS') ? 'block' : 'none';
+  calcPension();
+}
+
+function onCommModeChange() {
+  const m = document.getElementById('pCommMode').value;
+  document.getElementById('wrapCommCustom').style.display = (m === 'custom') ? 'block' : 'none';
+  calcPension();
+}
+
+function markAvgEdited() { avg12ManuallyEdited = true; }
+function onBasicInput() {
+  if (!avg12ManuallyEdited) {
+    const b = Number(document.getElementById('pBasic').value) || 0;
+    document.getElementById('pUpsAvg12').value = Math.round(b * 0.98 / 100) * 100;
+  }
+  calcPension();
+}
+
+let serviceBasis = 'today'; // 'today' = आज की दिनांक तक सेवा अवधि, 'retire' = सेवानिवृत्ति तिथि (DOR) तक कुल सेवा
+let serviceManualOverride = false;
+let dateValidationState = { valid: true, errMsg: '', dorStr: '', asOnStr: '', ageAtJoinStr: '', curAgeStr: '', todaySrvStr: '', remSrvStr: '', dorSrvStr: '', minDojIso: '' };
+
+function parseIsoLocal(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const p = iso.split('-').map(Number);
+  const dt = new Date(p[0], p[1] - 1, p[2]);
+  if (dt.getFullYear() !== p[0] || dt.getMonth() !== p[1] - 1 || dt.getDate() !== p[2]) return null;
+  return dt;
+}
+function toIsoLocal(dt) {
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+function fmtDateIn(dt) {
+  if (!dt || isNaN(dt.getTime())) return '—';
+  return `${String(dt.getDate()).padStart(2,'0')}-${String(dt.getMonth()+1).padStart(2,'0')}-${dt.getFullYear()}`;
+}
+function calcYmdDiff(d1, d2) {
+  let y = d2.getFullYear() - d1.getFullYear();
+  let m = d2.getMonth() - d1.getMonth();
+  let d = d2.getDate() - d1.getDate();
+  if (d < 0) {
+    const prevMonthLast = new Date(d2.getFullYear(), d2.getMonth(), 0).getDate();
+    d += prevMonthLast;
+    m -= 1;
+  }
+  if (m < 0) { m += 12; y -= 1; }
+  return { y, m, d };
+}
+function getRetirementDateByAge(dob, retAge) {
+  if (!dob) return null;
+  const y = dob.getFullYear() + (Number(retAge) || 60);
+  const m = dob.getMonth();
+  // RSR rule: if DOB is 1st of month -> last day of previous month; else last day of birth month
+  return (dob.getDate() === 1) ? new Date(y, m, 0) : new Date(y, m + 1, 0);
+}
+function getMinValidDoj(dob) {
+  // Exact 18th birthday (handles Feb 29 -> Mar 1 on non-leap year automatically)
+  return new Date(dob.getFullYear() + 18, dob.getMonth(), dob.getDate());
+}
+
+function setServiceBasis(mode) {
+  serviceBasis = (mode === 'retire') ? 'retire' : 'today';
+  serviceManualOverride = false;
+  document.getElementById('btnSrvToday').classList.toggle('active', serviceBasis === 'today');
+  document.getElementById('btnSrvRetire').classList.toggle('active', serviceBasis === 'retire');
+  document.getElementById('lblServYrs').textContent = (serviceBasis === 'today')
+    ? 'सेवा अवधि — वर्ष (आज की दिनांक तक स्वतः भरित)'
+    : 'कुल सेवा — वर्ष (सेवानिवृत्ति तिथि तक स्वतः भरित)';
+  validateAndSyncDates(true);
+  calcPension();
+}
+
+function setAsOnToday() {
+  document.getElementById('pAsOnDate').value = toIsoLocal(new Date());
+  serviceManualOverride = false;
+  validateAndSyncDates(true);
+  calcPension();
+  showToast('📅 आज की दिनांक सेट हो गई!');
+}
+
+function validateAndSyncDates(shouldSyncService) {
+  const dobEl = document.getElementById('pDob');
+  const dojEl = document.getElementById('pDoj');
+  const asOnEl = document.getElementById('pAsOnDate');
+  const errEl = document.getElementById('dateGapErrBox');
+  const infoEl = document.getElementById('dateSyncInfo');
+  const retAge = Math.max(45, Math.min(62, Number(document.getElementById('pRetAge').value) || 60));
+
+  if (!asOnEl.value) asOnEl.value = toIsoLocal(new Date());
+
+  const dob = parseIsoLocal(dobEl.value);
+  const doj = parseIsoLocal(dojEl.value);
+  const asOnRaw = parseIsoLocal(asOnEl.value) || new Date();
+  const asOn = new Date(asOnRaw.getFullYear(), asOnRaw.getMonth(), asOnRaw.getDate());
+
+  dobEl.classList.remove('input-err');
+  dojEl.classList.remove('input-err');
+  asOnEl.classList.remove('input-err');
+  errEl.style.display = 'none';
+  errEl.innerHTML = '';
+
+  if (!dob) {
+    dateValidationState = { valid: false, errMsg: 'कृपया कैलेंडर से मान्य जन्मतिथि (DOB) चुनें।', dorStr: '', asOnStr: fmtDateIn(asOn), ageAtJoinStr: '', curAgeStr: '', todaySrvStr: '', remSrvStr: '', dorSrvStr: '', minDojIso: '' };
+    dobEl.classList.add('input-err');
+    errEl.style.display = 'block';
+    errEl.textContent = '⚠️ ' + dateValidationState.errMsg;
+    infoEl.style.display = 'none';
+    return false;
+  }
+
+  const minDoj = getMinValidDoj(dob);
+  const minDojIso = toIsoLocal(minDoj);
+  const dor = getRetirementDateByAge(dob, retAge);
+  const maxDoj = new Date(dor.getFullYear(), dor.getMonth(), dor.getDate() - 1);
+  dojEl.min = minDojIso;
+  dojEl.max = toIsoLocal(maxDoj);
+
+  if (!doj) {
+    dateValidationState = { valid: false, errMsg: 'कृपया कैलेंडर से मान्य कार्यग्रहण तिथि (DOJ) चुनें।', dorStr: fmtDateIn(dor), asOnStr: fmtDateIn(asOn), ageAtJoinStr: '', curAgeStr: '', todaySrvStr: '', remSrvStr: '', dorSrvStr: '', minDojIso };
+    dojEl.classList.add('input-err');
+    errEl.style.display = 'block';
+    errEl.textContent = '⚠️ ' + dateValidationState.errMsg;
+    infoEl.style.display = 'none';
+    return false;
+  }
+
+  // Enforce mandatory >= 18 years gap between DOB and DOJ
+  if (doj < minDoj) {
+    const gap = doj >= dob ? calcYmdDiff(dob, doj) : null;
+    const gapTxt = gap ? `${gap.y} वर्ष ${gap.m} माह ${gap.d} दिन` : 'कार्यग्रहण तिथि जन्मतिथि से पहले है';
+    const msg = `जन्मतिथि (${fmtDateIn(dob)}) और कार्यग्रहण तिथि (${fmtDateIn(doj)}) के बीच कम से कम 18 वर्ष का अंतर अनिवार्य है! (वर्तमान अंतर: ${gapTxt} • न्यूनतम मान्य कार्यग्रहण तिथि: ${fmtDateIn(minDoj)})`;
+    dateValidationState = { valid: false, errMsg: msg, dorStr: fmtDateIn(dor), asOnStr: fmtDateIn(asOn), ageAtJoinStr: gapTxt, curAgeStr: '', todaySrvStr: '', remSrvStr: '', dorSrvStr: '', minDojIso };
+    dojEl.classList.add('input-err');
+    errEl.style.display = 'block';
+    errEl.innerHTML = `❌ <strong>अमान्य तिथि अंतर (&lt; 18 वर्ष):</strong> ${safe(msg)} <button type="button" class="btn btn-navy btn-sm" style="margin-left:8px;padding:3px 9px;font-size:11.5px;" onclick="fixMinValidDoj()">🔧 ${fmtDateIn(minDoj)} सेट करें</button>`;
+    infoEl.style.display = 'none';
+    return false;
+  }
+
+  if (doj >= dor) {
+    const msg = `कार्यग्रहण तिथि (${fmtDateIn(doj)}) सेवानिवृत्ति तिथि (${fmtDateIn(dor)}) से पहले होनी चाहिए।`;
+    dateValidationState = { valid: false, errMsg: msg, dorStr: fmtDateIn(dor), asOnStr: fmtDateIn(asOn), ageAtJoinStr: '', curAgeStr: '', todaySrvStr: '', remSrvStr: '', dorSrvStr: '', minDojIso };
+    dojEl.classList.add('input-err');
+    errEl.style.display = 'block';
+    errEl.textContent = '❌ ' + msg;
+    infoEl.style.display = 'none';
+    return false;
+  }
+
+  if (serviceBasis === 'today' && asOn < doj) {
+    const msg = `गणना दिनांक (${fmtDateIn(asOn)}) कार्यग्रहण तिथि (${fmtDateIn(doj)}) से पहले नहीं हो सकती।`;
+    dateValidationState = { valid: false, errMsg: msg, dorStr: fmtDateIn(dor), asOnStr: fmtDateIn(asOn), ageAtJoinStr: '', curAgeStr: '', todaySrvStr: '', remSrvStr: '', dorSrvStr: '', minDojIso };
+    asOnEl.classList.add('input-err');
+    errEl.style.display = 'block';
+    errEl.innerHTML = `❌ ${safe(msg)} <button type="button" class="btn btn-navy btn-sm" style="margin-left:8px;padding:3px 9px;font-size:11.5px;" onclick="setAsOnToday()">📅 आज की दिनांक सेट करें</button>`;
+    infoEl.style.display = 'none';
+    return false;
+  }
+
+  const ageJoin = calcYmdDiff(dob, doj);
+  const curAge = asOn >= dob ? calcYmdDiff(dob, asOn) : { y:0, m:0, d:0 };
+
+  // 1. Total Service till Retirement Date (DOR inclusive: +1 day)
+  const dorPlus1 = new Date(dor.getFullYear(), dor.getMonth(), dor.getDate() + 1);
+  const dorSrv = calcYmdDiff(doj, dorPlus1);
+
+  // 2. Service completed as on Today / Selected Date (capped at DOR if already retired)
+  const effAsOn = asOn > dor ? dor : asOn;
+  const effAsOnPlus1 = new Date(effAsOn.getFullYear(), effAsOn.getMonth(), effAsOn.getDate() + 1);
+  const todaySrv = effAsOn >= doj ? calcYmdDiff(doj, effAsOnPlus1) : { y:0, m:0, d:0 };
+  const todayHalfYrs = todaySrv.y * 2 + (todaySrv.m >= 9 ? 2 : (todaySrv.m >= 3 ? 1 : 0));
+
+  // 3. Remaining service till DOR
+  const remSrv = effAsOn < dor ? calcYmdDiff(effAsOnPlus1, dorPlus1) : { y:0, m:0, d:0 };
+  const alreadyRetired = asOn > dor;
+
+  const activeSrv = (serviceBasis === 'today') ? todaySrv : dorSrv;
+  if (shouldSyncService && !serviceManualOverride) {
+    document.getElementById('pServYrs').value = activeSrv.y;
+    document.getElementById('pServMos').value = activeSrv.m;
+  }
+
+  const ageAtJoinStr = `${ageJoin.y} वर्ष ${ageJoin.m} माह`;
+  const curAgeStr = `${curAge.y} वर्ष ${curAge.m} माह ${curAge.d} दिन`;
+  const dorStr = fmtDateIn(dor);
+  const asOnStr = fmtDateIn(asOn);
+  const todaySrvStr = `${todaySrv.y} वर्ष ${todaySrv.m} माह ${todaySrv.d} दिन`;
+  const remSrvStr = alreadyRetired ? 'सेवानिवृत्ति पूर्ण हो चुकी है' : `${remSrv.y} वर्ष ${remSrv.m} माह ${remSrv.d} दिन`;
+  const dorSrvStr = `${dorSrv.y} वर्ष ${dorSrv.m} माह ${dorSrv.d > 0 ? dorSrv.d + ' दिन' : ''}`.trim();
+
+  dateValidationState = { valid: true, errMsg: '', dorStr, asOnStr, ageAtJoinStr, curAgeStr, todaySrvStr, remSrvStr, dorSrvStr, minDojIso };
+
+  infoEl.style.display = 'block';
+  infoEl.innerHTML = `
+    <div class="date-sync-grid">
+      <div class="ds-item hl-today">
+        <small>📌 आज की दिनांक (${asOnStr}) तक पूर्ण सेवा</small>
+        <strong style="color:#C2410C;">${todaySrvStr}</strong>
+        <div style="font-size:10.8px;color:var(--muted);">${todayHalfYrs} पूर्ण छमाही • वर्तमान आयु: ${curAge.y}व ${curAge.m}मा${alreadyRetired ? ' (सेवानिवृत्त)' : ''}</div>
+      </div>
+      <div class="ds-item">
+        <small>⏳ सेवानिवृत्ति में शेष सेवा अवधि</small>
+        <strong>${remSrvStr}</strong>
+        <div style="font-size:10.8px;color:var(--muted);">नियुक्ति पर आयु: <span style="color:var(--green);">${ageAtJoinStr} (≥18 वर्ष ✓)</span></div>
+      </div>
+      <div class="ds-item hl-dor">
+        <small>🎯 सेवानिवृत्ति (${dorStr} • आयु ${retAge}) तक कुल सेवा</small>
+        <strong style="color:var(--green);">${dorSrvStr}</strong>
+        <div style="font-size:10.8px;color:var(--muted);">${serviceBasis === 'today' ? 'वर्तमान गणना: आज तक की सेवा पर' : 'वर्तमान गणना: सेवानिवृत्ति तक कुल सेवा पर'}</div>
+      </div>
+    </div>
+    ${serviceManualOverride ? `<div style="margin-top:6px;"><button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:11.2px;" onclick="resyncFromDates()">🔄 तिथियों से सेवा अवधि पुनः भरें</button></div>` : ''}
+  `;
+  return true;
+}
+
+function fixMinValidDoj() {
+  if (!dateValidationState.minDojIso) return;
+  document.getElementById('pDoj').value = dateValidationState.minDojIso;
+  serviceManualOverride = false;
+  onDateInputsChange();
+  showToast('✅ न्यूनतम मान्य कार्यग्रहण तिथि (18 वर्ष अंतर) सेट हो गई!');
+}
+
+function resyncFromDates() {
+  serviceManualOverride = false;
+  validateAndSyncDates(true);
+  calcPension();
+  showToast('🔄 कुल सेवा तिथियों से पुनः सिंक हो गई!');
+}
+
+function onDateInputsChange() {
+  serviceManualOverride = false;
+  validateAndSyncDates(true);
+  calcPension();
+}
+
+function onRetAgeChange() {
+  serviceManualOverride = false;
+  validateAndSyncDates(true);
+  calcPension();
+}
+
+function onManualServiceEdit() {
+  serviceManualOverride = true;
+  validateAndSyncDates(false);
+  calcPension();
+}
+
+function applyPreset(code) {
+  avg12ManuallyEdited = true;
+  document.getElementById('pNonQualYrs').value = 0;
+  document.getElementById('pNonQualMos').value = 0;
+  document.getElementById('pSgBasis').value = 'basic';
+  document.getElementById('pNpaSpecial').value = 0;
+  if (code === 'ex1') {
+    setPlan('OPS');
+    document.getElementById('pBasic').value = 100000;
+    document.getElementById('pDaPct').value = 63;
+    document.getElementById('pServYrs').value = 32;
+    document.getElementById('pServMos').value = 0;
+    document.getElementById('pRetAge').value = '60';
+    document.getElementById('pCommMode').value = 'one_third';
+    document.getElementById('pPlDays').value = 300;
+    document.getElementById('pFullYrs').value = '25';
+    document.getElementById('pGratCap').value = '2500000';
+    document.getElementById('pGpf').value = 0;
+    document.getElementById('pSi').value = 0;
+  } else if (code === 'ex2_25' || code === 'ex2_20' || code === 'ex2_15') {
+    setPlan('OPS');
+    document.getElementById('pBasic').value = 100000;
+    document.getElementById('pDaPct').value = 63;
+    document.getElementById('pServYrs').value = code === 'ex2_25' ? 25 : (code === 'ex2_20' ? 20 : 15);
+    document.getElementById('pServMos').value = 0;
+    document.getElementById('pRetAge').value = '60';
+    document.getElementById('pCommMode').value = 'one_third';
+    document.getElementById('pPlDays').value = 0;
+    document.getElementById('pFullYrs').value = '25';
+    document.getElementById('pGpf').value = 0;
+    document.getElementById('pSi').value = 0;
+  } else if (code === 'ex2_9') {
+    setPlan('OPS');
+    document.getElementById('pBasic').value = 100000;
+    document.getElementById('pDaPct').value = 63;
+    document.getElementById('pServYrs').value = 9;
+    document.getElementById('pServMos').value = 0;
+    document.getElementById('pRetAge').value = '60';
+    document.getElementById('pCommMode').value = 'one_third';
+    document.getElementById('pPlDays').value = 300;
+    document.getElementById('pFullYrs').value = '25';
+    document.getElementById('pGpf').value = 0;
+    document.getElementById('pSi').value = 0;
+  } else if (code === 'ex3') {
+    setPlan('OPS');
+    document.getElementById('pBasic').value = 60000;
+    document.getElementById('pDaPct').value = 63;
+    document.getElementById('pServYrs').value = 30;
+    document.getElementById('pServMos').value = 0;
+    document.getElementById('pRetAge').value = '60';
+    document.getElementById('pCommMode').value = 'one_third';
+    document.getElementById('pPlDays').value = 300;
+    document.getElementById('pFullYrs').value = '25';
+    document.getElementById('pGpf').value = 1800000;
+    document.getElementById('pSi').value = 450000;
+  } else if (code === 'ex4') {
+    setPlan('NPS');
+    document.getElementById('pBasic').value = 100000;
+    document.getElementById('pDaPct').value = 63;
+    document.getElementById('pServYrs').value = 30;
+    document.getElementById('pServMos').value = 0;
+    document.getElementById('pNpsCorpus').value = 8000000;
+    document.getElementById('pNpsAnnuityPct').value = 40;
+    document.getElementById('pNpsRate').value = 6.5;
+    document.getElementById('pNpsIncludeGrat').value = 'no';
+    document.getElementById('pPlDays').value = 300;
+    document.getElementById('pGpf').value = 0;
+    document.getElementById('pSi').value = 0;
+  } else if (code === 'ex_min') {
+    setPlan('OPS');
+    document.getElementById('pBasic').value = 22000;
+    document.getElementById('pDaPct').value = 63;
+    document.getElementById('pServYrs').value = 15;
+    document.getElementById('pServMos').value = 0;
+    document.getElementById('pRetAge').value = '60';
+    document.getElementById('pCommMode').value = 'one_third';
+    document.getElementById('pPlDays').value = 0;
+    document.getElementById('pFullYrs').value = '25';
+    document.getElementById('pGpf').value = 0;
+    document.getElementById('pSi').value = 0;
+  } else if (code === 'ex5') {
+    setPlan('UPS');
+    document.getElementById('pBasic').value = 100000;
+    document.getElementById('pUpsAvg12').value = 98000;
+    document.getElementById('pDaPct').value = 63;
+    document.getElementById('pServYrs').value = 25;
+    document.getElementById('pServMos').value = 0;
+    document.getElementById('pUpsWithdrawPct').value = 0;
+    document.getElementById('pUpsCorpusRatio').value = 100;
+    document.getElementById('pPlDays').value = 300;
+    document.getElementById('pGpf').value = 0;
+    document.getElementById('pSi').value = 0;
+  }
+  // Presets show full-retirement examples -> switch basis to 'retire' with exact matching DOB & DOJ
+  const py = Number(document.getElementById('pServYrs').value) || 25;
+  document.getElementById('pDob').value = '1967-08-15';
+  document.getElementById('pDoj').value = `${2027 - py}-09-01`;
+  serviceBasis = 'retire';
+  document.getElementById('btnSrvToday').classList.remove('active');
+  document.getElementById('btnSrvRetire').classList.add('active');
+  document.getElementById('lblServYrs').textContent = 'कुल सेवा — वर्ष (सेवानिवृत्ति तिथि तक स्वतः भरित)';
+  serviceManualOverride = false;
+  validateAndSyncDates(true);
+  onCommModeChange();
+  showToast('⚡ उदाहरण लोड हो गया — सटीक परिणाम देखें!');
+}
+
+function resetPensionDefaults() {
+  try { localStorage.removeItem(LS_PEN); } catch (e) {}
+  document.getElementById('pName').value = 'फकरुदीन';
+  document.getElementById('pPost').value = 'अध्यापक (लेवल-10)';
+  document.getElementById('pDob').value = '1982-11-30';
+  document.getElementById('pDoj').value = '2008-01-16';
+  document.getElementById('pAsOnDate').value = toIsoLocal(new Date());
+  document.getElementById('pBasic').value = 100000;
+  document.getElementById('pDaPct').value = 63;
+  document.getElementById('pPlDays').value = 0;
+  document.getElementById('pNonQualYrs').value = 0;
+  document.getElementById('pNonQualMos').value = 0;
+  document.getElementById('pGpf').value = 0;
+  document.getElementById('pSi').value = 0;
+  document.getElementById('pNpaSpecial').value = 0;
+  setPlan('OPS');
+  setServiceBasis('today');
+  showToast('↺ डिफ़ॉल्ट सेटिंग (आज की दिनांक तक सेवा अवधि) रीसेट हो गई!');
+}
+
+function savePenState() {
+  try {
+    localStorage.setItem(LS_PEN, JSON.stringify({
+      activePlan,
+      serviceBasis,
+      pName: document.getElementById('pName').value,
+      pPost: document.getElementById('pPost').value,
+      pBasic: document.getElementById('pBasic').value,
+      pDaPct: document.getElementById('pDaPct').value,
+      pDob: document.getElementById('pDob').value,
+      pDoj: document.getElementById('pDoj').value,
+      pAsOnDate: document.getElementById('pAsOnDate').value,
+      pServYrs: document.getElementById('pServYrs').value,
+      pServMos: document.getElementById('pServMos').value,
+      pNonQualYrs: document.getElementById('pNonQualYrs').value,
+      pNonQualMos: document.getElementById('pNonQualMos').value,
+      pRetAge: document.getElementById('pRetAge').value,
+      pPlDays: document.getElementById('pPlDays').value,
+      pCommMode: document.getElementById('pCommMode').value,
+      pCommCustom: document.getElementById('pCommCustom').value,
+      pFullYrs: document.getElementById('pFullYrs').value,
+      pGratCap: document.getElementById('pGratCap').value,
+      pSgBasis: document.getElementById('pSgBasis').value,
+      pGpf: document.getElementById('pGpf').value,
+      pSi: document.getElementById('pSi').value,
+      pNpaSpecial: document.getElementById('pNpaSpecial').value,
+      pNpsCorpus: document.getElementById('pNpsCorpus').value,
+      pNpsAnnuityPct: document.getElementById('pNpsAnnuityPct').value,
+      pNpsRate: document.getElementById('pNpsRate').value,
+      pNpsIncludeGrat: document.getElementById('pNpsIncludeGrat').value,
+      pUpsAvg12: document.getElementById('pUpsAvg12').value,
+      pUpsWithdrawPct: document.getElementById('pUpsWithdrawPct').value,
+      pUpsCorpusRatio: document.getElementById('pUpsCorpusRatio').value,
+      pUpsCorpus: document.getElementById('pUpsCorpus').value
+    }));
+  } catch (e) {}
+}
+
+function calcPension() {
+  savePenState();
+  if (!validateAndSyncDates(false)) {
+    document.getElementById('pensionOutput').innerHTML = `
+      <div class="warn-banner" style="margin:0;font-size:13.5px;">
+        ❌ <strong>पेंशन गणना रुकी हुई है (तिथि सत्यापन त्रुटि):</strong><br>
+        ${safe(dateValidationState.errMsg)}<br>
+        <span style="font-size:12px;font-weight:600;">कृपया ऊपर कैलेंडर से मान्य जन्मतिथि (DOB) व कार्यग्रहण तिथि (DOJ — कम से कम 18 वर्ष बाद की तिथि) चुनें।</span>
+      </div>`;
+    return;
+  }
+  const name = document.getElementById('pName').value || 'फकरुदीन';
+  const post = document.getElementById('pPost').value || '';
+  const basic = Math.max(0, Number(document.getElementById('pBasic').value) || 0);
+  const daPct = Math.max(0, Number(document.getElementById('pDaPct').value) || 0);
+
+  // Total service minus non-qualifying service (EOL / suspension / break) = Net Qualifying Service
+  const grossYrs = Math.max(0, Number(document.getElementById('pServYrs').value) || 0);
+  const grossMos = Math.max(0, Math.min(11, Number(document.getElementById('pServMos').value) || 0));
+  const nqYrs = Math.max(0, Number(document.getElementById('pNonQualYrs').value) || 0);
+  const nqMos = Math.max(0, Math.min(11, Number(document.getElementById('pNonQualMos').value) || 0));
+  const grossTotMos = grossYrs * 12 + grossMos;
+  const nqTotMos = nqYrs * 12 + nqMos;
+  const netTotMos = Math.max(0, grossTotMos - nqTotMos);
+  const servYrs = Math.floor(netTotMos / 12);
+  const servMos = netTotMos % 12;
+
+  const retAge = Math.max(45, Math.min(62, Number(document.getElementById('pRetAge').value) || 60));
+  const plDays = Math.max(0, Math.min(300, Number(document.getElementById('pPlDays').value) || 0));
+  const commMode = document.getElementById('pCommMode').value;
+  let commCustomRaw = Number(document.getElementById('pCommCustom').value) || 0;
+  const commWarnEl = document.getElementById('commWarnBox');
+  if (commMode === 'custom' && commCustomRaw > 33.3333) {
+    commWarnEl.style.display = 'block';
+    commWarnEl.textContent = '⚠️ राजस्थान OPS में अधिकतम 1/3 (33.33%) ही कम्यूट हो सकता है (40% केवल केंद्र सरकार का नियम है, राजस्थान में लागू नहीं)। गणना स्वतः 33.33% पर सीमित कर दी गई है।';
+  } else {
+    commWarnEl.style.display = 'none';
+  }
+  const commCustom = Math.max(0, Math.min(33.3333, commCustomRaw));
+
+  const fullYrs = Number(document.getElementById('pFullYrs').value) || 25;
+  const gratCap = Number(document.getElementById('pGratCap').value) || 2500000;
+  const sgBasis = document.getElementById('pSgBasis').value || 'basic';
+  const MIN_PENSION = 8850; // 01.01.2016 के बाद सेवानिवृत्त कर्मचारियों व पारिवारिक पेंशन हेतु न्यूनतम ₹8,850/माह
+  const gpf = Math.max(0, Number(document.getElementById('pGpf').value) || 0);
+  const si = Math.max(0, Number(document.getElementById('pSi').value) || 0);
+  const npaSpecial = Math.max(0, Number(document.getElementById('pNpaSpecial').value) || 0);
+
+  const npsCorpus = Math.max(0, Number(document.getElementById('pNpsCorpus').value) || 0);
+  const npsAnnuityPct = Math.max(40, Math.min(100, Number(document.getElementById('pNpsAnnuityPct').value) || 40));
+  const npsLumpPct = 100 - npsAnnuityPct;
+  const npsRate = Math.max(0, Number(document.getElementById('pNpsRate').value) || 6.5);
+  const npsIncludeGrat = document.getElementById('pNpsIncludeGrat').value === 'yes';
+
+  const upsAvg12 = Math.max(0, Number(document.getElementById('pUpsAvg12').value) || basic);
+  const upsWithdrawPct = Math.max(0, Math.min(60, Number(document.getElementById('pUpsWithdrawPct').value) || 0));
+  const upsCorpusRatio = Math.max(50, Math.min(100, Number(document.getElementById('pUpsCorpusRatio').value) || 100));
+  const upsCorpus = Math.max(0, Number(document.getElementById('pUpsCorpus').value) || 0);
+
+  // Six-monthly completed periods on Net Qualifying Service (3–8m = +1, 9–11m = +2)
+  const sixMonthPeriods = servYrs * 2 + (servMos >= 9 ? 2 : (servMos >= 3 ? 1 : 0));
+  const gratPeriods = Math.min(66, sixMonthPeriods);
+
+  // Emoluments (प्रभावी 01.01.2017): पे लेवल में वेतन + महंगाई भत्ता + NCA/NPA, विशेष वेतन यदि हो तो
+  const payForPension = basic + npaSpecial;
+  const daAmt = Math.round(payForPension * daPct / 100);
+  const emoluments = payForPension + daAmt;
+  const plEncash = Math.round((emoluments / 30) * plDays);
+
+  // Retirement Gratuity (DCRG — प्रभावी 01.04.2024, आदेश 11.09.2024): >=5 yrs, 1/4 emoluments per 6m, max 16.5x emoluments & ₹25L
+  const dcrgGratuity = (servYrs >= 5) ? Math.min(gratCap, Math.round(emoluments * 16.5), Math.round(emoluments * gratPeriods / 4)) : 0;
+  const sgBaseAmt = (sgBasis === 'emol') ? emoluments : payForPension;
+  const sgBasisLabel = (sgBasis === 'emol') ? 'परिलब्धियाँ (वेतन + DA)' : 'केवल मूल वेतन (Basic Pay)';
+  const serviceGratuityUnder10 = Math.round(sgBaseAmt * sixMonthPeriods / 2);
+
+  // Death-in-Service Gratuity (4 official tiers from RCS Pension Rules)
+  let deathGrat = 0, deathGratTier = 0, deathGratRule = '';
+  if (servYrs < 1) {
+    deathGrat = Math.min(gratCap, Math.round(emoluments * 2));
+    deathGratTier = 1;
+    deathGratRule = '1 वर्ष से कम: परिलब्धियों का 2 गुना';
+  } else if (servYrs < 5) {
+    deathGrat = Math.min(gratCap, Math.round(emoluments * 6));
+    deathGratTier = 2;
+    deathGratRule = '1 से 5 वर्ष से कम: परिलब्धियों का 6 गुना';
+  } else if (servYrs < 20) {
+    deathGrat = Math.min(gratCap, Math.round(emoluments * 12));
+    deathGratTier = 3;
+    deathGratRule = '5 से 20 वर्ष से कम: परिलब्धियों का 12 गुना';
+  } else {
+    deathGrat = Math.min(gratCap, Math.round(emoluments * 33), Math.round(emoluments * Math.min(66, sixMonthPeriods) / 2));
+    deathGratTier = 4;
+    deathGratRule = '20 वर्ष या अधिक: प्रति छमाही 1/2 परिलब्धियाँ (अधिकतम 33 गुना / सीमा)';
+  }
+
+  // Commutation factor strictly on Age Next Birthday (retAge + 1)
+  const ageNext = retAge + 1;
+  const commFactor = COMM_FACTORS[ageNext] || 8.194;
+  const commFrac = commMode === 'one_third' ? (1 / 3)
+                 : (commMode === 'custom' ? (commCustom / 100) : (Number(commMode) / 100));
+  const commLabel = commMode === 'one_third' ? '1/3 (33.33%)' : (Math.round(commFrac * 10000) / 100 + '%');
+
+  // --- 1. OPS CALCULATION (Exact Rajasthan Rules: Orders 25.07.2023 & 11.09.2024) ---
+  const opsEligible = sixMonthPeriods >= 20; // >= 10 years net qualifying service
+  let opsBasicPen = 0, opsRawCalcPen = 0, minPensionApplied = false;
+  let opsDr = 0, opsTotalPen = 0, opsCommPart = 0, opsCommLump = 0, opsAfterCommPen = 0;
+  let opsLumpExGpfSi = 0, opsLumpIncGpfSi = 0;
+  if (opsEligible) {
+    const rawBp = (payForPension / 2) * Math.min(1, sixMonthPeriods / (fullYrs * 2));
+    opsRawCalcPen = Math.round(rawBp);
+    if (opsRawCalcPen < MIN_PENSION) {
+      opsBasicPen = MIN_PENSION;
+      minPensionApplied = true;
+    } else {
+      opsBasicPen = opsRawCalcPen;
+    }
+    opsDr = Math.round(opsBasicPen * daPct / 100);
+    opsTotalPen = opsBasicPen + opsDr;
+    // आधिकारिक नियम: "पेंशन का तीसरा हिस्सा निकटतम नीचे के रुपये में होगा।"
+    opsCommPart = Math.floor(opsBasicPen * commFrac);
+    opsCommLump = Math.round(opsCommPart * 12 * commFactor);
+    opsAfterCommPen = (opsBasicPen - opsCommPart) + opsDr;
+    opsLumpExGpfSi = opsCommLump + dcrgGratuity + plEncash;
+    opsLumpIncGpfSi = opsLumpExGpfSi + gpf + si;
+  } else {
+    opsLumpExGpfSi = serviceGratuityUnder10 + dcrgGratuity + plEncash;
+    opsLumpIncGpfSi = opsLumpExGpfSi + gpf + si;
+  }
+  // Family Pension (Minimum ₹8,850/month w.e.f 01.01.2016)
+  const famEnhanced = Math.max(MIN_PENSION, Math.round(payForPension * 0.50));
+  const famNormal = Math.max(MIN_PENSION, Math.round(payForPension * 0.30));
+
+  // --- 2. NPS CALCULATION ---
+  const npsLump = Math.round(npsCorpus * npsLumpPct / 100);
+  const npsAnnuityAmt = npsCorpus - npsLump;
+  const npsMonthlyPen = Math.round((npsAnnuityAmt * (npsRate / 100)) / 12);
+  const npsGratApplied = npsIncludeGrat ? dcrgGratuity : 0;
+  const npsTotalLumpExGpfSi = npsLump + npsGratApplied + plEncash;
+  const npsTotalLumpIncSi = npsTotalLumpExGpfSi + gpf + si;
+
+  // --- 3. UPS CALCULATION (Comparative Estimate Only — Central Govt Scheme) ---
+  const upsEligible = sixMonthPeriods >= 20;
+  let upsRawBase = 0, upsBase = 0, upsWithDr = 0, upsLumpSum = 0, upsFinalWithdrawn = 0;
+  if (upsEligible) {
+    const baseFull = upsAvg12 * 0.50 * Math.min(1, sixMonthPeriods / 50);
+    upsRawBase = baseFull * (1 - upsWithdrawPct / 100) * (upsCorpusRatio / 100);
+    upsBase = Math.round(upsRawBase);
+    upsWithDr = Math.round(upsRawBase * (1 + daPct / 100));
+    upsLumpSum = Math.round((emoluments / 10) * sixMonthPeriods);
+    upsFinalWithdrawn = Math.round(upsCorpus * upsWithdrawPct / 100);
+  }
+  const upsTotalLumpExGpfSi = upsLumpSum + upsFinalWithdrawn + dcrgGratuity + plEncash;
+  const upsTotalLumpIncGpfSi = upsTotalLumpExGpfSi + gpf + si;
+
+  // --- BUILD PLAN-SPECIFIC VIEW ---
+  let mainCardsHtml = '';
+  let mainTableHtml = '';
+  let alertHtml = '';
+
+  if (activePlan === 'OPS') {
+    if (!opsEligible) {
+      alertHtml = `<div class="warn-banner">⚠️ <strong>10 वर्ष से कम अर्हकारी सेवा (${servYrs} वर्ष ${servMos} माह):</strong> राजस्थान सिविल सेवा पेंशन नियम के अनुसार 10 वर्ष से कम सेवा पर <strong>नियमित मासिक पेंशन एवं कम्यूटेशन लागू नहीं</strong> होते। इसके स्थान पर <strong>सेवा ग्रेच्युटी</strong> (${sgBasisLabel} आधारित), <strong>सेवानिवृत्ति ग्रेच्युटी (DCRG, ≥5 वर्ष)</strong> एवं <strong>PL नकद भुगतान</strong> तीनों अलग-अलग देय होते हैं।</div>`;
+      mainCardsHtml = `
+        <div class="stat-grid">
+          <div class="stat-box"><small>मासिक पेंशन व कम्यूटेशन</small><strong style="color:#DC2626;font-size:15px;">नियमित पेंशन नहीं</strong></div>
+          <div class="stat-box"><small>सेवा ग्रेच्युटी (नियम 54)</small><strong>${fmtRs(serviceGratuityUnder10)}</strong></div>
+          <div class="stat-box"><small>सेवानिवृत्ति ग्रेच्युटी (DCRG)</small><strong>${servYrs >= 5 ? fmtRs(dcrgGratuity) : 'लागू नहीं (<5 वर्ष)'}</strong></div>
+          <div class="stat-box"><small>PL नकद भुगतान (${plDays} दिन)</small><strong>${fmtRs(plEncash)}</strong></div>
+          <div class="stat-box" style="border-left-color:#15803D;"><small>कुल एकमुश्त (PL सहित, GPF/SI छोड़कर)</small><strong style="color:#15803D;">${fmtRs(opsLumpExGpfSi)}</strong></div>
+        </div>`;
+      mainTableHtml = `<table>
+        <thead><tr><th>लाभ मद (OPS — &lt; 10 वर्ष अर्हकारी सेवा)</th><th>गणना नियम एवं आधार</th><th>राशि (₹)</th></tr></thead>
+        <tbody>
+          <tr><td class="left">नियमित मासिक पेंशन व DR</td><td>न्यूनतम 10 वर्ष (20 छमाही) अर्हकारी सेवा आवश्यक</td><td class="right" style="color:#DC2626;">लागू नहीं</td></tr>
+          <tr><td class="left">कम्यूटेशन</td><td>पेंशन देय न होने के कारण अदेय</td><td class="right">लागू नहीं</td></tr>
+          <tr><td class="left"><strong>1. सेवा ग्रेच्युटी (Service Gratuity)</strong></td><td>1/2 × ${fmtRs(sgBaseAmt)} (${sgBasisLabel}) × ${sixMonthPeriods} छमाही</td><td class="right"><strong>${fmtRs(serviceGratuityUnder10)}</strong></td></tr>
+          <tr><td class="left"><strong>2. सेवानिवृत्ति ग्रेच्युटी (DCRG — ≥5 वर्ष)</strong></td><td>${servYrs >= 5 ? `1/4 × ${fmtRs(emoluments)} (मूल वेतन + DA) × ${gratPeriods} छमाही` : '5 वर्ष से कम पर लागू नहीं'}</td><td class="right"><strong>${servYrs >= 5 ? fmtRs(dcrgGratuity) : 'लागू नहीं'}</strong></td></tr>
+          <tr style="background:#FFF7ED;"><td class="left"><strong>सेवा ग्रेच्युटी + सेवानिवृत्ति ग्रेच्युटी योग</strong></td><td>PL, GPF व SI छोड़कर</td><td class="right"><strong>${fmtRs(serviceGratuityUnder10 + dcrgGratuity)}</strong></td></tr>
+          <tr><td class="left"><strong>3. PL नकद भुगतान (${plDays} दिन)</strong></td><td>(${fmtRs(emoluments)} ÷ 30) × ${plDays}</td><td class="right"><strong>${fmtRs(plEncash)}</strong></td></tr>
+          <tr style="background:#EAF1FF;"><td class="left"><strong>कुल एकमुश्त (PL सहित, GPF व SI छोड़कर)</strong></td><td>सेवा ग्रेच्युटी + DCRG + PL</td><td class="right"><strong>${fmtRs(opsLumpExGpfSi)}</strong></td></tr>
+          <tr><td class="left">GPF शेष + SI / राज्य बीमा शेष</td><td>${fmtRs(gpf)} + ${fmtRs(si)}</td><td class="right">${fmtRs(gpf + si)}</td></tr>
+          <tr style="background:#DCFCE7;"><td class="left"><strong>महायोग एकमुश्त (GPF + SI सहित)</strong></td><td>संपूर्ण एकमुश्त प्राप्ति</td><td class="right"><strong>${fmtRs(opsLumpIncGpfSi)}</strong></td></tr>
+        </tbody>
+      </table>`;
+    } else {
+      mainCardsHtml = `
+        <div class="stat-grid">
+          <div class="stat-box"><small>मूल पेंशन + DR (${daPct}%)</small><strong style="color:#15803D;">${fmtRs(opsTotalPen)}/माह</strong></div>
+          <div class="stat-box"><small>कम्यूटेशन बाद मासिक (14 वर्ष तक)</small><strong style="color:#2563EB;">${fmtRs(opsAfterCommPen)}/माह</strong></div>
+          <div class="stat-box"><small>कम्यूटेशन एकमुश्त (${commLabel})</small><strong>${fmtRs(opsCommLump)}</strong></div>
+          <div class="stat-box"><small>सेवानिवृत्ति ग्रेच्युटी (DCRG)</small><strong>${fmtRs(dcrgGratuity)}</strong></div>
+          <div class="stat-box"><small>PL नकद भुगतान (${plDays} दिन)</small><strong>${fmtRs(plEncash)}</strong></div>
+          <div class="stat-box" style="border-left-color:#15803D;"><small>कुल एकमुश्त (GPF/SI छोड़कर)</small><strong style="color:#15803D;">${fmtRs(opsLumpExGpfSi)}</strong></div>
+          ${(gpf + si > 0) ? `<div class="stat-box" style="border-left-color:#7C3AED;"><small>महायोग एकमुश्त (GPF + SI सहित)</small><strong style="color:#7C3AED;">${fmtRs(opsLumpIncGpfSi)}</strong></div>` : ''}
+        </div>`;
+      mainTableHtml = `
+        <div class="grid-2">
+          <div>
+            <h3 style="margin:4px 0 6px;font-size:13.8px;color:#0F2B5B;">📌 मासिक OPS पेंशन व पारिवारिक पेंशन</h3>
+            <table>
+              <thead><tr><th>लाभ मद</th><th>सूत्र / आधार</th><th>राशि (₹)</th></tr></thead>
+              <tbody>
+                <tr><td class="left">मूल पेंशन (${Math.round(Math.min(1, sixMonthPeriods / (fullYrs*2)) * 5000) / 100}%)${minPensionApplied ? ' <span style="background:#FEF3C7;color:#9A3412;padding:1px 6px;border-radius:99px;font-size:10.5px;font-weight:800;">न्यूनतम ₹8,850 लागू</span>' : ''}</td><td>${fullYrs === 25 ? `(${fmtRs(payForPension)} ÷ 2) × (${Math.min(50, sixMonthPeriods)} ÷ 50)` : `50% × ${fmtRs(payForPension)} × (${Math.min(sixMonthPeriods, fullYrs*2)}/${fullYrs*2})`}${minPensionApplied ? ` = ${fmtRs(opsRawCalcPen)} → न्यूनतम ₹8,850` : ''}</td><td class="right">${fmtRs(opsBasicPen)}</td></tr>
+                <tr><td class="left">मासिक DR (${daPct}%)</td><td>मूल पेंशन × ${daPct}%</td><td class="right">${fmtRs(opsDr)}</td></tr>
+                <tr style="background:#DCFCE7;"><td class="left"><strong>कुल मासिक पेंशन (बिना कम्यूटेशन)</strong></td><td>मूल पेंशन + DR</td><td class="right"><strong>${fmtRs(opsTotalPen)}</strong></td></tr>
+                <tr><td class="left">कम्यूट की गई मासिक पेंशन (${commLabel})</td><td>निकटतम नीचे के रुपये में • 14 वर्ष बाद बहाल</td><td class="right" style="color:#DC2626;">-${fmtRs(opsCommPart)}</td></tr>
+                <tr style="background:#EAF1FF;"><td class="left"><strong>कम्यूटेशन के बाद मासिक पेंशन</strong></td><td>शेष मूल (${fmtRs(opsBasicPen - opsCommPart)}) + पूर्ण DR</td><td class="right"><strong>${fmtRs(opsAfterCommPen)}</strong></td></tr>
+                <tr><td class="left">पारिवारिक पेंशन — बढ़ी दर (50%)<br><small style="color:#475569;">सेवाकाल मृत्यु (01.04.2024 से): 10 वर्ष • पूर्व/सेवानिवृत्ति बाद: 7 वर्ष या 67 आयु</small></td><td>वेतन का 50% (न्यूनतम ₹8,850)</td><td class="right">${fmtRs(famEnhanced)} + DR</td></tr>
+                <tr><td class="left">पारिवारिक पेंशन — सामान्य दर (30%)</td><td>वेतन का 30% (न्यूनतम ₹8,850)</td><td class="right">${fmtRs(famNormal)} + DR</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 style="margin:4px 0 6px;font-size:13.8px;color:#0F2B5B;">💰 एकमुश्त सेवानिवृत्ति लाभ (OPS)</h3>
+            <table>
+              <thead><tr><th>मद</th><th>गणना आधार</th><th>राशि (₹)</th></tr></thead>
+              <tbody>
+                <tr><td class="left">कम्यूटेशन एकमुश्त (${commLabel})</td><td>${fmtRs(opsCommPart)} (नीचे का ₹) × 12 × ${commFactor} (जन्मदिन ${ageNext})</td><td class="right">${fmtRs(opsCommLump)}</td></tr>
+                <tr><td class="left">सेवानिवृत्ति ग्रेच्युटी (DCRG)</td><td>1/4 × ${fmtRs(emoluments)} (Basic+DA) × ${gratPeriods} छमाही</td><td class="right">${fmtRs(dcrgGratuity)}</td></tr>
+                <tr style="background:#FFF7ED;"><td class="left"><strong>कम्यूटेशन + ग्रेच्युटी योग (PL/GPF/SI छोड़कर)</strong></td><td>कम्यूटेशन + DCRG</td><td class="right"><strong>${fmtRs(opsCommLump + dcrgGratuity)}</strong></td></tr>
+                <tr><td class="left">PL नकद भुगतान (${plDays} दिन)</td><td>(${fmtRs(emoluments)} ÷ 30) × ${plDays}</td><td class="right">${fmtRs(plEncash)}</td></tr>
+                <tr style="background:#EAF1FF;"><td class="left"><strong>कुल एकमुश्त (GPF / SI छोड़कर)</strong></td><td>कम्यूटेशन + ग्रेच्युटी + PL</td><td class="right"><strong>${fmtRs(opsLumpExGpfSi)}</strong></td></tr>
+                <tr><td class="left">GPF वर्तमान शेष</td><td>अलग से प्रविष्ट</td><td class="right">${fmtRs(gpf)}</td></tr>
+                <tr><td class="left">SI / राज्य बीमा शेष</td><td>अलग से प्रविष्ट</td><td class="right">${fmtRs(si)}</td></tr>
+                <tr style="background:#DCFCE7;"><td class="left"><strong>महायोग एकमुश्त (GPF + SI सहित)</strong></td><td>संपूर्ण एकमुश्त राशि</td><td class="right"><strong>${fmtRs(opsLumpIncGpfSi)}</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+    lastSummaryShare = `👴 *राजस्थान OPS पेंशन गणना — ${name}*\n• अंतिम मूल वेतन: ${fmtRs(basic)} | DA: ${daPct}% | शुद्ध अर्हकारी सेवा: ${servYrs} वर्ष ${servMos} माह (${sixMonthPeriods} छमाही)\n` +
+      (opsEligible
+        ? `• मूल पेंशन: ${fmtRs(opsBasicPen)} | कुल मासिक (DR सहित): *${fmtRs(opsTotalPen)}*\n• कम्यूटेशन (${commLabel}, 14 वर्ष बहाली): *${fmtRs(opsCommLump)}* | बाद में मासिक: *${fmtRs(opsAfterCommPen)}*\n• ग्रेच्युटी: ${fmtRs(dcrgGratuity)} | PL (${plDays} दिन): ${fmtRs(plEncash)}\n• कुल एकमुश्त (GPF/SI छोड़कर): *${fmtRs(opsLumpExGpfSi)}*\n• महायोग एकमुश्त (GPF+SI सहित): *${fmtRs(opsLumpIncGpfSi)}*`
+        : `• 10 वर्ष से कम सेवा: नियमित पेंशन लागू नहीं\n• सेवा ग्रेच्युटी: ${fmtRs(serviceGratuityUnder10)} | DCRG: ${fmtRs(dcrgGratuity)} | PL: ${fmtRs(plEncash)}`) +
+      `\n— Gyanora (https://gyanora.github.io)`;
+
+  } else if (activePlan === 'NPS') {
+    alertHtml = `<div class="hint" style="margin-top:0;">ℹ️ <strong>राजस्थान कर्मचारी नोट एवं NPS नियम:</strong> राजस्थान राज्य कर्मचारियों पर <strong>01.04.2022 से OPS लागू</strong> है; यह NPS गणना तुलना अथवा NPS-आच्छादित कर्मचारियों के लिए है। NPS में DR अलग से नहीं मिलता तथा ग्रेच्युटी (DCRG) केवल लागू होने पर ही जोड़ें (ऊपर हाँ/नहीं विकल्प चुनें)।</div>`;
+    mainCardsHtml = `
+      <div class="stat-grid">
+        <div class="stat-box"><small>कुल NPS Corpus</small><strong>${fmtRs(npsCorpus)}</strong></div>
+        <div class="stat-box"><small>${npsLumpPct}% एकमुश्त निकासी</small><strong style="color:#15803D;">${fmtRs(npsLump)}</strong></div>
+        <div class="stat-box"><small>${npsAnnuityPct}% Annuity निवेश</small><strong style="color:#2563EB;">${fmtRs(npsAnnuityAmt)}</strong></div>
+        <div class="stat-box"><small>अनुमानित मासिक पेंशन (@ ${npsRate}%)</small><strong style="color:#FF6B00;">${fmtRs(npsMonthlyPen)}/माह</strong></div>
+        <div class="stat-box" style="border-left-color:#15803D;"><small>कुल एकमुश्त (${npsIncludeGrat ? 'ग्रेच्युटी+' : ''}PL सहित)</small><strong style="color:#15803D;">${fmtRs(npsTotalLumpExGpfSi)}</strong></div>
+      </div>`;
+    mainTableHtml = `<table>
+      <thead><tr><th>NPS लाभ मद</th><th>गणना आधार</th><th>राशि (₹)</th></tr></thead>
+      <tbody>
+        <tr><td class="left">NPS Corpus से एकमुश्त निकासी (${npsLumpPct}%)</td><td>${fmtRs(npsCorpus)} × ${npsLumpPct}%</td><td class="right">${fmtRs(npsLump)}</td></tr>
+        <tr><td class="left">Annuity खरीद राशि (${npsAnnuityPct}%)</td><td>${fmtRs(npsCorpus)} × ${npsAnnuityPct}%</td><td class="right">${fmtRs(npsAnnuityAmt)}</td></tr>
+        <tr style="background:#EAF1FF;"><td class="left"><strong>अनुमानित मासिक पेंशन (बिना DR)</strong></td><td>${fmtRs(npsAnnuityAmt)} × ${npsRate}% ÷ 12</td><td class="right"><strong>${fmtRs(npsMonthlyPen)} / माह</strong></td></tr>
+        <tr><td class="left">सेवानिवृत्ति ग्रेच्युटी (DCRG — वैकल्पिक)</td><td>${npsIncludeGrat ? (servYrs >= 5 ? `1/4 × ${fmtRs(emoluments)} × ${gratPeriods} छमाही` : '5 वर्ष से कम पर अदेय') : 'शामिल नहीं (विकल्प: नहीं)'}</td><td class="right">${npsIncludeGrat && servYrs >= 5 ? fmtRs(dcrgGratuity) : 'शामिल नहीं'}</td></tr>
+        <tr><td class="left">PL नकद भुगतान (${plDays} दिन)</td><td>(${fmtRs(emoluments)} ÷ 30) × ${plDays}</td><td class="right">${fmtRs(plEncash)}</td></tr>
+        <tr style="background:#DCFCE7;"><td class="left"><strong>कुल एकमुश्त (GPF/SI छोड़कर)</strong></td><td>NPS निकासी ${npsIncludeGrat ? '+ DCRG ' : ''}+ PL</td><td class="right"><strong>${fmtRs(npsTotalLumpExGpfSi)}</strong></td></tr>
+        ${(gpf + si > 0) ? `<tr><td class="left"><strong>महायोग एकमुश्त (GPF + SI सहित)</strong></td><td>+${fmtRs(gpf + si)}</td><td class="right"><strong>${fmtRs(npsTotalLumpIncSi)}</strong></td></tr>` : ''}
+      </tbody>
+    </table>`;
+    lastSummaryShare = `📈 *NPS तुलनात्मक अनुमान — ${name}*\n• NPS Corpus: ${fmtRs(npsCorpus)} | Annuity दर: ${npsRate}%\n• ${npsLumpPct}% एकमुश्त: *${fmtRs(npsLump)}*\n• अनुमानित मासिक पेंशन (बिना DR): *${fmtRs(npsMonthlyPen)}/माह*\n• कुल एकमुश्त: *${fmtRs(npsTotalLumpExGpfSi)}*\n— Gyanora`;
+
+  } else {
+    // UPS — Comparative Estimate Only
+    if (!upsEligible) {
+      alertHtml = `<div class="warn-banner">⚠️ <strong>केवल तुलनात्मक अनुमान (केंद्रीय योजना — राजस्थान कर्मचारी हेतु लागू नहीं):</strong> 10 वर्ष से कम सेवा (${servYrs} वर्ष ${servMos} माह) पर UPS Assured Payout लागू नहीं होता।</div>`;
+    } else {
+      alertHtml = `<div class="hint" style="margin-top:0;">⚖️ <strong>UPS केवल तुलनात्मक अनुमान (केंद्र सरकार की योजना — राजस्थान राज्य कर्मचारियों पर वर्तमान में लागू नहीं):</strong> 25 वर्ष सेवा पर अंतिम 12 माह औसत वेतन का 50% Assured Payout + DR + प्रत्येक छमाही पर 1/10 × (वेतन + DA) Lump Sum। <strong>Benchmark Corpus</strong> से Individual Corpus कम होने (${upsCorpusRatio}%) या <strong>Final Withdrawal (${upsWithdrawPct}%)</strong> लेने पर मासिक Payout उसी अनुपात में घटता है।</div>`;
+    }
+    mainCardsHtml = `
+      <div class="stat-grid">
+        <div class="stat-box"><small>UPS मूल Payout (अनुमानित)</small><strong>${upsEligible ? fmtRs(upsBase) + '/माह' : 'लागू नहीं'}</strong></div>
+        <div class="stat-box"><small>DR (${daPct}%) सहित मासिक Payout</small><strong style="color:#15803D;">${upsEligible ? fmtRs(upsWithDr) + '/माह' : 'लागू नहीं'}</strong></div>
+        <div class="stat-box"><small>UPS Lump Sum (1/10 छमाही)</small><strong style="color:#7C3AED;">${upsEligible ? fmtRs(upsLumpSum) : 'लागू नहीं'}</strong></div>
+        <div class="stat-box"><small>Final Withdrawal (${upsWithdrawPct}%)</small><strong>${fmtRs(upsFinalWithdrawn)}</strong></div>
+        <div class="stat-box" style="border-left-color:#15803D;"><small>कुल एकमुश्त (ग्रेच्युटी+PL सहित)</small><strong style="color:#15803D;">${fmtRs(upsTotalLumpExGpfSi)}</strong></div>
+      </div>`;
+    mainTableHtml = `<table>
+      <thead><tr><th>UPS लाभ मद (केवल तुलनात्मक अनुमान)</th><th>गणना सूत्र</th><th>राशि (₹)</th></tr></thead>
+      <tbody>
+        <tr><td class="left">अंतिम 12 माह औसत मूल वेतन</td><td>प्रविष्ट औसत वेतन</td><td class="right">${fmtRs(upsAvg12)}</td></tr>
+        <tr><td class="left">UPS मूल Assured Payout ${upsWithdrawPct > 0 || upsCorpusRatio < 100 ? `(Withdrawal ${upsWithdrawPct}%, Corpus अनुपात ${upsCorpusRatio}%)` : ''}</td><td>${upsEligible ? `50% × ${fmtRs(upsAvg12)} × (${Math.min(sixMonthPeriods,50)}/50)` : '10 वर्ष से कम'}</td><td class="right">${upsEligible ? fmtRs(upsBase) : 'लागू नहीं'}</td></tr>
+        <tr style="background:#DCFCE7;"><td class="left"><strong>DR (${daPct}%) सहित कुल मासिक Payout</strong></td><td>मूल Payout × (1 + ${daPct}%)</td><td class="right"><strong>${upsEligible ? fmtRs(upsWithDr) + ' / माह' : 'लागू नहीं'}</strong></td></tr>
+        <tr><td class="left">UPS एकमुश्त भुगतान (Lump Sum)</td><td>1/10 × ${fmtRs(emoluments)} × ${sixMonthPeriods} छमाही</td><td class="right">${upsEligible ? fmtRs(upsLumpSum) : 'लागू नहीं'}</td></tr>
+        ${upsWithdrawPct > 0 ? `<tr><td class="left">Corpus से Final Withdrawal (${upsWithdrawPct}%)</td><td>${fmtRs(upsCorpus)} × ${upsWithdrawPct}%</td><td class="right">${fmtRs(upsFinalWithdrawn)}</td></tr>` : ''}
+        <tr><td class="left">सेवानिवृत्ति ग्रेच्युटी (DCRG)</td><td>1/4 × ${fmtRs(emoluments)} × ${gratPeriods} छमाही</td><td class="right">${servYrs >= 5 ? fmtRs(dcrgGratuity) : 'लागू नहीं'}</td></tr>
+        <tr><td class="left">PL नकद भुगतान (${plDays} दिन)</td><td>(${fmtRs(emoluments)} ÷ 30) × ${plDays}</td><td class="right">${fmtRs(plEncash)}</td></tr>
+        <tr style="background:#EAF1FF;"><td class="left"><strong>कुल एकमुश्त (GPF/SI छोड़कर)</strong></td><td>UPS Lump Sum + निकासी + ग्रेच्युटी + PL</td><td class="right"><strong>${fmtRs(upsTotalLumpExGpfSi)}</strong></td></tr>
+        ${(gpf + si > 0) ? `<tr><td class="left"><strong>महायोग एकमुश्त (GPF + SI सहित)</strong></td><td>+${fmtRs(gpf + si)}</td><td class="right"><strong>${fmtRs(upsTotalLumpIncGpfSi)}</strong></td></tr>` : ''}
+      </tbody>
+    </table>`;
+    lastSummaryShare = `⚖️ *UPS तुलनात्मक अनुमान (केंद्रीय योजना) — ${name}*\n• 12 माह औसत वेतन: ${fmtRs(upsAvg12)} | DA: ${daPct}% | सेवा: ${servYrs} वर्ष\n• UPS मूल Payout: ${upsEligible ? fmtRs(upsBase) : 'लागू नहीं'} | DR सहित: *${upsEligible ? fmtRs(upsWithDr) + '/माह' : 'लागू नहीं'}*\n• UPS Lump Sum: *${fmtRs(upsLumpSum)}* | कुल एकमुश्त: *${fmtRs(upsTotalLumpExGpfSi)}*\n— Gyanora`;
+  }
+
+  // Age-based Additional Pension Table (Rajasthan 70 to 100+ years — ALL 7 SLABS!)
+  let extraAgeTableHtml = '';
+  if (activePlan === 'OPS' && opsEligible) {
+    const slabs = [
+      ['70 से 75 वर्ष', 5, 'अतिरिक्त भत्ता (DR पृथक जाँचें)'],
+      ['75 से 80 वर्ष', 10, 'अतिरिक्त भत्ता (DR पृथक जाँचें)'],
+      ['80 से 85 वर्ष', 20, 'अतिरिक्त पेंशन (DR देय)'],
+      ['85 से 90 वर्ष', 30, 'अतिरिक्त पेंशन (DR देय)'],
+      ['90 से 95 वर्ष', 40, 'अतिरिक्त पेंशन (DR देय)'],
+      ['95 से 100 वर्ष', 50, 'अतिरिक्त पेंशन (DR देय)'],
+      ['100 वर्ष से अधिक', 100, 'अतिरिक्त पेंशन (DR देय)']
+    ];
+    extraAgeTableHtml = `
+      <div style="margin-top:12px;">
+        <h3 style="margin:4px 0 6px;font-size:13.6px;color:#0F2B5B;">🎂 राजस्थान आयु-आधारित अतिरिक्त पेंशन (70 से 100+ वर्ष — मूल पेंशन ${fmtRs(opsBasicPen)} पर)</h3>
+        <table>
+          <thead><tr><th>पेंशनर की आयु</th><th>अतिरिक्त दर</th><th>अतिरिक्त मासिक राशि (मूल पेंशन पर — बिना DR)</th><th>टिप्पणी</th></tr></thead>
+          <tbody>
+            ${slabs.map(s => `<tr>
+              <td><strong>${s[0]}</strong></td>
+              <td><strong>+${s[1]}%</strong></td>
+              <td class="right"><strong>+${fmtRs(Math.round(opsBasicPen * s[1] / 100))} / माह</strong></td>
+              <td class="left" style="font-size:11.3px;">${s[2]}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        <div style="font-size:11.2px;color:#475569;margin-top:5px;">
+          <strong>नोट:</strong> (1) 70–75 वर्ष (5%) व 75–80 वर्ष (10%) अतिरिक्त भत्ते पर DR का नियम 80+ वर्ष की अतिरिक्त पेंशन से भिन्न हो सकता है — इसलिए उपरोक्त तालिका में स्वतः DR नहीं जोड़ा गया है। (2) कम्यूट की गई पेंशन <strong>14 वर्ष पूरे होने के अगले माह से</strong> स्वतः पुनः बहाल हो जाती है।
+        </div>
+      </div>`;
+  }
+
+  // Side-by-side comparison table across OPS / NPS / UPS
+  const compTableHtml = `
+    <h3 style="margin:14px 0 6px;font-size:13.8px;color:#0F2B5B;">⚖️ त्वरित तुलना: OPS (राजस्थान लागू) बनाम NPS बनाम UPS (केवल तुलनात्मक अनुमान)</h3>
+    <table>
+      <thead><tr><th>योजना</th><th>मासिक पेंशन (DR सहित)</th><th>प्रमुख एकमुश्त (कम्यूटेशन / निकासी / UPS)</th><th>ग्रेच्युटी + PL</th><th>कुल एकमुश्त (GPF/SI छोड़कर)</th></tr></thead>
+      <tbody>
+        <tr style="${activePlan==='OPS' ? 'background:#EAF1FF;font-weight:800;' : ''}">
+          <td class="left"><strong>🏛️ OPS (राजस्थान लागू)</strong></td>
+          <td class="right">${opsEligible ? `${fmtRs(opsTotalPen)} <small>(कम्यूट बाद ${fmtRs(opsAfterCommPen)})</small>` : 'लागू नहीं (<10 वर्ष)'}</td>
+          <td class="right">${opsEligible ? fmtRs(opsCommLump) : fmtRs(serviceGratuityUnder10) + ' (सेवा ग्रे.)'}</td>
+          <td class="right">${fmtRs(dcrgGratuity + plEncash)}</td>
+          <td class="right"><strong>${fmtRs(opsLumpExGpfSi)}</strong></td>
+        </tr>
+        <tr style="${activePlan==='NPS' ? 'background:#EAF1FF;font-weight:800;' : ''}">
+          <td class="left"><strong>📈 NPS (Corpus ${fmtRs(npsCorpus)})</strong></td>
+          <td class="right">${fmtRs(npsMonthlyPen)} <small>(@${npsRate}%, बिना DR)</small></td>
+          <td class="right">${fmtRs(npsLump)} <small>(${npsLumpPct}% निकासी)</small></td>
+          <td class="right">${fmtRs(npsGratApplied + plEncash)}</td>
+          <td class="right"><strong>${fmtRs(npsTotalLumpExGpfSi)}</strong></td>
+        </tr>
+        <tr style="${activePlan==='UPS' ? 'background:#EAF1FF;font-weight:800;' : ''}">
+          <td class="left"><strong>⚖️ UPS (केंद्रीय तुलनात्मक अनुमान)</strong></td>
+          <td class="right">${upsEligible ? fmtRs(upsWithDr) : 'लागू नहीं (<10 वर्ष)'}</td>
+          <td class="right">${upsEligible ? fmtRs(upsLumpSum + upsFinalWithdrawn) : 'लागू नहीं'}</td>
+          <td class="right">${fmtRs(dcrgGratuity + plEncash)}</td>
+          <td class="right"><strong>${fmtRs(upsTotalLumpExGpfSi)}</strong></td>
+        </tr>
+      </tbody>
+    </table>`;
+
+  // Dynamic 9-to-33 Year Rajasthan OPS Reference Table
+  let yearRowsHtml = '';
+  const yrsList = [9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,30,32,33];
+  yrsList.forEach(yr => {
+    const sm = yr * 2;
+    const g = Math.min(gratCap, Math.round(emoluments * Math.min(66, sm) / 4));
+    const isCur = (yr === servYrs && servMos === 0);
+    if (sm < 20) {
+      const sg = Math.round(sgBaseAmt * sm / 2);
+      yearRowsHtml += `<tr style="${isCur ? 'background:#FEF3C7;font-weight:800;' : ''}">
+        <td><strong>${yr} वर्ष</strong></td><td>पेंशन नहीं</td><td class="right">सेवा ग्रे. ${fmtRs(sg)}</td>
+        <td>लागू नहीं</td><td>लागू नहीं</td><td class="right">${fmtRs(g)}</td><td class="right"><strong>${fmtRs(sg + g)}</strong></td>
+      </tr>`;
+    } else {
+      const ratePct = Math.round(Math.min(1, sm / (fullYrs * 2)) * 5000) / 100;
+      const rBp = (payForPension / 2) * Math.min(1, sm / (fullYrs * 2));
+      const bpR = Math.max(MIN_PENSION, Math.round(rBp));
+      const totP = bpR + Math.round(bpR * daPct / 100);
+      const cmPart = Math.floor(bpR * commFrac);
+      const cm = Math.round(cmPart * 12 * commFactor);
+      yearRowsHtml += `<tr style="${isCur ? 'background:#DCFCE7;font-weight:800;' : ''}">
+        <td><strong>${yr} वर्ष</strong></td><td>${ratePct}%</td><td class="right">${fmtRs(bpR)}</td>
+        <td class="right">${fmtRs(totP)}</td><td class="right">${fmtRs(cm)}</td><td class="right">${fmtRs(g)}</td><td class="right"><strong>${fmtRs(cm + g)}</strong></td>
+      </tr>`;
+    }
+  });
+  const yrRefTableHtml = (activePlan === 'OPS')
+    ? `<details style="margin-top:12px;">
+        <summary style="cursor:pointer;font-size:13px;font-weight:800;color:#0F2B5B;padding:7px 10px;background:#EAF1FF;border:1px solid #CBD5E1;border-radius:8px;">
+          📋 9 से 33 वर्ष तक प्रत्येक वर्ष की OPS तालिका देखें (आधार: वेतन ${fmtRs(basic)} • DA ${daPct}% • कम्यूटेशन ${commLabel} • अगला जन्मदिन ${ageNext} / गुणांक ${commFactor} — PL/GPF/SI छोड़कर)
+        </summary>
+        <div class="tbl-wrap" style="margin-top:8px;">
+          <table>
+            <thead><tr><th>सेवा</th><th>पेंशन दर</th><th>मूल पेंशन</th><th>DR सहित मासिक</th><th>कम्यूटेशन</th><th>ग्रेच्युटी (DCRG)</th><th>कम्यूटेशन + ग्रेच्युटी</th></tr></thead>
+            <tbody>${yearRowsHtml}</tbody>
+          </table>
+          <div style="font-size:11.2px;color:#475569;margin-top:5px;">नोट: वास्तविक PL शेष <strong>${plDays} दिन</strong> जोड़ने पर प्रत्येक पंक्ति में <strong>+${fmtRs(plEncash)}</strong> तथा GPF/SI शेष अलग से जुड़ेंगे।</div>
+        </div>
+      </details>`
+    : '';
+
+  // Death-in-Service Gratuity & 10-Year Enhanced Family Pension Reference (Finance Order F.12(4)FD/Rules/2024 dt. 11.09.2024)
+  const deathGratTableHtml = (activePlan === 'OPS')
+    ? `<details style="margin-top:12px;">
+        <summary style="cursor:pointer;font-size:13px;font-weight:800;color:#0F2B5B;padding:7px 10px;background:#FEF2F2;border:1px solid #FCA5A5;border-radius:8px;">
+          🕊️ सेवा में रहते हुए मृत्यु पर ग्रेच्युटी (Death Gratuity) व पारिवारिक पेंशन नियम देखें — वर्तमान सेवा पर देय: ${fmtRs(deathGrat)}
+        </summary>
+        <div class="tbl-wrap" style="margin-top:8px;">
+          <table>
+            <thead><tr><th>योग्यता सेवा अवधि</th><th>मृत्यु ग्रेच्युटी की दर (आधिकारिक नियम)</th><th>वर्तमान परिलब्धियाँ (${fmtRs(emoluments)}) पर राशि</th></tr></thead>
+            <tbody>
+              <tr style="${deathGratTier===1?'background:#FEE2E2;font-weight:800;':''}"><td class="left">(i) 1 वर्ष से कम</td><td class="left">परिलब्धियों का 2 गुना</td><td class="right">${fmtRs(Math.min(gratCap, emoluments * 2))}</td></tr>
+              <tr style="${deathGratTier===2?'background:#FEE2E2;font-weight:800;':''}"><td class="left">(ii) 1 वर्ष या अधिक किन्तु 5 वर्ष से कम</td><td class="left">परिलब्धियों का 6 गुना</td><td class="right">${fmtRs(Math.min(gratCap, emoluments * 6))}</td></tr>
+              <tr style="${deathGratTier===3?'background:#FEE2E2;font-weight:800;':''}"><td class="left">(iii) 5 वर्ष या अधिक किन्तु 20 वर्ष से कम</td><td class="left">परिलब्धियों का 12 गुना</td><td class="right">${fmtRs(Math.min(gratCap, emoluments * 12))}</td></tr>
+              <tr style="${deathGratTier===4?'background:#FEE2E2;font-weight:800;':''}"><td class="left">(iv) 20 वर्ष या अधिक</td><td class="left">प्रति पूर्ण 6 माह पर 1/2 परिलब्धियाँ (अधिकतम 33 गुना या ${fmtRs(gratCap)} सीमा)</td><td class="right">${fmtRs(Math.min(gratCap, Math.round(emoluments * 33), Math.round(emoluments * Math.max(40, Math.min(66, sixMonthPeriods)) / 2)))}</td></tr>
+            </tbody>
+          </table>
+          <div style="font-size:11.3px;color:#475569;margin-top:6px;">
+            <strong>पारिवारिक पेंशन नियम (एफ 12(4) वित्त/नियम/2024 दिनांक 11.09.2024):</strong><br>
+            • <strong>01.04.2024 को या बाद सेवाकाल में मृत्यु:</strong> बढ़ी हुई दर (50% = ${fmtRs(famEnhanced)} + DR) मृत्यु की तारीख से <strong>10 वर्ष</strong> तक देय होगी; तत्पश्चात सामान्य दर (30% = ${fmtRs(famNormal)} + DR, न्यूनतम ₹8,850)।<br>
+            • <strong>01.04.2024 से पूर्व मृत्यु:</strong> मृत्यु की तारीख से <strong>7 वर्ष या 67 वर्ष आयु</strong> (जो भी कम हो) तक बढ़ी हुई दर देय।
+          </div>
+        </div>
+      </details>`
+    : '';
+
+  const nqNote = (nqTotMos > 0)
+    ? ` (कुल सेवा ${grossYrs}व ${grossMos}मा − गैर-अर्हकारी ${nqYrs}व ${nqMos}मा)`
+    : '';
+
+  document.getElementById('pensionOutput').innerHTML = `
+    <div style="text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:8px;margin-bottom:10px;">
+      <div style="font-size:12px;font-weight:700;color:#475569;">राजस्थान सिविल सेवा पेंशन एवं सेवानिवृत्ति लाभ गणक — चयनित योजना: <strong style="color:#B91C1C;">${activePlan}${activePlan === 'UPS' ? ' (केवल तुलनात्मक अनुमान)' : ''}</strong></div>
+      <div style="font-size:18px;font-weight:800;color:#0F2B5B;">${safe(name)}${post ? ' — ' + safe(post) : ''}</div>
+      <div style="font-size:11.9px;color:#334155;font-weight:700;">जन्मतिथि: ${fmtDateIn(parseIsoLocal(document.getElementById('pDob').value))} • कार्यग्रहण: ${fmtDateIn(parseIsoLocal(document.getElementById('pDoj').value))} (नियुक्ति पर आयु ${dateValidationState.ageAtJoinStr}) • सेवानिवृत्ति: ${dateValidationState.dorStr}<br>📌 गणना दिनांक (${dateValidationState.asOnStr}) तक पूर्ण सेवा: <strong>${dateValidationState.todaySrvStr}</strong> • शेष सेवा: ${dateValidationState.remSrvStr} • आधार: <strong>${serviceBasis === 'today' ? 'आज की दिनांक तक सेवा' : 'सेवानिवृत्ति तिथि तक कुल सेवा'}</strong><br>अंतिम मूल वेतन: ${fmtRs(basic)}${npaSpecial > 0 ? ` + NCA/NPA/विशेष: ${fmtRs(npaSpecial)}` : ``} + DA (${daPct}%): ${fmtRs(daAmt)} = परिलब्धियाँ: ${fmtRs(emoluments)} • शुद्ध अर्हकारी सेवा: ${servYrs} वर्ष ${servMos} माह${nqNote} (${sixMonthPeriods} छमाही) • आयु ${retAge} → अगला जन्मदिन ${ageNext} (गुणांक ${commFactor})</div>
+    </div>
+    ${alertHtml}
+    ${mainCardsHtml}
+    ${mainTableHtml}
+    ${extraAgeTableHtml}
+    ${compTableHtml}
+    ${yrRefTableHtml}
+    ${deathGratTableHtml}
+    <div style="font-size:11px;color:#475569;margin-top:10px;border-top:1px dashed #94A3B8;padding-top:6px;">
+      <strong>अस्वीकरण:</strong> यह गणना राजस्थान सिविल सेवा (पेंशन) नियम (2023 संशोधन सहित), NPS व UPS के प्रचलित सूत्रों पर आधारित अनुमान है। अंतिम भुगतान हेतु पेंशन निदेशालय / SIPF / राजकोष द्वारा जारी PPO व आधिकारिक आदेश ही मान्य होंगे।
+    </div>
+  `;
+}
+
+function sharePensionWa() {
+  if (!lastSummaryShare) calcPension();
+  window.open('https://wa.me/?text=' + encodeURIComponent(lastSummaryShare), '_blank');
+}
+
+function exportPensionExcel() {
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;}th,td{border:1px solid #333;padding:5px;}th{background:#0F2B5B;color:#fff;}</style></head><body>${document.getElementById('pensionOutput').innerHTML}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + html], { type:'application/vnd.ms-excel;charset=utf-8' }));
+  a.download = `Rajasthan-${activePlan}-Pension-Calculation.xls`;
+  a.click();
+  showToast('📊 पेंशन गणना Excel डाउनलोड हो गई ✓');
+}
+
+/* ==================== NUMBER TO HINDI WORDS ==================== */
+function numberToHindiWords(num) {
+  const n = Math.round(Number(num) || 0);
+  if (n === 0) return 'शून्य';
+  const u = ['', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ', 'दस',
+    'ग्यारह', 'बारह', 'तेरह', 'चौदह', 'पंद्रह', 'सोलह', 'सत्रह', 'अठारह', 'उन्नीस',
+    'बीस', 'इक्कीस', 'बाईस', 'तेईस', 'चौबीस', 'पच्चीस', 'छब्बीस', 'सत्ताईस', 'अट्ठाईस', 'उनतीस',
+    'तीस', 'इकतीस', 'बत्तीस', 'तैंतीस', 'चौंतीस', 'पैंतीस', 'छत्तीस', 'सैंतीस', 'अड़तीस', 'उनतालीस',
+    'चालीस', 'इकतालीस', 'बयालीस', 'तैंतालीस', 'चवालीस', 'पैंतालीस', 'छियालीस', 'सैंतालीस', 'अड़तालीस', 'उनचास',
+    'पचास', 'इक्यावन', 'बावन', 'तिरेपन', 'चौवन', 'पचपन', 'छप्पन', 'सत्तावन', 'अट्ठावन', 'उनसठ',
+    'साठ', 'इकसठ', 'बासठ', 'तिरेसठ', 'चौंसठ', 'पैंसठ', 'छियासठ', 'सड़सठ', 'अड़सठ', 'उनहत्तर',
+    'सत्तर', 'इकहत्तर', 'बहत्तर', 'तिहत्तर', 'चौहत्तर', 'पचहत्तर', 'छिहत्तर', 'सतहत्तर', 'अठहत्तर', 'उनासी',
+    'अस्सी', 'इक्यासी', 'बयासी', 'तिरासी', 'चौरासी', 'पचासी', 'छियासी', 'सत्तासी', 'अट्ठासी', 'नवासी',
+    'नब्बे', 'इक्यानवे', 'बानवे', 'तिरानवे', 'चौरानवे', 'पचानवे', 'छियानवे', 'सत्तानवे', 'अट्ठानवे', 'निन्यानवे'];
+  const parts = [];
+  const cr = Math.floor(n / 10000000);
+  const lk = Math.floor((n % 10000000) / 100000);
+  const th = Math.floor((n % 100000) / 1000);
+  const hd = Math.floor((n % 1000) / 100);
+  const rm = n % 100;
+  if (cr) parts.push((cr < 100 ? u[cr] : cr) + ' करोड़');
+  if (lk) parts.push(u[lk] + ' लाख');
+  if (th) parts.push(u[th] + ' हज़ार');
+  if (hd) parts.push(u[hd] + ' सौ');
+  if (rm) parts.push(u[rm]);
+  return parts.join(' ');
+}
+
+/* ==================== GA-102 TA BILL MAKER (EXACT RAJASTHAN CALENDAR-DAY DA ENGINE) ==================== */
+function getDefaultDaRate() {
+  const parts = String(document.getElementById('taLevel').value || '').split('|');
+  return Number(parts[1]) || 600;
+}
+
+/**
+ * Rajasthan TA Rule: Daily Allowance is calculated per CALENDAR DAY (00:00 to 24:00):
+ * - Absence <= 6 hours: 0% (0 day)
+ * - Absence > 6 hours and <= 12 hours: 70% (0.7 day)
+ * - Absence > 12 hours: 100% (1.0 day)
+ */
+function computeCalendarDayDaBreakdown() {
+  if (!taLegs.length) return { days: [], totalDaDays: 0 };
+  const first = taLegs[0];
+  const last = taLegs[taLegs.length - 1];
+  if (!first.depDate || !last.arrDate) return { days: [], totalDaDays: 0 };
+  const startDt = new Date(first.depDate + 'T' + (first.depTime || '00:00') + ':00');
+  const endDt = new Date(last.arrDate + 'T' + (last.arrTime || '23:59') + ':00');
+  if (isNaN(startDt.getTime()) || isNaN(endDt.getTime()) || endDt <= startDt) return { days: [], totalDaDays: 0 };
+
+  const days = [];
+  let cur = new Date(startDt.getFullYear(), startDt.getMonth(), startDt.getDate(), 0, 0, 0);
+  const endDay = new Date(endDt.getFullYear(), endDt.getMonth(), endDt.getDate(), 0, 0, 0);
+  let totalDaDays = 0;
+
+  while (cur <= endDay && days.length < 60) {
+    const dayStart = new Date(cur.getTime());
+    const dayEnd = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1, 0, 0, 0);
+    const segStart = startDt > dayStart ? startDt : dayStart;
+    const segEnd = endDt < dayEnd ? endDt : dayEnd;
+    const hrs = Math.max(0, (segEnd.getTime() - segStart.getTime()) / 3600000);
+    let daDay = 0;
+    let slabTxt = '6 घंटे तक → शून्य (0%)';
+    if (hrs > 12) { daDay = 1.0; slabTxt = '12 घंटे से अधिक → 100% (1.0 दिन)'; }
+    else if (hrs > 6) { daDay = 0.7; slabTxt = '6 से 12 घंटे तक → 70% (0.7 दिन)'; }
+    totalDaDays = Math.round((totalDaDays + daDay) * 100) / 100;
+    const iso = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
+    days.push({ date: iso, hrs: Math.round(hrs * 100) / 100, daDay, slabTxt });
+    cur.setDate(cur.getDate() + 1);
+  }
+  return { days, totalDaDays };
+}
+
+function renderCalendarDaySummary() {
+  const el = document.getElementById('taCalDayBreakdown');
+  if (!el) return;
+  const br = computeCalendarDayDaBreakdown();
+  if (!br.days.length) { el.innerHTML = ''; return; }
+  const rate = getDefaultDaRate();
+  el.innerHTML = `<div class="section-subbox" style="margin:0;">
+    <div style="font-size:12.2px;font-weight:800;color:var(--navy);margin-bottom:6px;">
+      📅 कैलेंडर दिन के अनुसार अनुपस्थिति व राजस्थान DA गणना (${br.days.length} कैलेंडर दिन • कुल देय DA = ${br.totalDaDays} दिन × ₹${rate} = ${fmtRs(br.totalDaDays * rate)})
+    </div>
+    <table>
+      <thead><tr><th>कैलेंडर दिनांक</th><th>मुख्यालय से अनुपस्थिति (घंटे)</th><th>लागू राजस्थान नियम</th><th>देय DA दिन</th><th>DA राशि</th></tr></thead>
+      <tbody>
+        ${br.days.map(d => `<tr>
+          <td><strong>${safe(d.date)}</strong></td>
+          <td>${d.hrs.toFixed(2)} घंटे</td>
+          <td class="left">${d.slabTxt}</td>
+          <td><strong>${d.daDay}</strong></td>
+          <td class="right">${fmtRs(d.daDay * rate)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function autoFillCalendarDayDa() {
+  const br = computeCalendarDayDaBreakdown();
+  if (!br.days.length) {
+    showToast('⚠️ कृपया प्रथम प्रस्थान और अंतिम आगमन दिनांक/समय सही भरें');
+    return;
+  }
+  const rate = getDefaultDaRate();
+  taLegs.forEach((l, i) => {
+    l.daRate = rate;
+    l.daDays = (i === 0) ? br.totalDaDays : 0;
+  });
+  saveTaState();
+  renderTaEditor();
+  renderTaBill();
+  renderCalendarDaySummary();
+  showToast(`⏱️ कैलेंडर दिन अनुसार कुल ${br.totalDaDays} दिन का DA स्वतः भर दिया गया!`);
+}
+
+function saveTaState() {
+  try {
+    localStorage.setItem(LS_TA, JSON.stringify({
+      taName: document.getElementById('taName').value,
+      taPost: document.getElementById('taPost').value,
+      taLevel: document.getElementById('taLevel').value,
+      taBasic: document.getElementById('taBasic').value,
+      taOffice: document.getElementById('taOffice').value,
+      taPurpose: document.getElementById('taPurpose').value,
+      taOrder: document.getElementById('taOrder').value,
+      taBankAc: document.getElementById('taBankAc').value,
+      taIfsc: document.getElementById('taIfsc').value,
+      taMonth: document.getElementById('taMonth').value,
+      taLegs
+    }));
+  } catch (e) {}
+}
+
+function saveTaAndRender() { saveTaState(); renderTaBill(); renderCalendarDaySummary(); }
+
+function onTaLevelChange() {
+  const r = getDefaultDaRate();
+  taLegs.forEach(l => { l.daRate = r; });
+  saveTaState();
+  renderTaEditor();
+  renderTaBill();
+  renderCalendarDaySummary();
+}
+
+function addTaLeg() {
+  const last = taLegs[taLegs.length - 1];
+  taLegs.push({
+    depDate: last ? last.arrDate : new Date().toISOString().slice(0,10),
+    depTime: '09:00',
+    from: last ? last.to : 'मुख्यालय',
+    arrDate: last ? last.arrDate : new Date().toISOString().slice(0,10),
+    arrTime: '11:00',
+    to: 'गंतव्य स्थान',
+    mode: 'रोडवेज बस',
+    km: 30,
+    fare: 60,
+    daDays: 0,
+    daRate: getDefaultDaRate(),
+    other: 0
+  });
+  saveTaState();
+  renderTaEditor();
+  renderTaBill();
+  renderCalendarDaySummary();
+}
+
+function removeTaLeg(idx) {
+  if (taLegs.length <= 1) { showToast('कम से कम 1 यात्रा पंक्ति आवश्यक है'); return; }
+  taLegs.splice(idx, 1);
+  saveTaState();
+  renderTaEditor();
+  renderTaBill();
+  renderCalendarDaySummary();
+}
+
+function updateTaLeg(idx, field, val) {
+  if (!taLegs[idx]) return;
+  taLegs[idx][field] = ['km','fare','daDays','daRate','other'].includes(field) ? (Number(val) || 0) : val;
+  saveTaState();
+  renderTaBill();
+  renderCalendarDaySummary();
+}
+
+function renderTaEditor() {
+  document.getElementById('taLegsEditor').innerHTML = `<table>
+    <thead>
+      <tr>
+        <th>प्रस्थान दिनांक</th><th>समय</th><th>कहाँ से</th>
+        <th>आगमन दिनांक</th><th>समय</th><th>कहाँ तक</th>
+        <th>साधन</th><th>दूरी KM</th><th>किराया ₹</th><th>DA दिन</th><th>DA दर ₹</th><th>अन्य ₹</th><th>हटाएँ</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${taLegs.map((l, i) => `<tr>
+        <td><input type="date" class="ta-inp" value="${safe(l.depDate)}" onchange="updateTaLeg(${i},'depDate',this.value)"></td>
+        <td><input type="time" class="ta-inp" value="${safe(l.depTime)}" onchange="updateTaLeg(${i},'depTime',this.value)"></td>
+        <td><input type="text" class="ta-inp" style="min-width:110px;" value="${safe(l.from)}" oninput="updateTaLeg(${i},'from',this.value)"></td>
+        <td><input type="date" class="ta-inp" value="${safe(l.arrDate)}" onchange="updateTaLeg(${i},'arrDate',this.value)"></td>
+        <td><input type="time" class="ta-inp" value="${safe(l.arrTime)}" onchange="updateTaLeg(${i},'arrTime',this.value)"></td>
+        <td><input type="text" class="ta-inp" style="min-width:110px;" value="${safe(l.to)}" oninput="updateTaLeg(${i},'to',this.value)"></td>
+        <td><select class="ta-inp" onchange="updateTaLeg(${i},'mode',this.value)">
+          ${['रोडवेज बस','रेल (द्वितीय श्रेणी)','रेल (AC-3)','निजी वाहन','सरकारी वाहन'].map(m => `<option value="${m}" ${l.mode===m?'selected':''}>${m}</option>`).join('')}
+        </select></td>
+        <td><input type="number" class="ta-inp" style="width:62px;" value="${l.km}" min="0" oninput="updateTaLeg(${i},'km',this.value)"></td>
+        <td><input type="number" class="ta-inp" style="width:68px;" value="${l.fare}" min="0" oninput="updateTaLeg(${i},'fare',this.value)"></td>
+        <td><input type="number" class="ta-inp" style="width:58px;" value="${l.daDays}" min="0" step="0.1" oninput="updateTaLeg(${i},'daDays',this.value)"></td>
+        <td><input type="number" class="ta-inp" style="width:68px;" value="${l.daRate}" min="0" oninput="updateTaLeg(${i},'daRate',this.value)"></td>
+        <td><input type="number" class="ta-inp" style="width:64px;" value="${l.other}" min="0" oninput="updateTaLeg(${i},'other',this.value)"></td>
+        <td><button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="removeTaLeg(${i})">✕</button></td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+function renderTaBill() {
+  const name = document.getElementById('taName').value || 'फकरुदीन';
+  const post = document.getElementById('taPost').value;
+  const basic = document.getElementById('taBasic').value;
+  const office = document.getElementById('taOffice').value;
+  const purpose = document.getElementById('taPurpose').value;
+  const order = document.getElementById('taOrder').value;
+  const bankAc = document.getElementById('taBankAc').value;
+  const ifsc = document.getElementById('taIfsc').value;
+  const mo = document.getElementById('taMonth').value;
+
+  let totKm = 0, totFare = 0, totDa = 0, totOther = 0, grandTot = 0;
+  const rowsHtml = taLegs.map((l, i) => {
+    const daAmt = Math.round((Number(l.daDays)||0) * (Number(l.daRate)||0));
+    const rowTot = (Number(l.fare)||0) + daAmt + (Number(l.other)||0);
+    totKm += Number(l.km)||0;
+    totFare += Number(l.fare)||0;
+    totDa += daAmt;
+    totOther += Number(l.other)||0;
+    grandTot += rowTot;
+    return `<tr>
+      <td>${i+1}</td>
+      <td>${safe(l.depDate)}<br><small>${safe(l.depTime)}</small></td>
+      <td class="left">${safe(l.from)}</td>
+      <td>${safe(l.arrDate)}<br><small>${safe(l.arrTime)}</small></td>
+      <td class="left">${safe(l.to)}</td>
+      <td>${safe(l.mode)}</td>
+      <td>${l.km}</td>
+      <td class="right">${fmtRs(l.fare)}</td>
+      <td>${l.daDays} × ₹${l.daRate} = <strong>${fmtRs(daAmt)}</strong></td>
+      <td class="right">${fmtRs(l.other)}</td>
+      <td class="right"><strong>${fmtRs(rowTot)}</strong></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('taBillPreview').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0F2B5B;padding-bottom:8px;margin-bottom:10px;">
+      <div style="font-size:11.5px;font-weight:800;">जी.ए. 102 (G.A. 102)<br>राजस्थान सरकार</div>
+      <div style="text-align:center;">
+        <div style="font-size:17px;font-weight:800;color:#0F2B5B;">यात्रा भत्ता बिल (TRAVELLING ALLOWANCE BILL)</div>
+        <div style="font-size:12px;font-weight:700;color:#334155;">${safe(office)}</div>
+      </div>
+      <div style="font-size:11.5px;font-weight:700;text-align:right;">माह: ${safe(mo)}</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;font-size:12px;background:#F8FAFC;border:1px solid #CBD5E1;padding:8px 10px;border-radius:7px;margin-bottom:10px;">
+      <div><strong>कार्मिक का नाम:</strong> ${safe(name)}</div>
+      <div><strong>पदनाम:</strong> ${safe(post)}</div>
+      <div><strong>मूल वेतन:</strong> ${fmtRs(basic)}</div>
+      <div style="grid-column:1/3;"><strong>यात्रा प्रयोजन:</strong> ${safe(purpose)}</div>
+      <div><strong>आदेश क्र.:</strong> ${safe(order)}</div>
+      ${bankAc ? `<div style="grid-column:1/4;"><strong>बैंक विवरण:</strong> खाता सं. ${safe(bankAc)} • IFSC/बैंक: ${safe(ifsc)}</div>` : ''}
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>क्र.</th><th>प्रस्थान दिनांक/समय</th><th>कहाँ से</th><th>आगमन दिनांक/समय</th><th>कहाँ तक</th>
+          <th>यात्रा साधन</th><th>दूरी (KM)</th><th>किराया (₹)</th><th>दैनिक भत्ता (DA)</th><th>अन्य व्यय</th><th>कुल योग (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rowsHtml}
+        <tr style="background:#EAF1FF;">
+          <td colspan="6" class="left"><strong>कुल योग (Grand Total)</strong></td>
+          <td><strong>${totKm} KM</strong></td>
+          <td class="right"><strong>${fmtRs(totFare)}</strong></td>
+          <td><strong>${fmtRs(totDa)}</strong></td>
+          <td class="right"><strong>${fmtRs(totOther)}</strong></td>
+          <td class="right" style="color:#15803D;font-size:14px;"><strong>${fmtRs(grandTot)}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="font-size:12px;font-weight:800;color:#0F2B5B;margin-top:8px;">
+      शब्दों में शुद्ध देय राशि: रुपये ${safe(numberToHindiWords(grandTot))} मात्र (${fmtRs(grandTot)})
+    </div>
+
+    <div style="font-size:11.5px;margin-top:8px;padding:8px 10px;background:#F8FAFC;border:1px dashed #64748B;border-radius:6px;">
+      <strong>प्रमाण-पत्र (राजस्थान यात्रा भत्ता नियम — कैलेंडर दिन DA: ≤6 घंटे शून्य, &gt;6 से 12 घंटे 70%, &gt;12 घंटे 100%):</strong><br>
+      1. प्रमाणित किया जाता है कि उक्त यात्रा पूर्णतः राजकीय कार्य हेतु की गई है तथा इस हेतु पूर्व में कोई यात्रा भत्ता आहरित नहीं किया गया है।<br>
+      2. प्रमाणित किया जाता है कि यात्रा के दौरान किसी प्रकार की निःशुल्क आवास या भोजन सुविधा प्राप्त नहीं की गई है।<br>
+      3. शुद्ध देय राशि <strong>${fmtRs(grandTot)}</strong> (रुपये ${safe(numberToHindiWords(grandTot))} मात्र) भुगतान हेतु स्वीकृत की जाती है।
+    </div>
+
+    <div class="sign-row">
+      <div><div class="sign-line">यात्रा करने वाले कार्मिक के हस्ताक्षर<br>(${safe(name)})</div></div>
+      <div><div class="sign-line">नियंत्रण अधिकारी / प्रतिहस्ताक्षर</div></div>
+      <div><div class="sign-line">आहरण एवं वितरण अधिकारी (DDO)<br>(सील व हस्ताक्षर)</div></div>
+    </div>
+  `;
+}
+
+function printTaBill() {
+  const st = document.createElement('style');
+  st.id = '_tmpTaLand';
+  st.textContent = '@page { size: A4 landscape; margin: 8mm; }';
+  document.head.appendChild(st);
+  window.print();
+  setTimeout(() => { const el = document.getElementById('_tmpTaLand'); if (el) el.remove(); }, 500);
+}
+
+function exportTaExcel() {
+  const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;}th,td{border:1px solid #333;padding:5px;}th{background:#0F2B5B;color:#fff;}</style></head><body>${document.getElementById('taBillPreview').innerHTML}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + doc], { type:'application/vnd.ms-excel;charset=utf-8' }));
+  a.download = 'Rajasthan-GA102-TA-Bill.xls';
+  a.click();
+  showToast('📊 GA-102 TA बिल Excel डाउनलोड हो गया ✓');
+}
+
+function restoreSavedStates() {
+  try {
+    const sp = JSON.parse(localStorage.getItem(LS_PEN) || 'null');
+    if (sp && typeof sp === 'object') {
+      const fields = ['pName','pPost','pBasic','pDaPct','pDob','pDoj','pAsOnDate','pServYrs','pServMos','pNonQualYrs','pNonQualMos','pRetAge','pPlDays','pCommMode','pCommCustom','pFullYrs','pGratCap','pSgBasis','pGpf','pSi','pNpaSpecial','pNpsCorpus','pNpsAnnuityPct','pNpsRate','pNpsIncludeGrat','pUpsAvg12','pUpsWithdrawPct','pUpsCorpusRatio','pUpsCorpus'];
+      fields.forEach(k => { if (sp[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = sp[k]; });
+      if (sp.activePlan && ['OPS','NPS','UPS'].includes(sp.activePlan)) activePlan = sp.activePlan;
+      if (sp.serviceBasis && ['today','retire'].includes(sp.serviceBasis)) serviceBasis = sp.serviceBasis;
+    }
+  } catch (e) {}
+  try {
+    const st = JSON.parse(localStorage.getItem(LS_TA) || 'null');
+    if (st && typeof st === 'object') {
+      ['taName','taPost','taLevel','taBasic','taOffice','taPurpose','taOrder','taBankAc','taIfsc','taMonth'].forEach(k => {
+        if (st[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = st[k];
+      });
+      if (Array.isArray(st.taLegs) && st.taLegs.length) taLegs = st.taLegs;
+    }
+  } catch (e) {}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('pAsOnDate').value = toIsoLocal(new Date());
+  restoreSavedStates();
+  if (!document.getElementById('pAsOnDate').value) document.getElementById('pAsOnDate').value = toIsoLocal(new Date());
+  document.getElementById('btnSrvToday').classList.toggle('active', serviceBasis === 'today');
+  document.getElementById('btnSrvRetire').classList.toggle('active', serviceBasis === 'retire');
+  document.getElementById('lblServYrs').textContent = (serviceBasis === 'today')
+    ? 'सेवा अवधि — वर्ष (आज की दिनांक तक स्वतः भरित)'
+    : 'कुल सेवा — वर्ष (सेवानिवृत्ति तिथि तक स्वतः भरित)';
+  validateAndSyncDates(true);
+  onCommModeChange();
+  setPlan(activePlan);
+  renderTaEditor();
+  renderTaBill();
+  renderCalendarDaySummary();
+});
+</script>
+</body>
+</html>

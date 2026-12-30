@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/sdmc-smc-balsansad.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/sdmc-smc-balsansad.png">
+<link rel="apple-touch-icon" href="./icons/sdmc-smc-balsansad.png">
+<title>SDMC / SMC व बाल संसद कार्यवाही रजिस्टर टेम्पलेट्स | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--purple:#7C3AED;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.56;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 60%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;box-shadow:0 4px 16px rgba(9,26,58,.22);}
+.topbar-in{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#FF6B00,#F59E0B);display:grid;place-items:center;font-size:20px;flex-shrink:0;}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.25;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn-navy{background:var(--navy);color:#fff;}.btn-blue{background:var(--blue);color:#fff;}.btn-orange{background:var(--orange);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}.btn-purple{background:var(--purple);color:#fff;}
+.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.32);}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;}
+
+main{max-width:1200px;width:100%;margin:auto;padding:16px 14px 48px;flex:1;}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.tab-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.15s;}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 5px 14px rgba(15,43,91,.2);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 11px;font-size:16.5px;color:var(--royal);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.8px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+input[type="text"],input[type="date"],input[type="time"],select,textarea{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;outline:none;}
+
+.ag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:7px;margin:8px 0 12px;}
+.ag-chip{display:flex;align-items:flex-start;gap:7px;padding:7px 10px;border-radius:9px;border:1.4px solid var(--line);background:var(--sky);font-size:12.4px;font-weight:700;cursor:pointer;color:var(--navy);}
+body.dark .ag-chip{color:#E2E8F0;}
+.ag-chip input{width:16px;height:16px;margin-top:2px;accent-color:var(--orange);flex-shrink:0;}
+
+/* Official Printable A4 Document */
+.doc-sheet{background:#fff;color:#0F172A;border:2px solid #0F2B5B;border-radius:10px;padding:20px 24px;margin:0 auto 18px;max-width:820px;box-shadow:0 8px 24px rgba(15,43,91,.09);}
+.doc-tribar{height:5px;background:linear-gradient(90deg,#FF6B00 0%,#FF6B00 33%,#FFFFFF 33%,#FFFFFF 66%,#15803D 66%,#15803D 100%);border:1px solid #CBD5E1;margin-bottom:10px;}
+.doc-head{text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:8px;margin-bottom:12px;}
+.doc-head .sub{font-size:12px;font-weight:700;color:#475569;}
+.doc-head .sch{font-size:18.5px;font-weight:800;color:#0F2B5B;}
+.doc-head .addr{font-size:12px;color:#334155;font-weight:600;}
+.doc-pill{display:inline-block;margin-top:6px;background:#0F2B5B;color:#fff;padding:4px 16px;border-radius:999px;font-size:13px;font-weight:800;border:2px solid #FF6B00;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.2px;}
+th,td{border:1px solid #334155;padding:6px 8px;text-align:center;}
+th{background:#0F2B5B;color:#fff;}
+td.left{text-align:left;}
+.res-block{background:#F8FAFC;border-left:4px solid #0F2B5B;border-radius:6px;padding:8px 11px;margin-bottom:8px;font-size:13px;text-align:justify;}
+.sign-row{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:38px;text-align:center;font-size:12.4px;font-weight:700;}
+.sign-line{border-top:1.5px solid #0F172A;padding-top:5px;max-width:240px;margin:auto;}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:15px 14px;border-top:3px solid var(--orange);font-size:12.5px;}
+
+@media(max-width:820px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+@media print{
+  @page{size:A4 portrait;margin:9mm;}
+  .no-print,.topbar,.tabs,footer{display:none !important;}
+  body{background:#fff !important;color:#000 !important;}
+  main{max-width:100% !important;padding:0 !important;}
+  .doc-sheet{box-shadow:none !important;max-width:100% !important;border:1.5px solid #0F2B5B !important;margin:0 !important;}
+  .res-block{break-inside:avoid;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">🤝</div>
+      <div>
+        <h1>SDMC / SMC व बाल संसद कार्यवाही रजिस्टर टेम्पलेट्स</h1>
+        <small>मासिक बैठक सूचना पत्र • एजेंडा बिंदु • तैयार कार्यवाही विवरण (Minutes of Meeting) • बाल संसद मंत्रिमण्डल व शपथ</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-blue btn-sm" onclick="downloadWordDoc()">📝 Word (.doc)</button>
+      <button type="button" class="btn btn-green btn-sm" onclick="shareMeetWa()">📲 WhatsApp</button>
+      <button type="button" class="btn btn-red btn-sm" onclick="window.print()">🖨️ A4 प्रिंट / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" id="tbNotice" onclick="switchTab('notice', this)">📢 1. मासिक बैठक सूचना व एजेंडा पत्र</button>
+    <button type="button" class="tab-btn" id="tbMinutes" onclick="switchTab('minutes', this)">📝 2. तैयार कार्यवाही विवरण (Minutes of Meeting)</button>
+    <button type="button" class="tab-btn" id="tbBal" onclick="switchTab('bal', this)">🏛️ 3. बाल संसद मंत्रिमण्डल, शपथ व कार्यवाही</button>
+  </div>
+
+  <!-- COMMON MEETING CONFIG CARD -->
+  <div class="card no-print" id="meetCfgCard">
+    <h2>
+      <span>⚙️ समिति, विद्यालय एवं मासिक बैठक विवरण</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetSdmc()">↺ डिफ़ॉल्ट</button>
+      </span>
+    </h2>
+    <div class="grid-4">
+      <div class="field">
+        <label>समिति / बैठक का प्रकार</label>
+        <select id="mBody" onchange="saveSdmc();renderDocs();">
+          <option value="SMC" selected>विद्यालय प्रबंधन समिति (SMC — कक्षा 1–8)</option>
+          <option value="SDMC">विद्यालय विकास एवं प्रबंधन समिति (SDMC — कक्षा 9–12)</option>
+          <option value="PTM">अभिभावक–शिक्षक बैठक (PTM)</option>
+        </select>
+      </div>
+      <div class="field"><label>विद्यालय का नाम</label><input type="text" id="mSchool" value="राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी, रावनियाना" oninput="saveSdmc();renderDocs();"></div>
+      <div class="field"><label>पता / ब्लॉक / जिला</label><input type="text" id="mAddr" value="ग्राम पंचायत रावनियाना, ब्लॉक पीपाड़ शहर, जिला जोधपुर (राज.) • UDISE: 08151408901" oninput="saveSdmc();renderDocs();"></div>
+      <div class="field"><label>पत्र क्रमांक व सत्र</label><input type="text" id="mRef" value="राउप्रावि/SMC/2026-27/09" oninput="saveSdmc();renderDocs();"></div>
+    </div>
+    <div class="grid-4">
+      <div class="field"><label>बैठक दिनांक (अमावस्या / निर्धारित)</label><input type="date" id="mDate" onchange="saveSdmc();renderDocs();"></div>
+      <div class="field"><label>बैठक समय</label><input type="text" id="mTime" value="प्रातः 11:00 बजे" oninput="saveSdmc();renderDocs();"></div>
+      <div class="field"><label>अध्यक्ष का नाम</label><input type="text" id="mChair" value="श्री रामलाल जी (SMC अध्यक्ष)" oninput="saveSdmc();renderDocs();"></div>
+      <div class="field"><label>पदेन सचिव / संस्था प्रधान</label><input type="text" id="mSec" value="प्रधानाध्यापक, राउप्रावि ठींगलों की ढाणी" oninput="saveSdmc();renderDocs();"></div>
+    </div>
+
+    <div style="font-size:12.2px;font-weight:800;color:var(--navy);margin-top:4px;">📌 बैठक के एजेंडा बिंदु चुनें (चयनित बिंदुओं के तैयार प्रस्ताव स्वतः कार्यवाही रजिस्टर में बन जाएँगे):</div>
+    <div class="ag-grid" id="agendaChips"></div>
+
+    <div class="field" style="margin-top:6px;">
+      <label>➕ कोई अतिरिक्त विशेष एजेंडा / टिप्पणी (वैकल्पिक)</label>
+      <input type="text" id="mCustomAg" placeholder="उदा. गणतंत्र दिवस / वार्षिकोत्सव तैयारी एवं भामाशाह सम्मान चर्चा" oninput="saveSdmc();renderDocs();">
+    </div>
+  </div>
+
+  <!-- TAB 1: MEETING NOTICE -->
+  <section id="pane-notice"><div class="doc-sheet" id="noticeOut"></div></section>
+
+  <!-- TAB 2: MINUTES OF MEETING -->
+  <section id="pane-minutes" style="display:none;"><div class="doc-sheet" id="minutesOut"></div></section>
+
+  <!-- TAB 3: BAL SANSAD CABINET & REGISTER -->
+  <section id="pane-bal" style="display:none;">
+    <div class="card no-print">
+      <h2>
+        <span>🏛️ बाल संसद मंत्रिमण्डल गठन (कक्षा 1–8 / 9–12)</span>
+        <button type="button" class="btn btn-blue btn-sm" onclick="addMinister()">➕ नया मंत्रालय जोड़ें</button>
+      </h2>
+      <div class="tbl-wrap" id="balEditor"></div>
+      <div class="field" style="margin-top:10px;">
+        <label>मासिक बाल संसद बैठक में लिए गए प्रमुख निर्णय / कार्यवाही</label>
+        <textarea id="balMinutesTxt" rows="3" oninput="saveSdmc();renderBalDoc();">1. प्रतिदिन प्रार्थना सभा के पश्चात कक्षा-कक्ष व विद्यालय प्रांगण की स्वच्छता सुनिश्चित करना।
+2. पेयजल टंकी के पास पानी की बर्बादी रोकना व सभी पौधों में बारी-बारी से पानी देना।
+3. कमजोर विद्यार्थियों के साथ सहपाठी अध्ययन समूह बनाकर होमवर्क में सहयोग करना।</textarea>
+      </div>
+    </div>
+    <div class="doc-sheet" id="balOut"></div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  SDMC / SMC व बाल संसद कार्यवाही रजिस्टर टेम्पलेट्स • Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_SDMC = 'gyanora_sdmc_balsansad_v1';
+let activeTab = 'notice';
+
+const AGENDAS = [
+  { id:'a1', def:true, title:'नामांकन वृद्धि, नियमित उपस्थिति व ड्रॉपआउट रोकथाम',
+    res:'बैठक में कक्षावार छात्र उपस्थिति पंजिका का अवलोकन किया गया। सर्वसम्मति से निर्णय लिया गया कि 3 दिन से अधिक लगातार अनुपस्थित रहने वाले विद्यार्थियों के अभिभावकों से SMC सदस्य व शिक्षक गृह-संपर्क कर नियमित उपस्थिति सुनिश्चित करेंगे।' },
+  { id:'a2', def:true, title:'मिड-डे मील (PM POSHAN) व बाल गोपाल दूध गुणवत्ता समीक्षा',
+    res:'पोषाहार मेन्यू, राशन स्टॉक एवं दूध वितरण की समीक्षा की गई। भोजन की स्वच्छता व गुणवत्ता संतोषजनक पाई गई तथा निर्णय लिया गया कि प्रतिदिन 1 अभिभावक/SMC सदस्य रोटेशन से भोजन चखकर रजिस्टर में टिप्पणी दर्ज करेंगे।' },
+  { id:'a3', def:true, title:'शैक्षिक प्रगति, FLN / RKSMBK व आगामी परीक्षा तैयारी',
+    res:'प्रथम/द्वितीय परख एवं अर्द्धवार्षिक परीक्षा परिणाम तथा FLN/RKSMBK कार्यपुस्तिका की प्रगति पर चर्चा की गई। कमजोर विद्यार्थियों के लिए उपचारात्मक शिक्षण (Remedial Classes) संचालित करने का प्रस्ताव पारित किया गया।' },
+  { id:'a4', def:true, title:'कंपोजिट स्कूल ग्रांट (CSG) एवं विद्यालय विकास व्यय अनुमोदन',
+    res:'विद्यालय के आवश्यक रखरखाव, स्वच्छता सामग्री, चॉक-डस्टर, स्टेशनरी एवं पेयजल मरम्मत हेतु प्राप्त कंपोजिट स्कूल ग्रांट से नियमानुसार क्रय एवं व्यय करने का सर्वसम्मति से अनुमोदन किया गया।' },
+  { id:'a5', def:true, title:'निशुल्क पाठ्यपुस्तक, यूनिफॉर्म, छात्रवृत्ति व सरकारी योजनाएँ',
+    res:'पात्र विद्यार्थियों को निशुल्क पाठ्यपुस्तक वितरण, यूनिफॉर्म/डीबीटी एवं छात्रवृत्ति आवेदन (शाला दर्पण BSP) की समीक्षा कर शत-प्रतिशत पात्र बच्चों को लाभ दिलवाने का निर्णय लिया गया।' },
+  { id:'a6', def:false, title:'विद्यालय स्वच्छता, शौचालय, पेयजल व वृक्षारोपण',
+    res:'विद्यालय परिसर को प्लास्टिक-मुक्त व हरा-भरा रखने, शौचालयों की नियमित सफाई तथा कम से कम 20 नए छायादार पौधे लगाकर उनकी सुरक्षा हेतु ट्री-गार्ड लगाने का प्रस्ताव पारित हुआ।' },
+  { id:'a7', def:false, title:'नो-बैग-डे (शनिवार) व बाल सभा में समुदाय सहभागिता',
+    res:'प्रत्येक शनिवार को नो-बैग-डे तथा पंचम शनिवार को "बाल सभा मेरे अपनों के साथ" में ग्रामवासियों एवं अभिभावकों की अधिकाधिक सहभागिता सुनिश्चित करने का निर्णय लिया गया।' },
+  { id:'a8', def:false, title:'भामाशाह / ज्ञान संकल्प पोर्टल द्वारा विद्यालय विकास सहयोग',
+    res:'विद्यालय में पंखे, फर्नीचर, वाटर कूलर व स्मार्ट क्लास सहयोग हेतु ग्राम के भामाशाहों से संपर्क कर ज्ञान संकल्प पोर्टल के माध्यम से विकास कार्य करवाने पर सहमति बनी।' }
+];
+
+let selectedAgendaIds = AGENDAS.filter(a=>a.def).map(a=>a.id);
+
+let balMinisters = [
+  { post:'प्रधानमंत्री', name:'राहुल राम', cls:'कक्षा 8', work:'संपूर्ण बाल संसद का नेतृत्व व प्रार्थना सभा समन्वय' },
+  { post:'उप-प्रधानमंत्री', name:'पूजा कुमारी', cls:'कक्षा 8', work:'प्रधानमंत्री के सहयोग व अनुशासन व्यवस्था' },
+  { post:'शिक्षा एवं पुस्तकालय मंत्री', name:'अजय सिंह', cls:'कक्षा 7', work:'पुस्तकालय वितरण, होमवर्क व सहपाठी अध्ययन सहयोग' },
+  { post:'स्वच्छता एवं जल मंत्री', name:'कमला कुमारी', cls:'कक्षा 7', work:'कक्षा, प्रांगण स्वच्छता व पेयजल व्यवस्था निगरानी' },
+  { post:'स्वास्थ्य एवं पोषाहार मंत्री', name:'दिनेश कुमार', cls:'कक्षा 6', work:'हाथ धुलाई, MDM कतार व मंगलवार IFA गोली सहयोग' },
+  { post:'खेल एवं सांस्कृतिक मंत्री', name:'सुनीता', cls:'कक्षा 6', work:'खेल सामग्री संभालना, No Bag Day व बाल सभा कार्यक्रम' },
+  { post:'पर्यावरण एवं बागवानी मंत्री', name:'विकास', cls:'कक्षा 5', work:'विद्यालय के पौधों को पानी देना व प्लास्टिक-मुक्त परिसर' }
+];
+
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function todayIso(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function fmtDateIn(iso){if(!iso)return '—';const p=iso.split('-');return p.length===3?`${p[2]}-${p[1]}-${p[0]}`:iso;}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('show'),2800);}
+function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');try{localStorage.setItem('gyanora_theme_v1',d?'dark':'light');}catch(e){}document.getElementById('themeBtn').textContent=d?'☀️ लाइट':'🌙 डार्क';}
+(function(){try{if(localStorage.getItem('gyanora_theme_v1')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ लाइट';}}catch(e){}})();
+
+function switchTab(name, btn){
+  activeTab = name;
+  ['notice','minutes','bal'].forEach(t=>document.getElementById('pane-'+t).style.display=(t===name)?'block':'none');
+  document.getElementById('meetCfgCard').style.display = (name==='bal') ? 'none' : 'block';
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderDocs();
+}
+
+function saveSdmc(){
+  try{
+    localStorage.setItem(LS_SDMC, JSON.stringify({
+      mBody:document.getElementById('mBody').value,
+      mSchool:document.getElementById('mSchool').value,
+      mAddr:document.getElementById('mAddr').value,
+      mRef:document.getElementById('mRef').value,
+      mDate:document.getElementById('mDate').value,
+      mTime:document.getElementById('mTime').value,
+      mChair:document.getElementById('mChair').value,
+      mSec:document.getElementById('mSec').value,
+      mCustomAg:document.getElementById('mCustomAg').value,
+      selectedAgendaIds, balMinisters,
+      balMinutesTxt:document.getElementById('balMinutesTxt').value
+    }));
+  }catch(e){}
+}
+
+function renderAgendaChips(){
+  document.getElementById('agendaChips').innerHTML = AGENDAS.map(a=>`
+    <label class="ag-chip">
+      <input type="checkbox" ${selectedAgendaIds.includes(a.id)?'checked':''} onchange="toggleAgenda('${a.id}', this.checked)">
+      <span>${safe(a.title)}</span>
+    </label>
+  `).join('');
+}
+
+function toggleAgenda(id, checked){
+  if(checked && !selectedAgendaIds.includes(id)) selectedAgendaIds.push(id);
+  if(!checked) selectedAgendaIds = selectedAgendaIds.filter(x=>x!==id);
+  saveSdmc(); renderDocs();
+}
+
+function getBodyNames(){
+  const b = document.getElementById('mBody').value;
+  if(b==='SDMC') return { full:'विद्यालय विकास एवं प्रबंधन समिति (SDMC)', short:'SDMC' };
+  if(b==='PTM') return { full:'अभिभावक–शिक्षक परिषद (PTM)', short:'PTM' };
+  return { full:'विद्यालय प्रबंधन समिति (SMC)', short:'SMC' };
+}
+
+function renderDocs(){
+  const bn = getBodyNames();
+  const sch = document.getElementById('mSchool').value;
+  const addr = document.getElementById('mAddr').value;
+  const ref = document.getElementById('mRef').value;
+  const dt = fmtDateIn(document.getElementById('mDate').value);
+  const tm = document.getElementById('mTime').value;
+  const chair = document.getElementById('mChair').value;
+  const sec = document.getElementById('mSec').value;
+  const cust = document.getElementById('mCustomAg').value.trim();
+
+  const chosen = AGENDAS.filter(a=>selectedAgendaIds.includes(a.id));
+  if(cust) chosen.push({ id:'cust', title:cust, res:`विशेष प्रस्ताव "${cust}" पर विस्तृत विचार-विमर्श कर सर्वसम्मति से समयबद्ध क्रियान्वयन का निर्णय लिया गया।` });
+
+  // 1. Meeting Notice Document
+  document.getElementById('noticeOut').innerHTML = `
+    <div class="doc-tribar"></div>
+    <div class="doc-head">
+      <div class="sub">राजस्थान सरकार • स्कूल शिक्षा विभाग</div>
+      <div class="sch">${safe(sch)}</div>
+      <div class="addr">${safe(addr)}</div>
+      <div class="doc-pill">📢 ${safe(bn.full)} — मासिक बैठक सूचना पत्र</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:12px;">
+      <span>क्रमांक: ${safe(ref)}</span><span>दिनांक: ${dt}</span>
+    </div>
+    <div style="font-size:13.2px;text-align:justify;margin-bottom:10px;">
+      समस्त सम्माननीय अध्यक्ष एवं सदस्यगण, <strong>${safe(bn.full)}</strong> को सूचित किया जाता है कि विद्यालय की नियमित मासिक बैठक दिनांक <strong>${dt}</strong> को <strong>${safe(tm)}</strong> पर विद्यालय परिसर में आयोजित की जाएगी। बैठक में निम्नलिखित महत्वपूर्ण एजेंडा बिंदुओं पर विचार-विमर्श एवं निर्णय लिए जाएँगे:
+    </div>
+    <div style="background:#F8FAFC;border:1.4px solid #CBD5E1;border-radius:8px;padding:10px 14px;margin-bottom:12px;">
+      <strong style="color:#0F2B5B;font-size:13.2px;">📋 बैठक के प्रमुख एजेंडा बिंदु (Agenda Points):</strong>
+      <ol style="margin:6px 0 2px 18px;padding:0;font-size:13px;">
+        ${chosen.map(a=>`<li style="margin-bottom:4px;">${safe(a.title)}</li>`).join('')}
+        <li>अध्यक्ष महोदय की अनुमति से अन्य सामयिक विषय।</li>
+      </ol>
+    </div>
+    <div style="font-size:12.8px;margin-bottom:10px;">अतः आप सभी से विनम्र निवेदन है कि निर्धारित समय पर पधारकर विद्यालय के शैक्षिक एवं भौतिक विकास में अपना अमूल्य मार्गदर्शन प्रदान करें।</div>
+
+    <div class="tbl-wrap" style="margin-top:10px;">
+      <table>
+        <thead><tr><th style="width:42px;">क्र.</th><th>सदस्य का नाम</th><th>पद / श्रेणी</th><th style="width:115px;">मोबाइल नं.</th><th style="width:130px;">सूचना प्राप्ति हस्ताक्षर</th></tr></thead>
+        <tbody>
+          ${['अध्यक्ष ('+chair+')','उपाध्यक्ष','अभिभावक सदस्य (महिला)','अभिभावक सदस्य (महिला)','अभिभावक सदस्य','अभिभावक सदस्य','अध्यापक प्रतिनिधि','जनप्रतिनिधि / वार्ड पंच','पदेन सदस्य सचिव ('+sec+')'].map((r,i)=>`<tr><td>${i+1}</td><td class="left">${i===0||i===8?safe(r):''}</td><td class="left">${i===0?'अध्यक्ष':(i===8?'पदेन सचिव':r)}</td><td></td><td></td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="sign-row">
+      <div><div class="sign-line">अध्यक्ष (${safe(bn.short)})<br>${safe(chair)}</div></div>
+      <div><div class="sign-line">पदेन सदस्य सचिव (${safe(bn.short)})<br>${safe(sec)}</div></div>
+    </div>
+  `;
+
+  // 2. Minutes of Meeting Document
+  document.getElementById('minutesOut').innerHTML = `
+    <div class="doc-tribar"></div>
+    <div class="doc-head">
+      <div class="sub">राजस्थान सरकार • स्कूल शिक्षा विभाग</div>
+      <div class="sch">${safe(sch)}</div>
+      <div class="addr">${safe(addr)}</div>
+      <div class="doc-pill">📝 ${safe(bn.full)} — बैठक कार्यवाही विवरण (Minutes of Meeting)</div>
+    </div>
+    <div style="font-size:13.2px;text-align:justify;margin-bottom:12px;">
+      आज दिनांक <strong>${dt}</strong> को <strong>${safe(tm)}</strong> पर <strong>${safe(sch)}</strong> में <strong>${safe(bn.full)}</strong> की मासिक बैठक अध्यक्ष <strong>${safe(chair)}</strong> की अध्यक्षता एवं पदेन सदस्य सचिव <strong>${safe(sec)}</strong> के संचालन में आयोजित की गई। गणपूर्ति (Quorum) पूर्ण होने पर बैठक प्रारंभ हुई तथा विगत बैठक की कार्यवाही की पुष्टि के उपरांत निम्नलिखित प्रस्ताव सर्वसम्मति से पारित किए गए:
+    </div>
+
+    ${chosen.map((a, i)=>`
+      <div class="res-block">
+        <strong style="color:#0F2B5B;">प्रस्ताव संख्या ${i+1} — ${safe(a.title)}:</strong><br>
+        ${safe(a.res)}
+      </div>
+    `).join('')}
+
+    <div style="font-size:13px;margin:10px 0;">अंत में अध्यक्ष महोदय एवं पदेन सचिव द्वारा उपस्थित समस्त सदस्यों का धन्यवाद ज्ञापित कर बैठक के समापन की घोषणा की गई।</div>
+
+    <strong style="font-size:13px;color:#0F2B5B;display:block;margin-bottom:5px;">✍️ बैठक में उपस्थित सदस्यों के हस्ताक्षर (Attendance Sheet):</strong>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:42px;">क्र.</th><th>उपस्थित सदस्य का नाम</th><th>पदनाम / श्रेणी</th><th style="width:150px;">हस्ताक्षर</th></tr></thead>
+        <tbody>
+          ${[1,2,3,4,5,6,7,8,9,10].map(n=>`<tr><td>${n}</td><td></td><td></td><td></td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="sign-row">
+      <div><div class="sign-line">अध्यक्ष (${safe(bn.short)})<br>${safe(chair)}</div></div>
+      <div><div class="sign-line">पदेन सदस्य सचिव (${safe(bn.short)})<br>${safe(sec)}</div></div>
+    </div>
+  `;
+
+  renderBalEditor();
+  renderBalDoc();
+}
+
+/* --- BAL SANSAD --- */
+function addMinister(){
+  balMinisters.push({ post:'नया मंत्रालय', name:'विद्यार्थी नाम', cls:'कक्षा 7', work:'दायित्व विवरण' });
+  saveSdmc(); renderBalEditor(); renderBalDoc();
+}
+function delMinister(i){ balMinisters.splice(i,1); saveSdmc(); renderBalEditor(); renderBalDoc(); }
+function updMinister(i,k,v){ balMinisters[i][k]=v; saveSdmc(); renderBalDoc(); }
+
+function renderBalEditor(){
+  document.getElementById('balEditor').innerHTML = `<table>
+    <thead><tr><th>मंत्रालय / पद</th><th>चयनित विद्यार्थी</th><th>कक्षा</th><th>प्रमुख दायित्व</th><th>✕</th></tr></thead>
+    <tbody>
+      ${balMinisters.map((m,i)=>`<tr>
+        <td><input type="text" value="${safe(m.post)}" oninput="updMinister(${i},'post',this.value)"></td>
+        <td><input type="text" value="${safe(m.name)}" oninput="updMinister(${i},'name',this.value)"></td>
+        <td><input type="text" value="${safe(m.cls)}" style="width:82px;" oninput="updMinister(${i},'cls',this.value)"></td>
+        <td><input type="text" value="${safe(m.work)}" oninput="updMinister(${i},'work',this.value)"></td>
+        <td><button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="delMinister(${i})">✕</button></td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+function renderBalDoc(){
+  const sch = document.getElementById('mSchool').value;
+  const addr = document.getElementById('mAddr').value;
+  const dt = fmtDateIn(document.getElementById('mDate').value);
+  const sec = document.getElementById('mSec').value;
+  const txt = document.getElementById('balMinutesTxt').value;
+
+  document.getElementById('balOut').innerHTML = `
+    <div class="doc-tribar"></div>
+    <div class="doc-head">
+      <div class="sub">राजस्थान सरकार • स्कूल शिक्षा विभाग • लोकतांत्रिक शिक्षण पहल</div>
+      <div class="sch">${safe(sch)}</div>
+      <div class="addr">${safe(addr)}</div>
+      <div class="doc-pill">🏛️ बाल संसद गठन एवं मासिक कार्यवाही रजिस्टर (दिनांक: ${dt})</div>
+    </div>
+    <strong style="font-size:13.2px;color:#0F2B5B;display:block;margin-bottom:6px;">📌 चयनित बाल संसद मंत्रिमण्डल सूची:</strong>
+    <div class="tbl-wrap" style="margin-bottom:12px;">
+      <table>
+        <thead><tr><th style="width:40px;">क्र.</th><th>मंत्रालय / पद</th><th>विद्यार्थी का नाम</th><th>कक्षा</th><th>प्रमुख कार्य एवं दायित्व</th><th style="width:110px;">हस्ताक्षर</th></tr></thead>
+        <tbody>
+          ${balMinisters.map((m,i)=>`<tr><td>${i+1}</td><td class="left"><strong>${safe(m.post)}</strong></td><td class="left">${safe(m.name)}</td><td>${safe(m.cls)}</td><td class="left">${safe(m.work)}</td><td></td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div class="res-block" style="border-left-color:#FF6B00;background:#FFFBEB;">
+      <strong style="color:#9A3412;">✋ बाल संसद शपथ (Oath):</strong><br>
+      "मैं सत्यनिष्ठा से शपथ लेता/लेती हूँ कि मैं अपने विद्यालय की स्वच्छता, अनुशासन, नियमित उपस्थिति, पर्यावरण रक्षा एवं समस्त सहपाठियों के सहयोग हेतु पूर्ण ईमानदारी से अपने दायित्व का निर्वहन करूँगा/करूँगी।"
+    </div>
+    <div class="res-block">
+      <strong style="color:#0F2B5B;">📝 मासिक बाल संसद कार्यवाही विवरण:</strong><br>
+      <div style="white-space:pre-line;margin-top:4px;">${safe(txt)}</div>
+    </div>
+    <div class="sign-row">
+      <div><div class="sign-line">बाल संसद प्रभारी शिक्षक / प्रधानमंत्री</div></div>
+      <div><div class="sign-line">संस्था प्रधान (${safe(sec)})</div></div>
+    </div>
+  `;
+}
+
+function downloadWordDoc(){
+  const id = activeTab==='notice' ? 'noticeOut' : (activeTab==='minutes' ? 'minutesOut' : 'balOut');
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><style>body{font-family:Mangal,Arial,sans-serif;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #333;padding:5px;}</style></head><body>${document.getElementById(id).innerHTML}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF'+html],{type:'application/msword;charset=utf-8'}));
+  a.download = `Gyanora-${activeTab}-Register.doc`;
+  a.click();
+  showToast('📝 MS Word (.doc) फ़ाइल डाउनलोड हो गई ✓');
+}
+
+function shareMeetWa(){
+  const bn = getBodyNames();
+  const sch = document.getElementById('mSchool').value;
+  const dt = fmtDateIn(document.getElementById('mDate').value);
+  const tm = document.getElementById('mTime').value;
+  const chosen = AGENDAS.filter(a=>selectedAgendaIds.includes(a.id));
+  const txt = `📢 *${bn.full} — मासिक बैठक सूचना*\n🏫 ${sch}\n📅 दिनांक: *${dt}* | समय: *${tm}*\n\n📋 *एजेंडा बिंदु:*\n` +
+    chosen.map((a,i)=>`${i+1}. ${a.title}`).join('\n') + `\n\nसमस्त सदस्य समय पर पधारने का श्रम करें।\n— ${document.getElementById('mSec').value}`;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+
+function resetSdmc(){
+  try{localStorage.removeItem(LS_SDMC);}catch(e){}
+  location.reload();
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.getElementById('mDate').value = todayIso();
+  try{
+    const s = JSON.parse(localStorage.getItem(LS_SDMC)||'null');
+    if(s && typeof s==='object'){
+      ['mBody','mSchool','mAddr','mRef','mDate','mTime','mChair','mSec','mCustomAg','balMinutesTxt'].forEach(k=>{if(s[k]!==undefined && document.getElementById(k)) document.getElementById(k).value=s[k];});
+      if(Array.isArray(s.selectedAgendaIds)) selectedAgendaIds = s.selectedAgendaIds;
+      if(Array.isArray(s.balMinisters) && s.balMinisters.length) balMinisters = s.balMinisters;
+    }
+  }catch(e){}
+  renderAgendaChips();
+  renderDocs();
+});
+</script>
+</body>
+</html>

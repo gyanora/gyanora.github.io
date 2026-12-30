@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/career-guide-10-12.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/career-guide-10-12.png">
+<link rel="apple-touch-icon" href="./icons/career-guide-10-12.png">
+<title>कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--purple:#7C3AED;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.58;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 60%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;box-shadow:0 4px 16px rgba(9,26,58,.22);}
+.topbar-in{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#FF6B00,#F59E0B);display:grid;place-items:center;font-size:20px;flex-shrink:0;}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.25;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn-navy{background:var(--navy);color:#fff;}.btn-orange{background:var(--orange);color:#fff;}.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.32);}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;}
+
+main{max-width:1200px;width:100%;margin:auto;padding:16px 14px 48px;flex:1;}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.tab-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.15s;}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 5px 14px rgba(15,43,91,.2);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 11px;font-size:16.5px;color:var(--royal);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.search-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.search-bar input,select{padding:8px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13.2px;outline:none;}
+
+.path-card{background:var(--sky);border:1.5px solid var(--line);border-top:4px solid var(--orange);border-radius:13px;padding:14px 15px;display:flex;flex-direction:column;gap:6px;}
+.path-card.green{border-top-color:var(--green);}
+.path-card.blue{border-top-color:var(--blue);}
+.path-card.purple{border-top-color:var(--purple);}
+.path-card h3{margin:0;font-size:15.2px;color:var(--navy);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;}
+body.dark .path-card h3{color:#FDE68A;}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--card);border:1px solid var(--line);color:var(--navy);}
+body.dark .badge{color:#93C5FD;}
+.path-meta{font-size:12.6px;line-height:1.58;}
+.path-meta div{margin-bottom:4px;}
+
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.6px;}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;}
+th{background:var(--navy);color:#fff;}
+
+.quiz-box{background:linear-gradient(120deg,var(--bg),var(--sky));border:1.5px solid var(--line);border-left:5px solid var(--orange);border-radius:13px;padding:14px 16px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px;}
+.c-chip{padding:7px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:12.8px;font-weight:800;cursor:pointer;}
+.c-chip.active{background:var(--navy);color:#fff;border-color:var(--orange);}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:15px 14px;border-top:3px solid var(--orange);font-size:12.5px;}
+
+@media(max-width:840px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+@media print{
+  .no-print,.topbar,.tabs,.search-bar,footer{display:none !important;}
+  body{background:#fff !important;color:#000 !important;}
+  .card,.path-card{box-shadow:none !important;background:#fff !important;break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">🧭</div>
+      <div>
+        <h1>कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका</h1>
+        <small>ग्रामीण व सरकारी विद्यालयों के विद्यार्थियों हेतु • संकाय चयन, ITI, पॉलिटेक्निक, BSTC/PTET, कृषि, नर्सिंग, रक्षा व सरकारी परीक्षाएँ</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="shareCareerWa()">📲 WhatsApp शेयर</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ A4 चार्ट प्रिंट</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" id="tb10" onclick="switchTab('c10', this)">🔟 कक्षा 10वीं के बाद मार्ग</button>
+    <button type="button" class="tab-btn" id="tb12" onclick="switchTab('c12', this)">🎓 कक्षा 12वीं के बाद करियर</button>
+    <button type="button" class="tab-btn" id="tbGovt" onclick="switchTab('govt', this)">🏛️ प्रमुख सरकारी परीक्षाएँ (राजस्थान + केंद्र)</button>
+    <button type="button" class="tab-btn" id="tbFind" onclick="switchTab('find', this)">🎯 मेरा करियर खोजें (इंटरैक्टिव विज़ार्ड)</button>
+  </div>
+
+  <div class="search-bar no-print">
+    <input type="text" id="careerSearch" placeholder="🔍 कोई भी करियर खोजें (जैसे: ITI, BSTC, नर्सिंग, कृषि, पुलिस, पॉलिटेक्निक, सेना)..." style="flex:1;min-width:240px;" oninput="filterCards()">
+  </div>
+
+  <!-- TAB 1: AFTER 10th -->
+  <section id="pane-c10">
+    <div class="card">
+      <h2><span>🔟 कक्षा 10वीं के बाद सही संकाय (Stream) का चुनाव कैसे करें?</span><span class="badge">कक्षा 11–12 हेतु</span></h2>
+      <div class="grid-2" id="after10Streams"></div>
+    </div>
+    <div class="card">
+      <h2><span>🛠️ कक्षा 10वीं के तुरंत बाद तकनीकी डिप्लोमा व रोजगार कोर्स</span><span class="badge">कम खर्च • शीघ्र रोजगार</span></h2>
+      <div class="grid-2" id="after10Tech"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: AFTER 12th -->
+  <section id="pane-c12" style="display:none;">
+    <div class="card">
+      <h2><span>🎓 कक्षा 12वीं के बाद प्रमुख करियर क्षेत्र (शिक्षण, कृषि, नर्सिंग, रक्षा, तकनीक)</span></h2>
+      <div class="grid-2" id="after12Paths"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: GOVT EXAMS TABLE -->
+  <section id="pane-govt" style="display:none;">
+    <div class="card">
+      <h2><span>🏛️ राजस्थान एवं भारत सरकार की प्रमुख प्रतियोगी परीक्षाएँ (सरल सारणी)</span></h2>
+      <div class="tbl-wrap" id="govtExamTable"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: INTERACTIVE CAREER FINDER -->
+  <section id="pane-find" style="display:none;">
+    <div class="card">
+      <h2><span>🎯 इंटरैक्टिव करियर सलाहकार — अपनी रुचि चुनें और सही रास्ता जानें</span></h2>
+      <div class="quiz-box">
+        <div style="font-size:13.2px;font-weight:800;color:var(--navy);">1️⃣ आपने कौन-सी कक्षा पास की है / पढ़ रहे हैं?</div>
+        <div class="chip-row" id="wizCls">
+          <button type="button" class="c-chip active" onclick="setWiz('cls','10',this)">कक्षा 10वीं</button>
+          <button type="button" class="c-chip" onclick="setWiz('cls','12_ART',this)">12वीं (कला / Arts)</button>
+          <button type="button" class="c-chip" onclick="setWiz('cls','12_SCI_MATH',this)">12वीं (विज्ञान-गणित / PCM)</button>
+          <button type="button" class="c-chip" onclick="setWiz('cls','12_SCI_BIO',this)">12वीं (विज्ञान-बायो / PCB)</button>
+          <button type="button" class="c-chip" onclick="setWiz('cls','12_AG',this)">12वीं (कृषि / Agriculture)</button>
+          <button type="button" class="c-chip" onclick="setWiz('cls','12_COM',this)">12वीं (वाणिज्य / Commerce)</button>
+        </div>
+
+        <div style="font-size:13.2px;font-weight:800;color:var(--navy);">2️⃣ आपकी सबसे अधिक रुचि किस कार्य में है?</div>
+        <div class="chip-row" id="wizInt">
+          <button type="button" class="c-chip active" onclick="setWiz('interest','TEACH',this)">👨‍🏫 शिक्षक बनना</button>
+          <button type="button" class="c-chip" onclick="setWiz('interest','DEFENCE',this)">🎖️ वर्दी / सेना / पुलिस</button>
+          <button type="button" class="c-chip" onclick="setWiz('interest','TECH',this)">🛠️ मशीन / बिजली / कंप्यूटर / इंजीनियरिंग</button>
+          <button type="button" class="c-chip" onclick="setWiz('interest','MED',this)">🩺 चिकित्सा / नर्सिंग / स्वास्थ्य सेवा</button>
+          <button type="button" class="c-chip" onclick="setWiz('interest','AGRI',this)">🌾 खेती / प्रकृति / पशुपालन</button>
+          <button type="button" class="c-chip" onclick="setWiz('interest','OFFICE',this)">🏛️ प्रशासन / बैंक / सरकारी कार्यालय</button>
+        </div>
+      </div>
+
+      <div id="wizResult" style="margin-top:14px;"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका • Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const AFTER10_STREAMS = [
+  { cls:'orange', title:'🎨 कला संकाय (Arts / Humanities)', tag:'प्रशासन व शिक्षण हेतु श्रेष्ठ',
+    subs:'इतिहास, भूगोल, राजनीति विज्ञान, हिंदी साहित्य, अर्थशास्त्र, समाजशास्त्र।',
+    who:'जिनकी रुचि सामान्य ज्ञान, समाज, इतिहास, लेखन, शिक्षण या प्रशासनिक सेवाओं में है।',
+    ahead:'BSTC / PTET (शिक्षक), BA → RAS / IAS, पटवारी, VDO, पुलिस, कानून (LLB), पत्रकारिता।' },
+  { cls:'blue', title:'🔬 विज्ञान — गणित (PCM)', tag:'इंजीनियरिंग, रक्षा व तकनीक',
+    subs:'भौतिक विज्ञान (Physics), रसायन विज्ञान (Chemistry), गणित (Maths)।',
+    who:'जिनकी गणित व विज्ञान में मजबूत पकड़ और तार्किक सोच अच्छी है।',
+    ahead:'B.Tech (JEE), NDA (सेना अधिकारी), एयरफोर्स/नेवी, पॉलिटेक्निक (सीधा 2nd Year), B.Sc.-B.Ed (गणित/विज्ञान शिक्षक), कंप्यूटर (BCA/MCA)।' },
+  { cls:'green', title:'🧬 विज्ञान — जीवविज्ञान (PCB)', tag:'मेडिकल, नर्सिंग व फार्मेसी',
+    subs:'भौतिक विज्ञान, रसायन विज्ञान, जीवविज्ञान (Biology)।',
+    who:'जो डॉक्टर, नर्स, फार्मासिस्ट, पशु चिकित्सक या लैब विशेषज्ञ बनकर सेवा करना चाहते हैं।',
+    ahead:'NEET (MBBS, BAMS, BHMS, BVSc), B.Sc. Nursing (RUHS), GNM, फार्मेसी (D.Pharm/B.Pharm), DMLT लैब तकनीशियन, विज्ञान शिक्षक।' },
+  { cls:'green', title:'🌾 कृषि विज्ञान संकाय (Agriculture)', tag:'ग्रामीण विद्यार्थियों का सुनहरा विकल्प',
+    subs:'कृषि विज्ञान, कृषि जीवविज्ञान, कृषि रसायन विज्ञान।',
+    who:'ग्रामीण पृष्ठभूमि व आधुनिक खेती, बागवानी और कृषि नवाचार में रुचि रखने वाले छात्र।',
+    ahead:'राजस्थान JET → B.Sc. (Hons.) Agriculture, कृषि पर्यवेक्षक (Agriculture Supervisor), सहायक कृषि अधिकारी (AAO), बैंक कृषि अधिकारी, डेयरी तकनीक।' },
+  { cls:'purple', title:'📊 वाणिज्य संकाय (Commerce)', tag:'बैंकिंग, लेखा व व्यापार',
+    subs:'लेखाशास्त्र (Accountancy), व्यवसाय अध्ययन, अर्थशास्त्र / गणित।',
+    who:'हिसाब-किताब, बैंकिंग, व्यापार और वित्त प्रबंधन में रुचि रखने वाले विद्यार्थी।',
+    ahead:'B.Com, जूनियर अकाउंटेंट (राजस्थान), बैंक PO/क्लर्क, CA, CS, MBA, कंप्यूटर अकाउंटिंग (Tally/GST)।' }
+];
+
+const AFTER10_TECH = [
+  { cls:'orange', title:'🔧 ITI (औद्योगिक प्रशिक्षण संस्थान — NCVT/SCVT)', tag:'1 से 2 वर्ष • सरकारी कॉलेज उपलब्ध',
+    subs:'प्रमुख ट्रेड: Electrician (इलेक्ट्रीशियन), Fitter (फिटर), COPA (कंप्यूटर), Diesel Mechanic, Welder, Wireman।',
+    who:'10वीं पास विद्यार्थी जो कम खर्च (सरकारी ITI में अत्यंत कम शुल्क) में जल्दी तकनीकी हुनर सीखना चाहते हैं।',
+    ahead:'रेलवे (ALP व टेक्नीशियन), राजस्थान बिजली विभाग (टेक्निकल हेल्पर), जलदाय विभाग, DRDO, ISRO, और स्वयं का व्यवसाय/वर्कशॉप।' },
+  { cls:'blue', title:'⚙️ पॉलिटेक्निक डिप्लोमा (3 वर्षीय इंजीनियरिंग)', tag:'BTER जोधपुर • 10वीं अंकों पर प्रवेश',
+    subs:'प्रमुख ब्रांच: Civil, Mechanical, Electrical, Computer Science, Electronics।',
+    who:'10वीं में गणित व विज्ञान में अच्छे अंक लाने वाले विद्यार्थी जो जूनियर इंजीनियर (JE) बनना चाहते हैं।',
+    ahead:'SSC JE, रेलवे JE, राजस्थान PWD/PHED/बिजली विभाग JEN, निजी कंपनियों में सुपरवाइज़र, अथवा B.Tech द्वितीय वर्ष में सीधा प्रवेश।' },
+  { cls:'green', title:'🪖 10वीं पास सीधी सरकारी नौकरियाँ व स्वरोजगार', tag:'आयु 17.5 / 18 वर्ष से प्रारंभ',
+    subs:'प्रमुख अवसर: भारतीय सेना अग्निवीर (GD/ट्रेड्समैन), SSC GD कांस्टेबल, रेलवे ग्रुप-D, इंडिया पोस्ट GDS (ग्रामीण डाक सेवक)।',
+    who:'आर्थिक रूप से जल्दी आत्मनिर्भर बनने के इच्छुक मेहनती विद्यार्थी (पढ़ाई ओपन/प्राइवेट जारी रख सकते हैं)।',
+    ahead:'नौकरी के साथ 12वीं व स्नातक पूर्ण करके विभागीय पदोन्नति और उच्च पदों पर पहुँचने का अवसर।' },
+  { cls:'purple', title:'💻 RS-CIT व कौशल विकास (PMKVY / RSLDC)', tag:'3 से 6 माह के उपयोगी कोर्स',
+    subs:'राजस्थान सरकार का RS-CIT (VMOU कोटा) कंप्यूटर कोर्स, टाइपिंग (हिंदी/अंग्रेज़ी), मोबाइल रिपेयरिंग, सिलाई-कढ़ाई।',
+    who:'राजस्थान की लगभग हर लिपिक/पटवारी/LDC परीक्षा में RS-CIT अनिवार्य है — इसे 10वीं/12वीं के साथ ही कर लेना चाहिए।',
+    ahead:'ई-मित्र केंद्र संचालन, डेटा एंट्री, और राज्य सरकार की सभी लिपिकीय भर्तियों की पात्रता।' }
+];
+
+const AFTER12_PATHS = [
+  { cls:'orange', title:'👨‍🏫 शिक्षक बनना — BSTC (Pre-D.El.Ed) व PTET / ITEP', tag:'राजस्थान का सबसे लोकप्रिय करियर',
+    subs:'• BSTC (2 वर्ष): 12वीं (50%, आरक्षित 45%) के बाद → REET Level-1 → कक्षा 1 से 5 के तृतीय श्रेणी अध्यापक।\n• 4-वर्षीय ITEP (B.A./B.Sc.-B.Ed) या स्नातक+B.Ed (PTET): REET Level-2 (कक्षा 6–8), 2nd Grade (9–10) व M.A./M.Sc. के बाद व्याख्याता (11–12)।',
+    who:'शिक्षण और समाज निर्माण में रुचि रखने वाले सभी संकायों (Arts/Science/Commerce) के विद्यार्थी।',
+    ahead:'राजकीय विद्यालयों में सम्मानजनक स्थायी नौकरी, उच्च वेतनमान और सुरक्षित भविष्य।' },
+  { cls:'green', title:'🩺 नर्सिंग एवं पैरामेडिकल (GNM, B.Sc. Nursing, ANM, Pharmacy)', tag:'चिकित्सा व स्वास्थ्य सेवा',
+    subs:'• B.Sc. Nursing (4 वर्ष — RUHS प्रवेश परीक्षा, 12वीं PCB अनिवार्य)\n• GNM डिप्लोमा (3 वर्ष — 12वीं किसी भी संकाय से, विज्ञान को वरीयता)\n• ANM (2 वर्ष — केवल बालिकाओं हेतु, स्वास्थ्य कार्यकर्ता)\n• D.Pharm / DMLT (लैब तकनीशियन, 2 वर्ष)।',
+    who:'रोगियों की सेवा, अस्पताल कार्य और मेडिकल क्षेत्र में शीघ्र रोजगार चाहने वाले विद्यार्थी (विशेषकर बालिकाएँ)।',
+    ahead:'राजस्थान नर्सिंग ऑफिसर, CHO, AIIMS NORCET, रेलवे/सेना नर्सिंग व निजी अस्पतालों में 100% रोजगार संभावना।' },
+  { cls:'green', title:'🌾 कृषि एवं पशुपालन (JET, कृषि पर्यवेक्षक, LSA)', tag:'ग्रामीण युवाओं का मजबूत क्षेत्र',
+    subs:'• राजस्थान JET परीक्षा → सरकारी कृषि विश्वविद्यालयों से B.Sc. (Hons.) Agriculture (4 वर्ष)\n• 12वीं कृषि पास सीधे "कृषि पर्यवेक्षक" (Agriculture Supervisor) भर्ती हेतु पात्र\n• पशुधन सहायक (LSA — 2 वर्षीय डिप्लोमा, 12वीं PCB/कृषि)।',
+    who:'12वीं कृषि विज्ञान या जीवविज्ञान के विद्यार्थी।',
+    ahead:'कृषि विभाग, पशुपालन विभाग, कृषि बैंक (NABARD/IBPS AFO), बीज/उर्वरक कंपनियाँ व उन्नत कृषि उद्यम।' },
+  { cls:'blue', title:'🎖️ रक्षा सेवाएँ एवं पुलिस (NDA, अग्निवीर, राजस्थान पुलिस)', tag:'देशसेवा व अनुशासन',
+    subs:'• NDA (UPSC — 12वीं पास, थल/वायु/नौसेना में सीधा अधिकारी; PCM वालों को तीनों सेनाएँ)\n• अग्निवीर (Army / Airforce X-Y / Navy SSR)\n• राजस्थान पुलिस कांस्टेबल (CET 12th स्तर अनिवार्य) • SSC GD / RPF / BSF / CRPF।',
+    who:'शारीरिक रूप से फिट, दौड़-खेल में सक्रिय और देश की वर्दी पहनने का सपना देखने वाले युवक-युवतियाँ।',
+    ahead:'उच्च सम्मान, शारीरिक फिटनेस, पेंशन/सेवा निधि व पूर्व सैनिक कोटे से अन्य सरकारी सेवाओं में प्राथमिकता।' },
+  { cls:'purple', title:'🏛️ राजस्थान CET (12th व स्नातक) एवं सिविल सेवाएँ', tag:'राज्य सरकार की सभी प्रमुख भर्तियाँ',
+    subs:'• CET (12th स्तर): वनपाल, लिपिक ग्रेड-II (LDC), छात्रावास अधीक्षक, राजस्थान पुलिस कांस्टेबल।\n• CET (स्नातक स्तर): पटवारी, ग्राम विकास अधिकारी (VDO), जूनियर अकाउंटेंट, प्लाटून कमांडर।\n• RPSC RAS (स्नातक बाद) व UPSC IAS/IPS।',
+    who:'सरकारी कार्यालयों में प्रशासनिक, राजस्व व पंचायत राज सेवाओं में जाने के इच्छुक सभी संकायों के विद्यार्थी।',
+    ahead:'राजस्थान सरकार की सबसे प्रतिष्ठित नौकरियाँ (तैयारी 12वीं से ही राजस्थान GK, हिंदी, गणित व कंप्यूटर से शुरू करें)।' },
+  { cls:'blue', title:'💻 कंप्यूटर व डिजिटल करियर (BCA, पॉलिटेक्निक CS, सूचना सहायक)', tag:'आधुनिक डिजिटल युग',
+    subs:'• BCA (3 वर्ष) / B.Sc. CS / PGDCA / O-Level (NIELIT) / B.Tech (CS/IT)।',
+    who:'मोबाइल, कंप्यूटर, कोडिंग, वेबसाइट बनाने और डिजिटल तकनीक में रुचि रखने वाले छात्र।',
+    ahead:'राजस्थान सूचना सहायक (IA), कंप्यूटर अनुदेशक (Basic/Senior), सॉफ्टवेयर डेवलपर, फ्रीलांसिंग व ऑनलाइन स्टार्टअप।' }
+];
+
+const GOVT_EXAMS = [
+  ['राजस्थान CET (12th स्तर)', 'RSSB (राजस्थान)', '12वीं पास (+ RS-CIT लाभदायक)', 'LDC, राजस्थान पुलिस कांस्टेबल, वनपाल, छात्रावास अधीक्षक'],
+  ['राजस्थान CET (स्नातक स्तर)', 'RSSB (राजस्थान)', 'स्नातक (BA/BSc/BCom)', 'पटवारी, ग्राम विकास अधिकारी (VDO), जूनियर अकाउंटेंट, तहसीलदार लेखा'],
+  ['REET एवं अध्यापक भर्ती (L-1 / L-2)', 'RBSE / RSSB', 'L-1: 12वीं+BSTC | L-2: स्नातक+B.Ed', 'सरकारी विद्यालयों में कक्षा 1–5 व 6–8 के अध्यापक'],
+  ['कृषि पर्यवेक्षक (Agriculture Supervisor)', 'RSSB (राजस्थान)', '12वीं (कृषि) या B.Sc. Agriculture', 'ग्राम पंचायत/ब्लॉक स्तर पर कृषि विभाग अधिकारी'],
+  ['पशुधन सहायक (LSA)', 'RSSB (राजस्थान)', '12वीं (बायो/कृषि) + 2 वर्ष AHDP डिप्लोमा', 'पशु चिकित्सालयों में राजकीय सेवा'],
+  ['नर्सिंग ऑफिसर / CHO / ANM', 'राज. चिकित्सा विभाग / AIIMS', 'B.Sc. Nursing / GNM / ANM', 'सरकारी अस्पताल, PHC, CHC व AIIMS'],
+  ['RAS एवं RTS (राज्य प्रशासनिक सेवा)', 'RPSC अजमेर', 'किसी भी विषय में स्नातक (आयु 21–40)', 'SDM, DSP, तहसीलदार, BDO व राज्य अधिकारी'],
+  ['NDA & NA परीक्षा', 'UPSC (केंद्र)', '12वीं पास (आयु 16.5–19.5 वर्ष)', 'सेना, नौसेना व वायुसेना में लेफ्टिनेंट अधिकारी'],
+  ['SSC CHSL / SSC CGL / SSC GD', 'SSC (केंद्र)', 'GD: 10वीं | CHSL: 12वीं | CGL: स्नातक', 'केंद्रीय मंत्रालय क्लर्क, इनकम टैक्स इंस्पेक्टर, अर्द्धसैनिक बल'],
+  ['रेलवे भर्ती (RRB ALP / NTPC / Group-D)', 'RRB (केंद्र)', '10वीं / ITI / 12वीं / स्नातक', 'लोको पायलट, स्टेशन मास्टर, टिकट कलेक्टर, तकनीशियन'],
+  ['बैंकिंग (IBPS Clerk / PO / SBI / RRB)', 'IBPS / SBI', 'किसी भी विषय में स्नातक', 'राष्ट्रीयकृत एवं ग्रामीण बैंकों में क्लर्क व मैनेजर']
+];
+
+const wizState = { cls:'10', interest:'TEACH' };
+
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('show'),2600);}
+function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');try{localStorage.setItem('gyanora_theme_v1',d?'dark':'light');}catch(e){}document.getElementById('themeBtn').textContent=d?'☀️ लाइट':'🌙 डार्क';}
+(function(){try{if(localStorage.getItem('gyanora_theme_v1')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ लाइट';}}catch(e){}})();
+
+function switchTab(name, btn){
+  ['c10','c12','govt','find'].forEach(t=>document.getElementById('pane-'+t).style.display=(t===name)?'block':'none');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(name==='find') renderWizard();
+}
+
+function renderCardList(id, list){
+  document.getElementById(id).innerHTML = list.map(x=>`
+    <div class="path-card ${x.cls} searchable-card">
+      <h3><span>${safe(x.title)}</span><span class="badge">${safe(x.tag)}</span></h3>
+      <div class="path-meta">
+        <div style="white-space:pre-line;"><strong>📚 विषय / प्रमुख कोर्स:</strong> ${safe(x.subs)}</div>
+        <div><strong>👤 किसके लिए उपयुक्त:</strong> ${safe(x.who)}</div>
+        <div style="color:var(--green);font-weight:700;"><strong>🚀 आगे के अवसर व नौकरी:</strong> ${safe(x.ahead)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderGovtTable(){
+  document.getElementById('govtExamTable').innerHTML = `<table>
+    <thead><tr><th>परीक्षा का नाम</th><th>आयोग / बोर्ड</th><th>न्यूनतम योग्यता</th><th>प्रमुख पद एवं अवसर</th></tr></thead>
+    <tbody>
+      ${GOVT_EXAMS.map(r=>`<tr class="searchable-card"><td><strong>${safe(r[0])}</strong></td><td>${safe(r[1])}</td><td>${safe(r[2])}</td><td>${safe(r[3])}</td></tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+function filterCards(){
+  const q = (document.getElementById('careerSearch').value || '').trim().toLowerCase();
+  document.querySelectorAll('.searchable-card').forEach(el=>{
+    el.style.display = (!q || el.textContent.toLowerCase().includes(q)) ? '' : 'none';
+  });
+}
+
+function setWiz(key, val, btn){
+  wizState[key] = val;
+  const grpId = key==='cls' ? 'wizCls' : 'wizInt';
+  document.querySelectorAll('#'+grpId+' .c-chip').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderWizard();
+}
+
+function renderWizard(){
+  const { cls, interest } = wizState;
+  const recs = [];
+  if(interest === 'TEACH'){
+    if(cls==='10') recs.push(['संकाय चयन: 11–12 में अपनी पसंद का संकाय (कला / विज्ञान / गणित) चुनें', '12वीं में अच्छे अंक लाकर सीधे BSTC (Pre-D.El.Ed) या 4-वर्षीय ITEP (B.A./B.Sc.-B.Ed) दें।']);
+    recs.push(['BSTC / Pre-D.El.Ed (2 वर्ष) → REET Level-1', '12वीं किसी भी संकाय से पास विद्यार्थी 2 वर्ष में कक्षा 1–5 के सरकारी अध्यापक बनने हेतु पात्र होते हैं।']);
+    recs.push(['PTET / 4-वर्षीय ITEP (B.A.-B.Ed / B.Sc.-B.Ed)', 'कक्षा 6–8 (L-2), 9–10 (वरिष्ठ अध्यापक) और स्नातकोत्तर के बाद व्याख्याता (स्कूल लेक्चरर) बनने का सीधा रास्ता।']);
+  } else if(interest === 'DEFENCE'){
+    if(cls==='10') recs.push(['11–12 में विज्ञान-गणित (PCM) चुनना सर्वोत्तम', 'PCM से NDA (तीनों सेनाएँ) व एयरफोर्स/नेवी के रास्ते खुलते हैं। 10वीं बाद SSC GD व अग्निवीर GD के विकल्प भी हैं।']);
+    recs.push(['NDA (UPSC) / भारतीय सेना अग्निवीर', 'सुबह नियमित दौड़ व लिखित परीक्षा (गणित, GK, अंग्रेज़ी) की तैयारी करें।']);
+    recs.push(['राजस्थान पुलिस कांस्टेबल एवं SI', 'पहले राजस्थान CET (12th / स्नातक) उत्तीर्ण करें, फिर पुलिस भर्ती की तैयारी करें।']);
+  } else if(interest === 'TECH'){
+    if(cls==='10') recs.push(['ITI (Electrician / Fitter / COPA) या 3-वर्षीय पॉलिटेक्निक डिप्लोमा', 'कम खर्च में तुरंत तकनीकी डिग्री — रेलवे (ALP/JE), बिजली विभाग व निजी उद्योगों में सीधी मांग।']);
+    if(cls==='12_SCI_MATH') recs.push(['B.Tech (JEE / REAP राजस्थान) या पॉलिटेक्निक (सीधा 2nd Year)', 'सिविल, इलेक्ट्रिकल, मैकेनिकल या कंप्यूटर इंजीनियरिंग से सरकारी JEN व सॉफ्टवेयर सेक्टर में शानदार अवसर।']);
+    recs.push(['BCA / O-Level / RS-CIT + सूचना सहायक (IA)', 'कंप्यूटर में रुचि रखने वाले किसी भी संकाय के छात्र RS-CIT, O-Level/PGDCA करके राजस्थान सूचना सहायक व कंप्यूटर अनुदेशक बन सकते हैं।']);
+  } else if(interest === 'MED'){
+    if(cls==='10') recs.push(['11–12 में जीवविज्ञान (PCB) अनिवार्य रूप से लें', 'NEET (MBBS/BAMS/BVSc), B.Sc. Nursing व फार्मेसी के लिए 12वीं में Biology जरूरी है।']);
+    if(cls==='12_SCI_BIO') recs.push(['NEET (MBBS/BAMS/BVSc) व RUHS B.Sc. Nursing (4 वर्ष)', 'सरकारी मेडिकल/नर्सिंग कॉलेज में कम फीस में श्रेष्ठ चिकित्सा करियर।']);
+    recs.push(['GNM (3 वर्ष) / ANM (बालिकाओं हेतु 2 वर्ष) / DMLT', 'शीघ्र रोजगार व सरकारी अस्पताल/CHO भर्ती के लिए उत्तम स्वास्थ्य सेवा डिप्लोमा।']);
+  } else if(interest === 'AGRI'){
+    if(cls==='10') recs.push(['11–12 में कृषि विज्ञान संकाय (Agriculture) चुनें', 'राजस्थान के अनेक सरकारी स्कूलों में कृषि संकाय उपलब्ध है — 12वीं बाद सीधा कृषि पर्यवेक्षक बन सकते हैं।']);
+    recs.push(['राजस्थान JET → B.Sc. (Hons.) Agriculture', 'सरकारी कृषि विश्वविद्यालय (जोधपुर, बीकानेर, उदयपुर, कोटा, जोबनेर) से डिग्री कर AAO, कृषि अधिकारी व बैंक AFO बनें।']);
+    recs.push(['कृषि पर्यवेक्षक व पशुधन सहायक (LSA)', '12वीं कृषि/बायो के बाद राजस्थान सरकार की सबसे तेज़ व सुरक्षित ग्रामीण सरकारी भर्तियाँ।']);
+  } else {
+    if(cls==='10') recs.push(['11–12 में कला (Arts) या वाणिज्य (Commerce) + RS-CIT', 'अभी से हिंदी, अंग्रेज़ी, गणित व राजस्थान सामान्य ज्ञान की नींव मजबूत करें।']);
+    recs.push(['राजस्थान CET (12th व स्नातक) → LDC, पटवारी, VDO, जूनियर अकाउंटेंट', 'स्नातक के साथ-साथ CET की तैयारी करें और RS-CIT कंप्यूटर प्रमाण-पत्र अवश्य प्राप्त करें।']);
+    recs.push(['RAS (RPSC) / SSC CGL / बैंकिंग (IBPS/SBI)', 'स्नातक के बाद उच्च प्रशासनिक व बैंकिंग सेवाओं के लिए NCERT व राजस्थान अध्ययन की पुस्तकें पढ़ें।']);
+  }
+
+  document.getElementById('wizResult').innerHTML = `
+    <div style="font-size:14.5px;font-weight:800;color:var(--green);margin-bottom:9px;">✅ आपके लिए सर्वोत्तम करियर रोडमैप (${recs.length} अनुशंसित विकल्प):</div>
+    <div class="grid-3">
+      ${recs.map((r,i)=>`<div class="path-card ${i===0?'orange':(i===1?'green':'blue')}">
+        <h3><span>${i+1}. ${safe(r[0])}</span></h3>
+        <div class="path-meta">${safe(r[1])}</div>
+      </div>`).join('')}
+    </div>
+    <div style="margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--sky);font-size:12.4px;font-weight:700;">
+      💡 <strong>अतिरिक्त सलाह (राजस्थान सरकारी स्कूल विद्यार्थियों हेतु):</strong> राजस्थान सरकार की <em>मुख्यमंत्री अनुप्रति कोचिंग योजना</em>, <em>कालीबाई भील मेधावी छात्रा स्कूटी योजना</em>, <em>गार्गी पुरस्कार</em> और <em>पोस्ट मैट्रिक छात्रवृत्ति</em> का लाभ अवश्य लें (Gyanora के "सरकारी शिक्षा योजनाएँ" टूल में पात्रता देखें)।
+    </div>
+  `;
+}
+
+function shareCareerWa(){
+  const txt = `🧭 *कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका (सरल हिंदी में)*\n• 10वीं बाद: संकाय चयन, ITI, पॉलिटेक्निक, RS-CIT, अग्निवीर\n• 12वीं बाद: BSTC/PTET (शिक्षक), कृषि (JET/पर्यवेक्षक), नर्सिंग (GNM/B.Sc.), NDA/पुलिस, राजस्थान CET\n• इंटरैक्टिव "मेरा करियर खोजें" विज़ार्ड के साथ!\n🔗 https://gyanora.github.io/tools/career-guide-10-12.html`;
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  renderCardList('after10Streams', AFTER10_STREAMS);
+  renderCardList('after10Tech', AFTER10_TECH);
+  renderCardList('after12Paths', AFTER12_PATHS);
+  renderGovtTable();
+  renderWizard();
+});
+</script>
+</body>
+</html>

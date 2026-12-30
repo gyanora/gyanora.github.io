@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/exam-seating-plan.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/exam-seating-plan.png">
+<link rel="apple-touch-icon" href="./icons/exam-seating-plan.png">
+<title>परीक्षा बैठक व्यवस्था प्लानर (Exam Seating Plan) | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--purple:#7C3AED;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 60%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;box-shadow:0 4px 16px rgba(9,26,58,.22);}
+.topbar-in{max-width:1220px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#FF6B00,#F59E0B);display:grid;place-items:center;font-size:20px;flex-shrink:0;}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.25;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn-navy{background:var(--navy);color:#fff;}.btn-blue{background:var(--blue);color:#fff;}.btn-orange{background:var(--orange);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.32);}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;}
+
+main{max-width:1220px;width:100%;margin:auto;padding:16px 14px 48px;flex:1;}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.tab-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;transition:.15s;}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 5px 14px rgba(15,43,91,.2);}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 11px;font-size:16.5px;color:var(--royal);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.8px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+input[type="text"],input[type="number"],input[type="date"],select{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;outline:none;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:10px 0 14px;}
+.stat-box{background:var(--sky);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:11px;padding:9px 12px;}
+.stat-box small{display:block;font-size:11px;color:var(--muted);font-weight:700;}
+.stat-box strong{display:block;font-size:18px;color:var(--navy);margin-top:2px;}
+body.dark .stat-box strong{color:#FDE68A;}
+
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12.4px;}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:center;}
+th{background:var(--navy);color:#fff;}
+
+/* Printable Sheets */
+.print-sheet{background:#fff;color:#0F172A;border:2px solid #0F2B5B;border-radius:10px;padding:15px 17px;margin-bottom:18px;}
+.print-sheet th{background:#0F2B5B;color:#fff;font-size:11.5px;}
+.print-sheet td{border:1px solid #334155;color:#0F172A;font-size:11.8px;}
+.board-banner{background:#0F2B5B;color:#fff;text-align:center;font-size:12px;font-weight:800;padding:4px;border-radius:6px;margin:8px 0;letter-spacing:.5px;}
+.bench-cell{padding:5px !important;vertical-align:top;min-width:115px;}
+.seat-pill{display:inline-block;padding:2px 6px;border-radius:5px;font-weight:800;font-size:11.4px;margin:2px;border:1px solid rgba(0,0,0,.15);}
+.cls-c0{background:#DBEAFE;color:#1E3A8A;}
+.cls-c1{background:#DCFCE7;color:#14532D;}
+.cls-c2{background:#FEF3C7;color:#92400E;}
+.cls-c3{background:#FCE7F3;color:#831843;}
+.cls-c4{background:#EDE9FE;color:#4C1D95;}
+.cls-c5{background:#FFEDD5;color:#9A3412;}
+.seat-empty{background:#F1F5F9;color:#94A3B8;font-style:italic;}
+.sign-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px;text-align:center;font-size:11.8px;font-weight:700;}
+.sign-line{border-top:1.5px solid #0F172A;padding-top:4px;}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:15px 14px;border-top:3px solid var(--orange);font-size:12.5px;}
+
+@media(max-width:820px){.grid-2,.grid-4{grid-template-columns:1fr;}}
+@media print{
+  @page{size:A4 portrait;margin:8mm;}
+  .no-print,.topbar,.tabs,footer{display:none !important;}
+  body{background:#fff !important;color:#000 !important;}
+  main{max-width:100% !important;padding:0 !important;}
+  .print-sheet{page-break-after:always;break-after:page;border:1.5px solid #0F2B5B !important;margin:0 0 8mm !important;}
+  .print-sheet:last-child{page-break-after:auto;break-after:auto;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">🪑</div>
+      <div>
+        <h1>परीक्षा बैठक व्यवस्था प्लानर (Exam Seating Plan)</h1>
+        <small>ऑटोमैटिक सीटिंग चार्ट (एंटी-चीटिंग मिश्रित) • कमरावार छात्र संख्या सारणी • कक्ष वीक्षक व विद्यार्थी उपस्थिति पत्रक</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="exportSeatingExcel()">📊 Excel डाउनलोड</button>
+      <button type="button" class="btn btn-red btn-sm" onclick="window.print()">🖨️ A4 प्रिंट / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs no-print">
+    <button type="button" class="tab-btn active" id="tbSetup" onclick="switchTab('setup', this)">⚙️ 1. परीक्षा, कमरे व रोल नंबर सेटअप</button>
+    <button type="button" class="tab-btn" id="tbChart" onclick="switchTab('chart', this)">🪑 2. कमरावार सीटिंग चार्ट (दरवाज़े पर चिपकाने हेतु)</button>
+    <button type="button" class="tab-btn" id="tbSum" onclick="switchTab('sum', this)">📊 3. कमरावार छात्र संख्या सारणी (मास्टर)</button>
+    <button type="button" class="tab-btn" id="tbAtt" onclick="switchTab('att', this)">📋 4. कक्ष वीक्षक व विद्यार्थी उपस्थिति पत्रक</button>
+  </div>
+
+  <!-- TAB 1: SETUP -->
+  <section id="pane-setup">
+    <div class="card">
+      <h2>
+        <span>🏫 विद्यालय एवं परीक्षा विवरण</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-orange btn-sm" onclick="generateSeating(true)">⚡ सीटिंग प्लान जनरेट करें</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetDefaults()">↺ डिफ़ॉल्ट लोड</button>
+        </span>
+      </h2>
+      <div class="grid-4">
+        <div class="field"><label>विद्यालय का नाम *</label><input type="text" id="exSchool" value="राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी, रावनियाना" oninput="saveAndGen()"></div>
+        <div class="field"><label>परीक्षा का नाम</label><input type="text" id="exName" value="वार्षिक परीक्षा 2026-27" oninput="saveAndGen()"></div>
+        <div class="field"><label>दिनांक / पारी</label><input type="text" id="exDate" value="प्रथम पारी (प्रातः 08:30 से 11:45)" oninput="saveAndGen()"></div>
+        <div class="field">
+          <label>बैठने की व्यवस्था (Mixing Mode)</label>
+          <select id="exMode" onchange="saveAndGen()">
+            <option value="ALT_BENCH" selected>🛡️ एंटी-चीटिंग मिश्रित (एक बेंच पर 2 अलग कक्षाएँ)</option>
+            <option value="ALT_COL">♟️ कॉलमवार अलग कक्षाएँ (कॉलम 1 = कक्ष A, कॉलम 2 = कक्ष B)</option>
+            <option value="SEQ">📋 क्रमानुसार (एक के बाद एक)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stat-grid" id="capStats"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>
+          <span>🚪 परीक्षा कक्ष (Rooms) व क्षमता</span>
+          <button type="button" class="btn btn-blue btn-sm" onclick="addRoom()">➕ नया कक्ष जोड़ें</button>
+        </h2>
+        <div class="tbl-wrap" id="roomsTbl"></div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>🎓 कक्षाएँ व रोल नंबर रेंज</span>
+          <button type="button" class="btn btn-green btn-sm" onclick="addClass()">➕ नई कक्षा जोड़ें</button>
+        </h2>
+        <div class="tbl-wrap" id="classesTbl"></div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;font-weight:700;">💡 यदि कोई रोल नंबर अनुपस्थित/हटाना हो, तो "छोड़ें (Skip)" बॉक्स में कॉमा से लिखें (जैसे: 605, 612)।</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: VISUAL ROOM-WISE SEATING CHART -->
+  <section id="pane-chart" style="display:none;">
+    <div id="chartOutput"></div>
+  </section>
+
+  <!-- TAB 3: MASTER ROOM SUMMARY TABLE -->
+  <section id="pane-sum" style="display:none;">
+    <div id="sumOutput"></div>
+  </section>
+
+  <!-- TAB 4: INVIGILATOR & STUDENT ATTENDANCE SHEETS -->
+  <section id="pane-att" style="display:none;">
+    <div id="attOutput"></div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  परीक्षा बैठक व्यवस्था प्लानर (Exam Seating Plan) • Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_SEAT = 'gyanora_exam_seating_v1';
+
+let rooms = [
+  { name:'कक्ष सं. 01', rows:4, cols:3, perBench:2, invig:'श्री फकरुदीन (अध्यापक)' },
+  { name:'कक्ष सं. 02', rows:4, cols:3, perBench:2, invig:'श्री रामनिवास (वरिष्ठ अध्यापक)' },
+  { name:'कक्ष सं. 03', rows:4, cols:3, perBench:2, invig:'श्रीमती सुमन देवी (अध्यापिका)' }
+];
+
+let classes = [
+  { name:'कक्षा 6', start:601, end:622, skip:'' },
+  { name:'कक्षा 7', start:701, end:720, skip:'' },
+  { name:'कक्षा 8', start:801, end:824, skip:'' }
+];
+
+let lastPlan = null;
+
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>t.classList.remove('show'),2800);}
+function toggleTheme(){document.body.classList.toggle('dark');const d=document.body.classList.contains('dark');try{localStorage.setItem('gyanora_theme_v1',d?'dark':'light');}catch(e){}document.getElementById('themeBtn').textContent=d?'☀️ लाइट':'🌙 डार्क';}
+(function(){try{if(localStorage.getItem('gyanora_theme_v1')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ लाइट';}}catch(e){}})();
+
+function switchTab(name, btn){
+  ['setup','chart','sum','att'].forEach(t=>document.getElementById('pane-'+t).style.display=(t===name)?'block':'none');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(name!=='setup') generateSeating(false);
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(LS_SEAT, JSON.stringify({
+      exSchool:document.getElementById('exSchool').value,
+      exName:document.getElementById('exName').value,
+      exDate:document.getElementById('exDate').value,
+      exMode:document.getElementById('exMode').value,
+      rooms, classes
+    }));
+  }catch(e){}
+}
+
+function saveAndGen(){ saveState(); generateSeating(false); }
+
+function addRoom(){
+  rooms.push({ name:`कक्ष सं. 0${rooms.length+1}`, rows:4, cols:3, perBench:2, invig:'कक्ष वीक्षक' });
+  renderEditors(); saveAndGen();
+}
+function delRoom(i){
+  if(rooms.length<=1){showToast('कम से कम 1 कक्ष आवश्यक है');return;}
+  rooms.splice(i,1); renderEditors(); saveAndGen();
+}
+function updRoom(i,k,v){
+  rooms[i][k] = ['rows','cols','perBench'].includes(k) ? Math.max(1, Number(v)||1) : v;
+  saveAndGen();
+}
+
+function addClass(){
+  const n = classes.length + 1;
+  classes.push({ name:`कक्षा ${n}`, start:n*100+1, end:n*100+15, skip:'' });
+  renderEditors(); saveAndGen();
+}
+function delClass(i){
+  if(classes.length<=1){showToast('कम से कम 1 कक्षा आवश्यक है');return;}
+  classes.splice(i,1); renderEditors(); saveAndGen();
+}
+function updClass(i,k,v){
+  classes[i][k] = ['start','end'].includes(k) ? (Number(v)||0) : v;
+  saveAndGen();
+}
+
+function renderEditors(){
+  document.getElementById('roomsTbl').innerHTML = `<table>
+    <thead><tr><th>कक्ष नाम</th><th>कतार (Rows)</th><th>कॉलम (Cols)</th><th>छात्र/बेंच</th><th>क्षमता</th><th>कक्ष वीक्षक</th><th>✕</th></tr></thead>
+    <tbody>
+      ${rooms.map((r,i)=>`<tr>
+        <td><input type="text" value="${safe(r.name)}" style="min-width:85px;" oninput="updRoom(${i},'name',this.value)"></td>
+        <td><input type="number" value="${r.rows}" min="1" max="15" style="width:54px;" oninput="updRoom(${i},'rows',this.value)"></td>
+        <td><input type="number" value="${r.cols}" min="1" max="8" style="width:54px;" oninput="updRoom(${i},'cols',this.value)"></td>
+        <td><select style="width:56px;" onchange="updRoom(${i},'perBench',this.value)"><option value="1" ${r.perBench===1?'selected':''}>1</option><option value="2" ${r.perBench===2?'selected':''}>2</option></select></td>
+        <td><strong>${r.rows*r.cols*r.perBench}</strong></td>
+        <td><input type="text" value="${safe(r.invig)}" style="min-width:120px;" oninput="updRoom(${i},'invig',this.value)"></td>
+        <td><button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="delRoom(${i})">✕</button></td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+
+  document.getElementById('classesTbl').innerHTML = `<table>
+    <thead><tr><th>कक्षा</th><th>रोल नं. से</th><th>रोल नं. तक</th><th>छोड़ें (Skip)</th><th>संख्या</th><th>✕</th></tr></thead>
+    <tbody>
+      ${classes.map((c,i)=>{
+        const cnt = getClassRolls(c, i).length;
+        return `<tr>
+          <td><input type="text" value="${safe(c.name)}" style="min-width:74px;" oninput="updClass(${i},'name',this.value)"></td>
+          <td><input type="number" value="${c.start}" style="width:70px;" oninput="updClass(${i},'start',this.value)"></td>
+          <td><input type="number" value="${c.end}" style="width:70px;" oninput="updClass(${i},'end',this.value)"></td>
+          <td><input type="text" value="${safe(c.skip)}" placeholder="605,612" style="width:78px;" oninput="updClass(${i},'skip',this.value)"></td>
+          <td><strong>${cnt}</strong></td>
+          <td><button type="button" class="btn btn-red btn-sm" style="padding:3px 7px;" onclick="delClass(${i})">✕</button></td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  </table>`;
+}
+
+function getClassRolls(c, clsIdx){
+  const skips = new Set(String(c.skip||'').split(/[,\s]+/).map(x=>Number(x.trim())).filter(Boolean));
+  const arr = [];
+  const s = Number(c.start)||0, e = Number(c.end)||0;
+  if(e >= s && e - s <= 500){
+    for(let r=s; r<=e; r++){
+      if(!skips.has(r)) arr.push({ roll:r, clsName:c.name, clsIdx });
+    }
+  }
+  return arr;
+}
+
+function generateSeating(jumpToChart){
+  const mode = document.getElementById('exMode').value;
+  const queues = classes.map((c, i)=>getClassRolls(c, i));
+  const totalStudents = queues.reduce((s, q)=>s+q.length, 0);
+  const totalCap = rooms.reduce((s, r)=>s + r.rows*r.cols*r.perBench, 0);
+
+  // Build ordered student stream according to anti-cheating mixing mode
+  const flatSeq = [];
+  if(mode === 'SEQ'){
+    queues.forEach(q=>flatSeq.push(...q));
+  }
+
+  // Helper to pop next student preferring a class different from `avoidClsIdx`
+  function popFromQueues(avoidClsIdx){
+    // Sort non-empty queues by remaining count descending so largest class gets paired evenly
+    const avail = queues.map((q, idx)=>({ idx, len:q.length })).filter(x=>x.len>0).sort((a,b)=>b.len-a.len);
+    if(!avail.length) return null;
+    if(avoidClsIdx !== null && avoidClsIdx !== undefined){
+      const diff = avail.find(x=>x.idx !== avoidClsIdx);
+      if(diff) return queues[diff.idx].shift();
+    }
+    return queues[avail[0].idx].shift();
+  }
+
+  let seqPtr = 0;
+  const roomPlans = [];
+  rooms.forEach((rm, rIdx)=>{
+    const grid = []; // rows x cols, each cell = array of seats
+    const roomStudents = [];
+    const clsBreakdown = {};
+    for(let r=0; r<rm.rows; r++){
+      const rowArr = [];
+      for(let c=0; c<rm.cols; c++){
+        const bench = [];
+        let lastClsOnBench = null;
+        for(let s=0; s<rm.perBench; s++){
+          let st = null;
+          if(mode === 'SEQ'){
+            st = seqPtr < flatSeq.length ? flatSeq[seqPtr++] : null;
+          } else if(mode === 'ALT_COL'){
+            const prefIdx = (c + s) % classes.length;
+            if(queues[prefIdx] && queues[prefIdx].length) st = queues[prefIdx].shift();
+            else st = popFromQueues(lastClsOnBench);
+          } else {
+            // ALT_BENCH: seat 0 picks largest queue (different from previous row same col if possible), seat 1 picks different class!
+            const prevRowCls = (r > 0 && grid[r-1][c][s]) ? grid[r-1][c][s].clsIdx : null;
+            st = popFromQueues(s === 0 ? prevRowCls : lastClsOnBench);
+          }
+          if(st){
+            lastClsOnBench = st.clsIdx;
+            bench.push(st);
+            roomStudents.push({ ...st, bench:`R${r+1}-C${c+1}` });
+            if(!clsBreakdown[st.clsName]) clsBreakdown[st.clsName] = [];
+            clsBreakdown[st.clsName].push(st.roll);
+          } else {
+            bench.push(null);
+          }
+        }
+        rowArr.push(bench);
+      }
+      grid.push(rowArr);
+    }
+    roomPlans.push({ room:rm, rIdx, grid, roomStudents, clsBreakdown });
+  });
+
+  const placed = roomPlans.reduce((s, rp)=>s+rp.roomStudents.length, 0);
+  const unplaced = totalStudents - placed;
+  lastPlan = { roomPlans, totalStudents, totalCap, placed, unplaced };
+
+  // Render Capacity Stats
+  document.getElementById('capStats').innerHTML = `
+    <div class="stat-box"><small>कुल परीक्षार्थी (Students)</small><strong>${totalStudents}</strong></div>
+    <div class="stat-box"><small>कुल कक्ष क्षमता (Seats)</small><strong>${totalCap}</strong></div>
+    <div class="stat-box" style="border-left-color:#15803D;"><small>आवंटित सीटें (Seated)</small><strong style="color:#15803D;">${placed}</strong></div>
+    <div class="stat-box" style="border-left-color:${unplaced>0?'#DC2626':'#2563EB'};"><small>${unplaced>0?'⚠️ कम पड़ रही सीटें':'खाली बची सीटें'}</small><strong style="color:${unplaced>0?'#DC2626':'#2563EB'};">${unplaced>0?unplaced:(totalCap-placed)}</strong></div>
+  `;
+
+  renderOutputs();
+  if(jumpToChart){
+    switchTab('chart', document.getElementById('tbChart'));
+    showToast(unplaced>0 ? `⚠️ ${unplaced} विद्यार्थियों के लिए और कक्ष जोड़ें!` : `✅ ${placed} विद्यार्थियों की बैठक व्यवस्था तैयार!`);
+  }
+}
+
+function renderOutputs(){
+  if(!lastPlan) return;
+  const sch = document.getElementById('exSchool').value;
+  const exName = document.getElementById('exName').value;
+  const exDate = document.getElementById('exDate').value;
+
+  // 1. Room-wise Visual Seating Charts
+  document.getElementById('chartOutput').innerHTML = lastPlan.roomPlans.map(rp=>{
+    const clsSumm = Object.entries(rp.clsBreakdown).map(([cn, rolls])=>`<strong>${safe(cn)}:</strong> ${rolls.length} (${Math.min(...rolls)}–${Math.max(...rolls)})`).join(' &nbsp;|&nbsp; ');
+    return `<div class="print-sheet">
+      <div style="text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:6px;margin-bottom:8px;">
+        <div style="font-size:16px;font-weight:800;color:#0F2B5B;">${safe(sch)}</div>
+        <div style="font-size:13px;font-weight:800;color:#B45309;">${safe(exName)} — बैठक व्यवस्था चार्ट • ${safe(rp.room.name)}</div>
+        <div style="font-size:11.8px;color:#334155;">${safe(exDate)} • कुल परीक्षार्थी: <strong>${rp.roomStudents.length}</strong> / ${rp.room.rows*rp.room.cols*rp.room.perBench} • कक्ष वीक्षक: <strong>${safe(rp.room.invig)}</strong></div>
+      </div>
+      <div style="font-size:11.8px;background:#F8FAFC;border:1px solid #CBD5E1;padding:5px 9px;border-radius:6px;margin-bottom:7px;">${clsSumm || 'कोई परीक्षार्थी आवंटित नहीं'}</div>
+      <div class="board-banner">⬛ श्यामपट्ट (BLACKBOARD) एवं वीक्षक मेज़ (TEACHER DESK) ⬛</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:55px;">कतार</th>${Array.from({length:rp.room.cols},(_,c)=>`<th>कॉलम ${c+1}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${rp.grid.map((row, r)=>`<tr>
+              <td><strong>कतार ${r+1}</strong></td>
+              ${row.map(bench=>`<td class="bench-cell">
+                ${bench.map(st=>st ? `<span class="seat-pill cls-c${st.clsIdx%6}">${safe(st.clsName)} • <b>${st.roll}</b></span>` : `<span class="seat-pill seat-empty">खाली</span>`).join(' ')}
+              </td>`).join('')}
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div class="sign-row">
+        <div><div class="sign-line">कक्ष वीक्षक (${safe(rp.room.invig)})</div></div>
+        <div><div class="sign-line">परीक्षा प्रभारी</div></div>
+        <div><div class="sign-line">संस्था प्रधान / केंद्राधीक्षक</div></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // 2. Master Room-wise Summary Table
+  const clsNames = classes.map(c=>c.name);
+  document.getElementById('sumOutput').innerHTML = `<div class="print-sheet">
+    <div style="text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:7px;margin-bottom:10px;">
+      <div style="font-size:17px;font-weight:800;color:#0F2B5B;">${safe(sch)}</div>
+      <div style="font-size:13.5px;font-weight:800;color:#B45309;">${safe(exName)} — कमरावार छात्र संख्या सारणी (Master Seating Summary)</div>
+      <div style="font-size:11.8px;color:#334155;">${safe(exDate)} • कुल कक्ष: ${rooms.length} • कुल आवंटित परीक्षार्थी: ${lastPlan.placed}</div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>क्र.</th><th>कक्ष का नाम</th><th>क्षमता</th>${clsNames.map(cn=>`<th>${safe(cn)} (रोल नं.)</th>`).join('')}<th>कुल छात्र</th><th>नियुक्त कक्ष वीक्षक</th></tr>
+        </thead>
+        <tbody>
+          ${lastPlan.roomPlans.map((rp, i)=>`<tr>
+            <td>${i+1}</td>
+            <td><strong>${safe(rp.room.name)}</strong></td>
+            <td>${rp.room.rows*rp.room.cols*rp.room.perBench}</td>
+            ${clsNames.map(cn=>{
+              const arr = rp.clsBreakdown[cn] || [];
+              return `<td>${arr.length ? `<strong>${arr.length}</strong><br><small>(${Math.min(...arr)}–${Math.max(...arr)})</small>` : '—'}</td>`;
+            }).join('')}
+            <td><strong style="color:#15803D;">${rp.roomStudents.length}</strong></td>
+            <td style="text-align:left;">${safe(rp.room.invig)}</td>
+          </tr>`).join('')}
+          <tr style="background:#EAF1FF;font-weight:800;">
+            <td colspan="2"><strong>महायोग (Total)</strong></td>
+            <td><strong>${lastPlan.totalCap}</strong></td>
+            ${clsNames.map(cn=>{
+              const sumC = lastPlan.roomPlans.reduce((s,rp)=>s+(rp.clsBreakdown[cn]?rp.clsBreakdown[cn].length:0),0);
+              return `<td><strong>${sumC}</strong></td>`;
+            }).join('')}
+            <td><strong style="color:#0F2B5B;font-size:14px;">${lastPlan.placed}</strong></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sign-row">
+      <div><div class="sign-line">बैठक व्यवस्था प्रभारी</div></div>
+      <div><div class="sign-line">परीक्षा प्रभारी</div></div>
+      <div><div class="sign-line">संस्था प्रधान (सील व हस्ताक्षर)</div></div>
+    </div>
+  </div>`;
+
+  // 3. Room-wise Invigilator & Student Attendance Sheets
+  document.getElementById('attOutput').innerHTML = lastPlan.roomPlans.map(rp=>`
+    <div class="print-sheet">
+      <div style="text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:6px;margin-bottom:8px;">
+        <div style="font-size:16px;font-weight:800;color:#0F2B5B;">${safe(sch)}</div>
+        <div style="font-size:13px;font-weight:800;color:#B45309;">${safe(exName)} — परीक्षार्थी एवं कक्ष वीक्षक उपस्थिति पत्रक (${safe(rp.room.name)})</div>
+        <div style="font-size:11.6px;">दिनांक: _______________ • विषय: _______________________ • कक्ष वीक्षक: <strong>${safe(rp.room.invig)}</strong></div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th style="width:36px;">क्र.</th><th style="width:72px;">कक्षा</th><th style="width:76px;">रोल नं.</th><th style="width:65px;">सीट</th><th>विद्यार्थी का नाम</th><th style="width:95px;">उत्तर-पुस्तिका क्र.</th><th style="width:75px;">उपस्थिति (P/A)</th><th style="width:110px;">विद्यार्थी हस्ताक्षर</th></tr></thead>
+          <tbody>
+            ${rp.roomStudents.map((st, idx)=>`<tr>
+              <td>${idx+1}</td>
+              <td><strong>${safe(st.clsName)}</strong></td>
+              <td><strong>${st.roll}</strong></td>
+              <td>${st.bench}</td>
+              <td></td><td></td><td></td><td></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;font-weight:700;background:#F8FAFC;border:1px solid #94A3B8;padding:6px 10px;border-radius:6px;">
+        <span>कुल आवंटित: ${rp.roomStudents.length}</span>
+        <span>कुल उपस्थित (P): ______</span>
+        <span>कुल अनुपस्थित (A): ______</span>
+        <span>अनुपस्थित रोल नं.: ___________________________</span>
+      </div>
+      <div class="sign-row">
+        <div><div class="sign-line">कक्ष वीक्षक हस्ताक्षर<br>(${safe(rp.room.invig)})</div></div>
+        <div><div class="sign-line">परीक्षा प्रभारी हस्ताक्षर</div></div>
+        <div><div class="sign-line">संस्था प्रधान / केंद्राधीक्षक</div></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function exportSeatingExcel(){
+  generateSeating(false);
+  const content = document.getElementById('sumOutput').innerHTML + '<br>' + document.getElementById('chartOutput').innerHTML;
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;}th,td{border:1px solid #333;padding:5px;}th{background:#0F2B5B;color:#fff;}</style></head><body>${content}</body></html>`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF'+html],{type:'application/vnd.ms-excel;charset=utf-8'}));
+  a.download = 'Exam-Seating-Plan.xls';
+  a.click();
+  showToast('📊 बैठक व्यवस्था Excel डाउनलोड हो गई ✓');
+}
+
+function resetDefaults(){
+  try{localStorage.removeItem(LS_SEAT);}catch(e){}
+  location.reload();
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  try{
+    const saved = JSON.parse(localStorage.getItem(LS_SEAT)||'null');
+    if(saved && typeof saved==='object'){
+      ['exSchool','exName','exDate','exMode'].forEach(k=>{if(saved[k]) document.getElementById(k).value=saved[k];});
+      if(Array.isArray(saved.rooms) && saved.rooms.length) rooms = saved.rooms;
+      if(Array.isArray(saved.classes) && saved.classes.length) classes = saved.classes;
+    }
+  }catch(e){}
+  renderEditors();
+  generateSeating(false);
+});
+</script>
+</body>
+</html>

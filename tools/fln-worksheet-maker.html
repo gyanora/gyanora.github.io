@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/fln-worksheet-maker.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/fln-worksheet-maker.png">
+<link rel="apple-touch-icon" href="./icons/fln-worksheet-maker.png">
+<title>FLN / RKSMBK 10-वर्कबुक सेट व रैंडम A4 वर्कशीट मेकर (कक्षा 1–5) | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--purple:#7C3AED;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{
+  --bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.48;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 60%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;box-shadow:0 4px 16px rgba(9,26,58,.22);}
+.topbar-in{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#FF6B00,#F59E0B);display:grid;place-items:center;font-size:20px;flex-shrink:0;}
+.brand h1{margin:0;font-size:16.5px;font-weight:800;line-height:1.25;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;}
+.btn:hover:not(:disabled){opacity:.93;transform:translateY(-1px);}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-orange{background:var(--orange);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-purple{background:var(--purple);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.32);}
+.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:8px;}
+
+main{max-width:1180px;width:100%;margin:auto;padding:16px 14px 48px;flex:1;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 11px;font-size:16.5px;color:var(--royal);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.8px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+input[type="text"],input[type="date"],select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13.2px;outline:none;}
+.topic-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;}
+.t-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;border:1.4px solid var(--line);background:var(--sky);color:var(--navy);font-size:12px;font-weight:700;cursor:pointer;}
+body.dark .t-chip{color:#E2E8F0;}
+.t-chip input{width:auto;accent-color:var(--orange);}
+
+.wb-nav{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:9px 12px;background:var(--sky);border:1.5px solid var(--line);border-left:5px solid var(--orange);border-radius:11px;margin-bottom:14px;}
+.wb-nav a{padding:4px 9px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:11.8px;font-weight:800;color:var(--navy);}
+.wb-nav a:hover{background:var(--navy);color:#fff;border-color:var(--orange);}
+body.dark .wb-nav a{color:#FDE68A;}
+
+/* Printable Workbook Cover Page */
+.wb-cover{
+  background:#fff;color:#0F172A;border:3px double #0F2B5B;border-radius:12px;
+  padding:22px 24px;margin:0 auto 20px;max-width:794px;box-shadow:0 8px 26px rgba(15,43,91,.12);
+}
+.wb-tribar{height:7px;background:linear-gradient(90deg,#FF6B00 0%,#FF6B00 33%,#FFFFFF 33%,#FFFFFF 66%,#15803D 66%,#15803D 100%);border:1px solid #CBD5E1;border-radius:4px;margin-bottom:14px;}
+.wb-cover-head{text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:12px;margin-bottom:14px;}
+.wb-cover-head .dept{font-size:12.5px;font-weight:700;color:#475569;}
+.wb-cover-head .sch{font-size:20px;font-weight:800;color:#0F2B5B;margin:3px 0;}
+.wb-cover-pill{display:inline-block;margin-top:8px;background:#0F2B5B;color:#fff;padding:6px 20px;border-radius:999px;font-size:14.5px;font-weight:800;border:2.5px solid #FF6B00;}
+.wb-bio-box{display:grid;grid-template-columns:repeat(2,1fr);gap:9px 14px;background:#F8FAFC;border:1.5px solid #0F2B5B;border-radius:9px;padding:12px 14px;font-size:13px;font-weight:700;margin-bottom:14px;}
+.wb-idx-tbl{width:100%;border-collapse:collapse;font-size:12.2px;margin-top:8px;}
+.wb-idx-tbl th,.wb-idx-tbl td{border:1px solid #334155;padding:6px 7px;text-align:center;color:#0F172A;}
+.wb-idx-tbl th{background:#0F2B5B;color:#fff;}
+
+/* Printable A4 Worksheet Sheet */
+.ws-sheet{
+  background:#fff;color:#0F172A;border:2px solid #0F2B5B;border-radius:10px;
+  padding:15px 17px;margin:0 auto 18px;max-width:794px;box-shadow:0 6px 24px rgba(15,43,91,.1);
+}
+.ws-head{border-bottom:2px solid #0F2B5B;padding-bottom:7px;margin-bottom:9px;text-align:center;}
+.ws-head .sch{font-size:16.5px;font-weight:800;color:#0F2B5B;}
+.ws-head .sub{font-size:12.8px;font-weight:800;color:#B45309;margin-top:2px;}
+.ws-bio{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;font-size:12px;font-weight:700;background:#F8FAFC;border:1px solid #94A3B8;border-radius:7px;padding:6px 10px;margin-bottom:10px;}
+.ws-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.ws-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.ws-q{border:1px dashed #64748B;border-radius:8px;padding:8px 9px;font-size:12.6px;background:#fff;break-inside:avoid;}
+.ws-qnum{display:inline-block;background:#0F2B5B;color:#fff;font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:4px;margin-right:5px;}
+.ws-tag{float:right;font-size:9.8px;font-weight:800;padding:1px 5px;border-radius:4px;background:#EAF1FF;color:#123B80;}
+.ws-ans-box{margin-top:6px;border-bottom:1.5px dotted #334155;min-height:20px;font-size:11.6px;color:#475569;}
+.ws-vert-math{font-family:"Courier New",monospace;font-size:14.5px;font-weight:800;display:inline-block;text-align:right;line-height:1.2;margin:3px 0 0 18px;border-bottom:2px solid #0F172A;padding-bottom:2px;}
+
+/* Consolidated Answer Key Sheet */
+.ws-key-sheet{background:#F0FDF4;border:2px solid #15803D;border-radius:10px;padding:14px 16px;margin:0 auto 18px;max-width:794px;color:#0F172A;}
+.ws-key-block{background:#fff;border:1px solid #86EFAC;border-radius:8px;padding:9px 11px;margin-top:10px;break-inside:avoid;}
+.ws-key-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:5px;font-size:11.6px;margin-top:6px;}
+.ws-key-item{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:5px;padding:3px 6px;font-weight:700;}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:15px 14px;border-top:3px solid var(--orange);font-size:12.5px;}
+
+@media(max-width:820px){.grid-3,.grid-4,.ws-bio,.wb-bio-box,.ws-grid-2,.ws-grid-3{grid-template-columns:1fr;}}
+@media print{
+  @page{size:A4 portrait;margin:8mm;}
+  .no-print,.topbar,.wb-nav,footer{display:none !important;}
+  body{background:#fff !important;color:#000 !important;}
+  main{max-width:100% !important;padding:0 !important;margin:0 !important;}
+  .wb-cover,.ws-sheet,.ws-key-sheet{box-shadow:none !important;max-width:100% !important;margin:0 0 8mm !important;page-break-after:always;break-after:page;}
+  .ws-key-sheet:last-child,.ws-sheet:last-child{page-break-after:auto;break-after:auto;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">📝</div>
+      <div>
+        <h1>FLN / RKSMBK 10-वर्कबुक सेट व रैंडम A4 वर्कशीट मेकर</h1>
+        <small>कक्षा 1–5 • गणित (जोड़, बाकी, गुणा, भाग, स्थानीय मान, पहाड़े), हिंदी व अंग्रेज़ी • 1 क्लिक में 10 कार्यपत्रक वर्कबुक + कवर पेज + उत्तर-कुंजी</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ A4 प्रिंट / PDF</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card no-print">
+    <h2>
+      <span>⚙️ FLN / RKSMBK वर्कबुक एवं कार्यपत्रक सेटिंग</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-purple btn-sm" onclick="quickMake10Workbook()">📚 10 वर्कबुक सेट बनाएँ (1 क्लिक)</button>
+        <button type="button" class="btn btn-orange btn-sm" onclick="generateWorksheets()">🎲 नए रैंडम प्रश्न बनाएँ</button>
+        <button type="button" class="btn btn-red btn-sm" onclick="window.print()">🖨️ संपूर्ण वर्कबुक A4 प्रिंट / PDF</button>
+      </span>
+    </h2>
+    <div class="grid-4">
+      <div class="field"><label>विद्यालय का नाम</label><input type="text" id="wsSchool" value="राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी, रावनियाना" oninput="generateWorksheets()"></div>
+      <div class="field">
+        <label>कक्षा (FLN / RKSMBK स्तर)</label>
+        <select id="wsClass" onchange="generateWorksheets()">
+          <option value="1">कक्षा 1 (बुनियादी स्तर • पहाड़े 2–5)</option>
+          <option value="2">कक्षा 2 (प्राथमिक स्तर • पहाड़े 2–10)</option>
+          <option value="3" selected>कक्षा 3 (RKSMBK स्तर • पहाड़े 4–12)</option>
+          <option value="4">कक्षा 4 (RKSMBK स्तर • पहाड़े 6–16)</option>
+          <option value="5">कक्षा 5 (बोर्ड पूर्व स्तर • पहाड़े 8–20)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>विषय चुनें</label>
+        <select id="wsSub" onchange="renderTopicChips();generateWorksheets();">
+          <option value="math">🔢 गणित (जोड़, बाकी, गुणा, भाग, स्थानीय मान, पहाड़े)</option>
+          <option value="hindi">📖 हिंदी (विलोम, पर्यायवाची, लिंग, वचन, शुद्ध वर्तनी)</option>
+          <option value="english">🔤 अंग्रेज़ी (Spelling, Opposites, Plural, Grammar)</option>
+          <option value="all">🌟 मिश्रित 3-in-1 वर्कबुक (गणित + हिंदी + अंग्रेज़ी)</option>
+        </select>
+      </div>
+      <div class="field"><label>सत्र / वर्कबुक शीर्षक</label><input type="text" id="wsNo" value="सत्र 2026-27 • FLN/RKSMBK अभ्यास पुस्तिका" oninput="generateWorksheets()"></div>
+    </div>
+
+    <div class="grid-4">
+      <div class="field">
+        <label>वर्कबुक सेट संख्या (कार्यपत्रक की संख्या)</label>
+        <select id="wsSets" onchange="generateWorksheets()">
+          <option value="10" selected>📚 10 वर्कबुक सेट (कार्यपत्रक-01 से 10)</option>
+          <option value="5">📘 5 वर्कबुक सेट (कार्यपत्रक-01 से 05)</option>
+          <option value="3">📄 3 सेट (Set A, B, C)</option>
+          <option value="2">📄 2 सेट (Set A, B)</option>
+          <option value="1">📄 1 कार्यपत्रक (सिंगल पेज)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>प्रत्येक कार्यपत्रक में प्रश्न संख्या</label>
+        <select id="wsCount" onchange="generateWorksheets()">
+          <option value="12">12 प्रश्न (बड़ा अभ्यास स्पेस)</option>
+          <option value="16" selected>16 प्रश्न (आदर्श 1-पेज A4)</option>
+          <option value="18">18 प्रश्न (3-कॉलम हेतु उत्तम)</option>
+          <option value="20">20 प्रश्न</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>कॉलम लेआउट</label>
+        <select id="wsCols" onchange="generateWorksheets()">
+          <option value="2" selected>2 कॉलम (साफ़ व स्पष्ट)</option>
+          <option value="3">3 कॉलम (कॉम्पैक्ट गणित हेतु)</option>
+        </select>
+      </div>
+      <div class="field" style="display:flex;flex-direction:column;justify-content:center;gap:5px;padding-top:10px;">
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12.4px;color:var(--navy);margin:0;">
+          <input type="checkbox" id="wsShowCover" checked onchange="generateWorksheets()" style="width:16px;height:16px;accent-color:var(--orange);">
+          <span>📘 वर्कबुक कवर पेज + 10-सेट सूचकांक</span>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12.4px;color:var(--navy);margin:0;">
+          <input type="checkbox" id="wsShowKey" checked onchange="generateWorksheets()" style="width:16px;height:16px;accent-color:var(--green);">
+          <span>✅ अंत में समेकित उत्तर-कुंजी (Answer Key)</span>
+        </label>
+      </div>
+    </div>
+
+    <div style="font-size:12px;font-weight:800;color:var(--muted);margin-top:4px;">🎯 शामिल की जाने वाली दक्षताएँ (Topics — टिक चुनें):</div>
+    <div class="topic-chips" id="topicChips"></div>
+  </div>
+
+  <!-- Quick Jump Navigation Bar for 10 Workbook Sets -->
+  <div class="wb-nav no-print" id="wbNav"></div>
+
+  <div id="wsOutput"></div>
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  FLN / RKSMBK 10-वर्कबुक सेट व रैंडम A4 वर्कशीट मेकर • Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const TOPICS = {
+  math: [
+    { id:'add', label:'➕ जोड़ (Addition)', def:true },
+    { id:'sub', label:'➖ बाकी / घटाव (Subtraction)', def:true },
+    { id:'mul', label:'✖️ गुणा (Multiplication)', def:true },
+    { id:'div', label:'➗ भाग (Division)', def:true },
+    { id:'place', label:'🔢 स्थानीय मान (Place Value)', def:true },
+    { id:'table', label:'📊 पहाड़े अभ्यास (Tables)', def:true },
+    { id:'cmp', label:'⚖️ छोटा-बड़ा (<, >, =) व क्रम', def:true },
+    { id:'word', label:'📝 इबारती प्रश्न (Word Problems)', def:true }
+  ],
+  hindi: [
+    { id:'vilom', label:'🔄 विलोम शब्द', def:true },
+    { id:'paryay', label:'✨ पर्यायवाची शब्द', def:true },
+    { id:'ling', label:'👫 लिंग बदलो', def:true },
+    { id:'vachan', label:'📚 वचन बदलो', def:true },
+    { id:'shuddh', label:'✍️ शुद्ध वर्तनी लिखें', def:true },
+    { id:'fill', label:'🧩 रिक्त स्थान / तुकांत शब्द', def:true }
+  ],
+  english: [
+    { id:'miss', label:'🔤 Missing Letters (Spelling)', def:true },
+    { id:'opp', label:'🔄 Opposites (Antonyms)', def:true },
+    { id:'plur', label:'📚 Singular → Plural', def:true },
+    { id:'art', label:'✍️ Use of a / an / is / am / are', def:true },
+    { id:'hindi', label:'🌐 Hindi → English Meaning', def:true }
+  ],
+  all: [
+    { id:'m_add', label:'➕ गणित: जोड़/बाकी', def:true },
+    { id:'m_muldiv', label:'✖️ गणित: गुणा/भाग', def:true },
+    { id:'m_placetbl', label:'📊 गणित: स्थानीय मान व पहाड़े', def:true },
+    { id:'m_word', label:'📝 गणित: इबारती/तुलना', def:true },
+    { id:'h_gram', label:'📖 हिंदी: विलोम/पर्यायवाची/लिंग/वचन', def:true },
+    { id:'h_write', label:'✍️ हिंदी: शुद्ध वर्तनी/रिक्त स्थान', def:true },
+    { id:'e_vocab', label:'🔤 अंग्रेज़ी: Spelling/Opposites/Meaning', def:true },
+    { id:'e_gram', label:'🌐 अंग्रेज़ी: Plural व a/an/is/am/are', def:true }
+  ]
+};
+
+/* Expanded Rich Question Banks for 10 Distinct Non-Repeating Workbook Sets */
+const HI_VILOM = [
+  ['दिन','रात'],['अच्छा','बुरा'],['सत्य','असत्य'],['बड़ा','छोटा'],['सुख','दुःख'],['नया','पुराना'],
+  ['ऊपर','नीचे'],['अंदर','बाहर'],['ठंडा','गर्म'],['मित्र','शत्रु'],['काला','सफ़ेद'],['जीत','हार'],
+  ['आना','जाना'],['हँसना','रोना'],['प्रातः','सायं'],['लाभ','हानि'],['सफल','असफल'],['मीठा','कड़वा'],
+  ['तेज़','धीमा'],['स्वच्छ','अस्वच्छ'],['वीर','कायर'],['धनी','निर्धन'],['ज्ञान','अज्ञान'],['प्रकाश','अंधकार'],
+  ['मान','अपमान'],['उदय','अस्त'],['आकाश','पाताल'],['आशा','निराशा'],['एकता','अनेकता'],['उचित','अनुचित'],
+  ['कोमल','कठोर'],['खरा','खोटा'],['गहरा','उथला'],['जीवन','मरण'],['दयालु','निर्दयी'],['धर्म','अधर्म'],
+  ['पाप','पुण्य'],['प्रेम','घृणा'],['बायाँ','दायाँ'],['भला','बुरा'],['मोटा','पतला'],['राजा','रंक'],
+  ['लंबा','नाटा'],['शुद्ध','अशुद्ध'],['सरल','कठिन'],['हल्का','भारी']
+];
+const HI_PARYAY = [
+  ['सूर्य','रवि / दिनकर'],['जल','नीर / पानी'],['आकाश','गगन / नभ'],['कमल','पंकज / जलज'],['पृथ्वी','धरती / धरा'],
+  ['वायु','पवन / हवा'],['आग','अग्नि / अनल'],['चाँद','चन्द्रमा / शशि'],['पेड़','वृक्ष / तरु'],['फूल','पुष्प / सुमन'],
+  ['घर','गृह / सदन'],['माता','माँ / जननी'],['आँख','नेत्र / नयन'],['मित्र','सखा / दोस्त'],['पक्षी','खग / विहग'],
+  ['नदी','सरिता / तटिनी'],['पहाड़','पर्वत / गिरि'],['राजा','नृप / भूपति'],['बादल','मेघ / घन'],['समुद्र','सागर / जलधि'],
+  ['गाय','गौ / धेनु'],['हाथी','गज / हस्ती'],['शेर','सिंह / वनराज'],['घोड़ा','अश्व / घोटक'],['रात्रि','रात / निशा'],
+  ['सुबह','प्रातः / सवेरा'],['पुत्र','बेटा / सुत'],['पुत्री','बेटी / सुता'],['ईश्वर','भगवान / प्रभु'],['जंगल','वन / अरण्य'],
+  ['सोना','स्वर्ण / कनक'],['दूध','दुग्ध / क्षीर'],['तालाब','सरोवर / जलाशय'],['कपड़ा','वस्त्र / पट'],['हाथ','कर / हस्त']
+];
+const HI_LING = [
+  ['लड़का','लड़की'],['राजा','रानी'],['शेर','शेरनी'],['मोर','मोरनी'],['गाय','बैल'],['माता','पिता'],
+  ['भाई','बहन'],['चाचा','चाची'],['मामा','मामी'],['दादा','दादी'],['घोड़ा','घोड़ी'],['बकरा','बकरी'],
+  ['हाथी','हथिनी'],['शिक्षक','शिक्षिका'],['लेखक','लेखिका'],['नायक','नायिका'],['बालक','बालिका'],['धोबी','धोबिन'],
+  ['माली','मालिन'],['सुनार','सुनारिन'],['ऊँट','ऊँटनी'],['हिरण','हिरणी'],['चूहा','चुहिया'],['बंदर','बंदरिया'],
+  ['गुड्डा','गुड़िया'],['चिड़ा','चिड़िया'],['बूढ़ा','बुढ़िया'],['कवि','कवयित्री'],['पुत्र','पुत्री'],['छात्र','छात्रा'],
+  ['देव','देवी'],['नाग','नागिन'],['बेटा','बेटी'],['वर','वधू'],['सेवक','सेविका']
+];
+const HI_VACHAN = [
+  ['लड़का','लड़के'],['किताब','किताबें'],['पत्ता','पत्ते'],['तारा','तारे'],['आँख','आँखें'],['नदी','नदियाँ'],
+  ['चिड़िया','चिड़ियाँ'],['माला','मालाएँ'],['बच्चा','बच्चे'],['कमरा','कमरे'],['पुस्तक','पुस्तकें'],['रुपया','रुपये'],
+  ['मिठाई','मिठाइयाँ'],['लड़की','लड़कियाँ'],['पेंसिल','पेंसिलें'],['केला','केले'],['कपड़ा','कपड़े'],['दरवाज़ा','दरवाज़े'],
+  ['बस्ता','बस्ते'],['झूला','झूले'],['बात','बातें'],['रात','रातें'],['बहन','बहनें'],['गाय','गायें'],
+  ['शाखा','शाखाएँ'],['कथा','कथाएँ'],['दवाई','दवाइयाँ'],['टोपी','टोपियाँ'],['चाबी','चाबियाँ'],['घड़ी','घड़ियाँ'],
+  ['कहानी','कहानियाँ'],['थाली','थालियाँ'],['मछली','मछलियाँ'],['खिलौना','खिलौने'],['पौधा','पौधे']
+];
+const HI_SHUDDH = [
+  ['विध्यालय','विद्यालय'],['परीक्सा','परीक्षा'],['सूरय','सूर्य'],['आशिर्वाद','आशीर्वाद'],['कविईत्री','कवयित्री'],
+  ['प्रणाम्','प्रणाम'],['हीन्दी','हिन्दी'],['उज्वल','उज्ज्वल'],['स्वास्थ','स्वास्थ्य'],['पर्यावरन','पर्यावरण'],
+  ['गणीत','गणित'],['वीज्ञान','विज्ञान'],['धनीया','धनिया'],['परिस्रम','परिश्रम'],['दीवाली/दिवाली','दीपावली'],
+  ['नमसकार','नमस्कार'],['आदरनिय','आदरणीय'],['पुसतक','पुस्तक'],['वीद्यार्थी','विद्यार्थी'],['शीक्षक','शिक्षक'],
+  ['कीसान','किसान'],['प्रतीदिन','प्रतिदिन'],['सप्ताहिक','साप्ताहिक'],['ईतिहास','इतिहास'],['भुगोल','भूगोल'],
+  ['कवीता','कविता'],['प्रसन्नता/प्रसनता','प्रसन्नता'],['राष्टीय','राष्ट्रीय'],['उन्नती','उन्नति'],['कृप्या','कृपया']
+];
+const HI_FILL = [
+  ['"कमल" का तुकांत शब्द लिखें (जैसे: फल)', 'महल / जल / नल'],
+  ['"रात" का तुकांत शब्द लिखें', 'बात / सात / हाथ'],
+  ['"गाना" का तुकांत शब्द लिखें', 'खाना / जाना / दाना'],
+  ['"मोर" का तुकांत शब्द लिखें', 'शोर / भोर / डोर'],
+  ['"पानी" का तुकांत शब्द लिखें', 'रानी / नानी / कहानी'],
+  ['"खेल" का तुकांत शब्द लिखें', 'मेल / रेल / बेल'],
+  ['"फूल" का तुकांत शब्द लिखें', 'धूल / मूल / झूल'],
+  ['गाय हमें ______ देती है।', 'दूध'],
+  ['सूरज ______ दिशा से उगता है।', 'पूर्व'],
+  ['पेड़ हमें शुद्ध ______ देते हैं।', 'ऑक्सीजन / हवा'],
+  ['भारत की राजधानी ______ है।', 'नई दिल्ली'],
+  ['राजस्थान की राजधानी ______ है।', 'जयपुर'],
+  ['हमारा राष्ट्रीय पक्षी ______ है।', 'मोर'],
+  ['हमारा राष्ट्रीय पशु ______ है।', 'बाघ'],
+  ['हमारा राष्ट्रीय पुष्प ______ है।', 'कमल'],
+  ['राजस्थान का राज्य वृक्ष ______ है।', 'खेजड़ी'],
+  ['सप्ताह में ______ दिन होते हैं।', 'सात (7)'],
+  ['एक वर्ष में ______ महीने होते हैं।', 'बारह (12)'],
+  ['इन्द्रधनुष में ______ रंग होते हैं।', 'सात (7)'],
+  ['सूर्य ______ दिशा में अस्त होता है।', 'पश्चिम'],
+  ['तिरंगे के बीच में ______ चक्र होता है।', 'अशोक'],
+  ['प्रातःकाल ______ बोलने से दिन शुभ होता है।', 'नमस्ते / सुप्रभात'],
+  ['हमें कचरा सदैव ______ में डालना चाहिए।', 'कूड़ेदान'],
+  ['पौधों को बढ़ने के लिए जल व ______ चाहिए।', 'सूर्य का प्रकाश']
+];
+
+const EN_MISS = [
+  ['SCH__L (विद्यालय)','SCHOOL'],['TEAC__R (शिक्षक)','TEACHER'],['P_NC_L (पेंसिल)','PENCIL'],['W_T_R (पानी)','WATER'],
+  ['M_TH_R (माता)','MOTHER'],['F_TH_R (पिता)','FATHER'],['FR__ND (मित्र)','FRIEND'],['FL_W_R (फूल)','FLOWER'],
+  ['M_NG_ (आम)','MANGO'],['B_OK (किताब)','BOOK'],['T_BL_ (मेज़)','TABLE'],['CH__R (कुर्सी)','CHAIR'],
+  ['S_ND_Y (रविवार)','SUNDAY'],['M_ND_Y (सोमवार)','MONDAY'],['GR__N (हरा)','GREEN'],['Y_LL_W (पीला)','YELLOW'],
+  ['EL_PH_NT (हाथी)','ELEPHANT'],['T_G_R (बाघ)','TIGER'],['R_V_R (नदी)','RIVER'],['G_RD_N (बगीचा)','GARDEN'],
+  ['A_PL_ (सेब)','APPLE'],['B_N_NA (केला)','BANANA'],['OR_NG_ (संतरा)','ORANGE'],['PE_C_CK (मोर)','PEACOCK'],
+  ['ST_D_NT (विद्यार्थी)','STUDENT'],['CL_SS (कक्षा)','CLASS'],['W_ND_W (खिड़की)','WINDOW'],['D__R (दरवाज़ा)','DOOR'],
+  ['F_RM_R (किसान)','FARMER'],['D_CT_R (चिकित्सक)','DOCTOR'],['V_LL_GE (गाँव)','VILLAGE'],['C_UNTRY (देश)','COUNTRY'],
+  ['M_RN_NG (सुबह)','MORNING'],['N_GHT (रात)','NIGHT'],['W_NT_R (सर्दी)','WINTER'],['S_MM_R (गर्मी)','SUMMER']
+];
+const EN_OPP = [
+  ['Big','Small'],['Hot','Cold'],['Day','Night'],['Good','Bad'],['Happy','Sad'],['Tall','Short'],
+  ['Fast','Slow'],['Open','Close'],['Up','Down'],['In','Out'],['Come','Go'],['New','Old'],
+  ['Clean','Dirty'],['Light','Dark'],['Hard','Soft'],['Rich','Poor'],['Near','Far'],['True','False'],
+  ['Boy','Girl'],['King','Queen'],['White','Black'],['Sweet','Sour'],['Full','Empty'],['Heavy','Light'],
+  ['Strong','Weak'],['Young','Old'],['Early','Late'],['First','Last'],['Give','Take'],['Laugh','Cry'],
+  ['Right','Wrong'],['Start','Stop'],['Win','Lose'],['High','Low'],['Long','Short']
+];
+const EN_PLUR = [
+  ['Book','Books'],['Pen','Pens'],['Boy','Boys'],['Girl','Girls'],['Bus','Buses'],['Box','Boxes'],
+  ['Mango','Mangoes'],['Class','Classes'],['Baby','Babies'],['City','Cities'],['Leaf','Leaves'],['Knife','Knives'],
+  ['Child','Children'],['Man','Men'],['Tooth','Teeth'],['Foot','Feet'],['Tree','Trees'],['Bird','Birds'],
+  ['Star','Stars'],['Chair','Chairs'],['Glass','Glasses'],['Watch','Watches'],['Brush','Brushes'],['Potato','Potatoes'],
+  ['Tomato','Tomatoes'],['Story','Stories'],['Lady','Ladies'],['Fly','Flies'],['Wolf','Wolves'],['Wife','Wives'],
+  ['Mouse','Mice'],['Woman','Women'],['Ox','Oxen'],['Bench','Benches'],['Dish','Dishes']
+];
+const EN_ART = [
+  ['This is ___ apple. (a / an)','an'],['I have ___ book. (a / an)','a'],['She saw ___ elephant. (a / an)','an'],
+  ['He bought ___ umbrella. (a / an)','an'],['Ram is ___ good boy. (a / an)','a'],['I ___ a student. (is / am / are)','am'],
+  ['They ___ playing. (is / am / are)','are'],['She ___ my sister. (is / am / are)','is'],['We ___ happy. (is / am / are)','are'],
+  ['The sun ___ bright. (is / am / are)','is'],['It is ___ orange. (a / an)','an'],['Birds ___ flying. (is / am / are)','are'],
+  ['He ate ___ egg. (a / an)','an'],['This is ___ inkpot. (a / an)','an'],['I saw ___ owl. (a / an)','an'],
+  ['She has ___ red pen. (a / an)','a'],['Cow is ___ useful animal. (a / an)','a'],['You ___ my best friend. (is / am / are)','are'],
+  ['My father ___ a farmer. (is / am / are)','is'],['Dogs ___ barking. (is / am / are)','are'],['I ___ reading a book. (is / am / are)','am'],
+  ['That is ___ mango tree. (a / an)','a'],['There ___ seven days in a week. (is / are)','are'],['He ___ going to school. (is / am / are)','is'],
+  ['We ___ proud of India. (is / am / are)','are'],['It is ___ ice-cream. (a / an)','an']
+];
+const EN_MEAN = [
+  ['विद्यालय','School'],['शिक्षक','Teacher'],['विद्यार्थी','Student'],['पुस्तक','Book'],['पानी','Water'],
+  ['पेड़','Tree'],['सूरज','Sun'],['चाँद','Moon'],['घर','House / Home'],['गाँव','Village'],
+  ['नदी','River'],['पक्षी','Bird'],['फूल','Flower'],['फल','Fruit'],['दूध','Milk'],['आकाश','Sky'],
+  ['किसान','Farmer'],['मित्र','Friend'],['माता','Mother'],['पिता','Father'],['भाई','Brother'],['बहन','Sister'],
+  ['बारिश','Rain'],['बादल','Cloud'],['पहाड़','Mountain'],['तारा','Star'],['गाय','Cow'],['घोड़ा','Horse'],
+  ['हाथी','Elephant'],['ऊँट','Camel'],['मोर','Peacock'],['बगीचा','Garden'],['सड़क','Road'],['सपना','Dream']
+];
+
+function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function safe(s) { return String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function toggleTheme() {
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', d ? 'dark' : 'light'); } catch (e) {}
+  document.getElementById('themeBtn').textContent = d ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function(){
+  try { if (localStorage.getItem('gyanora_theme_v1') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️ लाइट'; } } catch (e) {}
+})();
+
+function renderTopicChips() {
+  const sub = document.getElementById('wsSub').value;
+  const list = TOPICS[sub] || [];
+  document.getElementById('topicChips').innerHTML = list.map(t => `
+    <label class="t-chip"><input type="checkbox" name="wsTopic" value="${t.id}" ${t.def ? 'checked' : ''} onchange="generateWorksheets()">${t.label}</label>
+  `).join('');
+}
+
+function getSelectedTopics() {
+  const checked = Array.from(document.querySelectorAll('input[name="wsTopic"]:checked')).map(el => el.value);
+  if (checked.length) return checked;
+  return (TOPICS[document.getElementById('wsSub').value] || []).map(t => t.id);
+}
+
+function quickMake10Workbook() {
+  document.getElementById('wsSets').value = '10';
+  document.getElementById('wsShowCover').checked = true;
+  document.getElementById('wsShowKey').checked = true;
+  generateWorksheets();
+  showToast('📚 10 कार्यपत्रकों की संपूर्ण वर्कबुक (कवर पेज + उत्तर-कुंजी सहित) तैयार!');
+}
+
+function genMathQuestion(cls, topic) {
+  const c = Number(cls);
+  if (topic === 'add') {
+    const lo = c === 1 ? 1 : (c === 2 ? 12 : (c === 3 ? 115 : (c === 4 ? 1200 : 2500)));
+    const hi = c === 1 ? 9 : (c === 2 ? 79 : (c === 3 ? 850 : (c === 4 ? 8500 : 45000)));
+    const a = rand(lo, hi), b = rand(lo, hi);
+    return { tag:'जोड़', html: `जोड़ें (Add):<br><div class="ws-vert-math">&nbsp;&nbsp;${a}<br>+ ${b}</div>`, ans: String(a + b), blank:false };
+  }
+  if (topic === 'sub') {
+    const lo = c === 1 ? 3 : (c === 2 ? 22 : (c === 3 ? 260 : (c === 4 ? 2200 : 6000)));
+    const hi = c === 1 ? 19 : (c === 2 ? 98 : (c === 3 ? 980 : (c === 4 ? 9500 : 68000)));
+    let a = rand(lo, hi), b = rand(Math.max(1, Math.floor(lo/2)), a - 1);
+    return { tag:'बाकी', html: `घटाएँ (Subtract):<br><div class="ws-vert-math">&nbsp;&nbsp;${a}<br>- ${b}</div>`, ans: String(a - b), blank:false };
+  }
+  if (topic === 'mul') {
+    const a = c <= 2 ? rand(2, 9) : (c === 3 ? rand(12, 48) : (c === 4 ? rand(24, 185) : rand(45, 395)));
+    const b = c <= 3 ? rand(2, 9) : rand(11, 25);
+    return { tag:'गुणा', html: `गुणा करें (Multiply): <strong>${a} × ${b} = ?</strong>`, ans: String(a * b), blank:true };
+  }
+  if (topic === 'div') {
+    const d = c <= 2 ? rand(2, 5) : (c === 3 ? rand(2, 9) : rand(4, 15));
+    const q = c <= 2 ? rand(2, 9) : (c === 3 ? rand(4, 18) : rand(12, 65));
+    const dividend = d * q;
+    return { tag:'भाग', html: `भाग दें (Divide): <strong>${dividend} ÷ ${d} = ?</strong>`, ans: String(q), blank:true };
+  }
+  if (topic === 'place') {
+    const num = c === 1 ? rand(11, 99) : (c === 2 ? rand(105, 995) : (c <= 4 ? rand(1025, 9895) : rand(12345, 89765)));
+    const s = String(num);
+    const pos = rand(0, s.length - 1);
+    const dig = s[pos];
+    const pv = Number(dig) * Math.pow(10, s.length - 1 - pos);
+    return { tag:'स्थानीय मान', html: `संख्या <strong>${num}</strong> में अंक <strong>${dig}</strong> का स्थानीय मान (Place Value) लिखें:`, ans: String(pv), blank:true };
+  }
+  if (topic === 'table') {
+    // Dedicated Pahada (Tables) practice tailored to Class 1–5
+    const tMin = c === 1 ? 2 : (c === 2 ? 2 : (c === 3 ? 4 : (c === 4 ? 6 : 8)));
+    const tMax = c === 1 ? 5 : (c === 2 ? 10 : (c === 3 ? 12 : (c === 4 ? 16 : 20)));
+    const tbl = rand(tMin, tMax);
+    const mode = rand(1, 3);
+    if (mode === 1) {
+      // Missing terms in table series
+      const startK = rand(1, 5);
+      const missK = startK + rand(1, 3);
+      const seq = [];
+      for (let k = startK; k <= startK + 4; k++) {
+        seq.push(k === missK ? '_____' : String(tbl * k));
+      }
+      return { tag:'पहाड़ा', html: `${tbl} का पहाड़ा पूरा करें: <strong>${seq.join(', ')}</strong>`, ans: String(tbl * missK), blank:false };
+    } else if (mode === 2) {
+      const m = rand(2, 10);
+      return { tag:'पहाड़ा', html: `पहाड़ा अभ्यास: <strong>${tbl} × ${m} = _____</strong>`, ans: String(tbl * m), blank:false };
+    } else {
+      const m = rand(2, 9);
+      return { tag:'पहाड़ा', html: `खाली स्थान भरें: <strong>${tbl} × _____ = ${tbl * m}</strong>`, ans: String(m), blank:false };
+    }
+  }
+  if (topic === 'cmp') {
+    const maxV = c === 1 ? 50 : (c === 2 ? 200 : (c === 3 ? 999 : 9999));
+    const a = rand(10, maxV), b = rand(10, maxV);
+    const sym = a > b ? '>' : (a < b ? '<' : '=');
+    return { tag:'तुलना', html: `सही चिह्न (&lt;, &gt;, =) भरें: <strong>${a} &nbsp;[ &nbsp;&nbsp;&nbsp; ]&nbsp; ${b}</strong>`, ans: sym, blank:false };
+  }
+  // Word problems
+  const items = [
+    () => { const x = rand(12, c*25), y = rand(10, c*20); return { tag:'इबारती', html:`राहुल के पास ${x} कंचे थे। उसके मित्र ने उसे ${y} कंचे और दे दिए। अब कुल कितने कंचे हुए?`, ans:String(x+y), blank:true }; },
+    () => { const p = rand(15, 45), q = rand(3, 9); return { tag:'इबारती', html:`एक कॉपी का मूल्य ₹${p} है। ऐसी ${q} कॉपियों का कुल मूल्य कितना होगा?`, ans:'₹'+String(p*q), blank:true }; },
+    () => { const a = rand(40, c*40), b = rand(12, a-5); return { tag:'इबारती', html:`एक टोकरी में ${a} आम थे। उनमें से ${b} आम बाँट दिए गए। टोकरी में कितने आम बचे?`, ans:String(a-b), blank:true }; },
+    () => { const g = rand(3, 8), each = rand(4, 12); return { tag:'इबारती', html:`${g*each} पेंसिलों को ${g} बच्चों में बराबर बाँटने पर प्रत्येक बच्चे को कितनी पेंसिल मिलेंगी?`, ans:String(each), blank:true }; },
+    () => { const rows = rand(4, 9), plants = rand(5, 12); return { tag:'इबारती', html:`विद्यालय बगीचे में ${rows} कतारें हैं। हर कतार में ${plants} पौधे लगे हैं। कुल कितने पौधे हैं?`, ans:String(rows*plants), blank:true }; }
+  ];
+  return pick(items)();
+}
+
+function genHindiQuestion(topic) {
+  if (topic === 'vilom') { const p = pick(HI_VILOM); return { tag:'विलोम', html:`विलोम शब्द लिखें: <strong>${p[0]}</strong>`, ans:p[1], blank:true }; }
+  if (topic === 'paryay') { const p = pick(HI_PARYAY); return { tag:'पर्यायवाची', html:`पर्यायवाची शब्द लिखें: <strong>${p[0]}</strong>`, ans:p[1], blank:true }; }
+  if (topic === 'ling') { const p = pick(HI_LING); return { tag:'लिंग', html:`लिंग बदलो: <strong>${p[0]}</strong>`, ans:p[1], blank:true }; }
+  if (topic === 'vachan') { const p = pick(HI_VACHAN); return { tag:'वचन', html:`वचन बदलो (बहुवचन): <strong>${p[0]}</strong>`, ans:p[1], blank:true }; }
+  if (topic === 'shuddh') { const p = pick(HI_SHUDDH); return { tag:'वर्तनी', html:`शुद्ध वर्तनी लिखें: <strong>${p[0]}</strong>`, ans:p[1], blank:true }; }
+  const p = pick(HI_FILL); return { tag:'अभ्यास', html:`${p[0]}`, ans:p[1], blank:true };
+}
+
+function genEnglishQuestion(topic) {
+  if (topic === 'miss') { const p = pick(EN_MISS); return { tag:'Spelling', html:`Complete the spelling: <strong>${p[0]}</strong>`, ans:p[1], blank:true }; }
+  if (topic === 'opp') { const p = pick(EN_OPP); return { tag:'Opposite', html:`Write Opposite of: <strong>${p[0]}</strong>`, ans:p[1], blank:true }; }
+  if (topic === 'plur') { const p = pick(EN_PLUR); return { tag:'Plural', html:`Write Plural of: <strong>${p[0]}</strong>`, ans:p[1], blank:true }; }
+  if (topic === 'art') { const p = pick(EN_ART); return { tag:'Grammar', html:`Fill in the blank: <strong>${p[0]}</strong>`, ans:p[1], blank:true }; }
+  const p = pick(EN_MEAN); return { tag:'Meaning', html:`Write in English: <strong>${p[0]}</strong>`, ans:p[1], blank:true };
+}
+
+function genMixedQuestion(cls, topic) {
+  if (topic === 'm_add') return genMathQuestion(cls, pick(['add','sub']));
+  if (topic === 'm_muldiv') return genMathQuestion(cls, pick(['mul','div']));
+  if (topic === 'm_placetbl') return genMathQuestion(cls, pick(['place','table']));
+  if (topic === 'm_word') return genMathQuestion(cls, pick(['word','cmp']));
+  if (topic === 'h_gram') return genHindiQuestion(pick(['vilom','paryay','ling','vachan']));
+  if (topic === 'h_write') return genHindiQuestion(pick(['shuddh','fill']));
+  if (topic === 'e_vocab') return genEnglishQuestion(pick(['miss','opp','hindi']));
+  return genEnglishQuestion(pick(['plur','art']));
+}
+
+function buildOneSet(setNo, cls, sub, count, topics, globalUsed) {
+  const localUsed = new Set();
+  const qs = [];
+  let tries = 0;
+  while (qs.length < count && tries < count * 20) {
+    tries++;
+    const tp = topics[(qs.length + setNo) % topics.length];
+    const q = sub === 'math' ? genMathQuestion(cls, tp)
+            : (sub === 'hindi' ? genHindiQuestion(tp)
+            : (sub === 'english' ? genEnglishQuestion(tp)
+            : genMixedQuestion(cls, tp)));
+    const sig = q.html + '|' + q.ans;
+    // Prefer globally unique across all 10 sets; fall back to locally unique if bank exhausted
+    const okGlobal = !globalUsed.has(sig);
+    const okLocal = !localUsed.has(sig);
+    if ((okGlobal && okLocal) || (tries > count * 8 && okLocal) || tries > count * 16) {
+      globalUsed.add(sig);
+      localUsed.add(sig);
+      qs.push(q);
+    }
+  }
+  return { setNo, label: 'कार्यपत्रक-' + String(setNo).padStart(2, '0'), qs };
+}
+
+function generateWorksheets() {
+  const sch = document.getElementById('wsSchool').value;
+  const cls = document.getElementById('wsClass').value;
+  const sub = document.getElementById('wsSub').value;
+  const wbTitle = document.getElementById('wsNo').value;
+  const count = Number(document.getElementById('wsCount').value) || 16;
+  const cols = Number(document.getElementById('wsCols').value) || 2;
+  const setsCnt = Number(document.getElementById('wsSets').value) || 10;
+  const showCover = document.getElementById('wsShowCover').checked;
+  const showKey = document.getElementById('wsShowKey').checked;
+  const topics = getSelectedTopics();
+  const subLbl = sub === 'math' ? 'गणित (Maths — जोड़, बाकी, गुणा, भाग, स्थानीय मान, पहाड़े)'
+               : (sub === 'hindi' ? 'हिंदी (Hindi दक्षता अभ्यास)'
+               : (sub === 'english' ? 'अंग्रेज़ी (English Practice)'
+               : 'मिश्रित 3-in-1 (गणित + हिंदी + अंग्रेज़ी)'));
+
+  const globalUsed = new Set();
+  const allSets = [];
+  for (let s = 1; s <= setsCnt; s++) {
+    allSets.push(buildOneSet(s, cls, sub, count, topics, globalUsed));
+  }
+
+  // Build Quick Jump Nav Bar
+  const navLinks = [];
+  if (showCover) navLinks.push('<a href="#wb-cover-page">📘 कवर पेज</a>');
+  allSets.forEach(st => navLinks.push(`<a href="#ws-set-${st.setNo}">📄 ${st.label}</a>`));
+  if (showKey) navLinks.push('<a href="#ws-answer-keys">✅ उत्तर-कुंजी</a>');
+  document.getElementById('wbNav').innerHTML = `<strong style="font-size:12px;color:var(--navy);">⚡ त्वरित नेविगेशन (${setsCnt} कार्यपत्रक • कुल ${setsCnt * count} प्रश्न):</strong> ` + navLinks.join(' ');
+
+  let outHtml = '';
+
+  // 1. Optional Printable A4 Workbook Cover Page + Progress Index Table
+  if (showCover) {
+    outHtml += `<div class="wb-cover" id="wb-cover-page">
+      <div class="wb-tribar"></div>
+      <div class="wb-cover-head">
+        <div class="dept">राजस्थान सरकार • स्कूल शिक्षा विभाग • FLN एवं RKSMBK दक्षता संवर्धन कार्यक्रम</div>
+        <div class="sch">${safe(sch)}</div>
+        <div class="wb-cover-pill">📚 अभ्यास कार्यपुस्तिका (WORKBOOK) — ${setsCnt} कार्यपत्रक सेट</div>
+        <div style="margin-top:7px;font-size:13.5px;font-weight:800;color:#B45309;">कक्षा ${cls} • विषय: ${subLbl} • ${safe(wbTitle)}</div>
+      </div>
+
+      <div class="wb-bio-box">
+        <div>विद्यार्थी का नाम: ___________________________</div>
+        <div>कक्षा / वर्ग: कक्षा ${cls} &nbsp;•&nbsp; रोल नं.: _________</div>
+        <div>पिता का नाम: _______________________________</div>
+        <div>SR संख्या: _________________</div>
+        <div>कक्षाध्यापक: ________________________________</div>
+        <div>कुल कार्यपत्रक: ${setsCnt} (${setsCnt * count} प्रश्न)</div>
+      </div>
+
+      <strong style="font-size:13.5px;color:#0F2B5B;">📊 कार्यपत्रक प्रगति सूचकांक (Progress Index Table)</strong>
+      <table class="wb-idx-tbl">
+        <thead>
+          <tr><th style="width:45px;">क्र.</th><th>कार्यपत्रक संख्या</th><th>दिनांक</th><th>पूर्णांक</th><th>प्राप्तांक</th><th>ग्रेड (A/B/C)</th><th>शिक्षक हस्ताक्षर</th></tr>
+        </thead>
+        <tbody>
+          ${allSets.map(st => `<tr>
+            <td>${st.setNo}</td>
+            <td><strong>${st.label}</strong></td>
+            <td>___/___/20__</td>
+            <td>${count}</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+
+      <div style="display:flex;justify-content:space-between;margin-top:26px;font-size:12px;font-weight:700;color:#334155;border-top:1px dashed #94A3B8;padding-top:8px;">
+        <span>Gyanora FLN / RKSMBK Printable Workbook (https://gyanora.github.io)</span>
+        <span>संस्था प्रधान हस्ताक्षर व सील</span>
+      </div>
+    </div>`;
+  }
+
+  // 2. All Worksheets (1 to 10 A4 Pages)
+  allSets.forEach(st => {
+    outHtml += `<div class="ws-sheet" id="ws-set-${st.setNo}">
+      <div class="ws-head">
+        <div class="sch">${safe(sch)}</div>
+        <div class="sub">FLN / RKSMBK अभ्यास ${st.label} (सेट ${st.setNo}/${setsCnt}) — कक्षा ${cls} • ${subLbl}</div>
+      </div>
+      <div class="ws-bio">
+        <div>विद्यार्थी का नाम: _____________________</div>
+        <div>रोल नं.: ________</div>
+        <div>दिनांक: __________</div>
+        <div>प्राप्तांक: ____ / ${count}</div>
+      </div>
+      <div class="${cols === 3 ? 'ws-grid-3' : 'ws-grid-2'}">
+        ${st.qs.map((q, i) => `<div class="ws-q">
+          <div><span class="ws-qnum">प्र.${i+1}</span><span class="ws-tag">${safe(q.tag)}</span>${q.html}</div>
+          ${q.blank ? '<div class="ws-ans-box">उत्तर: </div>' : '<div style="min-height:16px;"></div>'}
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:11.2px;font-weight:700;color:#334155;border-top:1px dashed #94A3B8;padding-top:5px;">
+        <span>Gyanora FLN/RKSMBK Workbook • ${st.label}</span>
+        <span>शिक्षक हस्ताक्षर व टिप्पणी: _______________________</span>
+      </div>
+    </div>`;
+  });
+
+  // 3. Consolidated Compact Answer Key Sheet(s) at the End (for Teacher Reference)
+  if (showKey) {
+    // Group 5 answer keys per A4 page for clean printing
+    const chunkSize = 5;
+    for (let idx = 0; idx < allSets.length; idx += chunkSize) {
+      const chunk = allSets.slice(idx, idx + chunkSize);
+      const isFirst = idx === 0;
+      outHtml += `<div class="ws-key-sheet" ${isFirst ? 'id="ws-answer-keys"' : ''}>
+        <strong style="font-size:15px;color:#15803D;">✅ समेकित उत्तर-कुंजी (Teacher Answer Key) — कक्षा ${cls} • ${subLbl} (कार्यपत्रक ${chunk[0].setNo} से ${chunk[chunk.length-1].setNo})</strong>
+        ${chunk.map(st => `<div class="ws-key-block">
+          <strong style="font-size:13px;color:#0F2B5B;">📄 ${st.label} (सेट ${st.setNo}/${setsCnt})</strong>
+          <div class="ws-key-grid">
+            ${st.qs.map((q, i) => `<div class="ws-key-item">प्र.${i+1}: ${safe(q.ans)}</div>`).join('')}
+          </div>
+        </div>`).join('')}
+      </div>`;
+    }
+  }
+
+  document.getElementById('wsOutput').innerHTML = outHtml;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderTopicChips();
+  generateWorksheets();
+});
+</script>
+</body>
+</html>
