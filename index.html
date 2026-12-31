@@ -12,6 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script defer src="./gyanora-core.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 :root{
   --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
@@ -31,16 +34,17 @@ a{color:inherit;text-decoration:none;}
 .brand small{display:block;font-size:11.4px;color:#FDE68A;font-weight:600;}
 .nav-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.6px;font-weight:800;cursor:pointer;transition:.15s;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.4px;font-weight:800;cursor:pointer;transition:.15s;}
 .btn:hover{opacity:.94;transform:translateY(-1px);}
 .btn-orange{background:var(--orange);color:#fff;}
 .btn-navy{background:var(--navy);color:#fff;}
 .btn-green{background:var(--green);color:#fff;}
 .btn-blue{background:var(--blue);color:#fff;}
 .btn-red{background:var(--red);color:#fff;}
+.btn-purple{background:var(--purple);color:#fff;}
 .btn-ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.32);}
 .btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
-.btn-sm{padding:5px 10px;font-size:11.8px;}
+.btn-sm{padding:5px 9px;font-size:11.6px;}
 
 .notice-bar{background:linear-gradient(90deg,#FEF3C7,#FFEDD5);color:#9A3412;border-bottom:1.5px solid #FDBA74;padding:7px 14px;font-size:12.6px;font-weight:700;}
 body.dark .notice-bar{background:#2D1A09;color:#FDBA74;border-bottom-color:#9A3412;}
@@ -94,41 +98,50 @@ body.dark .link-cat h3{color:#FDE68A;}
 .link-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(148,163,184,.2);font-size:12.5px;}
 .link-row:last-child{border-bottom:none;}
 
-/* Modal for Global School Profile & Backup */
-.modal-bg{position:fixed;inset:0;background:rgba(9,26,58,.66);z-index:120;display:none;align-items:center;justify-content:center;padding:14px;}
+/* Modals (Profile, Backup, Admin Login & Admin Dashboard) */
+.modal-bg{position:fixed;inset:0;background:rgba(9,26,58,.68);z-index:120;display:none;align-items:center;justify-content:center;padding:14px;}
 .modal-bg.open{display:flex;}
 .modal-card{background:var(--card);color:var(--ink);border:2px solid var(--orange);border-radius:16px;padding:18px 20px;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;box-shadow:0 16px 40px rgba(0,0,0,.35);}
-.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px dashed var(--line);padding-bottom:8px;margin-bottom:12px;}
+.modal-card.wide{max-width:960px;}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px dashed var(--line);padding-bottom:8px;margin-bottom:12px;flex-wrap:wrap;gap:8px;}
 .modal-head h3{margin:0;font-size:16.5px;color:var(--navy);}
 body.dark .modal-head h3{color:#FDE68A;}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
 .field{margin-bottom:8px;}
 .field label{display:block;font-size:11.8px;font-weight:700;color:var(--muted);margin-bottom:3px;}
-.field input,.field select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13.2px;outline:none;}
-.field input:focus{border-color:var(--orange);}
+.field input,.field select,.field textarea{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13.2px;outline:none;}
+.field input:focus,.field textarea:focus{border-color:var(--orange);}
+
+.adm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;border-bottom:1.5px solid var(--line);padding-bottom:8px;}
+.adm-tab{padding:6px 11px;border-radius:8px;border:1.4px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:12.2px;font-weight:800;cursor:pointer;}
+.adm-tab.active{background:var(--navy);color:#fff;border-color:var(--orange);}
+.adm-list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;background:var(--bg);font-size:12.4px;}
+.adm-status{background:#DCFCE7;color:#14532D;border:1px solid #15803D;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;margin-bottom:10px;}
 
 .disclaimer-box{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:14px 16px;margin-top:20px;font-size:12.4px;}
 footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;border-top:3px solid var(--orange);font-size:12.5px;margin-top:20px;}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
 .toast.show{display:block;}
 
-@media(max-width:700px){.grid-2{grid-template-columns:1fr;}}
+@media(max-width:700px){.grid-2,.grid-3{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand">
-      <div class="brand-ico">G</div>
+      <div class="brand-ico" id="siteLogoLetter">G</div>
       <div>
         <h1 id="siteNameHdr">Gyanora</h1>
         <small id="siteTaglineHdr">ज्ञान का आधुनिक संसार • 36 निःशुल्क शिक्षा टूल्स</small>
       </div>
     </div>
     <div class="nav-acts">
-      <button type="button" class="btn btn-orange btn-sm" onclick="openProfileModal()">🏫 मेरा विद्यालय सेटिंग</button>
-      <button type="button" class="btn btn-green btn-sm" id="pwaInstallBtn" onclick="installPwaApp()">📲 ऐप इंस्टॉल (PWA)</button>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="openBackupModal()">💾 बैकअप / रीस्टोर</button>
+      <button type="button" class="btn btn-orange btn-sm" onclick="openProfileModal()">🏫 मेरा विद्यालय</button>
+      <button type="button" class="btn btn-green btn-sm" id="pwaInstallBtn" onclick="installPwaApp()">📲 ऐप इंस्टॉल</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="openBackupModal()">💾 बैकअप</button>
+      <button type="button" class="btn btn-purple btn-sm" id="adminTopBtn" onclick="openAdminModal()">🔐 Admin Login</button>
       <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
     </div>
   </div>
@@ -208,7 +221,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
       <div style="display:flex;flex-direction:column;gap:7px;min-width:220px;">
         <strong style="font-size:13.2px;color:var(--navy);">💬 फीडबैक / नया टूल सुझाव</strong>
         <button type="button" class="btn btn-green btn-sm" onclick="sendFeedbackWa()">📲 WhatsApp पर सुझाव / त्रुटि भेजें</button>
-        <a href="https://docs.google.com/forms/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="feedbackFormLink">📝 Google Form फीडबैक (कस्टमाइज़ करें)</a>
+        <a href="https://docs.google.com/forms/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="feedbackFormLink">📝 Google Form फीडबैक</a>
         <button type="button" class="btn btn-navy btn-sm" onclick="openBackupModal()">💾 1-क्लिक डेटा बैकअप / रीस्टोर</button>
       </div>
     </div>
@@ -246,7 +259,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
     </div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;">
       <button type="button" class="btn btn-outline" onclick="closeModals()">रद्द करें</button>
-      <button type="button" class="btn btn-orange" onclick="saveGlobalProfileForm()">💾 प्रोफाइल सेव करें (सभी टूल्स हेतु)</button>
+      <button type="button" class="btn btn-orange" onclick="saveGlobalProfileForm()">💾 प्रोफाइल सेव करें</button>
     </div>
   </div>
 </div>
@@ -259,7 +272,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
       <button type="button" class="btn btn-outline btn-sm" onclick="closeModals()">✕ बंद करें</button>
     </div>
     <p style="font-size:12.8px;color:var(--muted);margin-top:0;">
-      आपका ग्लोबल स्कूल प्रोफाइल, पसंदीदा टूल्स, ग्रीन शीट अंक, सीटिंग प्लान, टाइम-टेबल, पुस्तक रजिस्टर, CSG कैशबुक, स्टॉक रजिस्टर व प्रमाण-पत्र लॉग — सब कुछ एक ही <code>.json</code> फ़ाइल में बैकअप लें और किसी भी नए मोबाइल/कंप्यूटर पर तुरंत वापस लाएँ।
+      आपका ग्लोबल स्कूल प्रोफाइल, पसंदीदा टूल्स, ग्रीन शीट अंक, सीटिंग प्लान, टाइम-टेबल, पुस्तक रजिस्टर, CSG कैशबुक व स्टॉक रजिस्टर — सब कुछ एक ही <code>.json</code> फ़ाइल में बैकअप लें और किसी भी नए मोबाइल/कंप्यूटर पर तुरंत वापस लाएँ।
     </p>
     <div class="grid-2" style="margin-top:12px;">
       <div style="background:var(--sky);border:1.5px solid var(--line);border-radius:12px;padding:13px;">
@@ -276,10 +289,124 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
   </div>
 </div>
 
+<!-- MODAL 3: FIREBASE ADMIN LOGIN & COMPLETE LIVE ADMIN PANEL -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <h3>🔐 Gyanora Admin Panel (Firebase Cloud Sync + GitHub)</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-red btn-sm" id="admLogoutBtn" style="display:none;" onclick="adminLogout()">🚪 लॉगआउट</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModals()">✕ बंद करें</button>
+      </div>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <div id="adminLoginView">
+      <div style="background:var(--sky);border-left:4px solid var(--navy);padding:10px 12px;border-radius:8px;font-size:12.4px;margin-bottom:12px;">
+        🔑 अपने पंजीकृत <strong>Firebase Admin Email व Password</strong> (`gyanora5`) से लॉगिन करें। लॉगिन के बाद आप साइट का नाम, नोटिस, टूल्स और पोर्टल लिंक लाइव अपडेट कर सकते हैं और सीधे Firestore / `data.json` / GitHub पर सेव कर सकते हैं।
+      </div>
+      <div class="grid-2">
+        <div class="field"><label>Admin Email *</label><input type="email" id="admEmail" placeholder="admin@example.com" autocomplete="username"></div>
+        <div class="field"><label>Admin Password *</label><input type="password" id="admPass" placeholder="••••••••" autocomplete="current-password"></div>
+      </div>
+      <div id="admLoginErr" style="color:#DC2626;font-size:12.2px;font-weight:700;margin-bottom:8px;display:none;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-navy" id="admLoginSubmitBtn" onclick="doFirebaseAdminLogin()">🔓 Firebase से Admin Login करें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="sendAdminPasswordReset()">🔄 पासवर्ड रीसेट ईमेल भेजें</button>
+      </div>
+    </div>
+
+    <!-- LOGGED-IN DASHBOARD VIEW -->
+    <div id="adminDashView" style="display:none;">
+      <div class="adm-status" id="admUserBanner">✅ Admin लॉगिन सक्रिय</div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;padding:10px;background:var(--sky);border-radius:10px;border:1px solid var(--line);">
+        <button type="button" class="btn btn-green btn-sm" onclick="publishToFirestore()">☁️ Firebase Firestore पर लाइव सेव करें</button>
+        <button type="button" class="btn btn-blue btn-sm" onclick="downloadUpdatedDataJson()">⬇️ अपडेटेड data.json डाउनलोड</button>
+        <button type="button" class="btn btn-orange btn-sm" onclick="pullFromLocalDataJson()">🔄 लोकल data.json से रीलोड</button>
+      </div>
+
+      <div class="adm-tabs">
+        <button type="button" class="adm-tab active" id="atSite" onclick="switchAdmTab('site', this)">⚙️ साइट व नोटिस</button>
+        <button type="button" class="adm-tab" id="atTools" onclick="switchAdmTab('tools', this)">🛠️ टूल्स प्रबंधक (<span id="admToolsCnt">36</span>)</button>
+        <button type="button" class="adm-tab" id="atLinks" onclick="switchAdmTab('links', this)">🔗 सरकारी पोर्टल लिंक्स</button>
+        <button type="button" class="adm-tab" id="atGh" onclick="switchAdmTab('gh', this)">🐙 GitHub लाइव पुश</button>
+      </div>
+
+      <!-- ADMIN TAB 1: SITE INFO & NOTICES -->
+      <div id="adm-pane-site">
+        <div class="grid-3">
+          <div class="field"><label>वेबसाइट का नाम (Site Name)</label><input type="text" id="aSiteName"></div>
+          <div class="field"><label>टैगलाइन (Tagline)</label><input type="text" id="aSiteTagline"></div>
+          <div class="field"><label>अंतिम अपडेट समय (Last Updated)</label><input type="text" id="aSiteUpd"></div>
+        </div>
+        <div class="field"><label>साइट विवरण (Description)</label><input type="text" id="aSiteDesc"></div>
+        <button type="button" class="btn btn-navy btn-sm" onclick="applyAdminSiteInfo()">✅ साइट विवरण लागू करें</button>
+
+        <h4 style="margin:14px 0 7px;color:var(--navy);">📢 नोटिस पट्टी प्रबंधक (Notices)</h4>
+        <div id="admNoticesList"></div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="field"><label>नया नोटिस टेक्स्ट</label><input type="text" id="newNoticeTxt" placeholder="नया विभागीय संदेश लिखें..."></div>
+          <div class="field"><label>लिंक (URL)</label><input type="text" id="newNoticeUrl" value="#tools"></div>
+          <div class="field"><label>जोड़ें</label><button type="button" class="btn btn-orange btn-sm" style="width:100%;" onclick="addAdminNotice()">➕ नोटिस जोड़ें</button></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: TOOLS MANAGER -->
+      <div id="adm-pane-tools" style="display:none;">
+        <div style="background:var(--sky);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;">
+          <strong style="font-size:12.6px;color:var(--navy);display:block;margin-bottom:6px;">➕ नया टूल जोड़ें</strong>
+          <div class="grid-3">
+            <div class="field"><label>टूल ID (अंग्रेज़ी)</label><input type="text" id="ntId" placeholder="my-new-tool"></div>
+            <div class="field"><label>आइकॉन (इमोजी)</label><input type="text" id="ntIcon" value="🛠️"></div>
+            <div class="field"><label>टूल शीर्षक *</label><input type="text" id="ntTitle" placeholder="टूल का हिंदी नाम"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>विवरण (Description)</label><input type="text" id="ntDesc" placeholder="संक्षिप्त जानकारी"></div>
+            <div class="field"><label>URL पाथ *</label><input type="text" id="ntUrl" placeholder="./tools/my-tool.html"></div>
+          </div>
+          <button type="button" class="btn btn-green btn-sm" onclick="addAdminTool()">➕ टूल सूची में जोड़ें</button>
+        </div>
+        <div id="admToolsList" style="max-height:320px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- ADMIN TAB 3: USEFUL PORTAL LINKS -->
+      <div id="adm-pane-links" style="display:none;">
+        <div style="background:var(--sky);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;">
+          <strong style="font-size:12.6px;color:var(--navy);display:block;margin-bottom:6px;">➕ नया सरकारी पोर्टल लिंक जोड़ें</strong>
+          <div class="grid-3">
+            <div class="field"><label>श्रेणी चुनें</label><select id="nlCat"></select></div>
+            <div class="field"><label>पोर्टल का नाम *</label><input type="text" id="nlTitle" placeholder="उदा. नया पोर्टल"></div>
+            <div class="field"><label>वेबसाइट URL *</label><input type="text" id="nlUrl" placeholder="https://..."></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>विवरण</label><input type="text" id="nlDesc" placeholder="संक्षिप्त उपयोग"></div>
+            <div class="field"><label>आइकॉन</label><input type="text" id="nlIcon" value="🔗"></div>
+          </div>
+          <button type="button" class="btn btn-green btn-sm" onclick="addAdminLink()">➕ पोर्टल लिंक जोड़ें</button>
+        </div>
+        <div id="admLinksList" style="max-height:300px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- ADMIN TAB 4: DIRECT GITHUB PUSH -->
+      <div id="adm-pane-gh" style="display:none;">
+        <div style="font-size:12.4px;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;padding:9px 11px;border-radius:9px;margin-bottom:10px;">
+          🐙 यदि आप चाहें तो GitHub Personal Access Token (repo permission) डालकर अपडेटेड <code>data.json</code> को सीधे <strong>gyanora/gyanora.github.io</strong> पर पुश कर सकते हैं। (टोकन केवल इसी सेशन में उपयोग होगा)।
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>GitHub Repo</label><input type="text" id="ghRepoInp" value="gyanora/gyanora.github.io"></div>
+          <div class="field"><label>GitHub Token (PAT)</label><input type="password" id="ghTokenInp" placeholder="ghp_xxxxxxxxxxxx"></div>
+        </div>
+        <button type="button" class="btn btn-navy" onclick="pushDataJsonToGithub()">🚀 data.json को GitHub पर लाइव पुश करें</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <footer>
-  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
-  Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+  Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
 
@@ -287,8 +414,9 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
 let siteData = { site: {}, tools: [], usefulLinks: [] };
 let activeCat = 'ALL';
 let deferredPwaPrompt = null;
+let fbApp = null, fbAuth = null, fbDb = null, currentAdminUser = null;
 
-const NEW_6_IDS = new Set([
+const NEW_4_IDS = new Set([
   'leave-application-maker','monthly-attendance-calc',
   'csg-cashbook-uc','school-stock-register'
 ]);
@@ -308,7 +436,7 @@ const STUDENT_IDS = new Set([
 ]);
 
 function safe(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function showToast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2800); }
+function showToast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2900); }
 function toggleTheme(){
   document.body.classList.toggle('dark');
   const d = document.body.classList.contains('dark');
@@ -320,7 +448,7 @@ function toggleTheme(){
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPwaPrompt = e;
-  document.getElementById('pwaInstallBtn').textContent = '📲 ऐप इंस्टॉल करें (तैयार)';
+  document.getElementById('pwaInstallBtn').textContent = '📲 ऐप इंस्टॉल (तैयार)';
 });
 
 function installPwaApp(){
@@ -332,13 +460,46 @@ function installPwaApp(){
   }
 }
 
+/* ==================== FIREBASE INIT & LIVE SYNC ==================== */
+function initFirebaseFromSiteData(){
+  if (fbApp || !window.firebase || !siteData.site || !siteData.site.firebaseConfig) return;
+  try {
+    fbApp = firebase.apps && firebase.apps.length ? firebase.apps[0] : firebase.initializeApp(siteData.site.firebaseConfig);
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+    fbAuth.onAuthStateChanged(user => {
+      currentAdminUser = user || null;
+      updateAdminUiState();
+    });
+  } catch (e) {}
+}
+
+async function syncFromFirestoreIfNewer(){
+  if (!fbDb || !siteData.site) return;
+  try {
+    const col = siteData.site.firestoreCollection || 'gyanora_data';
+    const docId = siteData.site.firestoreDoc || 'main';
+    const snap = await fbDb.collection(col).doc(docId).get();
+    if (snap.exists) {
+      const cloud = snap.data();
+      // Only overwrite local data.json if cloud has valid tools and is at least as complete as data.json
+      if (cloud && Array.isArray(cloud.tools) && cloud.tools.length >= (siteData.tools || []).length) {
+        siteData = cloud;
+        applySiteHeaderMeta();
+        renderTools();
+      }
+    }
+  } catch (e) {}
+}
+
+/* ==================== SCHOOL PROFILE & BACKUP MODALS ==================== */
 function renderActiveSchoolBanner(){
-  const p = window.GyanoraCore ? window.GyanoraCore.getSchoolProfile() : { schoolName:'अपना विद्यालय सेट करें', udise:'', block:'', district:'', savedByUser:false };
+  const p = window.GyanoraCore ? window.GyanoraCore.getSchoolProfile() : { schoolName:'', udise:'', block:'', district:'', savedByUser:false };
   const el = document.getElementById('activeSchoolBanner');
   if (p.savedByUser) {
     el.innerHTML = `🏫 <strong>सक्रिय विद्यालय:</strong> ${safe(p.schoolName)} ${p.udise ? '(UDISE: ' + safe(p.udise) + ')' : ''} • ${safe(p.block)}, ${safe(p.district)} — <u>सभी टूल्स में ऑटो-फिल सक्रिय ✓</u>`;
   } else {
-    el.innerHTML = `💡 <strong>सुझाव:</strong> ऊपर "🏫 मेरा विद्यालय सेटिंग" में एक बार स्कूल का नाम व UDISE सेव करें — हर टूल में अपने-आप भर जाएगा!`;
+    el.innerHTML = `💡 <strong>सुझाव:</strong> ऊपर "🏫 मेरा विद्यालय" में एक बार स्कूल का नाम व UDISE सेव करें — हर टूल में अपने-आप भर जाएगा!`;
   }
 }
 
@@ -381,16 +542,19 @@ function saveGlobalProfileForm(){
 }
 
 function openBackupModal(){ document.getElementById('backupModal').classList.add('open'); }
+function openAdminModal(){
+  initFirebaseFromSiteData();
+  updateAdminUiState();
+  document.getElementById('adminModal').classList.add('open');
+}
 function closeModals(){
-  document.getElementById('profileModal').classList.remove('open');
-  document.getElementById('backupModal').classList.remove('open');
+  ['profileModal','backupModal','adminModal'].forEach(id => document.getElementById(id).classList.remove('open'));
 }
 
 function runFullBackup(){
   const cnt = window.GyanoraCore.exportAllBackup();
   showToast(`💾 ${cnt} डेटा सेट्स का पूर्ण बैकअप डाउनलोड हो गया ✓`);
 }
-
 function runFullRestore(ev){
   const f = ev.target.files && ev.target.files[0];
   if (!f) return;
@@ -402,14 +566,247 @@ function runFullRestore(ev){
       renderActiveSchoolBanner();
       renderTools();
       showToast(`✅ ${cnt} डेटा सेट्स सफलतापूर्वक रीस्टोर हो गए!`);
-    } catch (e) {
-      showToast('❌ अमान्य बैकअप JSON फ़ाइल');
-    }
+    } catch (e) { showToast('❌ अमान्य बैकअप JSON फ़ाइल'); }
   };
   r.readAsText(f, 'utf-8');
   ev.target.value = '';
 }
 
+/* ==================== ADMIN LOGIN & DASHBOARD LOGIC ==================== */
+function updateAdminUiState(){
+  const loggedIn = Boolean(currentAdminUser);
+  document.getElementById('adminLoginView').style.display = loggedIn ? 'none' : 'block';
+  document.getElementById('adminDashView').style.display = loggedIn ? 'block' : 'none';
+  document.getElementById('admLogoutBtn').style.display = loggedIn ? 'inline-flex' : 'none';
+  document.getElementById('adminTopBtn').textContent = loggedIn ? '⚙️ Admin Panel' : '🔐 Admin Login';
+  if (loggedIn) {
+    document.getElementById('admUserBanner').textContent = `✅ Admin लॉगिन सक्रिय: ${currentAdminUser.email || 'Admin'}`;
+    populateAdminDash();
+  }
+}
+
+async function doFirebaseAdminLogin(){
+  initFirebaseFromSiteData();
+  const errEl = document.getElementById('admLoginErr');
+  errEl.style.display = 'none';
+  if (!fbAuth) {
+    errEl.textContent = '❌ Firebase SDK लोड नहीं हो सका — कृपया इंटरनेट कनेक्शन जाँचें।';
+    errEl.style.display = 'block';
+    return;
+  }
+  const email = document.getElementById('admEmail').value.trim();
+  const pass = document.getElementById('admPass').value;
+  if (!email || !pass) {
+    errEl.textContent = '⚠️ कृपया Admin Email और Password दोनों भरें।';
+    errEl.style.display = 'block';
+    return;
+  }
+  const btn = document.getElementById('admLoginSubmitBtn');
+  btn.disabled = true; btn.textContent = '⏳ लॉगिन हो रहा है...';
+  try {
+    const cred = await fbAuth.signInWithEmailAndPassword(email, pass);
+    currentAdminUser = cred.user;
+    updateAdminUiState();
+    showToast('✅ Admin लॉगिन सफल!');
+  } catch (e) {
+    errEl.textContent = '❌ लॉगिन विफल: ' + (e.message || 'ईमेल या पासवर्ड गलत है');
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.textContent = '🔓 Firebase से Admin Login करें';
+  }
+}
+
+async function sendAdminPasswordReset(){
+  initFirebaseFromSiteData();
+  const email = document.getElementById('admEmail').value.trim();
+  if (!email) { showToast('⚠️ पहले ऊपर अपना Admin Email लिखें'); return; }
+  if (!fbAuth) { showToast('❌ इंटरनेट आवश्यक है'); return; }
+  try {
+    await fbAuth.sendPasswordResetEmail(email);
+    showToast('📧 पासवर्ड रीसेट लिंक आपके ईमेल पर भेज दिया गया है ✓');
+  } catch (e) { showToast('❌ ' + (e.message || 'त्रुटि')); }
+}
+
+async function adminLogout(){
+  if (fbAuth) { try { await fbAuth.signOut(); } catch (e) {} }
+  currentAdminUser = null;
+  updateAdminUiState();
+  showToast('🚪 Admin लॉगआउट हो गया');
+}
+
+function switchAdmTab(tab, btn){
+  ['site','tools','links','gh'].forEach(t => document.getElementById('adm-pane-' + t).style.display = (t === tab) ? 'block' : 'none');
+  document.querySelectorAll('.adm-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function nowIstLabel(){
+  const d = new Date();
+  const months = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
+  let h = d.getHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}, ${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} ${ap} IST`;
+}
+
+function populateAdminDash(){
+  const s = siteData.site || {};
+  document.getElementById('aSiteName').value = s.name || 'Gyanora';
+  document.getElementById('aSiteTagline').value = s.tagline || '';
+  document.getElementById('aSiteDesc').value = s.description || '';
+  document.getElementById('aSiteUpd').value = s.lastUpdated || nowIstLabel();
+  if (s.githubRepo) document.getElementById('ghRepoInp').value = s.githubRepo;
+
+  // Notices
+  const notices = s.notices || [];
+  document.getElementById('admNoticesList').innerHTML = notices.map((n, i) => `
+    <div class="adm-list-row">
+      <div style="flex:1;"><strong>${safe(n.icon || '📢')}</strong> ${safe(n.text)}</div>
+      <button type="button" class="btn btn-red btn-sm" onclick="delAdminNotice(${i})">✕</button>
+    </div>
+  `).join('');
+
+  // Tools
+  const tools = siteData.tools || [];
+  document.getElementById('admToolsCnt').textContent = tools.length;
+  document.getElementById('admToolsList').innerHTML = tools.map((t, i) => `
+    <div class="adm-list-row">
+      <div style="flex:1;"><strong>${safe(t.icon)} ${safe(t.title)}</strong><div style="font-size:11px;color:var(--muted);">${safe(t.url)}</div></div>
+      <button type="button" class="btn btn-red btn-sm" onclick="delAdminTool(${i})">हटाएँ</button>
+    </div>
+  `).join('');
+
+  // Useful links
+  const cats = siteData.usefulLinks || [];
+  document.getElementById('nlCat').innerHTML = cats.map((c, idx) => `<option value="${idx}">${safe(c.icon)} ${safe(c.title)}</option>`).join('');
+  document.getElementById('admLinksList').innerHTML = cats.map((c, ci) =>
+    (c.links || []).map((l, li) => `
+      <div class="adm-list-row">
+        <div style="flex:1;"><strong>${safe(l.icon)} ${safe(l.title)}</strong> <small style="color:var(--muted);">(${safe(c.title)})</small></div>
+        <button type="button" class="btn btn-red btn-sm" onclick="delAdminLink(${ci},${li})">✕</button>
+      </div>
+    `).join('')
+  ).join('');
+}
+
+function applyAdminSiteInfo(){
+  siteData.site.name = document.getElementById('aSiteName').value.trim() || 'Gyanora';
+  siteData.site.tagline = document.getElementById('aSiteTagline').value.trim();
+  siteData.site.description = document.getElementById('aSiteDesc').value.trim();
+  siteData.site.lastUpdated = nowIstLabel();
+  document.getElementById('aSiteUpd').value = siteData.site.lastUpdated;
+  applySiteHeaderMeta();
+  showToast('✅ साइट विवरण अपडेट हुआ (अब Firestore/JSON सेव करें)');
+}
+
+function addAdminNotice(){
+  const txt = document.getElementById('newNoticeTxt').value.trim();
+  if (!txt) { showToast('⚠️ नोटिस टेक्स्ट लिखें'); return; }
+  if (!Array.isArray(siteData.site.notices)) siteData.site.notices = [];
+  siteData.site.notices.unshift({ icon:'📢', text:txt, url:document.getElementById('newNoticeUrl').value.trim() || '#tools' });
+  document.getElementById('newNoticeTxt').value = '';
+  siteData.site.lastUpdated = nowIstLabel();
+  applySiteHeaderMeta();
+  populateAdminDash();
+  showToast('✅ नया नोटिस जुड़ गया');
+}
+function delAdminNotice(i){ siteData.site.notices.splice(i, 1); applySiteHeaderMeta(); populateAdminDash(); }
+
+function addAdminTool(){
+  const title = document.getElementById('ntTitle').value.trim();
+  const url = document.getElementById('ntUrl').value.trim();
+  if (!title || !url) { showToast('⚠️ टूल शीर्षक और URL आवश्यक हैं'); return; }
+  const id = document.getElementById('ntId').value.trim() || ('tool-' + Date.now());
+  siteData.tools.push({
+    id, icon: document.getElementById('ntIcon').value.trim() || '🛠️',
+    title, description: document.getElementById('ntDesc').value.trim(),
+    search: title.toLowerCase(), url, status:'खोलें', live:true
+  });
+  document.getElementById('ntId').value = ''; document.getElementById('ntTitle').value = '';
+  document.getElementById('ntDesc').value = ''; document.getElementById('ntUrl').value = '';
+  siteData.site.lastUpdated = nowIstLabel();
+  renderTools(); populateAdminDash();
+  showToast('✅ नया टूल जुड़ गया');
+}
+function delAdminTool(i){
+  if (!confirm('क्या आप इस टूल को सूची से हटाना चाहते हैं?')) return;
+  siteData.tools.splice(i, 1);
+  siteData.site.lastUpdated = nowIstLabel();
+  renderTools(); populateAdminDash();
+}
+
+function addAdminLink(){
+  const ci = Number(document.getElementById('nlCat').value);
+  const title = document.getElementById('nlTitle').value.trim();
+  const url = document.getElementById('nlUrl').value.trim();
+  if (!title || !url || !siteData.usefulLinks[ci]) { showToast('⚠️ पोर्टल नाम व URL भरें'); return; }
+  siteData.usefulLinks[ci].links.push({
+    icon: document.getElementById('nlIcon').value.trim() || '🔗',
+    title, description: document.getElementById('nlDesc').value.trim(),
+    url, keywords: title.toLowerCase()
+  });
+  document.getElementById('nlTitle').value = ''; document.getElementById('nlUrl').value = ''; document.getElementById('nlDesc').value = '';
+  renderTools(); populateAdminDash();
+  showToast('✅ पोर्टल लिंक जुड़ गया');
+}
+function delAdminLink(ci, li){ siteData.usefulLinks[ci].links.splice(li, 1); renderTools(); populateAdminDash(); }
+
+async function publishToFirestore(){
+  if (!fbDb || !currentAdminUser) { showToast('⚠️ पहले Firebase Admin Login करें'); return; }
+  try {
+    siteData.site.lastUpdated = nowIstLabel();
+    const col = siteData.site.firestoreCollection || 'gyanora_data';
+    const docId = siteData.site.firestoreDoc || 'main';
+    await fbDb.collection(col).doc(docId).set(siteData);
+    applySiteHeaderMeta();
+    populateAdminDash();
+    showToast('☁️ Firebase Firestore पर लाइव सेव हो गया ✓');
+  } catch (e) { showToast('❌ Firestore सेव त्रुटि: ' + (e.message || e)); }
+}
+
+function downloadUpdatedDataJson(){
+  siteData.site.lastUpdated = nowIstLabel();
+  const blob = new Blob([JSON.stringify(siteData, null, 2)], { type:'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'data.json';
+  a.click();
+  showToast('⬇️ अपडेटेड data.json डाउनलोड हो गया ✓');
+}
+
+async function pullFromLocalDataJson(){
+  try {
+    const res = await fetch('./data.json', { cache:'no-cache' });
+    if (res.ok) {
+      siteData = await res.json();
+      applySiteHeaderMeta();
+      renderTools();
+      populateAdminDash();
+      showToast('🔄 लोकल data.json से सभी 36 टूल्स रीलोड हो गए!');
+    }
+  } catch (e) { showToast('❌ data.json रीलोड विफल'); }
+}
+
+async function pushDataJsonToGithub(){
+  const repo = document.getElementById('ghRepoInp').value.trim();
+  const token = document.getElementById('ghTokenInp').value.trim();
+  if (!repo || !token) { showToast('⚠️ Repo और GitHub PAT टोकन दोनों भरें'); return; }
+  try {
+    siteData.site.lastUpdated = nowIstLabel();
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/data.json`;
+    const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+    let sha = undefined;
+    const getRes = await fetch(apiUrl, { headers });
+    if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
+    const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(siteData, null, 2))));
+    const putRes = await fetch(apiUrl, {
+      method:'PUT', headers,
+      body: JSON.stringify({ message:'Admin Panel update data.json (' + siteData.site.lastUpdated + ')', content:contentB64, sha })
+    });
+    if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+    showToast('🚀 data.json सीधे GitHub पर पुश हो गया ✓');
+  } catch (e) { showToast('❌ GitHub पुश विफल: ' + (e.message || e)); }
+}
+
+/* ==================== CATALOG RENDERING ==================== */
 function setCatFilter(cat, btn){
   activeCat = cat;
   document.querySelectorAll('#catPills .c-pill').forEach(b => b.classList.remove('active'));
@@ -426,11 +823,25 @@ function handlePinClick(ev, id){
 
 function toolMatchesCat(t){
   if (activeCat === 'ALL') return true;
-  if (activeCat === 'NEW') return NEW_6_IDS.has(t.id);
+  if (activeCat === 'NEW') return NEW_4_IDS.has(t.id);
   if (activeCat === 'SCHOOL') return SCHOOL_IDS.has(t.id);
   if (activeCat === 'TEACHER') return TEACHER_IDS.has(t.id);
   if (activeCat === 'STUDENT') return STUDENT_IDS.has(t.id);
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
+}
+
+function applySiteHeaderMeta(){
+  const s = siteData.site || {};
+  const nm = s.name || 'Gyanora';
+  document.getElementById('siteNameHdr').textContent = nm;
+  document.getElementById('siteLogoLetter').textContent = nm.charAt(0).toUpperCase();
+  document.getElementById('footerBrand').textContent = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
+  document.title = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
+  document.getElementById('siteTaglineHdr').textContent = (s.tagline || 'ज्ञान का आधुनिक संसार') + ' • ' + (siteData.tools ? siteData.tools.length : 36) + ' स्मार्ट टूल्स';
+  if (s.lastUpdated) document.getElementById('lastUpdBadge').textContent = '🕒 अपडेट: ' + s.lastUpdated;
+  if (s.notices && s.notices[0]) {
+    document.getElementById('topNoticeTxt').textContent = (s.notices[0].icon || '✨') + ' ' + s.notices[0].text;
+  }
 }
 
 function renderTools(){
@@ -438,7 +849,6 @@ function renderTools(){
   const favs = window.GyanoraCore ? window.GyanoraCore.getFavorites() : [];
   const allTools = siteData.tools || [];
 
-  // Render Favorite Pinned Strip
   const favTools = favs.map(id => allTools.find(t => t.id === id)).filter(Boolean);
   const favSec = document.getElementById('favSection');
   if (favTools.length) {
@@ -450,7 +860,6 @@ function renderTools(){
     favSec.style.display = 'none';
   }
 
-  // Filter tools
   const filtered = allTools.filter(t => {
     if (!toolMatchesCat(t)) return false;
     if (q) {
@@ -460,17 +869,12 @@ function renderTools(){
     return true;
   });
 
-  // Sort pinned first
-  filtered.sort((a, b) => {
-    const pa = favs.includes(a.id) ? 0 : 1;
-    const pb = favs.includes(b.id) ? 0 : 1;
-    return pa - pb;
-  });
+  filtered.sort((a, b) => (favs.includes(a.id) ? 0 : 1) - (favs.includes(b.id) ? 0 : 1));
 
   document.getElementById('toolCountLbl').textContent = filtered.length;
   document.getElementById('toolsGrid').innerHTML = filtered.map(t => {
     const isPin = favs.includes(t.id);
-    const isNew = NEW_6_IDS.has(t.id);
+    const isNew = NEW_4_IDS.has(t.id);
     const icoHtml = t.iconSvg
       ? `<img src="${safe(t.iconSvg)}" alt="" onerror="this.remove()">`
       : safe(t.icon || '🛠️');
@@ -512,7 +916,8 @@ function renderUsefulLinks(q){
 }
 
 function sharePortalWa(){
-  const txt = `🌟 *Gyanora — ज्ञान का आधुनिक संसार*\nराजस्थान के शिक्षकों, विद्यालय प्रशासन व विद्यार्थियों हेतु *36 निःशुल्क ऑफलाइन स्मार्ट टूल्स* अब एक ही जगह!\n✅ ग्लोबल स्कूल प्रोफाइल (ऑटो-फिल)\n✅ ऑफलाइन मोबाइल ऐप (PWA)\n✅ अवकाश आवेदन, उपस्थिति, CSG कैशबुक, स्टॉक रजिस्टर, ग्रीन शीट, 32 अन्य टूल्स!\n🔗 https://gyanora.github.io`;
+  const nm = (siteData.site && siteData.site.name) || 'Gyanora';
+  const txt = `🌟 *${nm} — ज्ञान का आधुनिक संसार*\nराजस्थान के शिक्षकों, विद्यालय प्रशासन व विद्यार्थियों हेतु *${(siteData.tools||[]).length} निःशुल्क ऑफलाइन स्मार्ट टूल्स* अब एक ही जगह!\n✅ ग्लोबल स्कूल प्रोफाइल (ऑटो-फिल)\n✅ ऑफलाइन मोबाइल ऐप (PWA)\n✅ अवकाश आवेदन/आदेश, मासिक उपस्थिति, CSG कैशबुक, स्टॉक रजिस्टर, ग्रीन शीट व अन्य सभी टूल्स!\n🔗 https://gyanora.github.io`;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 
@@ -526,16 +931,11 @@ async function initHome(){
     const res = await fetch('./data.json', { cache: 'no-cache' });
     if (res.ok) siteData = await res.json();
   } catch (e) {}
-  if (siteData.site) {
-    if (siteData.site.name) document.getElementById('siteNameHdr').textContent = siteData.site.name;
-    if (siteData.site.tagline) document.getElementById('siteTaglineHdr').textContent = siteData.site.tagline + ' • ' + (siteData.tools ? siteData.tools.length : 36) + ' स्मार्ट टूल्स';
-    if (siteData.site.lastUpdated) document.getElementById('lastUpdBadge').textContent = '🕒 अपडेट: ' + siteData.site.lastUpdated;
-    if (siteData.site.notices && siteData.site.notices[0]) {
-      document.getElementById('topNoticeTxt').textContent = (siteData.site.notices[0].icon || '✨') + ' ' + siteData.site.notices[0].text;
-    }
-  }
+  applySiteHeaderMeta();
   renderActiveSchoolBanner();
   renderTools();
+  initFirebaseFromSiteData();
+  syncFromFirestoreIfNewer();
 }
 
 document.addEventListener('DOMContentLoaded', initHome);
