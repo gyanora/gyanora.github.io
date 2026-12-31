@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg_pension-ta-calculator" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091A3A"/>
+      <stop offset="55%" stop-color="#0F2B5B"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="org_pension-ta-calculator" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C1A"/>
+      <stop offset="100%" stop-color="#FF6B00"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg_pension-ta-calculator)"/>
+  <rect x="28" y="28" width="456" height="456" rx="96" fill="none" stroke="#FF6B00" stroke-width="8" stroke-opacity="0.88"/>
+  <circle cx="422" cy="94" r="22" fill="url(#org_pension-ta-calculator)" opacity="0.22"/>
+  <circle cx="96" cy="422" r="34" fill="#FFFFFF" opacity="0.06"/>
+  
+      <circle cx="222" cy="222" r="118" fill="#F59E0B" stroke="#FDE047" stroke-width="12"/>
+      <circle cx="222" cy="222" r="92" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="14 10"/>
+      <text x="222" y="264" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Noto Sans,Arial,sans-serif" font-weight="900" font-size="126" fill="#0F2B5B">₹</text>
+      <rect x="276" y="246" width="144" height="172" rx="22" fill="#FFFFFF" stroke="#0F2B5B" stroke-width="8"/>
+      <rect x="298" y="268" width="100" height="36" rx="8" fill="#0F2B5B"/>
+      <rect x="302" y="320" width="26" height="24" rx="6" fill="#2563EB"/>
+      <rect x="336" y="320" width="26" height="24" rx="6" fill="#2563EB"/>
+      <rect x="370" y="320" width="26" height="24" rx="6" fill="#FF6B00"/>
+      <rect x="302" y="356" width="26" height="24" rx="6" fill="#2563EB"/>
+      <rect x="336" y="356" width="26" height="24" rx="6" fill="#2563EB"/>
+      <rect x="370" y="356" width="26" height="44" rx="6" fill="#15803D"/>
+      <rect x="302" y="388" width="60" height="14" rx="6" fill="#94A3B8"/>
+    
+</svg>
