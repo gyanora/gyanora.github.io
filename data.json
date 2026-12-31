@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "30 दिसंबर 2026, 08:05 PM IST",
+    "lastUpdated": "31 दिसंबर 2026, 07:30 AM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -25,8 +25,8 @@
     },
     "notices": [
       {
-        "icon": "✨",
-        "text": "सभी 11 नए स्मार्ट टूल्स लाइव: PDF-to-JSON, ग्रीन शीट, प्रार्थना सभा/No Bag Day, पेंशन/TA बिल, FLN वर्कशीट, NMMS/नवोदय/सैनिक 15-15 सेट, करियर गाइड, सीटिंग प्लान, Clash-Free टाइम-टेबल, पुस्तक रजिस्टर व SDMC/बाल संसद!",
+        "icon": "🚀",
+        "text": "Gyanora बड़ा अपग्रेड (कुल 36 लाइव टूल्स): ग्लोबल स्कूल प्रोफाइल, ऑफलाइन PWA ऐप, 1-क्लिक बैकअप + 4 नए टूल्स (अवकाश आवेदन/आदेश, मासिक उपस्थिति, CSG कैशबुक/UC व स्टॉक रजिस्टर)!",
         "url": "#tools"
       },
       {
@@ -388,6 +388,54 @@
       "live": true,
       "iconSvg": "./tools/icons/sdmc-smc-balsansad.svg",
       "iconPng": "./tools/icons/sdmc-smc-balsansad.png"
+    },
+    {
+      "id": "leave-application-maker",
+      "icon": "📝",
+      "title": "अवकाश आवेदन व स्वीकृति आदेश मेकर",
+      "description": "CL, मेडिकल, CCL, पितृत्व (15 दिन), मातृत्व (180 दिन — केवल श्रीमती), HPL व ड्यूटी लीव के संशोधन योग्य डिफ़ॉल्ट मैटर, उच्चाधिकारी प्रतिलिपि प्रबंधक, स्वीकृति आदेश व कार्यग्रहण सूचना (A4/Word)।",
+      "search": "leave application sanction order cl medical ccl paternity maternity hpl duty joining report अवकाश आवेदन स्वीकृति आदेश कार्यग्रहण",
+      "url": "./tools/leave-application-maker.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/leave-application-maker.svg",
+      "iconPng": "./tools/icons/leave-application-maker.png"
+    },
+    {
+      "id": "monthly-attendance-calc",
+      "icon": "📅",
+      "title": "मासिक छात्र उपस्थिति व औसत गणक",
+      "description": "कक्षावार बालक-बालिका नामांकन, मासिक उपस्थिति प्रतिशत, दैनिक औसत (MDM) व 75% से कम उपस्थिति वाले छात्रों की अलर्ट सूची (WhatsApp सहित)।",
+      "search": "monthly student attendance average calculator 75 percent short attendance alert मासिक छात्र उपस्थिति औसत",
+      "url": "./tools/monthly-attendance-calc.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/monthly-attendance-calc.svg",
+      "iconPng": "./tools/icons/monthly-attendance-calc.png"
+    },
+    {
+      "id": "csg-cashbook-uc",
+      "icon": "📒",
+      "title": "CSG रोकड़ बही, व्यय रजिस्टर व UC मेकर",
+      "description": "कंपोजिट स्कूल ग्रांट (CSG) बजट, बिल-वाउचर रोकड़ बही, 10% स्वच्छता मद अनुपालन जाँच व प्रिंटेबल A4 उपयोगिता प्रमाण-पत्र (UC / GFR-12A)।",
+      "search": "csg composite school grant cashbook voucher expense register uc utilization certificate gfr 12a रोकड़ बही व्यय",
+      "url": "./tools/csg-cashbook-uc.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/csg-cashbook-uc.svg",
+      "iconPng": "./tools/icons/csg-cashbook-uc.png"
+    },
+    {
+      "id": "school-stock-register",
+      "icon": "📦",
+      "title": "विद्यालय स्टॉक व भौतिक सत्यापन रजिस्टर",
+      "description": "स्थायी/अस्थायी सामग्री (फर्नीचर, पंखे, खेल, लैब, ICT) का ऑफलाइन डिजिटल रजिस्टर व वार्षिक भौतिक सत्यापन प्रमाण-पत्र (Excel/A4 प्रिंट)।",
+      "search": "school stock register permanent consumable furniture physical verification certificate स्टॉक रजिस्टर भौतिक सत्यापन",
+      "url": "./tools/school-stock-register.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/school-stock-register.svg",
+      "iconPng": "./tools/icons/school-stock-register.png"
     }
   ],
   "teacherLinks": [
@@ -543,6 +591,34 @@
       "url": "./tools/sdmc-smc-balsansad.html",
       "status": "खोलें",
       "iconSvg": "./tools/icons/sdmc-smc-balsansad.svg"
+    },
+    {
+      "icon": "📝",
+      "title": "अवकाश आवेदन व स्वीकृति आदेश मेकर (CL/Medical/CCL)",
+      "url": "./tools/leave-application-maker.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/leave-application-maker.svg"
+    },
+    {
+      "icon": "📅",
+      "title": "मासिक छात्र उपस्थिति व औसत गणक (75% अलर्ट)",
+      "url": "./tools/monthly-attendance-calc.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/monthly-attendance-calc.svg"
+    },
+    {
+      "icon": "📒",
+      "title": "CSG रोकड़ बही, व्यय रजिस्टर व UC मेकर",
+      "url": "./tools/csg-cashbook-uc.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/csg-cashbook-uc.svg"
+    },
+    {
+      "icon": "📦",
+      "title": "विद्यालय स्टॉक व वार्षिक भौतिक सत्यापन रजिस्टर",
+      "url": "./tools/school-stock-register.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/school-stock-register.svg"
     }
   ],
   "studentLinks": [

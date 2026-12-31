@@ -1,208 +1,544 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<meta name="description" content="Gyanora — राजस्थान के शिक्षकों, विद्यालय प्रशासन और विद्यार्थियों के लिए 36 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स एवं सरकारी पोर्टल लिंक्स।">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-512.png">
+<title>Gyanora — ज्ञान का आधुनिक संसार | 36 स्मार्ट शिक्षा टूल्स</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="./gyanora-core.js"></script>
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--purple:#7C3AED;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
 
-  <!-- Google Search Console Verification -->
-  <meta name="google-site-verification" content="870ymDmLm1669_OaMls49dmSWfxZAHG2LMnMBsN56DI" />
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 60%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:60;box-shadow:0 4px 16px rgba(9,26,58,.24);}
+.topbar-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#FF6B00,#F59E0B);display:grid;place-items:center;font-size:21px;font-weight:900;color:#fff;flex-shrink:0;box-shadow:0 3px 10px rgba(0,0,0,.25);}
+.brand h1{margin:0;font-size:18px;font-weight:800;line-height:1.2;}
+.brand small{display:block;font-size:11.4px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 
-  <!-- Primary SEO Tags (Google Search Ranking) -->
-  <title>Gyanora — राजस्थान शिक्षा टूल्स, MDM, आयकर, शिविरा व सरकारी पोर्टल</title>
-  <meta name="description" content="Gyanora (gyanora.github.io) पर राजस्थान शिक्षा विभाग के 21 डिजिटल टूल्स (MDM कैलकुलेटर, आयकर GA-55A, वरिष्ठता खोज, APAR/ACR, Letterhead &amp; ID Pro, Image/PDF KB कंप्रेसर, Kruti Dev कन्वर्टर, शिविरा पंचांग 2026-27, 7th Pay Matrix, RBSE क्विज़) और 57 सरकारी पोर्टल एक ही जगह उपलब्ध हैं।">
-  <meta name="keywords" content="Gyanora, gyanora.github.io, Rajasthan Education Tools, MDM Calculator, Shala Darpan, Seniority Search, Shivira Panchang 2026-27, Kruti Dev to Unicode, APAR ACR Maker, 7th Pay Matrix Rajasthan, Letterhead ID Pro, Image PDF KB Compressor, RBSE Quiz">
-  <meta name="author" content="FD Sir — Gyanora">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#123B80">
-  <link rel="canonical" href="https://gyanora.github.io/">
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.6px;font-weight:800;cursor:pointer;transition:.15s;}
+.btn:hover{opacity:.94;transform:translateY(-1px);}
+.btn-orange{background:var(--orange);color:#fff;}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-blue{background:var(--blue);color:#fff;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.32);}
+.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:5px 10px;font-size:11.8px;}
 
-  <!-- PWA App Manifest & Icons -->
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-  <link rel="apple-touch-icon" href="./icon-192.png">
+.notice-bar{background:linear-gradient(90deg,#FEF3C7,#FFEDD5);color:#9A3412;border-bottom:1.5px solid #FDBA74;padding:7px 14px;font-size:12.6px;font-weight:700;}
+body.dark .notice-bar{background:#2D1A09;color:#FDBA74;border-bottom-color:#9A3412;}
+.notice-in{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
 
-  <!-- WhatsApp / Social Media Preview (Open Graph) -->
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="hi_IN">
-  <meta property="og:site_name" content="Gyanora">
-  <meta property="og:title" content="Gyanora — शिक्षा, तकनीक और 21 उपयोगी डिजिटल टूल्स">
-  <meta property="og:description" content="शिक्षकों, विद्यालयों और विद्यार्थियों के लिए MDM, आयकर, वरिष्ठता, लेटर पैड व ID कार्ड, शिविरा पंचांग 2026-27, 7th Pay Matrix, RBSE क्विज़ और 57 सरकारी पोर्टल।">
-  <meta property="og:url" content="https://gyanora.github.io/">
-  <meta property="og:image" content="https://gyanora.github.io/icon-512.png">
-  <meta property="og:image:width" content="512">
-  <meta property="og:image:height" content="512">
-  <meta property="og:image:alt" content="Gyanora — ज्ञान का आधुनिक संसार">
+main{max-width:1240px;width:100%;margin:auto;padding:16px 14px 44px;flex:1;}
 
-  <!-- Twitter / X Preview -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Gyanora — राजस्थान शिक्षा डिजिटल टूल्स पोर्टल">
-  <meta name="twitter:description" content="21 लाइव एजुकेशन टूल्स और 57 आधिकारिक सरकारी पोर्टल — एक ही जगह।">
-  <meta name="twitter:image" content="https://gyanora.github.io/icon-512.png">
+.hero{background:linear-gradient(135deg,#0F2B5B 0%,#123B80 65%,#1E40AF 100%);color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:16px;border-bottom:4px solid var(--orange);box-shadow:var(--shadow);}
+.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;}
+.hero h2{margin:0;font-size:20px;font-weight:800;}
+.hero p{margin:4px 0 0;font-size:13px;color:#DBE8FF;}
+.search-box{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.search-box input{flex:1;min-width:220px;padding:10px 14px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:#fff;color:#0F172A;font-family:inherit;font-size:14px;font-weight:700;outline:none;}
+.search-box input:focus{border-color:var(--orange);}
+.profile-pill{margin-top:10px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;color:#FDE68A;}
 
-  <!-- Google Site Name Structured Data (Schema.org) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Gyanora",
-    "alternateName": ["Gyanora Education", "gyanora.github.io"],
-    "url": "https://gyanora.github.io/",
-    "inLanguage": "hi-IN",
-    "description": "शिक्षा, तकनीक और उपयोगी संसाधन — राजस्थान शिक्षा विभाग के 21 डिजिटल टूल्स और 57 सरकारी पोर्टल।"
-  }
-  </script>
+.sec-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:18px 0 10px;}
+.sec-head h2{margin:0;font-size:17px;color:var(--navy);border-left:5px solid var(--orange);padding-left:10px;}
+body.dark .sec-head h2{color:#FDE68A;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--sky);color:var(--navy);border:1px solid var(--line);}
+body.dark .badge{color:#93C5FD;}
 
-  <!-- Fonts & Stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+.cat-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;}
+.c-pill{padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:12.4px;font-weight:800;cursor:pointer;}
+.c-pill.active{background:var(--navy);color:#fff;border-color:var(--orange);}
+
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;}
+.tool-card{background:var(--card);border:1.5px solid var(--line);border-top:4px solid var(--navy);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;position:relative;transition:.15s;}
+.tool-card:hover{border-top-color:var(--orange);transform:translateY(-2px);}
+.tool-card.pinned{border-top-color:var(--orange);background:linear-gradient(180deg,var(--card),var(--sky));}
+.tc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.tc-ico{width:42px;height:42px;border-radius:10px;background:var(--sky);border:1px solid var(--line);display:grid;place-items:center;font-size:21px;flex-shrink:0;overflow:hidden;}
+.tc-ico img{width:100%;height:100%;object-fit:cover;}
+.pin-btn{border:1px solid var(--line);background:var(--bg);color:var(--muted);width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;display:grid;place-items:center;flex-shrink:0;}
+.pin-btn.active{background:#FEF3C7;border-color:#F59E0B;color:#D97706;}
+.tc-title{margin:0;font-size:14.4px;font-weight:800;color:var(--navy);line-height:1.3;}
+body.dark .tc-title{color:#FDE68A;}
+.tc-desc{margin:0;font-size:12.2px;color:var(--muted);flex:1;line-height:1.48;}
+.tc-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;}
+
+.fav-wrap{background:linear-gradient(120deg,#FFFBEB,#FFEDD5);border:1.5px solid #FDBA74;border-radius:14px;padding:12px 14px;margin-bottom:16px;}
+body.dark .fav-wrap{background:#2B1B0C;border-color:#9A3412;}
+.fav-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.fav-chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--orange);color:var(--navy);padding:6px 11px;border-radius:10px;font-size:12.5px;font-weight:800;box-shadow:0 3px 8px rgba(0,0,0,.06);}
+body.dark .fav-chip{color:#FDE68A;}
+
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+.link-cat{background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:13px;box-shadow:var(--shadow);}
+.link-cat h3{margin:0 0 8px;font-size:14.5px;color:var(--navy);border-bottom:1.5px dashed var(--line);padding-bottom:6px;}
+body.dark .link-cat h3{color:#FDE68A;}
+.link-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(148,163,184,.2);font-size:12.5px;}
+.link-row:last-child{border-bottom:none;}
+
+/* Modal for Global School Profile & Backup */
+.modal-bg{position:fixed;inset:0;background:rgba(9,26,58,.66);z-index:120;display:none;align-items:center;justify-content:center;padding:14px;}
+.modal-bg.open{display:flex;}
+.modal-card{background:var(--card);color:var(--ink);border:2px solid var(--orange);border-radius:16px;padding:18px 20px;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;box-shadow:0 16px 40px rgba(0,0,0,.35);}
+.modal-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px dashed var(--line);padding-bottom:8px;margin-bottom:12px;}
+.modal-head h3{margin:0;font-size:16.5px;color:var(--navy);}
+body.dark .modal-head h3{color:#FDE68A;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.8px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+.field input,.field select{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13.2px;outline:none;}
+.field input:focus{border-color:var(--orange);}
+
+.disclaimer-box{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:14px 16px;margin-top:20px;font-size:12.4px;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;border-top:3px solid var(--orange);font-size:12.5px;margin-top:20px;}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+
+@media(max-width:700px){.grid-2{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
-
-  <!-- Top Utility Bar (script.js injects Live pill, Dark toggle & PWA Install button here) -->
-  <div class="topbar">
-    शिक्षा, तकनीक और उपयोगी संसाधन — सब कुछ एक ही जगह
-  </div>
-
-  <!-- Sticky Header & Tab Navigation -->
-  <header>
-    <div class="nav">
-      <a class="brand" href="#home" aria-label="Gyanora होम">
-        <span class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 6a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4a2 2 0 0 1-2-2V6z"/>
-            <path d="M22 6a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h5a2 2 0 0 0 2-2V6z"/>
-          </svg>
-        </span>
-        <span>
-          Gyanora
-          <small>ज्ञान का आधुनिक संसार</small>
-        </span>
-      </a>
-
-      <button type="button" class="menu-btn" id="menuBtn" aria-label="मेन्यू खोलें" aria-expanded="false" aria-controls="navLinks">☰</button>
-
-      <nav id="navLinks" aria-label="मुख्य नेविगेशन">
-        <a href="#home">होम</a>
-        <a href="#tools">Education Tools</a>
-        <a href="#teachers">Teacher Corner</a>
-        <a href="#students">Student Corner</a>
-        <a href="#resources">Resources</a>
-        <a href="#useful-links">Useful Links</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Hero Banner (Visible on Home Tab) -->
-  <section class="hero">
-    <div class="hero-inner">
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">G</div>
       <div>
-        <div class="eyebrow">● आपका डिजिटल शिक्षा साथी</div>
-        <h1>ज्ञान की नई दुनिया,<br><span>अब एक ही जगह।</span></h1>
-        <p>शिक्षकों, विद्यार्थियों और विद्यालयों के लिए उपयोगी Education Tools, डिजिटल सुविधाएँ और शैक्षिक संसाधन — सरल, तेज़ और एक ही प्लेटफॉर्म पर।</p>
-        <div class="actions">
-          <a class="btn btn-white" href="#tools">टूल्स देखें →</a>
-          <a class="btn btn-outline" href="#resources">संसाधन एक्सप्लोर करें</a>
-        </div>
+        <h1 id="siteNameHdr">Gyanora</h1>
+        <small id="siteTaglineHdr">ज्ञान का आधुनिक संसार • 36 निःशुल्क शिक्षा टूल्स</small>
       </div>
+    </div>
+    <div class="nav-acts">
+      <button type="button" class="btn btn-orange btn-sm" onclick="openProfileModal()">🏫 मेरा विद्यालय सेटिंग</button>
+      <button type="button" class="btn btn-green btn-sm" id="pwaInstallBtn" onclick="installPwaApp()">📲 ऐप इंस्टॉल (PWA)</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="openBackupModal()">💾 बैकअप / रीस्टोर</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
 
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit">
-          <div class="bookmark">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#123b80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 6a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4a2 2 0 0 1-2-2V6z"/>
-              <path d="M22 6a2 2 0 0 0-2-2h-5a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h5a2 2 0 0 0 2-2V6z"/>
-            </svg>
-          </div>
-          <span class="float f1">Smart Learning</span>
-          <span class="float f2">Digital Tools</span>
-        </div>
+<div class="notice-bar">
+  <div class="notice-in">
+    <span id="topNoticeTxt">✨ Gyanora पर अब कुल 36 स्मार्ट शिक्षा टूल्स, ग्लोबल स्कूल प्रोफाइल, ऑफलाइन PWA और 1-क्लिक डेटा बैकअप लाइव!</span>
+    <span id="lastUpdBadge" style="font-size:11.2px;opacity:.88;"></span>
+  </div>
+</div>
+
+<main>
+  <!-- HERO + GLOBAL SEARCH -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h2 id="heroTitle">शिक्षा, विद्यालय प्रबंधन और छात्र अभ्यास — सब एक ही जगह</h2>
+        <p id="heroDesc">100% निःशुल्क • ऑफलाइन PWA सपोर्ट • A4 प्रिंट / PDF, MS Word व Excel एक्सपोर्ट</p>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-orange btn-sm" onclick="openProfileModal()">⚙️ स्कूल प्रोफाइल सेव करें</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="sharePortalWa()">📲 पोर्टल शेयर</button>
+      </div>
+    </div>
+    <div class="search-box">
+      <input type="text" id="globalSearch" placeholder="🔍 कोई भी टूल या पोर्टल खोजें (जैसे: MDM, अवकाश, CSG, स्टॉक, ग्रीन शीट, पेंशन, सीटिंग प्लान)..." oninput="renderTools()">
+    </div>
+    <div class="profile-pill" id="activeSchoolBanner"></div>
+  </section>
+
+  <!-- PINNED / FAVORITE TOOLS BAR -->
+  <section class="fav-wrap" id="favSection" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+      <strong style="font-size:13.6px;color:#9A3412;">⭐ आपके पसंदीदा (Pinned) टूल्स — त्वरित पहुँच</strong>
+      <small style="font-size:11.5px;color:var(--muted);font-weight:700;">किसी भी टूल कार्ड पर ☆ दबाकर यहाँ पिन या अनपिन करें</small>
+    </div>
+    <div class="fav-strip" id="favStrip"></div>
+  </section>
+
+  <!-- ALL TOOLS SECTION -->
+  <section id="tools">
+    <div class="sec-head">
+      <h2>🛠️ सभी स्मार्ट शिक्षा टूल्स (<span id="toolCountLbl">36</span>)</h2>
+      <span class="badge">⭐ स्टार दबाकर ऊपर पिन करें</span>
+    </div>
+    <div class="cat-pills" id="catPills">
+      <button type="button" class="c-pill active" onclick="setCatFilter('ALL', this)">सभी टूल्स</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('NEW', this)">✨ नए 4 ज़रूरी टूल्स</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('SCHOOL', this)">🏫 विद्यालय व परीक्षा</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('TEACHER', this)">👨‍🏫 शिक्षक व कार्मिक</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('STUDENT', this)">🎓 विद्यार्थी कॉर्नर</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('UTIL', this)">🔧 PDF / फ़ॉन्ट / यूटिलिटी</button>
+    </div>
+    <div class="tools-grid" id="toolsGrid"></div>
+  </section>
+
+  <!-- USEFUL GOVT PORTAL LINKS -->
+  <section id="portals">
+    <div class="sec-head">
+      <h2>🏛️ राजस्थान व भारत सरकार के प्रमुख शैक्षिक पोर्टल लिंक्स</h2>
+      <span class="badge">आधिकारिक वेबसाइट्स</span>
+    </div>
+    <div class="links-grid" id="usefulLinksGrid"></div>
+  </section>
+
+  <!-- DISCLAIMER, PRIVACY & FEEDBACK SECTION -->
+  <section class="disclaimer-box">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+      <div style="flex:1;min-width:260px;">
+        <strong style="font-size:14.2px;color:var(--navy);">⚖️ अस्वीकरण (Disclaimer) एवं 🔒 100% प्राइवेसी गारंटी</strong>
+        <p style="margin:5px 0 0;color:var(--muted);">
+          • <strong>स्वतंत्र शैक्षिक सहायता पोर्टल:</strong> यह वेबसाइट शिक्षकों, विद्यालय प्रशासन एवं विद्यार्थियों की सुविधा हेतु निर्मित एक स्वतंत्र डिजिटल सहायता मंच है — यह किसी भी सरकारी विभाग या बोर्ड की आधिकारिक वेबसाइट नहीं है। विभागीय नियमों व अंतिम आदेशों हेतु सदैव आधिकारिक पोर्टल (शाला दर्पण / शिक्षा विभाग राजस्थान) देखें।<br>
+          • <strong>100% लोकल प्राइवेसी:</strong> आपके द्वारा दर्ज विद्यालय, विद्यार्थी, वेतन या कैशबुक का समस्त डेटा <strong>केवल आपके अपने मोबाइल/कंप्यूटर (LocalStorage)</strong> में सुरक्षित रहता है और किसी बाहरी सर्वर पर अपलोड नहीं होता।
+        </p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;min-width:220px;">
+        <strong style="font-size:13.2px;color:var(--navy);">💬 फीडबैक / नया टूल सुझाव</strong>
+        <button type="button" class="btn btn-green btn-sm" onclick="sendFeedbackWa()">📲 WhatsApp पर सुझाव / त्रुटि भेजें</button>
+        <a href="https://docs.google.com/forms/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="feedbackFormLink">📝 Google Form फीडबैक (कस्टमाइज़ करें)</a>
+        <button type="button" class="btn btn-navy btn-sm" onclick="openBackupModal()">💾 1-क्लिक डेटा बैकअप / रीस्टोर</button>
       </div>
     </div>
   </section>
+</main>
 
-  <!-- Main Single-View Tabbed Content (Managed dynamically by script.js) -->
-  <main>
-
-    <!-- Education Tools Tab -->
-    <section class="section" id="tools">
-      <div class="section-head">
-        <div>
-          <div class="kicker">Explore the Platform</div>
-          <h2>Education Tools</h2>
-          <p class="sub">रोज़मर्रा के शैक्षिक एवं कार्यालयी कार्यों को आसान करने वाले 21 लाइव टूल्स।</p>
-        </div>
-        <input type="search" id="toolSearch" class="search" placeholder="टूल खोजें..." aria-label="टूल खोजें">
-      </div>
-      <div class="grid" id="toolGrid"></div>
-    </section>
-
-    <!-- Teacher Corner Tab -->
-    <section class="section" id="teachers">
-      <div class="section-head">
-        <div>
-          <div class="kicker">For Educators • शिक्षकों हेतु</div>
-          <h2>Teacher Corner</h2>
-          <p class="sub">शिक्षकों के विभागीय, वित्तीय, सेवा गणना और दैनिक विद्यालयी कार्यों के त्वरित लिंक।</p>
-        </div>
-      </div>
-      <div class="quick" id="teacherLinks"></div>
-    </section>
-
-    <!-- Student Corner Tab -->
-    <section class="section" id="students">
-      <div class="section-head">
-        <div>
-          <div class="kicker">For Learners • विद्यार्थियों हेतु</div>
-          <h2>Student Corner</h2>
-          <p class="sub">RBSE अभ्यास क्विज़, सूत्र शीट, प्रश्न पत्र मेकर, बोर्ड सत्रांक एवं छात्रवृत्ति योजनाएँ।</p>
-        </div>
-      </div>
-      <div class="quick" id="studentLinks"></div>
-    </section>
-
-    <!-- Resources Tab (script.js enhances this section with scheme/circular/portal cards) -->
-    <section class="section" id="resources">
-      <div class="notice">
-        <div>
-          <h3>📚 Resources एवं शैक्षिक जानकारी</h3>
-          <p>सरकारी शिक्षा योजनाएँ, नवीनतम विभागीय आदेश व परिपत्र (Circulars) और 57 महत्वपूर्ण सरकारी पोर्टल एक ही जगह उपलब्ध हैं।</p>
-        </div>
-        <a class="btn" style="background:var(--royal);color:#fff;white-space:nowrap;" href="./tools/schemes.html" target="_blank" rel="noopener noreferrer">योजनाएँ देखें ↗</a>
-      </div>
-    </section>
-
-    <!-- Useful Links Tab (Populated by script.js into 6 categories) -->
-    <section class="section ul-section" id="useful-links"></section>
-
-    <!-- Crawl-friendly SEO links for bots / JavaScript-disabled browsers -->
-    <noscript>
-      <div style="padding:18px;background:#fff;border:1px solid #e3eaf5;border-radius:14px;margin-top:20px;">
-        <h2>Gyanora — प्रमुख शिक्षा टूल्स</h2>
-        <ul>
-          <li><a href="./tools/mdm/">MDM Calculator</a> — दैनिक व बल्क एंट्री, स्टॉक रजिस्टर, मासिक UC, CBEO दूध सूचना, ADCF और 9-शीट लिंक्ड A4 Excel/PDF टूल।</li><li><a href="./tools/incometax.html">आयकर गणना (GA-55A + Form 124)</a> — IFMS 3.0 GA-55A PDF ऑटो-सिंक, Old vs New टैक्स तुलना, A4 Landscape GA-55A व Form 124 PDF।</li><li><a href="./tools/seniority-search.html">Seniority Search (वरिष्ठता खोज)</a> — Principal, Vice Principal, Lecturer, 2nd Grade व 3rd Grade मण्डलवार वरिष्ठता खोज, सीनियर गणना व आपत्ति पत्र।</li><li><a href="./tools/apar-acr.html">ACR / APAR फॉर्म मेकर (+ IPR)</a> — वार्षिक कार्य मूल्यांकन प्रतिवेदन (भाग I से IV), स्थावर सम्पत्ति विवरण (IPR), सत्रवार वॉल्ट, Batch Print, Word व Excel।</li><li><a href="./tools/letterhead-pro.html">Letterhead & ID Pro (लेटर पैड, ID, पोस्टर व आमंत्रण)</a> — 4-in-1 विद्यालय डॉक्यूमेंट स्टूडियो: लेटर पैड व प्रमाण-पत्र (12 बॉर्डर, 1/2 सील), आमंत्रण पत्र, 29 पोस्टर/टाइम-टेबल एवं विद्यार्थी ID कार्ड (बारकोड + Excel बैच)।</li><li><a href="./tools/schemes.html">सरकारी शिक्षा योजनाएँ (2026-27)</a> — लाडो प्रोत्साहन (₹1.5 लाख), साइकिल, गार्गी, PM POSHAN, टैबलेट सहायता सहित 29 योजनाएँ — JSON से कभी भी अपडेट करें।</li><li><a href="./tools/sessional-marks.html">बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)</a> — कक्षा 5 व 8 के विषयवार सत्रांक, समेकित शीट, विद्यालय स्तरीय विषय (100 अंक/ग्रेड) व Excel बल्क अपलोड।</li><li><a href="./tools/question-paper.html">प्रश्न पत्र मेकर (RBSE कक्षा 6–8)</a> — अर्द्धवार्षिक व वार्षिक परीक्षा के ऑटो रैंडम प्रश्न पत्र, सभी 7 विषय (उर्दू सहित), उत्तर कुंजी व A4 PDF।</li><li><a href="./tools/pl-order.html">PL आदेश मेकर (4-in-1)</a> — उपार्जित अवकाश (PL) जमा आवेदन, कार्यालय आदेश, 15 दिन समर्पण व नकद भुगतान आदेश (PDF/Word/Excel)।</li><li><a href="./tools/arrear.html">एरियर मेकर (Auto & Manual)</a> — DA एरियर, ACP/MACP, फिक्सेशन, वेतन वृद्धि व बकाया वेतन अंतर गणना शीट (A4 Landscape PDF व Excel)।</li><li><a href="./tools/si-emi-calculator.html">SI Loan Interest & EMI कैलकुलेटर</a> — राज्य बीमा (SI) लोन ब्याज गणना (DoD स्लैब), 60+ माह कटौती, बैंक EMI व तुलनात्मक रिपोर्ट।</li><li><a href="./tools/staffing-tool.html">प्रारम्भिक शिक्षा स्टाफिंग पैटर्न 2026</a> — PS/UPS स्वीकृत पद गणना, विषय आवंटन, अधिशेष (Surplus) विश्लेषण व 41 जिला/संभाग कोटा।</li><li><a href="./tools/secondary-staffing-tool.html">माध्यमिक शिक्षा स्टाफिंग पैटर्न</a> — उ.मा.वि. (1–4 संकाय), संकायवार व्याख्याता विषय, MGGS, नवक्रमोन्नत, लैब, मंत्रालयिक व PEEO पद गणना।</li><li><a href="./tools/circular.html">आदेश एवं परिपत्र (Circulars)</a> — विभागीय आदेश, परिपत्र एवं नवीनतम शिक्षा सूचनाएँ — लाइव PDF प्रीव्यू व डाउनलोड।</li><li><a href="./tools/image-pdf-tools.html">Image & PDF Pro (KB कंप्रेसर, मर्ज व स्प्लिट)</a> — शाला दर्पण/SSO हेतु 20 KB व 50 KB फोटो कम्प्रेशन, पासपोर्ट क्रॉप, फोटो से PDF, PDF मर्ज और पेज स्प्लिट (100% प्राइवेट)।</li><li><a href="./tools/hindi-font-converter.html">हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev ↔ Unicode)</a> — Kruti Dev 010 / DevLys 010 से Unicode (Mangal) व MS Word (.doc) 1-क्लिक ऑफलाइन कन्वर्टर।</li><li><a href="./tools/shivira-panchang.html">शिविरा पंचांग 2026-27 (डिजिटल कैलेंडर)</a> — माहवार राजकीय अवकाश, नो-बैग-डे, स्थानीय कलेक्टर अवकाश टॉगल और ऑटो MDM कार्यदिवस गणक।</li><li><a href="./tools/age-service-calculator.html">आयु, RTE एवं सेवा अवधि कैलकुलेटर</a> — सटीक आयु गणना, RTE कक्षा-1 प्रवेश पात्रता, RSR 60 वर्ष सेवानिवृत्ति तिथि व 9/18/27 ACP/MACP गणना।</li><li><a href="./tools/pay-matrix-calculator.html">राजस्थान 7th Pay Matrix, HRA व Fixation</a> — Level L-1 से L-24 बेसिक पे, DA, HRA (9/18 व 10/20%), SI कटौती, वार्षिक Increment व पदोन्नति Fixation।</li><li><a href="./tools/student-quiz.html">RBSE क्विज़, सूत्र शीट व छात्रवृत्ति जाँचक</a> — कक्षा 5 व 8 के लिए विषयवार इंटरैक्टिव MCQ अभ्यास क्विज़, A4 सूत्र शीट और राजस्थान छात्रवृत्ति पात्रता जाँचक।</li><li><a href="./tools/excel-json-tools.html">Excel & JSON स्टूडियो (कन्वर्टर व क्लीनर)</a> — Excel/CSV ↔ JSON कन्वर्टर, JSON वैलिडेटर, डुप्लीकेट रिमूवर, 10-अंक मोबाइल वैलिडेटर और हिंदी/अंग्रेज़ी सॉर्टर।</li>
-        </ul>
-      </div>
-    </noscript>
-
-  </main>
-
-  <!-- Footer (script.js appends Live Users, Total Visits, Last Updated, Clock, Feedback & Admin Lock bar) -->
-  <footer>
-    <div class="foot">
-      <div>
-        <strong>Gyanora</strong><br>
-        <small>ज्ञान का आधुनिक संसार • शिक्षा, तकनीक और उपयोगी संसाधन</small>
-      </div>
-      <div style="text-align:right;">
-        <div style="font-size:13.5px;font-weight:700;color:#fde047;">Developed &amp; Managed by FD Sir</div>
-        <small>© <span id="year">2026</span> Gyanora • सभी अधिकार सुरक्षित।</small>
+<!-- MODAL 1: GLOBAL SCHOOL PROFILE -->
+<div class="modal-bg" id="profileModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>🏫 मेरा विद्यालय सेटिंग (ग्लोबल स्कूल प्रोफाइल)</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModals()">✕ बंद करें</button>
+    </div>
+    <div style="font-size:12.2px;background:var(--sky);border-left:4px solid var(--orange);padding:8px 10px;border-radius:8px;margin-bottom:12px;font-weight:700;">
+      💡 यहाँ एक बार अपने विद्यालय का विवरण सेव करें — इसके बाद लेटरहेड, ग्रीन शीट, सीटिंग प्लान, टाइम-टेबल, पुस्तक रजिस्टर, SDMC, अवकाश आदेश, CSG रोकड़ बही व स्टॉक रजिस्टर में यह अपने-आप भर जाएगा!
+    </div>
+    <div class="field"><label>विद्यालय का पूरा नाम *</label><input type="text" id="gpSchoolName"></div>
+    <div class="grid-2">
+      <div class="field"><label>UDISE कोड (11 अंक)</label><input type="text" id="gpUdise" maxlength="15"></div>
+      <div class="field"><label>शैक्षणिक सत्र</label><input type="text" id="gpSession" value="2026-27"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>ब्लॉक (Block)</label><input type="text" id="gpBlock"></div>
+      <div class="field"><label>जिला (District)</label><input type="text" id="gpDistrict"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>पिन कोड (PIN)</label><input type="text" id="gpPin" maxlength="6"></div>
+      <div class="field"><label>संपर्क मोबाइल नं. (10 अंक, 6–9 से प्रारंभ)</label><input type="text" id="gpMobile" maxlength="10" placeholder="उदा. 9829012345"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>संस्था प्रधान का नाम</label><input type="text" id="gpHmName"></div>
+      <div class="field"><label>संस्था प्रधान पदनाम</label>
+        <select id="gpHmPost"><option value="प्रधानाध्यापक">प्रधानाध्यापक</option><option value="प्रधानाचार्य">प्रधानाचार्य</option><option value="संस्था प्रधान">संस्था प्रधान</option></select>
       </div>
     </div>
-  </footer>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline" onclick="closeModals()">रद्द करें</button>
+      <button type="button" class="btn btn-orange" onclick="saveGlobalProfileForm()">💾 प्रोफाइल सेव करें (सभी टूल्स हेतु)</button>
+    </div>
+  </div>
+</div>
 
-  <script src="./script.js" defer></script>
+<!-- MODAL 2: 1-CLICK BACKUP & RESTORE -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>💾 1-क्लिक संपूर्ण डेटा बैकअप एवं रीस्टोर</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModals()">✕ बंद करें</button>
+    </div>
+    <p style="font-size:12.8px;color:var(--muted);margin-top:0;">
+      आपका ग्लोबल स्कूल प्रोफाइल, पसंदीदा टूल्स, ग्रीन शीट अंक, सीटिंग प्लान, टाइम-टेबल, पुस्तक रजिस्टर, CSG कैशबुक, स्टॉक रजिस्टर व प्रमाण-पत्र लॉग — सब कुछ एक ही <code>.json</code> फ़ाइल में बैकअप लें और किसी भी नए मोबाइल/कंप्यूटर पर तुरंत वापस लाएँ।
+    </p>
+    <div class="grid-2" style="margin-top:12px;">
+      <div style="background:var(--sky);border:1.5px solid var(--line);border-radius:12px;padding:13px;">
+        <strong style="font-size:13.8px;color:var(--navy);">📤 1. संपूर्ण बैकअप डाउनलोड करें</strong>
+        <p style="font-size:12px;color:var(--muted);">सभी टूल्स का सेव डेटा एक JSON फ़ाइल में सुरक्षित करें।</p>
+        <button type="button" class="btn btn-green" style="width:100%;" onclick="runFullBackup()">⬇️ बैकअप (.json) डाउनलोड</button>
+      </div>
+      <div style="background:#FFF7ED;border:1.5px solid #FDBA74;border-radius:12px;padding:13px;">
+        <strong style="font-size:13.8px;color:#9A3412;">📥 2. बैकअप से डेटा रीस्टोर करें</strong>
+        <p style="font-size:12px;color:#7C2D12;">पहले से सेव की गई <code>gyanora-full-backup-*.json</code> फ़ाइल चुनें।</p>
+        <label class="btn btn-orange" style="width:100%;cursor:pointer;">📂 बैकअप फ़ाइल चुनें<input type="file" id="backupFileInp" accept=".json,application/json" style="display:none;" onchange="runFullRestore(event)"></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
+  Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+let siteData = { site: {}, tools: [], usefulLinks: [] };
+let activeCat = 'ALL';
+let deferredPwaPrompt = null;
+
+const NEW_6_IDS = new Set([
+  'leave-application-maker','monthly-attendance-calc',
+  'csg-cashbook-uc','school-stock-register'
+]);
+const SCHOOL_IDS = new Set([
+  'mdm-calculator','result-greensheet','sessional-marks','question-paper','exam-seating-plan',
+  'timetable-generator','textbook-library-register','sdmc-smc-balsansad','letterhead-pro','shivira-panchang',
+  'monthly-attendance-calc','csg-cashbook-uc','school-stock-register'
+]);
+const TEACHER_IDS = new Set([
+  'income-tax','seniority-search','apar-acr','pension-ta-calculator','pay-matrix-calculator',
+  'arrear-maker','pl-order','si-emi-calculator','age-service-calculator','staffing-elementary',
+  'staffing-secondary','circulars','govt-schemes','leave-application-maker'
+]);
+const STUDENT_IDS = new Set([
+  'nmms-jnvst-sainik-test','student-quiz','fln-worksheet-maker','assembly-nobagday',
+  'career-guide-10-12'
+]);
+
+function safe(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showToast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2800); }
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', d ? 'dark' : 'light'); } catch (e) {}
+  document.getElementById('themeBtn').textContent = d ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function(){ try { if (localStorage.getItem('gyanora_theme_v1') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️ लाइट'; } } catch (e) {} })();
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPwaPrompt = e;
+  document.getElementById('pwaInstallBtn').textContent = '📲 ऐप इंस्टॉल करें (तैयार)';
+});
+
+function installPwaApp(){
+  if (deferredPwaPrompt) {
+    deferredPwaPrompt.prompt();
+    deferredPwaPrompt.userChoice.then(() => { deferredPwaPrompt = null; });
+  } else {
+    showToast('📲 Chrome मेन्यू (⋮) → "Install App / Add to Home Screen" पर क्लिक करें!');
+  }
+}
+
+function renderActiveSchoolBanner(){
+  const p = window.GyanoraCore ? window.GyanoraCore.getSchoolProfile() : { schoolName:'अपना विद्यालय सेट करें', udise:'', block:'', district:'', savedByUser:false };
+  const el = document.getElementById('activeSchoolBanner');
+  if (p.savedByUser) {
+    el.innerHTML = `🏫 <strong>सक्रिय विद्यालय:</strong> ${safe(p.schoolName)} ${p.udise ? '(UDISE: ' + safe(p.udise) + ')' : ''} • ${safe(p.block)}, ${safe(p.district)} — <u>सभी टूल्स में ऑटो-फिल सक्रिय ✓</u>`;
+  } else {
+    el.innerHTML = `💡 <strong>सुझाव:</strong> ऊपर "🏫 मेरा विद्यालय सेटिंग" में एक बार स्कूल का नाम व UDISE सेव करें — हर टूल में अपने-आप भर जाएगा!`;
+  }
+}
+
+function openProfileModal(){
+  const p = window.GyanoraCore.getSchoolProfile();
+  document.getElementById('gpSchoolName').value = p.schoolName || '';
+  document.getElementById('gpUdise').value = p.udise || '';
+  document.getElementById('gpSession').value = p.session || '2026-27';
+  document.getElementById('gpBlock').value = p.block || '';
+  document.getElementById('gpDistrict').value = p.district || '';
+  document.getElementById('gpPin').value = p.pin || '';
+  document.getElementById('gpMobile').value = p.mobile || '';
+  document.getElementById('gpHmName').value = p.hmName || '';
+  document.getElementById('gpHmPost').value = p.hmPost || 'प्रधानाध्यापक';
+  document.getElementById('profileModal').classList.add('open');
+}
+
+function saveGlobalProfileForm(){
+  const schoolName = document.getElementById('gpSchoolName').value.trim();
+  const mobile = document.getElementById('gpMobile').value.trim();
+  if (!schoolName) { showToast('⚠️ विद्यालय का नाम लिखना अनिवार्य है'); return; }
+  if (mobile && !/^[6-9]\d{9}$/.test(mobile)) {
+    showToast('⚠️ कृपया 6, 7, 8 या 9 से शुरू होने वाला मान्य 10-अंकीय मोबाइल नंबर लिखें');
+    return;
+  }
+  window.GyanoraCore.saveSchoolProfile({
+    schoolName,
+    udise: document.getElementById('gpUdise').value.trim(),
+    session: document.getElementById('gpSession').value.trim() || '2026-27',
+    block: document.getElementById('gpBlock').value.trim(),
+    district: document.getElementById('gpDistrict').value.trim(),
+    pin: document.getElementById('gpPin').value.trim(),
+    mobile,
+    hmName: document.getElementById('gpHmName').value.trim(),
+    hmPost: document.getElementById('gpHmPost').value
+  });
+  closeModals();
+  renderActiveSchoolBanner();
+  showToast('✅ विद्यालय प्रोफाइल सेव हो गया — अब सभी टूल्स में ऑटो-फिल होगा!');
+}
+
+function openBackupModal(){ document.getElementById('backupModal').classList.add('open'); }
+function closeModals(){
+  document.getElementById('profileModal').classList.remove('open');
+  document.getElementById('backupModal').classList.remove('open');
+}
+
+function runFullBackup(){
+  const cnt = window.GyanoraCore.exportAllBackup();
+  showToast(`💾 ${cnt} डेटा सेट्स का पूर्ण बैकअप डाउनलोड हो गया ✓`);
+}
+
+function runFullRestore(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const cnt = window.GyanoraCore.restoreAllBackup(String(r.result || ''));
+      closeModals();
+      renderActiveSchoolBanner();
+      renderTools();
+      showToast(`✅ ${cnt} डेटा सेट्स सफलतापूर्वक रीस्टोर हो गए!`);
+    } catch (e) {
+      showToast('❌ अमान्य बैकअप JSON फ़ाइल');
+    }
+  };
+  r.readAsText(f, 'utf-8');
+  ev.target.value = '';
+}
+
+function setCatFilter(cat, btn){
+  activeCat = cat;
+  document.querySelectorAll('#catPills .c-pill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTools();
+}
+
+function handlePinClick(ev, id){
+  ev.preventDefault();
+  ev.stopPropagation();
+  window.GyanoraCore.toggleFavorite(id);
+  renderTools();
+}
+
+function toolMatchesCat(t){
+  if (activeCat === 'ALL') return true;
+  if (activeCat === 'NEW') return NEW_6_IDS.has(t.id);
+  if (activeCat === 'SCHOOL') return SCHOOL_IDS.has(t.id);
+  if (activeCat === 'TEACHER') return TEACHER_IDS.has(t.id);
+  if (activeCat === 'STUDENT') return STUDENT_IDS.has(t.id);
+  return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
+}
+
+function renderTools(){
+  const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+  const favs = window.GyanoraCore ? window.GyanoraCore.getFavorites() : [];
+  const allTools = siteData.tools || [];
+
+  // Render Favorite Pinned Strip
+  const favTools = favs.map(id => allTools.find(t => t.id === id)).filter(Boolean);
+  const favSec = document.getElementById('favSection');
+  if (favTools.length) {
+    favSec.style.display = 'block';
+    document.getElementById('favStrip').innerHTML = favTools.map(t =>
+      `<a href="${safe(t.url)}" class="fav-chip"><span>${safe(t.icon)}</span><span>${safe(t.title)}</span></a>`
+    ).join('');
+  } else {
+    favSec.style.display = 'none';
+  }
+
+  // Filter tools
+  const filtered = allTools.filter(t => {
+    if (!toolMatchesCat(t)) return false;
+    if (q) {
+      const hay = (t.title + ' ' + t.description + ' ' + (t.search || '')).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  // Sort pinned first
+  filtered.sort((a, b) => {
+    const pa = favs.includes(a.id) ? 0 : 1;
+    const pb = favs.includes(b.id) ? 0 : 1;
+    return pa - pb;
+  });
+
+  document.getElementById('toolCountLbl').textContent = filtered.length;
+  document.getElementById('toolsGrid').innerHTML = filtered.map(t => {
+    const isPin = favs.includes(t.id);
+    const isNew = NEW_6_IDS.has(t.id);
+    const icoHtml = t.iconSvg
+      ? `<img src="${safe(t.iconSvg)}" alt="" onerror="this.remove()">`
+      : safe(t.icon || '🛠️');
+    return `<div class="tool-card ${isPin ? 'pinned' : ''}">
+      <div class="tc-top">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <div class="tc-ico">${icoHtml}</div>
+          <div>
+            <h3 class="tc-title">${safe(t.title)}</h3>
+            ${isNew ? '<span style="font-size:10px;background:#FF6B00;color:#fff;padding:1px 7px;border-radius:99px;font-weight:800;">NEW</span>' : ''}
+          </div>
+        </div>
+        <button type="button" class="pin-btn ${isPin ? 'active' : ''}" title="पसंदीदा पिन करें" onclick="handlePinClick(event, '${safe(t.id)}')">${isPin ? '★' : '☆'}</button>
+      </div>
+      <p class="tc-desc">${safe(t.description)}</p>
+      <div class="tc-foot">
+        <a href="${safe(t.url)}" class="btn btn-navy btn-sm" style="flex:1;">${safe(t.status || 'खोलें')} →</a>
+      </div>
+    </div>`;
+  }).join('');
+
+  renderUsefulLinks(q);
+}
+
+function renderUsefulLinks(q){
+  const cats = siteData.usefulLinks || [];
+  const html = cats.map(cat => {
+    const links = (cat.links || []).filter(l => !q || (l.title + ' ' + l.description + ' ' + (l.keywords || '')).toLowerCase().includes(q));
+    if (!links.length) return '';
+    return `<div class="link-cat">
+      <h3>${safe(cat.icon)} ${safe(cat.title)}</h3>
+      ${links.map(l => `<div class="link-row">
+        <div><strong>${safe(l.icon)} ${safe(l.title)}</strong><div style="font-size:11px;color:var(--muted);">${safe(l.description)}</div></div>
+        <a href="${safe(l.url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">खोलें ↗</a>
+      </div>`).join('')}
+    </div>`;
+  }).filter(Boolean).join('');
+  document.getElementById('usefulLinksGrid').innerHTML = html || '<div style="color:var(--muted);font-size:13px;">खोज के अनुसार कोई पोर्टल लिंक नहीं मिला।</div>';
+}
+
+function sharePortalWa(){
+  const txt = `🌟 *Gyanora — ज्ञान का आधुनिक संसार*\nराजस्थान के शिक्षकों, विद्यालय प्रशासन व विद्यार्थियों हेतु *36 निःशुल्क ऑफलाइन स्मार्ट टूल्स* अब एक ही जगह!\n✅ ग्लोबल स्कूल प्रोफाइल (ऑटो-फिल)\n✅ ऑफलाइन मोबाइल ऐप (PWA)\n✅ अवकाश आवेदन, उपस्थिति, CSG कैशबुक, स्टॉक रजिस्टर, ग्रीन शीट, 32 अन्य टूल्स!\n🔗 https://gyanora.github.io`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+function sendFeedbackWa(){
+  const txt = `💬 *Gyanora पोर्टल फीडबैक / नया टूल सुझाव:*\n• मेरा नाम / विद्यालय: \n• सुझाव / त्रुटि विवरण: `;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+async function initHome(){
+  try {
+    const res = await fetch('./data.json', { cache: 'no-cache' });
+    if (res.ok) siteData = await res.json();
+  } catch (e) {}
+  if (siteData.site) {
+    if (siteData.site.name) document.getElementById('siteNameHdr').textContent = siteData.site.name;
+    if (siteData.site.tagline) document.getElementById('siteTaglineHdr').textContent = siteData.site.tagline + ' • ' + (siteData.tools ? siteData.tools.length : 36) + ' स्मार्ट टूल्स';
+    if (siteData.site.lastUpdated) document.getElementById('lastUpdBadge').textContent = '🕒 अपडेट: ' + siteData.site.lastUpdated;
+    if (siteData.site.notices && siteData.site.notices[0]) {
+      document.getElementById('topNoticeTxt').textContent = (siteData.site.notices[0].icon || '✨') + ' ' + siteData.site.notices[0].text;
+    }
+  }
+  renderActiveSchoolBanner();
+  renderTools();
+}
+
+document.addEventListener('DOMContentLoaded', initHome);
+</script>
 </body>
 </html>

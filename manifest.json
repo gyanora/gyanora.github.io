@@ -1,0 +1,26 @@
+{
+  "name": "Gyanora — ज्ञान का आधुनिक संसार",
+  "short_name": "Gyanora",
+  "description": "राजस्थान के शिक्षकों, विद्यालय प्रशासन व विद्यार्थियों के लिए 36 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F2B5B",
+  "theme_color": "#0F2B5B",
+  "lang": "hi-IN",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
