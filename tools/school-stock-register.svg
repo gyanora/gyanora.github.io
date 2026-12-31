@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg_school-stock-register" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091A3A"/>
+      <stop offset="55%" stop-color="#0F2B5B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg_school-stock-register)"/>
+  <rect x="28" y="28" width="456" height="456" rx="96" fill="none" stroke="#FF6B00" stroke-width="8" stroke-opacity="0.9"/>
+  
+      <polygon points="256,92 406,162 256,232 106,162" fill="#FDE047" stroke="#0F2B5B" stroke-width="8"/>
+      <polygon points="106,162 256,232 256,386 106,316" fill="#FFFFFF" stroke="#0F2B5B" stroke-width="8"/>
+      <polygon points="406,162 256,232 256,386 406,316" fill="#DBEAFE" stroke="#0F2B5B" stroke-width="8"/>
+      <line x1="181" y1="127" x2="331" y2="197" stroke="#FF6B00" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="364" cy="356" r="62" fill="#15803D" stroke="#FFFFFF" stroke-width="9"/>
+      <path d="M336 356 L355 375 L394 335" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    
+</svg>

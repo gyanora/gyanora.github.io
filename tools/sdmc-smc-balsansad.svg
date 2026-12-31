@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg_sdmc-smc-balsansad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091A3A"/>
+      <stop offset="55%" stop-color="#0F2B5B"/>
+      <stop offset="100%" stop-color="#9333EA"/>
+    </linearGradient>
+    <linearGradient id="org_sdmc-smc-balsansad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C1A"/>
+      <stop offset="100%" stop-color="#FF6B00"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg_sdmc-smc-balsansad)"/>
+  <rect x="28" y="28" width="456" height="456" rx="96" fill="none" stroke="#FF6B00" stroke-width="8" stroke-opacity="0.88"/>
+  <circle cx="422" cy="94" r="22" fill="url(#org_sdmc-smc-balsansad)" opacity="0.22"/>
+  <circle cx="96" cy="422" r="34" fill="#FFFFFF" opacity="0.06"/>
+  
+      <circle cx="256" cy="146" r="46" fill="#FDE047"/>
+      <path d="M174 282 C174 226 210 202 256 202 C302 202 338 226 338 282 Z" fill="#FDE047"/>
+      <circle cx="144" cy="182" r="34" fill="#FFFFFF"/>
+      <path d="M84 294 C84 250 110 230 144 230 C178 230 202 250 202 294 Z" fill="#FFFFFF"/>
+      <circle cx="368" cy="182" r="34" fill="#FFFFFF"/>
+      <path d="M310 294 C310 250 334 230 368 230 C402 230 428 250 428 294 Z" fill="#FFFFFF"/>
+      <rect x="116" y="314" width="280" height="92" rx="22" fill="#FFFFFF" stroke="#FF6B00" stroke-width="8"/>
+      <text x="256" y="372" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Noto Sans,Arial,sans-serif" font-weight="900" font-size="38" fill="#0F2B5B">SMC • SDMC</text>
+    
+</svg>

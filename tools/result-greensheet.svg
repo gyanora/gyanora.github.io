@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg_result-greensheet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091A3A"/>
+      <stop offset="55%" stop-color="#0F2B5B"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+    <linearGradient id="org_result-greensheet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C1A"/>
+      <stop offset="100%" stop-color="#FF6B00"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg_result-greensheet)"/>
+  <rect x="28" y="28" width="456" height="456" rx="96" fill="none" stroke="#FF6B00" stroke-width="8" stroke-opacity="0.88"/>
+  <circle cx="422" cy="94" r="22" fill="url(#org_result-greensheet)" opacity="0.22"/>
+  <circle cx="96" cy="422" r="34" fill="#FFFFFF" opacity="0.06"/>
+  
+      <rect x="92" y="96" width="328" height="320" rx="24" fill="#FFFFFF"/>
+      <rect x="92" y="96" width="328" height="68" rx="24" fill="#15803D"/>
+      <rect x="92" y="140" width="328" height="24" fill="#15803D"/>
+      <rect x="128" y="120" width="160" height="18" rx="9" fill="#DCFCE7"/>
+      <rect x="128" y="294" width="46" height="86" rx="10" fill="#2563EB"/>
+      <rect x="192" y="246" width="46" height="134" rx="10" fill="#16A34A"/>
+      <rect x="256" y="202" width="46" height="178" rx="10" fill="#FF6B00"/>
+      <line x1="116" y1="382" x2="324" y2="382" stroke="#0F2B5B" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="366" cy="340" r="62" fill="#FF6B00" stroke="#FFFFFF" stroke-width="10"/>
+      <text x="366" y="357" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Noto Sans,Arial,sans-serif" font-weight="900" font-size="48" fill="#FFFFFF">A+</text>
+    
+</svg>

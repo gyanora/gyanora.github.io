@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg_nmms-jnvst-sainik-test" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091A3A"/>
+      <stop offset="55%" stop-color="#0F2B5B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="org_nmms-jnvst-sainik-test" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C1A"/>
+      <stop offset="100%" stop-color="#FF6B00"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg_nmms-jnvst-sainik-test)"/>
+  <rect x="28" y="28" width="456" height="456" rx="96" fill="none" stroke="#FF6B00" stroke-width="8" stroke-opacity="0.88"/>
+  <circle cx="422" cy="94" r="22" fill="url(#org_nmms-jnvst-sainik-test)" opacity="0.22"/>
+  <circle cx="96" cy="422" r="34" fill="#FFFFFF" opacity="0.06"/>
+  
+      <path d="M168 124 L344 124 L330 242 C324 288 294 316 256 316 C218 316 188 288 182 242 Z" fill="#F59E0B" stroke="#FDE047" stroke-width="8"/>
+      <path d="M168 148 C116 148 112 222 174 234" fill="none" stroke="#FDE047" stroke-width="16" stroke-linecap="round"/>
+      <path d="M344 148 C396 148 400 222 338 234" fill="none" stroke="#FDE047" stroke-width="16" stroke-linecap="round"/>
+      <rect x="234" y="314" width="44" height="58" fill="#F59E0B"/>
+      <rect x="174" y="366" width="164" height="34" rx="14" fill="#FFFFFF"/>
+      <rect x="150" y="394" width="212" height="26" rx="12" fill="#FF6B00"/>
+      <polygon points="256,154 270,192 310,192 278,214 290,252 256,229 222,252 234,214 202,192 242,192" fill="#FFFFFF"/>
+      <circle cx="378" cy="128" r="44" fill="#15803D" stroke="#FFFFFF" stroke-width="7"/>
+      <text x="378" y="142" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,Noto Sans,Arial,sans-serif" font-weight="900" font-size="34" fill="#FFFFFF">15</text>
+    
+</svg>
