@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0F2B5B">
-<meta name="description" content="Gyanora — राजस्थान के शिक्षकों, विद्यालय प्रशासन और विद्यार्थियों के लिए 36 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स एवं सरकारी पोर्टल लिंक्स।">
+<meta name="description" content="Gyanora — राजस्थान के शिक्षकों, विद्यालय प्रशासन और विद्यार्थियों के लिए 37 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स एवं सरकारी पोर्टल लिंक्स।">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-512.png">
-<title>Gyanora — ज्ञान का आधुनिक संसार | 36 स्मार्ट शिक्षा टूल्स</title>
+<title>Gyanora — ज्ञान का आधुनिक संसार | 37 स्मार्ट शिक्षा टूल्स</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script defer src="./gyanora-core.js"></script>
@@ -134,7 +134,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
       <div class="brand-ico" id="siteLogoLetter">G</div>
       <div>
         <h1 id="siteNameHdr">Gyanora</h1>
-        <small id="siteTaglineHdr">ज्ञान का आधुनिक संसार • 36 निःशुल्क शिक्षा टूल्स</small>
+        <small id="siteTaglineHdr">ज्ञान का आधुनिक संसार • 37 निःशुल्क शिक्षा टूल्स</small>
       </div>
     </div>
     <div class="nav-acts">
@@ -149,7 +149,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
 
 <div class="notice-bar">
   <div class="notice-in">
-    <span id="topNoticeTxt">✨ Gyanora पर अब कुल 36 स्मार्ट शिक्षा टूल्स, ग्लोबल स्कूल प्रोफाइल, ऑफलाइन PWA और 1-क्लिक डेटा बैकअप लाइव!</span>
+    <span id="topNoticeTxt">✨ Gyanora पर अब कुल 37 स्मार्ट शिक्षा टूल्स, ग्लोबल स्कूल प्रोफाइल, ऑफलाइन PWA और 1-क्लिक डेटा बैकअप लाइव!</span>
     <span id="lastUpdBadge" style="font-size:11.2px;opacity:.88;"></span>
   </div>
 </div>
@@ -185,18 +185,27 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
   <!-- ALL TOOLS SECTION -->
   <section id="tools">
     <div class="sec-head">
-      <h2>🛠️ सभी स्मार्ट शिक्षा टूल्स (<span id="toolCountLbl">36</span>)</h2>
+      <h2>🛠️ सभी स्मार्ट शिक्षा टूल्स (<span id="toolCountLbl">37</span>)</h2>
       <span class="badge">⭐ स्टार दबाकर ऊपर पिन करें</span>
     </div>
     <div class="cat-pills" id="catPills">
       <button type="button" class="c-pill active" onclick="setCatFilter('ALL', this)">सभी टूल्स</button>
-      <button type="button" class="c-pill" onclick="setCatFilter('NEW', this)">✨ नए 4 ज़रूरी टूल्स</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('NEW', this)">✨ नए 5 ज़रूरी टूल्स</button>
       <button type="button" class="c-pill" onclick="setCatFilter('SCHOOL', this)">🏫 विद्यालय व परीक्षा</button>
       <button type="button" class="c-pill" onclick="setCatFilter('TEACHER', this)">👨‍🏫 शिक्षक व कार्मिक</button>
       <button type="button" class="c-pill" onclick="setCatFilter('STUDENT', this)">🎓 विद्यार्थी कॉर्नर</button>
       <button type="button" class="c-pill" onclick="setCatFilter('UTIL', this)">🔧 PDF / फ़ॉन्ट / यूटिलिटी</button>
     </div>
     <div class="tools-grid" id="toolsGrid"></div>
+  </section>
+
+  <!-- DEDICATED STUDENT CORNER SECTION -->
+  <section id="student-corner">
+    <div class="sec-head">
+      <h2>🎓 विद्यार्थी कॉर्नर (Student Corner — कक्षा 1 से 10 बोर्ड व छात्रवृत्ति अभ्यास)</h2>
+      <span class="badge">RBSE 10वीं (91 पेपर) सहित</span>
+    </div>
+    <div class="tools-grid" id="studentCornerGrid"></div>
   </section>
 
   <!-- USEFUL GOVT PORTAL LINKS -->
@@ -328,7 +337,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
 
       <div class="adm-tabs">
         <button type="button" class="adm-tab active" id="atSite" onclick="switchAdmTab('site', this)">⚙️ साइट व नोटिस</button>
-        <button type="button" class="adm-tab" id="atTools" onclick="switchAdmTab('tools', this)">🛠️ टूल्स प्रबंधक (<span id="admToolsCnt">36</span>)</button>
+        <button type="button" class="adm-tab" id="atTools" onclick="switchAdmTab('tools', this)">🛠️ टूल्स प्रबंधक (<span id="admToolsCnt">37</span>)</button>
         <button type="button" class="adm-tab" id="atLinks" onclick="switchAdmTab('links', this)">🔗 सरकारी पोर्टल लिंक्स</button>
         <button type="button" class="adm-tab" id="atGh" onclick="switchAdmTab('gh', this)">🐙 GitHub लाइव पुश</button>
       </div>
@@ -418,12 +427,12 @@ let fbApp = null, fbAuth = null, fbDb = null, currentAdminUser = null;
 
 const NEW_4_IDS = new Set([
   'leave-application-maker','monthly-attendance-calc',
-  'csg-cashbook-uc','school-stock-register'
+  'csg-cashbook-uc','school-stock-register','rbse-10th-board-papers'
 ]);
 const SCHOOL_IDS = new Set([
   'mdm-calculator','result-greensheet','sessional-marks','question-paper','exam-seating-plan',
   'timetable-generator','textbook-library-register','sdmc-smc-balsansad','letterhead-pro','shivira-panchang',
-  'monthly-attendance-calc','csg-cashbook-uc','school-stock-register'
+  'monthly-attendance-calc','csg-cashbook-uc','school-stock-register','rbse-10th-board-papers'
 ]);
 const TEACHER_IDS = new Set([
   'income-tax','seniority-search','apar-acr','pension-ta-calculator','pay-matrix-calculator',
@@ -432,7 +441,7 @@ const TEACHER_IDS = new Set([
 ]);
 const STUDENT_IDS = new Set([
   'nmms-jnvst-sainik-test','student-quiz','fln-worksheet-maker','assembly-nobagday',
-  'career-guide-10-12'
+  'career-guide-10-12','rbse-10th-board-papers'
 ]);
 
 function safe(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -837,7 +846,7 @@ function applySiteHeaderMeta(){
   document.getElementById('siteLogoLetter').textContent = nm.charAt(0).toUpperCase();
   document.getElementById('footerBrand').textContent = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
   document.title = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
-  document.getElementById('siteTaglineHdr').textContent = (s.tagline || 'ज्ञान का आधुनिक संसार') + ' • ' + (siteData.tools ? siteData.tools.length : 36) + ' स्मार्ट टूल्स';
+  document.getElementById('siteTaglineHdr').textContent = (s.tagline || 'ज्ञान का आधुनिक संसार') + ' • ' + (siteData.tools ? siteData.tools.length : 37) + ' स्मार्ट टूल्स';
   if (s.lastUpdated) document.getElementById('lastUpdBadge').textContent = '🕒 अपडेट: ' + s.lastUpdated;
   if (s.notices && s.notices[0]) {
     document.getElementById('topNoticeTxt').textContent = (s.notices[0].icon || '✨') + ' ' + s.notices[0].text;
@@ -896,7 +905,34 @@ function renderTools(){
     </div>`;
   }).join('');
 
+  renderStudentCorner(q);
   renderUsefulLinks(q);
+}
+
+function renderStudentCorner(q){
+  const list = (siteData.studentLinks || []).filter(item => !q || (item.title + ' ' + (item.url || '')).toLowerCase().includes(q));
+  const el = document.getElementById('studentCornerGrid');
+  if (!el) return;
+  el.innerHTML = list.map(item => {
+    const isRbse10 = (item.url || '').includes('rbse-10th-board-papers');
+    const icoHtml = item.iconSvg
+      ? `<img src="${safe(item.iconSvg)}" alt="" onerror="this.remove()">`
+      : safe(item.icon || '🎓');
+    return `<div class="tool-card ${isRbse10 ? 'pinned' : ''}">
+      <div class="tc-top">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <div class="tc-ico">${icoHtml}</div>
+          <div>
+            <h3 class="tc-title">${safe(item.title)}</h3>
+            ${isRbse10 ? '<span style="font-size:10px;background:#FF6B00;color:#fff;padding:1px 7px;border-radius:99px;font-weight:800;">NEW • 91 PAPERS</span>' : ''}
+          </div>
+        </div>
+      </div>
+      <div class="tc-foot">
+        <a href="${safe(item.url)}" class="btn ${isRbse10 ? 'btn-orange' : 'btn-navy'} btn-sm" style="flex:1;">${safe(item.status || 'खोलें')} →</a>
+      </div>
+    </div>`;
+  }).join('') || '<div style="color:var(--muted);font-size:13px;">खोज के अनुसार विद्यार्थी कॉर्नर में कोई लिंक नहीं मिला।</div>';
 }
 
 function renderUsefulLinks(q){

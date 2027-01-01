@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "01 जनवरी 2027, 05:30 AM IST",
+    "lastUpdated": "01 जनवरी 2027, 07:35 AM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -26,7 +26,7 @@
     "notices": [
       {
         "icon": "📘",
-        "text": "नया लॉन्च: RBSE कक्षा 10वीं बोर्ड पेपर बैंक (सभी 7 विषय — हिन्दी, अंग्रेज़ी, संस्कृत, उर्दू, गणित, विज्ञान, सा. विज्ञान • 3-वर्षीय PYQ 2024–26 + 10-10 ब्लूप्रिंट मॉडल पेपर = 91 पेपर) अब LIVE!",
+        "text": "विद्यार्थी कॉर्नर नया अपडेट: RBSE कक्षा 10वीं बोर्ड पेपर बैंक — सभी 7 विषय (हिन्दी, अंग्रेज़ी, संस्कृत, उर्दू-जान पहचान, गणित, विज्ञान, सा. विज्ञान • 3-वर्षीय PYQ + 10-10 मॉडल पेपर = 91 पेपर) LIVE!",
         "url": "./tools/rbse-10th-board-papers.html"
       },
       {
@@ -441,8 +441,8 @@
       "id": "rbse-10th-board-papers",
       "icon": "📘",
       "title": "RBSE 10वीं बोर्ड पेपर (3 वर्ष PYQ + 10-10 मॉडल पेपर)",
-      "description": "सभी 7 विषय (हिन्दी, अंग्रेज़ी, संस्कृत, उर्दू, गणित, विज्ञान, सा. विज्ञान) के पिछले 3 वर्षों (2026, 2025, 2024) के बोर्ड पेपर व 2026-27 ब्लूप्रिंट अनुसार 10-10 मॉडल पेपर (कुल 91 पेपर • 80 अंक) + उत्तर-कुंजी व MCQ टेस्ट।",
-      "search": "rbse 10th board papers model paper pyq 2026 2025 2024 hindi english sanskrit urdu maths science sst blueprint कक्षा 10 बोर्ड पेपर मॉडल पेपर",
+      "description": "सभी 7 विषय (हिन्दी, अंग्रेज़ी, संस्कृत, उर्दू — जान पहचान कक्षा 10, गणित, विज्ञान, सा. विज्ञान) के पिछले 3 वर्षों (2026, 2025, 2024) के बोर्ड पेपर व 2026-27 ब्लूप्रिंट अनुसार 10-10 मॉडल पेपर (कुल 91 पेपर • 80 अंक) + उत्तर-कुंजी व MCQ टेस्ट।",
+      "search": "rbse 10th board papers model paper pyq 2026 2025 2024 hindi english sanskrit urdu jaan pehchan जान पहचान maths science sst blueprint कक्षा 10 बोर्ड पेपर मॉडल पेपर",
       "url": "./tools/rbse-10th-board-papers.html",
       "status": "खोलें",
       "live": true,
@@ -635,6 +635,13 @@
   ],
   "studentLinks": [
     {
+      "icon": "📘",
+      "title": "RBSE 10वीं बोर्ड पेपर (7 विषय • उर्दू जान पहचान सहित • 3 वर्ष PYQ + 10-10 मॉडल पेपर = 91 पेपर)",
+      "url": "./tools/rbse-10th-board-papers.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/rbse-10th-board-papers.svg"
+    },
+    {
       "icon": "📄",
       "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)",
       "url": "./tools/question-paper.html",
@@ -697,13 +704,6 @@
       "url": "./tools/career-guide-10-12.html",
       "status": "खोलें",
       "iconSvg": "./tools/icons/career-guide-10-12.svg"
-    },
-    {
-      "icon": "📘",
-      "title": "RBSE 10वीं बोर्ड पेपर — 7 विषय × (3 वर्ष PYQ + 10 मॉडल पेपर = 91 पेपर)",
-      "url": "./tools/rbse-10th-board-papers.html",
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/rbse-10th-board-papers.svg"
     }
   ],
   "usefulLinks": [
