@@ -184,7 +184,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         </div>
       </div>
     </div>
-    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 01 जनवरी 2027, 09:56 AM IST</span>
+    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 01 जनवरी 2027, 02:45 PM IST</span>
   </div>
 </div>
 
@@ -449,7 +449,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
 <footer>
   <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
-  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 01 जनवरी 2027, 09:56 AM IST</span><br>
+  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 01 जनवरी 2027, 02:45 PM IST</span><br>
   Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
@@ -526,8 +526,10 @@ async function syncFromFirestoreIfNewer(){
     const snap = await fbDb.collection(col).doc(docId).get();
     if (snap.exists) {
       const cloud = snap.data();
-      // Only overwrite local data.json if cloud has valid tools and is at least as complete as data.json
-      if (cloud && Array.isArray(cloud.tools) && cloud.tools.length >= (siteData.tools || []).length) {
+      // Only overwrite local data.json if Firestore cloud copy is STRICTLY newer (higher dataVersion)
+      const localVer = Number((siteData.site && siteData.site.dataVersion) || 0);
+      const cloudVer = Number((cloud && cloud.site && cloud.site.dataVersion) || 0);
+      if (cloud && Array.isArray(cloud.tools) && cloud.tools.length >= (siteData.tools || []).length && cloudVer > localVer) {
         const prevUpd = siteData.site && siteData.site.lastUpdated;
         const prevNotices = siteData.site && siteData.site.notices;
         siteData = cloud;
@@ -802,6 +804,7 @@ async function publishToFirestore(){
   if (!fbDb || !currentAdminUser) { showToast('⚠️ पहले Firebase Admin Login करें'); return; }
   try {
     siteData.site.lastUpdated = nowIstLabel();
+    siteData.site.dataVersion = Date.now();
     const col = siteData.site.firestoreCollection || 'gyanora_data';
     const docId = siteData.site.firestoreDoc || 'main';
     await fbDb.collection(col).doc(docId).set(siteData);
@@ -813,6 +816,7 @@ async function publishToFirestore(){
 
 function downloadUpdatedDataJson(){
   siteData.site.lastUpdated = nowIstLabel();
+  siteData.site.dataVersion = Date.now();
   const blob = new Blob([JSON.stringify(siteData, null, 2)], { type:'application/json;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -823,13 +827,13 @@ function downloadUpdatedDataJson(){
 
 async function pullFromLocalDataJson(){
   try {
-    const res = await fetch('./data.json', { cache:'no-cache' });
+    const res = await fetch('./data.json?v=' + Date.now(), { cache:'no-store' });
     if (res.ok) {
       siteData = await res.json();
       applySiteHeaderMeta();
       renderTools();
       populateAdminDash();
-      showToast('🔄 लोकल data.json से सभी 36 टूल्स रीलोड हो गए!');
+      showToast('🔄 लोकल data.json से सभी ' + (siteData.tools||[]).length + ' टूल्स रीलोड हो गए!');
     }
   } catch (e) { showToast('❌ data.json रीलोड विफल'); }
 }
@@ -879,7 +883,7 @@ function toolMatchesCat(t){
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
 }
 
-const DEFAULT_PORTAL_UPDATED = '01 जनवरी 2027, 09:56 AM IST';
+const DEFAULT_PORTAL_UPDATED = '01 जनवरी 2027, 02:45 PM IST';
 
 function formatDocDateIst(){
   try {
@@ -925,6 +929,26 @@ function applySiteHeaderMeta(){
   renderLivePatti(s.notices);
 }
 
+function renderCardIconHtml(item, fallbackEmoji){
+  const fb = safe((item && item.icon) || fallbackEmoji || '🛠️');
+  const svg = item && item.iconSvg ? safe(item.iconSvg) : '';
+  const png = item && item.iconPng ? safe(item.iconPng) : (svg ? svg.replace(/\.svg$/i, '.png') : '');
+  if (!svg && !png) return fb;
+  const src = svg || png;
+  return `<img src="${src}" data-png="${png}" data-fb="${fb}" alt="${fb}" loading="lazy" onerror="handleIconErr(this)">`;
+}
+function handleIconErr(img){
+  if (!img || !img.parentNode) return;
+  const png = img.getAttribute('data-png') || '';
+  if (png && !img.dataset.triedPng && img.getAttribute('src') !== png) {
+    img.dataset.triedPng = '1';
+    img.src = png;
+    return;
+  }
+  const fb = img.getAttribute('data-fb') || '🛠️';
+  img.parentNode.textContent = fb;
+}
+
 function renderTools(){
   const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
   const favs = window.GyanoraCore ? window.GyanoraCore.getFavorites() : [];
@@ -956,9 +980,7 @@ function renderTools(){
   document.getElementById('toolsGrid').innerHTML = filtered.map(t => {
     const isPin = favs.includes(t.id);
     const isNew = NEW_4_IDS.has(t.id);
-    const icoHtml = t.iconSvg
-      ? `<img src="${safe(t.iconSvg)}" alt="" onerror="this.remove()">`
-      : safe(t.icon || '🛠️');
+    const icoHtml = renderCardIconHtml(t, '🛠️');
     return `<div class="tool-card ${isPin ? 'pinned' : ''}">
       <div class="tc-top">
         <div style="display:flex;align-items:center;gap:9px;">
@@ -987,9 +1009,7 @@ function renderStudentCorner(q){
   if (!el) return;
   el.innerHTML = list.map(item => {
     const isRbse10 = (item.url || '').includes('rbse-10th-board-papers') || (item.url || '').includes('rbse-5th-8th-board-papers');
-    const icoHtml = item.iconSvg
-      ? `<img src="${safe(item.iconSvg)}" alt="" onerror="this.remove()">`
-      : safe(item.icon || '🎓');
+    const icoHtml = renderCardIconHtml(item, '🎓');
     return `<div class="tool-card ${isRbse10 ? 'pinned' : ''}">
       <div class="tc-top">
         <div style="display:flex;align-items:center;gap:9px;">
