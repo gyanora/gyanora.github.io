@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "01 जनवरी 2027, 07:35 AM IST",
+    "lastUpdated": "01 जनवरी 2027, 09:45 AM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -25,9 +25,9 @@
     },
     "notices": [
       {
-        "icon": "📘",
-        "text": "विद्यार्थी कॉर्नर नया अपडेट: RBSE कक्षा 10वीं बोर्ड पेपर बैंक — सभी 7 विषय (हिन्दी, अंग्रेज़ी, संस्कृत, उर्दू-जान पहचान, गणित, विज्ञान, सा. विज्ञान • 3-वर्षीय PYQ + 10-10 मॉडल पेपर = 91 पेपर) LIVE!",
-        "url": "./tools/rbse-10th-board-papers.html"
+        "icon": "🎓",
+        "text": "विद्यार्थी कॉर्नर महा-अपडेट: RBSE/RSCERT कक्षा 5वीं, 8वीं (3 वर्ष PYQ + 15-15 रैंडम मॉडल पेपर + 2027-28 NEP पैटर्न) एवं कक्षा 10वीं (PARAKH 2026-27) बोर्ड पेपर अब LIVE!",
+        "url": "./tools/rbse-5th-8th-board-papers.html"
       },
       {
         "icon": "🏛️",
@@ -440,14 +440,26 @@
     {
       "id": "rbse-10th-board-papers",
       "icon": "📘",
-      "title": "RBSE 10वीं बोर्ड पेपर (3 वर्ष PYQ + 10-10 मॉडल पेपर)",
-      "description": "सभी 7 विषय (हिन्दी, अंग्रेज़ी, संस्कृत, उर्दू — जान पहचान कक्षा 10, गणित, विज्ञान, सा. विज्ञान) के पिछले 3 वर्षों (2026, 2025, 2024) के बोर्ड पेपर व 2026-27 ब्लूप्रिंट अनुसार 10-10 मॉडल पेपर (कुल 91 पेपर • 80 अंक) + उत्तर-कुंजी व MCQ टेस्ट।",
+      "title": "RBSE 10वीं बोर्ड पेपर (PARAKH 2026-27 पैटर्न • 7 विषय)",
+      "description": "आधिकारिक RBSE 2026-27 PARAKH ब्लूप्रिंट (भाषाएँ 36 प्र., सा. वि. 37 प्र., गणित/विज्ञान 40 प्र. + 2 अनिवार्य केस स्टडी) अनुसार सभी 7 विषयों (उर्दू जान पहचान 22 अध्याय सहित) के 3-वर्षीय PYQ व 10-10 ऑटो-रैंडम मॉडल पेपर (80 अंक)।",
       "search": "rbse 10th board papers model paper pyq 2026 2025 2024 hindi english sanskrit urdu jaan pehchan जान पहचान maths science sst blueprint कक्षा 10 बोर्ड पेपर मॉडल पेपर",
       "url": "./tools/rbse-10th-board-papers.html",
       "status": "खोलें",
       "live": true,
       "iconSvg": "./tools/icons/rbse-10th-board-papers.svg",
       "iconPng": "./tools/icons/rbse-10th-board-papers.png"
+    },
+    {
+      "id": "rbse-5th-8th-board-papers",
+      "icon": "🎓",
+      "title": "RBSE / RSCERT कक्षा 5वीं व 8वीं बोर्ड पेपर (3 PYQ + 15-15 मॉडल सेट + 2027-28 NEP)",
+      "description": "कक्षा 5वीं (6 विषय • 22 प्र.) व कक्षा 8वीं (7 विषय • संस्कृत रुचिरा-3, उर्दू जान पहचान • 25 प्र.) के 3-वर्षीय PYQ व 15-15 रैंडम मॉडल पेपर + सत्र 2027-28 नया NEP/PARAKH पैटर्न (80 अंक)।",
+      "search": "rbse rscert class 5 8 board papers pyq 2026 2025 2024 model paper 15 sets ruchira 3 jaan pehchan nep 2027 28 कक्षा 5 8 बोर्ड पेपर मॉडल पेपर",
+      "url": "./tools/rbse-5th-8th-board-papers.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/rbse-5th-8th-board-papers.svg",
+      "iconPng": "./tools/icons/rbse-5th-8th-board-papers.png"
     }
   ],
   "teacherLinks": [
@@ -634,6 +646,13 @@
     }
   ],
   "studentLinks": [
+    {
+      "icon": "🎓",
+      "title": "RSCERT कक्षा 5वीं व 8वीं बोर्ड पेपर (3 वर्ष PYQ + 15-15 रैंडम मॉडल पेपर + 2027-28 NEP पैटर्न)",
+      "url": "./tools/rbse-5th-8th-board-papers.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/rbse-5th-8th-board-papers.svg"
+    },
     {
       "icon": "📘",
       "title": "RBSE 10वीं बोर्ड पेपर (7 विषय • उर्दू जान पहचान सहित • 3 वर्ष PYQ + 10-10 मॉडल पेपर = 91 पेपर)",
