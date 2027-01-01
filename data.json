@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "01 जनवरी 2027, 09:56 AM IST",
+    "lastUpdated": "01 जनवरी 2027, 11:05 AM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -120,9 +120,9 @@
     {
       "id": "question-paper",
       "icon": "📄",
-      "title": "प्रश्न पत्र मेकर (RBSE कक्षा 6–8)",
-      "description": "अर्द्धवार्षिक व वार्षिक परीक्षा के ऑटो रैंडम प्रश्न पत्र, सभी 7 विषय (उर्दू सहित), उत्तर कुंजी व A4 PDF।",
-      "search": "question paper maker rbse class 6 7 8 exam answer key प्रश्न पत्र परीक्षा",
+      "title": "प्रश्न पत्र मेकर (RSCERT कक्षा 6–8 • हिन्दी व अंग्रेज़ी माध्यम)",
+      "description": "RSCERT उदयपुर पाठ्यक्रम अनुसार हिन्दी व अंग्रेज़ी माध्यम के ऑटो-रैंडम पेपर: कक्षा 6–7 (मल्हार, Poorvi, गणित प्रकाश, जिज्ञासा, दीपकम्), कक्षा 8 (2026-27 रुचिरा-3 एवं 2027-28 नई NEP पुस्तकें) व उर्दू जान पहचान।",
+      "search": "question paper maker rbse class 6 7 8 exam answer key प्रश्न पत्र परीक्षा english medium rscert deepakam ruchira 3 jaan pehchan malhar poorvi ganita prakash curiosity 2027-28 nep",
       "url": "./tools/question-paper.html",
       "status": "खोलें",
       "live": true
@@ -308,9 +308,9 @@
     {
       "id": "fln-worksheet-maker",
       "icon": "📝",
-      "title": "FLN / RKSMBK 10-वर्कबुक सेट व A4 वर्कशीट मेकर (कक्षा 1–5)",
-      "description": "गणित (जोड़, बाकी, गुणा, भाग, स्थानीय मान, पहाड़े), हिंदी व अंग्रेज़ी के 10 कार्यपत्रक वर्कबुक सेट, कवर पेज व समेकित उत्तर-कुंजी।",
-      "search": "fln rksmbk worksheet generator primary class 1 2 3 4 5 math hindi english वर्कशीट कार्यपत्रक pahade tables workbook 10 set पहाड़े वर्कबुक",
+      "title": "RSCERT सिलेबस एवं FLN/RKSMBK 10-वर्कबुक मेकर (कक्षा 1–8)",
+      "description": "कक्षा 1–5 (FLN/RKSMBK) एवं कक्षा 6–8 (RSCERT सिलेबस — हिन्दी व अंग्रेज़ी माध्यम, 6–7 दीपकम्, 8 रुचिरा-3 व 2027-28 नई NEP पुस्तकें, उर्दू जान पहचान) की 10-कार्यपत्रक वर्कबुक + कवर पेज + उत्तर-कुंजी।",
+      "search": "fln rksmbk worksheet generator primary class 1 2 3 4 5 math hindi english वर्कशीट कार्यपत्रक pahade tables workbook 10 set पहाड़े वर्कबुक class 6 7 8 english medium rscert syllabus workbook deepakam ruchira 3 jaan pehchan 2027-28",
       "url": "./tools/fln-worksheet-maker.html",
       "status": "खोलें",
       "live": true,
