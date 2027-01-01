@@ -133,6 +133,19 @@ body.dark .modal-head h3{color:#FDE68A;}
 .adm-tab{padding:6px 11px;border-radius:8px;border:1.4px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:12.2px;font-weight:800;cursor:pointer;}
 .adm-tab.active{background:var(--navy);color:#fff;border-color:var(--orange);}
 .adm-list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;background:var(--bg);font-size:12.4px;}
+.usage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;margin:10px 0;}
+.u-card{background:var(--bg);border:1.4px solid var(--line);border-radius:11px;padding:11px 12px;}
+.u-card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.4px;font-weight:800;color:var(--navy);margin-bottom:5px;}
+body.dark .u-card-top{color:#FDE68A;}
+.u-bar{height:9px;background:rgba(148,163,184,.28);border-radius:999px;overflow:hidden;margin:6px 0;}
+.u-fill{height:100%;border-radius:999px;background:#15803D;transition:width .25s ease;}
+.u-fill.warn{background:#D97706;}
+.u-fill.danger{background:#DC2626;}
+.u-meta{display:flex;justify-content:space-between;font-size:11.3px;color:var(--muted);font-weight:700;}
+.u-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.2px;font-weight:800;}
+.u-pill.ok{background:#DCFCE7;color:#14532D;border:1px solid #15803D;}
+.u-pill.err{background:#FEE2E2;color:#991B1B;border:1px solid #DC2626;}
+.console-box{background:linear-gradient(135deg,#0F2B5B,#123B80);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:11px;border-left:5px solid var(--orange);}
 .adm-status{background:#DCFCE7;color:#14532D;border:1px solid #15803D;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;margin-bottom:10px;}
 
 .disclaimer-box{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:14px 16px;margin-top:20px;font-size:12.4px;}
@@ -184,7 +197,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         </div>
       </div>
     </div>
-    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 01 जनवरी 2027, 02:45 PM IST</span>
+    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 01 जनवरी 2027, 06:25 PM IST</span>
   </div>
 </div>
 
@@ -367,6 +380,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         <button type="button" class="btn btn-green btn-sm" onclick="publishToFirestore()">☁️ Firebase Firestore पर लाइव सेव करें</button>
         <button type="button" class="btn btn-blue btn-sm" onclick="downloadUpdatedDataJson()">⬇️ अपडेटेड data.json डाउनलोड</button>
         <button type="button" class="btn btn-orange btn-sm" onclick="pullFromLocalDataJson()">🔄 लोकल data.json से रीलोड</button>
+        <button type="button" class="btn btn-purple btn-sm" onclick="switchAdmTab('usage', document.getElementById('atUsage'))">📊 Cloud Limit जाँचें</button>
       </div>
 
       <div class="adm-tabs">
@@ -374,6 +388,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         <button type="button" class="adm-tab" id="atTools" onclick="switchAdmTab('tools', this)">🛠️ टूल्स प्रबंधक (<span id="admToolsCnt">38</span>)</button>
         <button type="button" class="adm-tab" id="atLinks" onclick="switchAdmTab('links', this)">🔗 सरकारी पोर्टल लिंक्स</button>
         <button type="button" class="adm-tab" id="atGh" onclick="switchAdmTab('gh', this)">🐙 GitHub लाइव पुश</button>
+        <button type="button" class="adm-tab" id="atUsage" onclick="switchAdmTab('usage', this)">☁️ Cloud Limit (Usage &amp; Billing)</button>
       </div>
 
       <!-- ADMIN TAB 1: SITE INFO & NOTICES -->
@@ -442,6 +457,46 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         </div>
         <button type="button" class="btn btn-navy" onclick="pushDataJsonToGithub()">🚀 data.json को GitHub पर लाइव पुश करें</button>
       </div>
+
+      <!-- ADMIN TAB 5: FIREBASE CLOUD USAGE & BILLING LIMIT MONITOR -->
+      <div id="adm-pane-usage" style="display:none;">
+        <div class="console-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong style="font-size:14px;color:#FDE68A;">☁️ Firebase Spark (Free) Cloud Quota Monitor — प्रोजेक्ट: <span id="uProjId">gyanora5</span></strong>
+              <div style="font-size:11.6px;color:#DBE8FF;margin-top:2px;">सभी यूज़र्स का आधिकारिक कुल लाइव ग्राफ सीधे Firebase Console → <strong>Usage and billing → Details &amp; settings</strong> में दिखता है।</div>
+            </div>
+            <span id="uHealthPill" class="u-pill ok">🟢 Firestore सक्रिय</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;">
+            <a id="uLinkBilling" href="https://console.firebase.google.com/project/gyanora5/usage/details" target="_blank" rel="noopener" class="btn btn-orange btn-sm">📊 Usage and billing → Details &amp; settings ↗</a>
+            <a id="uLinkFsUsage" href="https://console.firebase.google.com/project/gyanora5/firestore/usage" target="_blank" rel="noopener" class="btn btn-green btn-sm">🔥 Firestore Reads/Writes ग्राफ ↗</a>
+            <a id="uLinkAuthUsage" href="https://console.firebase.google.com/project/gyanora5/authentication/usage" target="_blank" rel="noopener" class="btn btn-blue btn-sm">🔐 Auth Usage ↗</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="uLivePingBtn" onclick="runLiveFirebaseQuotaCheck()">⚡ लाइव कनेक्शन व साइज जाँचें</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--sky);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;margin-bottom:8px;">
+          <span id="uResetInfo">🕒 दैनिक कोटा रीसेट (12:00 AM PT / ~01:30 PM IST): गणना जारी...</span>
+          <span id="uLatencyInfo">⚡ अंतिम जाँच: अभी नहीं</span>
+        </div>
+
+        <div class="usage-grid" id="uQuotaCards"></div>
+
+        <div style="background:var(--bg);border:1.4px solid var(--line);border-radius:11px;padding:11px 13px;margin-top:8px;">
+          <strong style="font-size:12.6px;color:var(--navy);display:block;margin-bottom:4px;">📝 Console की कुल रीडिंग सेव करें (Usage and billing → Details &amp; settings से देखकर)</strong>
+          <div style="font-size:11.4px;color:var(--muted);margin-bottom:8px;">ब्राउज़र सुरक्षा नियम के कारण कुल सभी यूज़र्स की Reads/Writes संख्या सीधे Google Billing API से नहीं पढ़ी जा सकती। आप Console में दिखने वाली आज की संख्या यहाँ दर्ज कर सेव करेंगे तो ऊपर बची हुई लिमिट (Remaining %) तुरंत दिख जाएगी:</div>
+          <div class="grid-3">
+            <div class="field"><label>आज के कुल Reads (Limit: 50,000)</label><input type="number" id="uManReads" min="0" placeholder="उदा. 420"></div>
+            <div class="field"><label>आज के कुल Writes (Limit: 20,000)</label><input type="number" id="uManWrites" min="0" placeholder="उदा. 12"></div>
+            <div class="field"><label>कुल Storage (MB में • Limit: 1024 MB)</label><input type="number" id="uManStorage" min="0" step="0.01" placeholder="उदा. 0.08"></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;">
+            <button type="button" class="btn btn-navy btn-sm" onclick="saveManualQuotaSnapshot()">💾 Console रीडिंग सेव कर बची लिमिट देखें</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetLocalQuotaCounters()">🧹 लोकल काउंटर रीसेट</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -449,7 +504,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
 <footer>
   <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
-  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 01 जनवरी 2027, 02:45 PM IST</span><br>
+  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 01 जनवरी 2027, 06:25 PM IST</span><br>
   Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
@@ -524,6 +579,7 @@ async function syncFromFirestoreIfNewer(){
     const col = siteData.site.firestoreCollection || 'gyanora_data';
     const docId = siteData.site.firestoreDoc || 'main';
     const snap = await fbDb.collection(col).doc(docId).get();
+    recordFirebaseOp('reads', 1);
     if (snap.exists) {
       const cloud = snap.data();
       // Only overwrite local data.json if Firestore cloud copy is STRICTLY newer (higher dataVersion)
@@ -540,7 +596,14 @@ async function syncFromFirestoreIfNewer(){
         renderTools();
       }
     }
-  } catch (e) {}
+    fbQuotaState.status = 'ok';
+    fbQuotaState.lastErr = '';
+  } catch (e) {
+    if (e && (e.code === 'resource-exhausted' || String(e.message || '').toLowerCase().includes('quota'))) {
+      fbQuotaState.status = 'quota';
+      fbQuotaState.lastErr = 'Daily Spark Quota Exceeded (GitHub data.json fallback सक्रिय)';
+    }
+  }
 }
 
 /* ==================== SCHOOL PROFILE & BACKUP MODALS ==================== */
@@ -686,9 +749,13 @@ async function adminLogout(){
 }
 
 function switchAdmTab(tab, btn){
-  ['site','tools','links','gh'].forEach(t => document.getElementById('adm-pane-' + t).style.display = (t === tab) ? 'block' : 'none');
+  ['site','tools','links','gh','usage'].forEach(t => {
+    const el = document.getElementById('adm-pane-' + t);
+    if (el) el.style.display = (t === tab) ? 'block' : 'none';
+  });
   document.querySelectorAll('.adm-tab').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  if (tab === 'usage') renderFirebaseQuotaDashboard();
 }
 
 function nowIstLabel(){
@@ -698,7 +765,258 @@ function nowIstLabel(){
   return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}, ${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} ${ap} IST`;
 }
 
+/* ==================== FIREBASE CLOUD LIMIT & USAGE MONITOR ==================== */
+const FB_USAGE_LS = 'gyanora_fb_usage_monitor_v1';
+const FB_SPARK_LIMITS = {
+  readsDay: 50000,
+  writesDay: 20000,
+  deletesDay: 20000,
+  docMaxKB: 1024,          // 1 MiB single document limit
+  storageMaxMB: 1024,      // 1 GiB free storage
+  egressMonthMB: 10240,    // 10 GiB/month network egress
+  authMAU: 50000
+};
+let fbQuotaState = { status:'ok', lastErr:'', lastPingMs:null, lastCloudKB:null, lastCheckedAt:'' };
+
+function getPacificDateKey(){
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone:'America/Los_Angeles', year:'numeric', month:'2-digit', day:'2-digit' }).format(new Date());
+  } catch (e) { return new Date().toISOString().slice(0, 10); }
+}
+
+function getNextQuotaResetText(){
+  try {
+    const now = new Date();
+    // Compute hours/mins left until next midnight in America/Los_Angeles
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone:'America/Los_Angeles', hour:'2-digit', minute:'2-digit', hour12:false
+    }).formatToParts(now);
+    const h = Number((parts.find(p => p.type === 'hour') || {}).value || 0);
+    const m = Number((parts.find(p => p.type === 'minute') || {}).value || 0);
+    const remMins = Math.max(1, (24 * 60) - (h * 60 + m));
+    const rh = Math.floor(remMins / 60), rm = remMins % 60;
+    return `🕒 अगला दैनिक कोटा रीसेट (12:00 AM PT / ~01:30 PM IST): लगभग ${rh} घंटे ${rm} मिनट बाद`;
+  } catch (e) {
+    return '🕒 दैनिक कोटा प्रतिदिन 12:00 AM Pacific Time (~01:30 PM IST) पर रीसेट होता है';
+  }
+}
+
+function loadFbUsageStore(){
+  const todayPT = getPacificDateKey();
+  const def = { datePT:todayPT, localReads:0, localWrites:0, localDeletes:0, manReads:null, manWrites:null, manStorageMB:null, manSavedAt:'' };
+  try {
+    const raw = localStorage.getItem(FB_USAGE_LS);
+    if (!raw) return def;
+    const obj = JSON.parse(raw);
+    if (!obj || obj.datePT !== todayPT) {
+      // New Firebase billing day started — reset daily counters, preserve storage snapshot
+      return Object.assign({}, def, { manStorageMB: (obj && obj.manStorageMB != null) ? obj.manStorageMB : null });
+    }
+    return Object.assign({}, def, obj);
+  } catch (e) { return def; }
+}
+
+function saveFbUsageStore(obj){
+  try { localStorage.setItem(FB_USAGE_LS, JSON.stringify(obj)); } catch (e) {}
+}
+
+function recordFirebaseOp(kind, count){
+  const st = loadFbUsageStore();
+  if (kind === 'reads') st.localReads += (count || 1);
+  if (kind === 'writes') st.localWrites += (count || 1);
+  if (kind === 'deletes') st.localDeletes += (count || 1);
+  saveFbUsageStore(st);
+}
+
+function getUtf8ByteSize(obj){
+  try {
+    const str = JSON.stringify(obj || {});
+    return new Blob([str]).size;
+  } catch (e) { return 0; }
+}
+
+function renderQuotaCard(title, usedTxt, remTxt, pct, subTxt){
+  const clamped = Math.max(0, Math.min(100, pct));
+  const cls = clamped >= 85 ? 'danger' : (clamped >= 60 ? 'warn' : '');
+  return `<div class="u-card">
+    <div class="u-card-top"><span>${title}</span><span>${clamped.toFixed(1)}% उपयोग</span></div>
+    <div style="font-size:13.2px;font-weight:800;color:var(--ink);">${usedTxt}</div>
+    <div class="u-bar"><div class="u-fill ${cls}" style="width:${Math.max(clamped > 0 ? 2 : 0, clamped)}%;"></div></div>
+    <div class="u-meta"><span>शेष: ${remTxt}</span><span>${subTxt}</span></div>
+  </div>`;
+}
+
+function renderFirebaseQuotaDashboard(){
+  const s = siteData.site || {};
+  const pid = (s.firebaseConfig && s.firebaseConfig.projectId) || 'gyanora5';
+  const st = loadFbUsageStore();
+
+  const pidEl = document.getElementById('uProjId');
+  if (pidEl) pidEl.textContent = pid;
+  const bLink = document.getElementById('uLinkBilling');
+  if (bLink) bLink.href = `https://console.firebase.google.com/project/${encodeURIComponent(pid)}/usage/details`;
+  const fLink = document.getElementById('uLinkFsUsage');
+  if (fLink) fLink.href = `https://console.firebase.google.com/project/${encodeURIComponent(pid)}/firestore/usage`;
+  const aLink = document.getElementById('uLinkAuthUsage');
+  if (aLink) aLink.href = `https://console.firebase.google.com/project/${encodeURIComponent(pid)}/authentication/usage`;
+
+  const rstEl = document.getElementById('uResetInfo');
+  if (rstEl) rstEl.textContent = getNextQuotaResetText();
+  const latEl = document.getElementById('uLatencyInfo');
+  if (latEl) {
+    latEl.textContent = fbQuotaState.lastPingMs != null
+      ? `⚡ लाइव पिंग: ${fbQuotaState.lastPingMs} ms (${fbQuotaState.lastCheckedAt})`
+      : '⚡ लाइव जाँच हेतु ऊपर "लाइव कनेक्शन व साइज जाँचें" दबाएँ';
+  }
+  const pill = document.getElementById('uHealthPill');
+  if (pill) {
+    if (fbQuotaState.status === 'quota') {
+      pill.className = 'u-pill err';
+      pill.textContent = '🔴 दैनिक कोटा पूर्ण (Fallback सक्रिय)';
+    } else if (fbQuotaState.status === 'err') {
+      pill.className = 'u-pill err';
+      pill.textContent = '⚠️ कनेक्शन त्रुटि';
+    } else {
+      pill.className = 'u-pill ok';
+      pill.textContent = '🟢 Spark Free Plan सक्रिय';
+    }
+  }
+
+  // Exact single document size (bytes -> KB)
+  const localBytes = getUtf8ByteSize(siteData);
+  const docKB = fbQuotaState.lastCloudKB != null ? fbQuotaState.lastCloudKB : (localBytes / 1024);
+  const docPct = (docKB / FB_SPARK_LIMITS.docMaxKB) * 100;
+  const docRemKB = Math.max(0, FB_SPARK_LIMITS.docMaxKB - docKB);
+
+  // Reads & Writes (prefer Console snapshot if entered today, else show this device's tracked count)
+  const effReads = st.manReads != null ? Math.max(st.manReads, st.localReads) : st.localReads;
+  const effWrites = st.manWrites != null ? Math.max(st.manWrites, st.localWrites) : st.localWrites;
+  const effDeletes = st.localDeletes || 0;
+  const readsPct = (effReads / FB_SPARK_LIMITS.readsDay) * 100;
+  const writesPct = (effWrites / FB_SPARK_LIMITS.writesDay) * 100;
+  const delPct = (effDeletes / FB_SPARK_LIMITS.deletesDay) * 100;
+
+  // Storage & Monthly Egress estimation
+  const estStorageMB = st.manStorageMB != null ? st.manStorageMB : (docKB / 1024);
+  const storPct = (estStorageMB / FB_SPARK_LIMITS.storageMaxMB) * 100;
+  const maxReadsPerMonthByEgress = docKB > 0 ? Math.floor((FB_SPARK_LIMITS.egressMonthMB * 1024) / docKB) : 150000;
+  const todayEgressMB = (effReads * docKB) / 1024;
+  const egressPct = (todayEgressMB / FB_SPARK_LIMITS.egressMonthMB) * 100;
+
+  const srcLbl = st.manReads != null ? `Console + लोकल (${st.manSavedAt})` : `इस डिवाइस से आज (लोकल)`;
+  const cards = [
+    renderQuotaCard(
+      '📄 सिंगल डॉक्यूमेंट साइज (main)',
+      `${docKB.toFixed(1)} KB / 1,024 KB (1 MiB)`,
+      `${docRemKB.toFixed(1)} KB खाली`,
+      docPct,
+      `~${Math.floor(docRemKB / 1.8)}+ नए टूल्स आ सकते हैं`
+    ),
+    renderQuotaCard(
+      '📖 दैनिक Firestore Reads',
+      `${effReads.toLocaleString('en-IN')} / 50,000 प्रतिदिन`,
+      `${Math.max(0, 50000 - effReads).toLocaleString('en-IN')} शेष`,
+      readsPct,
+      srcLbl
+    ),
+    renderQuotaCard(
+      '✍️ दैनिक Firestore Writes',
+      `${effWrites.toLocaleString('en-IN')} / 20,000 प्रतिदिन`,
+      `${Math.max(0, 20000 - effWrites).toLocaleString('en-IN')} शेष`,
+      writesPct,
+      st.manWrites != null ? 'Console रीडिंग सिंक' : 'Admin Save काउंटर'
+    ),
+    renderQuotaCard(
+      '🗑️ दैनिक Firestore Deletes',
+      `${effDeletes.toLocaleString('en-IN')} / 20,000 प्रतिदिन`,
+      `${Math.max(0, 20000 - effDeletes).toLocaleString('en-IN')} शेष`,
+      delPct,
+      'आज (इस डिवाइस से)'
+    ),
+    renderQuotaCard(
+      '💾 कुल Firestore स्टोरेज',
+      `${estStorageMB.toFixed(3)} MB / 1,024 MB (1 GiB)`,
+      `${Math.max(0, 1024 - estStorageMB).toFixed(1)} MB खाली`,
+      storPct,
+      'लगभग 99.9% खाली'
+    ),
+    renderQuotaCard(
+      '🌐 मासिक नेटवर्क ट्रांसफर (10 GiB)',
+      `अनुमानित आज: ${todayEgressMB.toFixed(2)} MB / 10,240 MB`,
+      `~${maxReadsPerMonthByEgress.toLocaleString('en-IN')} विज़िट/माह क्षमता`,
+      egressPct,
+      `${docKB.toFixed(1)} KB प्रति विज़िटर`
+    )
+  ];
+
+  const box = document.getElementById('uQuotaCards');
+  if (box) box.innerHTML = cards.join('');
+
+  if (document.getElementById('uManReads') && st.manReads != null) document.getElementById('uManReads').value = st.manReads;
+  if (document.getElementById('uManWrites') && st.manWrites != null) document.getElementById('uManWrites').value = st.manWrites;
+  if (document.getElementById('uManStorage') && st.manStorageMB != null) document.getElementById('uManStorage').value = st.manStorageMB;
+}
+
+async function runLiveFirebaseQuotaCheck(){
+  initFirebaseFromSiteData();
+  const btn = document.getElementById('uLivePingBtn');
+  if (!fbDb) { showToast('❌ Firebase कनेक्ट नहीं है — इंटरनेट जाँचें'); return; }
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ जाँच हो रही है...'; }
+  const t0 = performance.now();
+  try {
+    const col = (siteData.site && siteData.site.firestoreCollection) || 'gyanora_data';
+    const docId = (siteData.site && siteData.site.firestoreDoc) || 'main';
+    const snap = await fbDb.collection(col).doc(docId).get({ source:'server' });
+    const ms = Math.round(performance.now() - t0);
+    recordFirebaseOp('reads', 1);
+    fbQuotaState.lastPingMs = ms;
+    fbQuotaState.lastCheckedAt = nowIstLabel().split(',')[1] ? nowIstLabel().split(',')[1].trim() : 'अभी';
+    fbQuotaState.status = 'ok';
+    if (snap.exists) {
+      fbQuotaState.lastCloudKB = getUtf8ByteSize(snap.data()) / 1024;
+      showToast(`✅ Firestore लाइव सक्रिय (${ms} ms) • क्लाउड डॉक्यूमेंट: ${fbQuotaState.lastCloudKB.toFixed(1)} KB`);
+    } else {
+      fbQuotaState.lastCloudKB = 0;
+      showToast(`✅ Firestore कनेक्टेड (${ms} ms) — अभी क्लाउड डॉक खाली है`);
+    }
+  } catch (e) {
+    if (e && (e.code === 'resource-exhausted' || String(e.message || '').toLowerCase().includes('quota'))) {
+      fbQuotaState.status = 'quota';
+      showToast('🔴 Firebase का आज का फ्री कोटा समाप्त हो गया है (साइट data.json से सुरक्षित चल रही है)');
+    } else {
+      fbQuotaState.status = 'err';
+      showToast('⚠️ जाँच त्रुटि: ' + (e.message || e));
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '⚡ लाइव कनेक्शन व साइज जाँचें'; }
+    renderFirebaseQuotaDashboard();
+  }
+}
+
+function saveManualQuotaSnapshot(){
+  const st = loadFbUsageStore();
+  const r = document.getElementById('uManReads').value.trim();
+  const w = document.getElementById('uManWrites').value.trim();
+  const mb = document.getElementById('uManStorage').value.trim();
+  st.manReads = r !== '' ? Math.max(0, Number(r)) : null;
+  st.manWrites = w !== '' ? Math.max(0, Number(w)) : null;
+  st.manStorageMB = mb !== '' ? Math.max(0, Number(mb)) : null;
+  st.manSavedAt = nowIstLabel().split(',')[1] ? nowIstLabel().split(',')[1].trim() : 'सेव';
+  saveFbUsageStore(st);
+  renderFirebaseQuotaDashboard();
+  showToast('✅ Console रीडिंग सेव हो गई — बची हुई लिमिट अपडेट ✓');
+}
+
+function resetLocalQuotaCounters(){
+  const st = { datePT:getPacificDateKey(), localReads:0, localWrites:0, localDeletes:0, manReads:null, manWrites:null, manStorageMB:null, manSavedAt:'' };
+  saveFbUsageStore(st);
+  ['uManReads','uManWrites','uManStorage'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  renderFirebaseQuotaDashboard();
+  showToast('🧹 लोकल कोटा काउंटर रीसेट हो गए ✓');
+}
+
 function populateAdminDash(){
+  renderFirebaseQuotaDashboard();
   const s = siteData.site || {};
   document.getElementById('aSiteName').value = s.name || 'Gyanora';
   document.getElementById('aSiteTagline').value = s.tagline || '';
@@ -808,6 +1126,7 @@ async function publishToFirestore(){
     const col = siteData.site.firestoreCollection || 'gyanora_data';
     const docId = siteData.site.firestoreDoc || 'main';
     await fbDb.collection(col).doc(docId).set(siteData);
+    recordFirebaseOp('writes', 1);
     applySiteHeaderMeta();
     populateAdminDash();
     showToast('☁️ Firebase Firestore पर लाइव सेव हो गया ✓');
@@ -883,7 +1202,7 @@ function toolMatchesCat(t){
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
 }
 
-const DEFAULT_PORTAL_UPDATED = '01 जनवरी 2027, 02:45 PM IST';
+const DEFAULT_PORTAL_UPDATED = '01 जनवरी 2027, 06:25 PM IST';
 
 function formatDocDateIst(){
   try {
