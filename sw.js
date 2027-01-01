@@ -1,5 +1,5 @@
 /* Gyanora Offline-First PWA Service Worker v2.0 */
-const CACHE_NAME = 'gyanora-pwa-v2.7-20270101';
+const CACHE_NAME = 'gyanora-pwa-v2.8-20270101';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -48,8 +48,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for data.json so updates arrive quickly, fallback to cache offline
-  if (url.pathname.endsWith('/data.json')) {
+  // Network-first for index.html and data.json so live patti & update date/time refresh immediately
+  if (url.pathname.endsWith('/data.json') || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {
     event.respondWith(
       fetch(req).then(res => {
         if (res && res.ok) {

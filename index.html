@@ -46,9 +46,25 @@ a{color:inherit;text-decoration:none;}
 .btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
 .btn-sm{padding:5px 9px;font-size:11.6px;}
 
-.notice-bar{background:linear-gradient(90deg,#FEF3C7,#FFEDD5);color:#9A3412;border-bottom:1.5px solid #FDBA74;padding:7px 14px;font-size:12.6px;font-weight:700;}
-body.dark .notice-bar{background:#2D1A09;color:#FDBA74;border-bottom-color:#9A3412;}
-.notice-in{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.notice-bar{background:linear-gradient(90deg,#FEF3C7,#FFEDD5);color:#9A3412;border-bottom:2px solid #FB923C;padding:6px 12px;font-size:12.8px;font-weight:700;overflow:hidden;}
+body.dark .notice-bar{background:#2D1A09;color:#FDBA74;border-bottom-color:#C2410C;}
+.notice-in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px;}
+.live-tag{display:inline-flex;align-items:center;gap:5px;background:#DC2626;color:#fff;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;flex-shrink:0;letter-spacing:.3px;box-shadow:0 2px 6px rgba(220,38,38,.3);}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#FEF08A;display:inline-block;animation:livePulse 1.2s infinite ease-in-out;}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.75);}}
+.ticker-viewport{flex:1;min-width:0;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 3%,#000 97%,transparent 100%);}
+.ticker-track{display:inline-flex;align-items:center;white-space:nowrap;will-change:transform;animation:gyanoraTicker 32s linear infinite;}
+.ticker-viewport:hover .ticker-track,.ticker-viewport:active .ticker-track{animation-play-state:paused;}
+.ticker-group{display:inline-flex;align-items:center;gap:18px;padding-right:28px;}
+.ticker-item{color:#7C2D12;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color .15s;}
+.ticker-item:hover{color:#0F2B5B;text-decoration:underline;}
+body.dark .ticker-item{color:#FDE68A;}
+body.dark .ticker-item:hover{color:#FFFFFF;}
+.ticker-sep{color:#EA580C;font-weight:900;}
+@keyframes gyanoraTicker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.upd-pill{display:inline-flex;align-items:center;gap:5px;background:#0F2B5B;color:#FDE68A;padding:4px 10px;border-radius:999px;font-size:11.3px;font-weight:800;white-space:nowrap;flex-shrink:0;border:1px solid #FF6B00;}
+body.dark .upd-pill{background:#1E3A8A;color:#FDE68A;border-color:#F59E0B;}
+@media(max-width:720px){.notice-in{flex-wrap:wrap;row-gap:6px;}.ticker-viewport{order:2;flex:1 1 100%;}.upd-pill{margin-left:auto;font-size:10.8px;}}
 
 main{max-width:1240px;width:100%;margin:auto;padding:16px 14px 44px;flex:1;}
 
@@ -147,10 +163,28 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
   </div>
 </header>
 
-<div class="notice-bar">
+<div class="notice-bar" role="region" aria-label="लाइव अपडेट पट्टी">
   <div class="notice-in">
-    <span id="topNoticeTxt">✨ Gyanora पर अब कुल 38 स्मार्ट शिक्षा टूल्स, ग्लोबल स्कूल प्रोफाइल, ऑफलाइन PWA और 1-क्लिक डेटा बैकअप लाइव!</span>
-    <span id="lastUpdBadge" style="font-size:11.2px;opacity:.88;"></span>
+    <span class="live-tag"><span class="live-dot"></span> LIVE अपडेट</span>
+    <div class="ticker-viewport" title="पढ़ने के लिए रोकें (Hover / Touch)">
+      <div class="ticker-track" id="topNoticeTrack">
+        <div class="ticker-group">
+          <a class="ticker-item" href="./tools/rbse-5th-8th-board-papers.html">🎓 विद्यार्थी कॉर्नर महा-अपडेट: RBSE/RSCERT कक्षा 5वीं, 8वीं (3 वर्ष PYQ + 15-15 रैंडम मॉडल पेपर + 2027-28 NEP) एवं कक्षा 10वीं (PARAKH 2026-27) बोर्ड पेपर अब LIVE!</a>
+          <span class="ticker-sep">★</span>
+          <a class="ticker-item" href="./tools/schemes.html">🏛️ सरकारी शिक्षा योजनाएँ 2026-27 (लाडो प्रोत्साहन ₹1.5 लाख सहित 29 योजनाएँ) देखें</a>
+          <span class="ticker-sep">★</span>
+          <a class="ticker-item" href="./tools/circular.html">📢 विभागीय आदेश एवं नवीनतम परिपत्र (Circulars) यहाँ से डाउनलोड करें</a>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <a class="ticker-item" href="./tools/rbse-5th-8th-board-papers.html">🎓 विद्यार्थी कॉर्नर महा-अपडेट: RBSE/RSCERT कक्षा 5वीं, 8वीं (3 वर्ष PYQ + 15-15 रैंडम मॉडल पेपर + 2027-28 NEP) एवं कक्षा 10वीं (PARAKH 2026-27) बोर्ड पेपर अब LIVE!</a>
+          <span class="ticker-sep">★</span>
+          <a class="ticker-item" href="./tools/schemes.html">🏛️ सरकारी शिक्षा योजनाएँ 2026-27 (लाडो प्रोत्साहन ₹1.5 लाख सहित 29 योजनाएँ) देखें</a>
+          <span class="ticker-sep">★</span>
+          <a class="ticker-item" href="./tools/circular.html">📢 विभागीय आदेश एवं नवीनतम परिपत्र (Circulars) यहाँ से डाउनलोड करें</a>
+        </div>
+      </div>
+    </div>
+    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 01 जनवरी 2027, 09:56 AM IST</span>
   </div>
 </div>
 
@@ -415,6 +449,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
 <footer>
   <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
+  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 01 जनवरी 2027, 09:56 AM IST</span><br>
   Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
@@ -493,7 +528,12 @@ async function syncFromFirestoreIfNewer(){
       const cloud = snap.data();
       // Only overwrite local data.json if cloud has valid tools and is at least as complete as data.json
       if (cloud && Array.isArray(cloud.tools) && cloud.tools.length >= (siteData.tools || []).length) {
+        const prevUpd = siteData.site && siteData.site.lastUpdated;
+        const prevNotices = siteData.site && siteData.site.notices;
         siteData = cloud;
+        if (!siteData.site) siteData.site = {};
+        if (!siteData.site.lastUpdated && prevUpd) siteData.site.lastUpdated = prevUpd;
+        if ((!Array.isArray(siteData.site.notices) || !siteData.site.notices.length) && prevNotices) siteData.site.notices = prevNotices;
         applySiteHeaderMeta();
         renderTools();
       }
@@ -839,6 +879,37 @@ function toolMatchesCat(t){
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
 }
 
+const DEFAULT_PORTAL_UPDATED = '01 जनवरी 2027, 09:56 AM IST';
+
+function formatDocDateIst(){
+  try {
+    const d = document.lastModified ? new Date(document.lastModified) : new Date();
+    if (isNaN(d.getTime())) return DEFAULT_PORTAL_UPDATED;
+    const months = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितम्बर','अक्टूबर','नवम्बर','दिसम्बर'];
+    let h = d.getHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+    return `${String(d.getDate()).padStart(2,'0')} ${months[d.getMonth()]} ${d.getFullYear()}, ${String(h).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} ${ap} IST`;
+  } catch(e) { return DEFAULT_PORTAL_UPDATED; }
+}
+
+function renderLivePatti(notices){
+  const track = document.getElementById('topNoticeTrack');
+  if (!track) return;
+  const list = (Array.isArray(notices) && notices.length) ? notices : [
+    { icon:'🎓', text:'विद्यार्थी कॉर्नर महा-अपडेट: RBSE/RSCERT कक्षा 5वीं, 8वीं (3 वर्ष PYQ + 15-15 रैंडम मॉडल पेपर + 2027-28 NEP) एवं कक्षा 10वीं (PARAKH 2026-27) बोर्ड पेपर अब LIVE!', url:'./tools/rbse-5th-8th-board-papers.html' },
+    { icon:'🏛️', text:'सरकारी शिक्षा योजनाएँ 2026-27 (लाडो प्रोत्साहन ₹1.5 लाख सहित 29 योजनाएँ) देखें', url:'./tools/schemes.html' },
+    { icon:'📢', text:'विभागीय आदेश एवं नवीनतम परिपत्र (Circulars) यहाँ से डाउनलोड करें', url:'./tools/circular.html' }
+  ];
+  const groupHtml = list.map(n => {
+    const href = safe(n.url || '#tools');
+    const ext = /^https?:/i.test(n.url || '') ? ' target="_blank" rel="noopener"' : '';
+    return `<a class="ticker-item" href="${href}"${ext}>${safe(n.icon || '📢')} ${safe(n.text || '')}</a>`;
+  }).join('<span class="ticker-sep">★</span>');
+  track.innerHTML = `<div class="ticker-group">${groupHtml}</div><div class="ticker-group" aria-hidden="true">${groupHtml}</div>`;
+  const totalChars = list.reduce((a, n) => a + String(n.text || '').length, 0);
+  const dur = Math.max(22, Math.min(70, Math.round(totalChars * 0.16)));
+  track.style.animationDuration = dur + 's';
+}
+
 function applySiteHeaderMeta(){
   const s = siteData.site || {};
   const nm = s.name || 'Gyanora';
@@ -846,11 +917,12 @@ function applySiteHeaderMeta(){
   document.getElementById('siteLogoLetter').textContent = nm.charAt(0).toUpperCase();
   document.getElementById('footerBrand').textContent = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
   document.title = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
-  document.getElementById('siteTaglineHdr').textContent = (s.tagline || 'ज्ञान का आधुनिक संसार') + ' • ' + (siteData.tools ? siteData.tools.length : 38) + ' स्मार्ट टूल्स';
-  if (s.lastUpdated) document.getElementById('lastUpdBadge').textContent = '🕒 अपडेट: ' + s.lastUpdated;
-  if (s.notices && s.notices[0]) {
-    document.getElementById('topNoticeTxt').textContent = (s.notices[0].icon || '✨') + ' ' + s.notices[0].text;
-  }
+  document.getElementById('siteTaglineHdr').textContent = (s.tagline || 'ज्ञान का आधुनिक संसार') + ' • ' + (siteData.tools && siteData.tools.length ? siteData.tools.length : 38) + ' स्मार्ट टूल्स';
+  const updTxt = (s.lastUpdated && String(s.lastUpdated).trim()) ? String(s.lastUpdated).trim() : (DEFAULT_PORTAL_UPDATED || formatDocDateIst());
+  document.getElementById('lastUpdBadge').textContent = '🕒 अपडेट: ' + updTxt;
+  const fUpd = document.getElementById('footerLastUpd');
+  if (fUpd) fUpd.textContent = '🕒 अंतिम पोर्टल अपडेट: ' + updTxt;
+  renderLivePatti(s.notices);
 }
 
 function renderTools(){
@@ -964,9 +1036,15 @@ function sendFeedbackWa(){
 
 async function initHome(){
   try {
-    const res = await fetch('./data.json', { cache: 'no-cache' });
+    let res = await fetch('./data.json?v=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) res = await fetch('./data.json');
     if (res.ok) siteData = await res.json();
-  } catch (e) {}
+  } catch (e) {
+    try {
+      const res2 = await fetch('./data.json');
+      if (res2.ok) siteData = await res2.json();
+    } catch (e2) {}
+  }
   applySiteHeaderMeta();
   renderActiveSchoolBanner();
   renderTools();
