@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/whatsapp-poster-maker.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/whatsapp-poster-maker.png">
+<link rel="apple-touch-icon" href="./icons/whatsapp-poster-maker.png">
+<title>ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="../gyanora-core.js"></script>
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--purple:#7C3AED;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A,#0F2B5B 60%,#123B80);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;box-shadow:0 4px 16px rgba(9,26,58,.24);}
+.topbar-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#FF6B00,#F59E0B);display:grid;place-items:center;font-size:20px;flex-shrink:0;}
+.brand h1{margin:0;font-size:16px;font-weight:800;line-height:1.25;}
+.brand small{display:block;font-size:11px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.4px;font-weight:800;cursor:pointer;transition:.14s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn-orange{background:var(--orange);color:#fff;}.btn-navy{background:var(--navy);color:#fff;}.btn-blue{background:var(--blue);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}.btn-purple{background:var(--purple);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3);}.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:5px 10px;font-size:11.6px;}
+
+main{max-width:1240px;width:100%;margin:auto;padding:14px 14px 48px;flex:1;}
+.workspace{display:grid;grid-template-columns:minmax(320px,46%) minmax(0,54%);gap:16px;align-items:start;}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:15px 16px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 10px;font-size:15.5px;color:var(--royal);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+
+.tpl-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:11px;}
+.tpl-btn{padding:7px 8px;border-radius:9px;border:1.4px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:11.8px;font-weight:800;cursor:pointer;text-align:left;}
+.tpl-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.6px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+input[type="text"],select,textarea{width:100%;padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;outline:none;}
+input:focus,textarea:focus,select:focus{border-color:var(--orange);}
+
+.pv-col{position:sticky;top:72px;}
+.canvas-wrap{background:#CBD5E1;border-radius:12px;padding:12px;text-align:center;border:1.5px solid var(--line);}
+body.dark .canvas-wrap{background:#1E293B;}
+#posterCanvas{max-width:100%;height:auto;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28);background:#fff;}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:15px 14px;border-top:3px solid var(--orange);font-size:12.4px;}
+
+@media(max-width:920px){.workspace{grid-template-columns:1fr;}.pv-col{position:static;}}
+@media(max-width:540px){.tpl-strip,.grid-2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">📣</div>
+      <div>
+        <h1>ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर</h1>
+        <small>HD PNG (1080×1080 / 1080×1350) • Gyanora अपडेट, अवकाश, PTM, परीक्षा, बाल सभा, प्रवेश व सम्मान पोस्टर</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="downloadPosterPng()">⬇️ HD PNG डाउनलोड</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="copyWaCaption()">📋 कैप्शन कॉपी</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="workspace">
+    <!-- LEFT EDITOR -->
+    <div class="card">
+      <h2><span>🎨 1. रेडीमेड टेम्पलेट व विवरण चुनें</span><span style="font-size:11.5px;color:var(--muted);">लाइव HD प्रीव्यू</span></h2>
+
+      <div class="tpl-strip" id="tplStrip">
+        <button type="button" class="tpl-btn active" data-t="gyanora" onclick="applyTpl('gyanora')">🚀 Gyanora नया अपडेट पोस्टर</button>
+        <button type="button" class="tpl-btn" data-t="holiday" onclick="applyTpl('holiday')">📢 विद्यालय अवकाश सूचना</button>
+        <button type="button" class="tpl-btn" data-t="ptm" onclick="applyTpl('ptm')">👨‍👩‍👧 अभिभावक बैठक (PTM)</button>
+        <button type="button" class="tpl-btn" data-t="exam" onclick="applyTpl('exam')">📝 बोर्ड / परीक्षा सूचना</button>
+        <button type="button" class="tpl-btn" data-t="nobag" onclick="applyTpl('nobag')">🎨 नो बैग डे / बाल सभा</button>
+        <button type="button" class="tpl-btn" data-t="admission" onclick="applyTpl('admission')">🎒 नवीन प्रवेश प्रारंभ</button>
+        <button type="button" class="tpl-btn" data-t="topper" onclick="applyTpl('topper')">🏆 मेधावी छात्र बधाई कार्ड</button>
+        <button type="button" class="tpl-btn" data-t="custom" onclick="applyTpl('custom')">✍️ कस्टम सूचना / निमंत्रण</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>थीम रंग (Poster Theme)</label>
+          <select id="pTheme" onchange="drawPoster()">
+            <option value="navy">🔵 क्लासिक नेवी + केसरिया (Gyanora)</option>
+            <option value="tiranga">🇮🇳 आधिकारिक तिरंगा थीम</option>
+            <option value="emerald">🟢 हरित शिक्षा (Emerald Green)</option>
+            <option value="saffron">🟠 उत्सव केसरिया (Festive Saffron)</option>
+            <option value="purple">🟣 रॉयल पर्पल (Premium)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>पोस्टर आकार (Aspect Size)</label>
+          <select id="pSize" onchange="drawPoster()">
+            <option value="sq">📱 WhatsApp ग्रुप स्क्वायर (1080×1080)</option>
+            <option value="st">📲 WhatsApp स्टेटस / पोर्ट्रेट (1080×1350)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><label>शीर्ष बैज (Top Badge)</label><input type="text" id="pBadge" value="🚀 नया मेगा अपडेट • 02 जनवरी 2027" oninput="drawPoster()"></div>
+        <div class="field"><label>संस्था / पोर्टल का नाम</label><input type="text" id="pOrg" value="GYANORA — ज्ञान का आधुनिक संसार" oninput="drawPoster()"></div>
+      </div>
+
+      <div class="field"><label>मुख्य शीर्षक (Headline)</label><input type="text" id="pTitle" value="अब 40 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स लाइव!" oninput="drawPoster()"></div>
+      <div class="field"><label>उप-शीर्षक (Sub-heading)</label><input type="text" id="pSub" value="राजस्थान के शिक्षकों, विद्यालय प्रशासन एवं विद्यार्थियों हेतु" oninput="drawPoster()"></div>
+
+      <div class="field">
+        <label>मुख्य बिंदु (प्रत्येक पंक्ति नया बुलेट पॉइंट बनेगी — 3 से 6 पंक्तियाँ उत्तम)</label>
+        <textarea id="pBullets" rows="5" oninput="drawPoster()">कक्षा 5वीं, 8वीं व 10वीं बोर्ड पेपर्स अब हिन्दी व English Medium दोनों में!
+बोर्ड परीक्षा 45-Day सुपरफास्ट रिवीज़न व फ़ॉर्मूला/नोट्स हब (कक्षा 8 व 10)
+सभी 40 टूल्स के नए कस्टम आइकन + इन-बिल्ट फीडबैक एवं सुझाव फॉर्म
+ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर (HD PNG)
+100% निःशुल्क • ऑफलाइन मोबाइल ऐप (PWA) • A4 PDF / Word एक्सपोर्ट</textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><label>दिनांक / समय / मुख्य सूचना पट्टी</label><input type="text" id="pHighlight" value="🌐 लिंक: https://gyanora.github.io" oninput="drawPoster()"></div>
+        <div class="field"><label>निवेदक / जारीकर्ता (Footer Sign)</label><input type="text" id="pFooter" value="निवेदक: FD Sir (Gyanora) • कृपया सभी ग्रुप्स में शेयर करें" oninput="drawPoster()"></div>
+      </div>
+
+      <div class="field">
+        <label>वैकल्पिक लोगो / फोटो अपलोड करें (ऊपर दाएँ कोने में दिखेगा)</label>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="file" id="pLogoFile" accept="image/*" onchange="loadLogoImg(event)" style="flex:1;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearLogoImg()">✕ हटाएँ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT LIVE HD PREVIEW -->
+    <div class="card pv-col">
+      <h2>
+        <span>🖼️ 2. लाइव HD पोस्टर प्रीव्यू</span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-green btn-sm" onclick="downloadPosterPng()">⬇️ HD PNG डाउनलोड</button>
+          <button type="button" class="btn btn-orange btn-sm" onclick="sharePosterWa()">📲 WhatsApp टेक्स्ट शेयर</button>
+        </span>
+      </h2>
+      <div class="canvas-wrap">
+        <canvas id="posterCanvas" width="1080" height="1080"></canvas>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button type="button" class="btn btn-navy" onclick="downloadPosterPng()">⬇️ HD इमेज (PNG) सेव करें</button>
+        <button type="button" class="btn btn-blue" onclick="copyWaCaption()">📋 तैयार WhatsApp कैप्शन कॉपी करें</button>
+        <button type="button" class="btn btn-green" onclick="sharePosterWa()">📲 WhatsApp पर भेजें</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong><br>
+  ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर • Developed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const THEMES = {
+  navy:    { bg1:'#091A3A', bg2:'#123B80', accent:'#FF6B00', gold:'#FDE047', cardBg:'rgba(255,255,255,0.10)', cardBorder:'rgba(255,107,0,0.65)', text:'#FFFFFF', sub:'#DBE8FF' },
+  tiranga: { bg1:'#0F2B5B', bg2:'#1E3A8A', accent:'#FF6B00', gold:'#4ADE80', cardBg:'rgba(255,255,255,0.11)', cardBorder:'#FF9933', text:'#FFFFFF', sub:'#FDE68A', tri:true },
+  emerald: { bg1:'#064E3B', bg2:'#047857', accent:'#F59E0B', gold:'#FEF08A', cardBg:'rgba(255,255,255,0.11)', cardBorder:'#34D399', text:'#FFFFFF', sub:'#D1FAE5' },
+  saffron: { bg1:'#7C2D12', bg2:'#C2410C', accent:'#FACC15', gold:'#FEF08A', cardBg:'rgba(255,255,255,0.12)', cardBorder:'#FDBA74', text:'#FFFFFF', sub:'#FFEDD5' },
+  purple:  { bg1:'#3B0764', bg2:'#6D28D9', accent:'#FF6B00', gold:'#FDE047', cardBg:'rgba(255,255,255,0.11)', cardBorder:'#C084FC', text:'#FFFFFF', sub:'#EDE9FE' }
+};
+
+let uploadedLogo = null;
+
+function showToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(window._t); window._t=setTimeout(()=>t.classList.remove('show'),2600); }
+function toggleTheme(){ document.body.classList.toggle('dark'); const d=document.body.classList.contains('dark'); try{localStorage.setItem('gyanora_theme_v1',d?'dark':'light');}catch(e){} document.getElementById('themeBtn').textContent=d?'☀️ लाइट':'🌙 डार्क'; }
+(function(){ try{if(localStorage.getItem('gyanora_theme_v1')==='dark'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ लाइट';}}catch(e){} })();
+
+function getSchoolInfo(){
+  const def = { name:'राजकीय उच्च प्राथमिक विद्यालय, ठींगलों की ढाणी, रावनियाना', addr:'ब्लॉक पीपाड़ शहर, जिला जोधपुर (राज.)', hm:'प्रधानाध्यापक व समस्त स्टाफ' };
+  try{
+    if(window.GyanoraCore){
+      const p = window.GyanoraCore.getSchoolProfile();
+      if(p && p.savedByUser && p.schoolName){
+        return {
+          name: p.schoolName,
+          addr: [p.block ? 'ब्लॉक '+p.block : '', p.district ? 'जिला '+p.district : ''].filter(Boolean).join(', ') || def.addr,
+          hm: (p.hmName ? p.hmName + ' (' + (p.hmPost||'संस्था प्रधान') + ')' : def.hm)
+        };
+      }
+    }
+  }catch(e){}
+  return def;
+}
+
+function applyTpl(k){
+  document.querySelectorAll('#tplStrip .tpl-btn').forEach(b=>b.classList.toggle('active', b.getAttribute('data-t')===k));
+  const sc = getSchoolInfo();
+  const map = {
+    gyanora: {
+      theme:'navy', badge:'🚀 नया मेगा अपडेट • 02 जनवरी 2027', org:'GYANORA — ज्ञान का आधुनिक संसार',
+      title:'अब 40 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स लाइव!', sub:'राजस्थान के शिक्षकों, विद्यालय प्रशासन एवं विद्यार्थियों हेतु',
+      bullets:'कक्षा 5वीं, 8वीं व 10वीं बोर्ड पेपर्स अब हिन्दी व English Medium दोनों में!\nबोर्ड परीक्षा 45-Day सुपरफास्ट रिवीज़न व फ़ॉर्मूला/नोट्स हब (कक्षा 8 व 10)\nसभी 40 टूल्स के नए कस्टम आइकन + इन-बिल्ट फीडबैक एवं सुझाव फॉर्म\nऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर (HD PNG)\n100% निःशुल्क • ऑफलाइन मोबाइल ऐप (PWA) • A4 PDF / Word एक्सपोर्ट',
+      hl:'🌐 वेबसाइट: https://gyanora.github.io', foot:'निवेदक: FD Sir (Gyanora) • सभी शिक्षक ग्रुप्स में अवश्य शेयर करें'
+    },
+    holiday: {
+      theme:'saffron', badge:'📢 आवश्यक विद्यालय सूचना', org:sc.name,
+      title:'विद्यालय अवकाश सूचना (Holiday Notice)', sub:sc.addr,
+      bullets:'समस्त विद्यार्थियों एवं अभिभावकों को सूचित किया जाता है कि कल विद्यालय में अवकाश रहेगा।\nअवकाश के दौरान सभी विद्यार्थी घर पर बोर्ड/वार्षिक परीक्षा की नियमित तैयारी करें।\nअगले कार्यदिवस पर विद्यालय निर्धारित समय पर पुनः संचालित होगा।\nसभी विद्यार्थी पूर्ण गणवेश एवं गृहकार्य सहित समय पर उपस्थित हों।',
+      hl:'📅 अवकाश दिनांक: ___ / ___ / 2027', foot:'आज्ञा से: ' + sc.hm
+    },
+    ptm: {
+      theme:'emerald', badge:'👨‍👩‍👧 अभिभावक-शिक्षक बैठक (PTM)', org:sc.name,
+      title:'सादर आमंत्रण — अभिभावक-शिक्षक बैठक', sub:sc.addr,
+      bullets:'आपके बालक/बालिका की शैक्षणिक प्रगति, उपस्थिति व परीक्षा तैयारी पर विशेष चर्चा।\nप्रगति-पत्रक (Report Card) व कार्यपुस्तिका (Workbook) का अवलोकन।\nबोर्ड कक्षा 5वीं व 8वीं के मॉडल पेपर अभ्यास हेतु विशेष मार्गदर्शन।\nसभी अभिभावकों से समय पर पधारने का विनम्र अनुरोध है।',
+      hl:'📅 दिनांक: ___ / ___ / 2027  •  समय: प्रातः 10:00 से 01:00 बजे', foot:'निवेदक: ' + sc.hm
+    },
+    exam: {
+      theme:'navy', badge:'📝 बोर्ड एवं वार्षिक परीक्षा 2027', org:sc.name,
+      title:'परीक्षा महत्वपूर्ण सूचना एवं निर्देश', sub:sc.addr,
+      bullets:'सभी विद्यार्थी परीक्षा प्रारंभ होने से 30 मिनट पूर्व विद्यालय पहुँचें।\nप्रवेश-पत्र (Admit Card), नीला-काला बॉल पेन व ज्योमेट्री बॉक्स साथ लाएँ।\nप्रत्येक प्रश्न को ध्यानपूर्वक पढ़कर स्वच्छ व सुंदर लेख में उत्तर लिखें।\nअभ्यास हेतु Gyanora पर उपलब्ध रैंडम मॉडल पेपर व 45-Day रिवीज़न हब देखें।',
+      hl:'⏰ परीक्षा समय: प्रातः ___ : ___ बजे से', foot:'शुभकामनाओं सहित: ' + sc.hm
+    },
+    nobag: {
+      theme:'purple', badge:'🎨 शनिवार — नो बैग डे व बाल सभा', org:sc.name,
+      title:'आनंददायी शनिवार — नो बैग डे गतिविधि', sub:sc.addr,
+      bullets:'विद्यार्थी बिना बस्ते के केवल पानी की बोतल व ड्राइंग/खेल सामग्री लेकर आएँ।\nप्रमुख गतिविधियाँ: प्रश्नोत्तरी, चित्रकला, पहेलियाँ, विज्ञान प्रयोग व खेलकूद।\nमेधावी एवं सक्रिय प्रतिभागियों को बाल सभा में सम्मानित किया जाएगा।\nशत-प्रतिशत छात्र उपस्थिति सुनिश्चित करें।',
+      hl:'📅 प्रत्येक शनिवार • स्थान: विद्यालय प्रांगण', foot:'आयोजक: बाल संसद एवं समस्त स्टाफ'
+    },
+    admission: {
+      theme:'tiranga', badge:'🎒 निःशुल्क शिक्षा • सत्र 2026-27', org:sc.name,
+      title:'नवीन प्रवेश प्रारंभ (कक्षा 1 से 8)', sub:sc.addr,
+      bullets:'निःशुल्क पाठ्यपुस्तकें, गणवेश (Uniform) एवं पौष्टिक मिड-डे मील (PM POSHAN)।\nयोग्य एवं अनुभवी शिक्षकों द्वारा स्मार्ट डिजिटल व गतिविधि आधारित शिक्षण।\nछात्रवृत्ति, साइकिल, खेलकूद, पुस्तकालय व सुरक्षित स्वच्छ परिसर।\nआवश्यक दस्तावेज़: जन्म प्रमाण-पत्र, जन-आधार, फोटो व पूर्व T.C.।',
+      hl:'📞 संपर्क: विद्यालय समय प्रातः 07:30 से दोपहर 01:00 बजे तक', foot:'निवेदक: ' + sc.hm
+    },
+    topper: {
+      theme:'saffron', badge:'🏆 गौरवपूर्ण उपलब्धि • हार्दिक बधाई', org:sc.name,
+      title:'मेधावी विद्यार्थी सम्मान एवं बधाई!', sub:sc.addr,
+      bullets:'हमारे विद्यालय के होनहार विद्यार्थियों ने परीक्षा / प्रतियोगिता में उत्कृष्ट प्रदर्शन किया।\nप्रथम स्थान: _____________________ (___%)\nद्वितीय स्थान: ____________________ (___%)\nहम सभी सफल विद्यार्थियों के उज्ज्वल भविष्य की मंगलकामना करते हैं!',
+      hl:'🌟 परिश्रम ही सफलता की सच्ची कुंजी है!', foot:'बधाईकर्ता: ' + sc.hm
+    },
+    custom: {
+      theme:'navy', badge:'📌 महत्वपूर्ण सूचना', org:sc.name,
+      title:'यहाँ अपना मुख्य शीर्षक लिखें', sub:sc.addr,
+      bullets:'प्रमुख सूचना बिंदु 1 यहाँ लिखें।\nप्रमुख सूचना बिंदु 2 यहाँ लिखें।\nप्रमुख सूचना बिंदु 3 यहाँ लिखें।',
+      hl:'📅 दिनांक / स्थान / संपर्क विवरण यहाँ लिखें', foot:'जारीकर्ता: ' + sc.hm
+    }
+  };
+  const cfg = map[k] || map.gyanora;
+  document.getElementById('pTheme').value = cfg.theme;
+  document.getElementById('pBadge').value = cfg.badge;
+  document.getElementById('pOrg').value = cfg.org;
+  document.getElementById('pTitle').value = cfg.title;
+  document.getElementById('pSub').value = cfg.sub;
+  document.getElementById('pBullets').value = cfg.bullets;
+  document.getElementById('pHighlight').value = cfg.hl;
+  document.getElementById('pFooter').value = cfg.foot;
+  drawPoster();
+}
+
+function loadLogoImg(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    const im = new Image();
+    im.onload = ()=>{ uploadedLogo = im; drawPoster(); showToast('🖼️ लोगो पोस्टर पर लग गया ✓'); };
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+function clearLogoImg(){ uploadedLogo = null; document.getElementById('pLogoFile').value = ''; drawPoster(); }
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+}
+
+function wrapLines(ctx, text, maxW){
+  const words = String(text || '').split(/\s+/);
+  const lines = [];
+  let line = '';
+  for(let i=0;i<words.length;i++){
+    const test = line ? line + ' ' + words[i] : words[i];
+    if(ctx.measureText(test).width > maxW && line){
+      lines.push(line);
+      line = words[i];
+    } else line = test;
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+
+function drawPoster(){
+  const cv = document.getElementById('posterCanvas');
+  const ctx = cv.getContext('2d');
+  const isStory = document.getElementById('pSize').value === 'st';
+  const W = 1080, H = isStory ? 1350 : 1080;
+  cv.width = W; cv.height = H;
+
+  const th = THEMES[document.getElementById('pTheme').value] || THEMES.navy;
+  const badge = document.getElementById('pBadge').value.trim();
+  const org = document.getElementById('pOrg').value.trim();
+  const title = document.getElementById('pTitle').value.trim();
+  const sub = document.getElementById('pSub').value.trim();
+  const bullets = document.getElementById('pBullets').value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0, 6);
+  const hl = document.getElementById('pHighlight').value.trim();
+  const foot = document.getElementById('pFooter').value.trim();
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, th.bg1);
+  grad.addColorStop(1, th.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Decorative subtle circles
+  ctx.save();
+  ctx.globalAlpha = 0.08;
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath(); ctx.arc(W - 90, 120, 220, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(90, H - 110, 240, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+
+  // Outer golden/accent frame
+  ctx.strokeStyle = th.accent;
+  ctx.lineWidth = 10;
+  roundRect(ctx, 26, 26, W - 52, H - 52, 34);
+  ctx.stroke();
+
+  // Optional Tricolor ribbon at top
+  if(th.tri){
+    ctx.fillStyle = '#FF9933'; ctx.fillRect(54, 48, (W-108)/3, 12);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(54 + (W-108)/3, 48, (W-108)/3, 12);
+    ctx.fillStyle = '#138808'; ctx.fillRect(54 + 2*(W-108)/3, 48, (W-108)/3, 12);
+  }
+
+  // Optional uploaded logo in top right
+  if(uploadedLogo){
+    ctx.save();
+    roundRect(ctx, W - 184, 72, 116, 116, 22);
+    ctx.clip();
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(W - 184, 72, 116, 116);
+    ctx.drawImage(uploadedLogo, W - 184, 72, 116, 116);
+    ctx.restore();
+    ctx.strokeStyle = th.gold; ctx.lineWidth = 4;
+    roundRect(ctx, W - 184, 72, 116, 116, 22); ctx.stroke();
+  }
+
+  let y = 96;
+  const padX = 72;
+  const maxTextW = uploadedLogo ? (W - padX*2 - 135) : (W - padX*2);
+
+  // Top Pill Badge
+  if(badge){
+    ctx.font = '800 28px "Noto Sans Devanagari", sans-serif';
+    const bw = Math.min(maxTextW, ctx.measureText(badge).width + 54);
+    ctx.fillStyle = th.accent;
+    roundRect(ctx, padX, y - 34, bw, 52, 26);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(badge, padX + 27, y + 2);
+    y += 58;
+  }
+
+  // Org / Portal Name
+  if(org){
+    ctx.font = '800 32px "Noto Sans Devanagari", sans-serif';
+    ctx.fillStyle = th.gold;
+    wrapLines(ctx, org, maxTextW).slice(0, 2).forEach(ln => {
+      ctx.fillText(ln, padX, y);
+      y += 42;
+    });
+    y += 10;
+  }
+
+  // Main Headline
+  if(title){
+    ctx.font = '800 50px "Noto Sans Devanagari", sans-serif';
+    ctx.fillStyle = th.text;
+    wrapLines(ctx, title, W - padX*2).slice(0, 3).forEach(ln => {
+      ctx.fillText(ln, padX, y);
+      y += 64;
+    });
+  }
+
+  // Sub-heading
+  if(sub){
+    ctx.font = '700 27px "Noto Sans Devanagari", sans-serif';
+    ctx.fillStyle = th.sub;
+    wrapLines(ctx, sub, W - padX*2).slice(0, 2).forEach(ln => {
+      ctx.fillText(ln, padX, y);
+      y += 38;
+    });
+  }
+
+  y += 16;
+
+  // Bullet Points Card
+  const cardTop = y;
+  const footBlockH = 195;
+  const cardH = Math.max(260, H - footBlockH - cardTop);
+  ctx.fillStyle = th.cardBg;
+  roundRect(ctx, padX - 8, cardTop, W - (padX - 8)*2, cardH, 24);
+  ctx.fill();
+  ctx.strokeStyle = th.cardBorder;
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  let by = cardTop + 50;
+  const bFont = bullets.length >= 5 ? 27 : 31;
+  const bLineH = bullets.length >= 5 ? 38 : 44;
+  ctx.font = `700 ${bFont}px "Noto Sans Devanagari", sans-serif`;
+
+  bullets.forEach(item => {
+    if(by > cardTop + cardH - 25) return;
+    // Orange check circle
+    ctx.fillStyle = th.accent;
+    ctx.beginPath(); ctx.arc(padX + 26, by - 9, 13, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '900 18px Arial, sans-serif';
+    ctx.fillText('✓', padX + 19, by - 3);
+
+    ctx.font = `700 ${bFont}px "Noto Sans Devanagari", sans-serif`;
+    ctx.fillStyle = '#FFFFFF';
+    const wLines = wrapLines(ctx, item, W - padX*2 - 70);
+    wLines.slice(0, 2).forEach(ln => {
+      ctx.fillText(ln, padX + 54, by);
+      by += bLineH;
+    });
+    by += 14;
+  });
+
+  // Highlight Pill Strip
+  const hlY = H - 170;
+  if(hl){
+    ctx.fillStyle = th.accent;
+    roundRect(ctx, padX - 8, hlY, W - (padX - 8)*2, 66, 16);
+    ctx.fill();
+    ctx.font = '800 30px "Noto Sans Devanagari", sans-serif';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.fillText(hl, W / 2, hlY + 43);
+    ctx.textAlign = 'left';
+  }
+
+  // Bottom Footer Line
+  ctx.font = '700 24px "Noto Sans Devanagari", sans-serif';
+  ctx.fillStyle = th.gold;
+  ctx.textAlign = 'center';
+  ctx.fillText(foot || 'Gyanora — https://gyanora.github.io', W / 2, H - 62);
+  ctx.textAlign = 'left';
+}
+
+function buildWaCaption(){
+  const badge = document.getElementById('pBadge').value.trim();
+  const org = document.getElementById('pOrg').value.trim();
+  const title = document.getElementById('pTitle').value.trim();
+  const sub = document.getElementById('pSub').value.trim();
+  const bullets = document.getElementById('pBullets').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  const hl = document.getElementById('pHighlight').value.trim();
+  const foot = document.getElementById('pFooter').value.trim();
+  return `${badge}\n*${org}*\n\n✨ *${title}*\n_${sub}_\n\n${bullets.map(b=>'✅ ' + b).join('\n')}\n\n${hl}\n🙏 ${foot}`;
+}
+
+function downloadPosterPng(){
+  drawPoster();
+  const cv = document.getElementById('posterCanvas');
+  const a = document.createElement('a');
+  a.download = `Gyanora-Poster-${new Date().toISOString().slice(0,10)}.png`;
+  a.href = cv.toDataURL('image/png');
+  a.click();
+  showToast('🖼️ HD पोस्टर (PNG) डाउनलोड हो गया ✓');
+}
+
+function copyWaCaption(){
+  const txt = buildWaCaption();
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>showToast('📋 WhatsApp कैप्शन कॉपी हो गया ✓'));
+  } else { showToast('⚠️ कॉपी समर्थित नहीं है'); }
+}
+
+function sharePosterWa(){
+  window.open('https://wa.me/?text=' + encodeURIComponent(buildWaCaption()), '_blank');
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>drawPoster());
+  drawPoster();
+});
+</script>
+</body>
+</html>
