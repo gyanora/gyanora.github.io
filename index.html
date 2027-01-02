@@ -268,7 +268,7 @@ body.dark .disc-details summary{color:#FDE68A;}
         </div>
       </div>
     </div>
-    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 12:25 PM IST</span>
+    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 01:56 PM IST</span>
   </div>
 </div>
 
@@ -778,7 +778,7 @@ service cloud.firestore {
 <footer>
   <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
-  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 12:25 PM IST</span><br>
+  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 01:56 PM IST</span><br>
   Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
@@ -823,18 +823,60 @@ function toggleTheme(){
 }
 (function(){ try { if (localStorage.getItem('gyanora_theme_v1') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️ लाइट'; } } catch (e) {} })();
 
+// Direct Service Worker Registration inside index.html (PWA install requirement)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(reg => { try { reg.update(); } catch (e) {} })
+      .catch(err => { console.warn('SW registration failed:', err); });
+  });
+}
+
+(function checkStandalonePwa(){
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('pwaInstallBtn');
+      if (btn) { btn.textContent = '✅ ऐप इंस्टॉल है'; btn.disabled = true; btn.style.opacity = '0.8'; }
+    });
+  }
+})();
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPwaPrompt = e;
-  document.getElementById('pwaInstallBtn').textContent = '📲 ऐप इंस्टॉल (तैयार)';
+  const btn = document.getElementById('pwaInstallBtn');
+  if (btn) btn.textContent = '📲 ऐप इंस्टॉल करें (तैयार)';
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredPwaPrompt = null;
+  const btn = document.getElementById('pwaInstallBtn');
+  if (btn) { btn.textContent = '✅ ऐप इंस्टॉल हो गया'; btn.disabled = true; }
+  showToast('✅ Gyanora ऑफलाइन ऐप सफलतापूर्वक इंस्टॉल हो गया!');
 });
 
 function installPwaApp(){
+  const ua = navigator.userAgent || '';
+  const isInApp = /WhatsApp|FBAN|FBAV|Instagram|Telegram|Line|wv\)/i.test(ua);
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+    showToast('✅ Gyanora ऐप पहले से ही आपके डिवाइस में इंस्टॉल है!');
+    return;
+  }
+  if (isInApp) {
+    showToast('⚠️ कृपया ऊपर ⋮ मेन्यू से "Open in Chrome" चुनें, फिर ऐप इंस्टॉल करें!');
+    return;
+  }
   if (deferredPwaPrompt) {
     deferredPwaPrompt.prompt();
-    deferredPwaPrompt.userChoice.then(() => { deferredPwaPrompt = null; });
+    deferredPwaPrompt.userChoice.then((choice) => {
+      if (choice && choice.outcome === 'accepted') {
+        showToast('📲 Gyanora ऐप इंस्टॉल हो रहा है...');
+      }
+      deferredPwaPrompt = null;
+    });
   } else {
-    showToast('📲 Chrome मेन्यू (⋮) → "Install App / Add to Home Screen" पर क्लिक करें!');
+    showToast('📲 Chrome मेन्यू (⋮) → "Add to Home screen" → "Install" पर क्लिक करें!');
   }
 }
 
@@ -1740,7 +1782,7 @@ function toolMatchesCat(t){
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
 }
 
-const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 12:25 PM IST';
+const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 01:56 PM IST';
 
 function formatDocDateIst(){
   try {

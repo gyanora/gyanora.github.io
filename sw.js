@@ -1,5 +1,5 @@
 /* Gyanora Offline-First PWA Service Worker v2.0 */
-const CACHE_NAME = 'gyanora-pwa-v4.2-20270102';
+const CACHE_NAME = 'gyanora-pwa-v4.4-20270102';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './icons/icon-512.png',
   './tools/rbse-10th-board-papers.html',
   './tools/rbse-5th-8th-board-papers.html',
+  './tools/secondary-staffing-tool.html',
   './tools/leave-application-maker.html',
   './tools/monthly-attendance-calc.html',
   './tools/csg-cashbook-uc.html',
