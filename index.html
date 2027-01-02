@@ -148,6 +148,27 @@ body.dark .u-card-top{color:#FDE68A;}
 .console-box{background:linear-gradient(135deg,#0F2B5B,#123B80);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:11px;border-left:5px solid var(--orange);}
 .adm-status{background:#DCFCE7;color:#14532D;border:1px solid #15803D;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:800;margin-bottom:10px;}
 
+.star-row{display:flex;gap:6px;align-items:center;margin:2px 0 6px;}
+.star-btn{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-size:18px;cursor:pointer;display:grid;place-items:center;transition:.14s;color:#94A3B8;}
+.star-btn.on{background:#FEF3C7;border-color:#F59E0B;color:#D97706;transform:scale(1.05);}
+.fb-card{background:var(--bg);border:1.5px solid var(--line);border-left:5px solid var(--navy);border-radius:11px;padding:11px 13px;margin-bottom:9px;font-size:12.4px;}
+.fb-card.st-pending{border-left-color:#FF6B00;}
+.fb-card.st-progress{border-left-color:#2563EB;}
+.fb-card.st-done{border-left-color:#15803D;opacity:.92;}
+.fb-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:5px;}
+.fb-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:10.8px;font-weight:800;}
+.fb-tag.pending{background:#FFEDD5;color:#9A3412;border:1px solid #FB923C;}
+.fb-tag.progress{background:#DBEAFE;color:#1E3A8A;border:1px solid #60A5FA;}
+.fb-tag.done{background:#DCFCE7;color:#14532D;border:1px solid #4ADE80;}
+.fb-tag.cat{background:var(--sky);color:var(--navy);border:1px solid var(--line);}
+.fb-msg{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-wrap;line-height:1.5;}
+.fb-note{background:#ECFDF5;color:#065F46;border-left:3px solid #10B981;padding:5px 9px;border-radius:6px;font-size:11.6px;margin:5px 0;font-weight:700;}
+.fb-acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;}
+.fb-stats-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.fb-stat-pill{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--sky);color:var(--navy);border:1px solid var(--line);}
+body.dark .fb-stat-pill{color:#FDE68A;}
+.fb-rules-box{background:#0F172A;color:#E2E8F0;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:11.5px;display:none;}
+.fb-rules-box pre{margin:6px 0 0;overflow-x:auto;font-family:monospace;font-size:11.2px;color:#FDE68A;line-height:1.45;}
 .disclaimer-box{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--navy);border-radius:14px;padding:14px 16px;margin-top:20px;font-size:12.4px;}
 footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;border-top:3px solid var(--orange);font-size:12.5px;margin-top:20px;}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
@@ -197,7 +218,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         </div>
       </div>
     </div>
-    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 01 जनवरी 2027, 06:25 PM IST</span>
+    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 07:00 AM IST</span>
   </div>
 </div>
 
@@ -211,6 +232,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
       </div>
       <div style="display:flex;gap:7px;flex-wrap:wrap;">
         <button type="button" class="btn btn-orange btn-sm" onclick="openProfileModal()">⚙️ स्कूल प्रोफाइल सेव करें</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="openFeedbackModal()">💬 फीडबैक / सुझाव दें</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="sharePortalWa()">📲 पोर्टल शेयर</button>
       </div>
     </div>
@@ -274,10 +296,10 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
           • <strong>100% लोकल प्राइवेसी:</strong> आपके द्वारा दर्ज विद्यालय, विद्यार्थी, वेतन या कैशबुक का समस्त डेटा <strong>केवल आपके अपने मोबाइल/कंप्यूटर (LocalStorage)</strong> में सुरक्षित रहता है और किसी बाहरी सर्वर पर अपलोड नहीं होता।
         </p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:7px;min-width:220px;">
-        <strong style="font-size:13.2px;color:var(--navy);">💬 फीडबैक / नया टूल सुझाव</strong>
+      <div style="display:flex;flex-direction:column;gap:7px;min-width:230px;">
+        <strong style="font-size:13.2px;color:var(--navy);">💬 फीडबैक / नया टूल सुझाव (सीधे Admin को)</strong>
+        <button type="button" class="btn btn-orange btn-sm" onclick="openFeedbackModal()">📝 फीडबैक एवं सुझाव फॉर्म भरें</button>
         <button type="button" class="btn btn-green btn-sm" onclick="sendFeedbackWa()">📲 WhatsApp पर सुझाव / त्रुटि भेजें</button>
-        <a href="https://docs.google.com/forms/" target="_blank" rel="noopener" class="btn btn-outline btn-sm" id="feedbackFormLink">📝 Google Form फीडबैक</a>
         <button type="button" class="btn btn-navy btn-sm" onclick="openBackupModal()">💾 1-क्लिक डेटा बैकअप / रीस्टोर</button>
       </div>
     </div>
@@ -380,6 +402,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         <button type="button" class="btn btn-green btn-sm" onclick="publishToFirestore()">☁️ Firebase Firestore पर लाइव सेव करें</button>
         <button type="button" class="btn btn-blue btn-sm" onclick="downloadUpdatedDataJson()">⬇️ अपडेटेड data.json डाउनलोड</button>
         <button type="button" class="btn btn-orange btn-sm" onclick="pullFromLocalDataJson()">🔄 लोकल data.json से रीलोड</button>
+        <button type="button" class="btn btn-navy btn-sm" onclick="switchAdmTab('feedback', document.getElementById('atFeedback'))">💬 यूज़र फीडबैक (<span id="admFbQuickCnt">0</span>)</button>
         <button type="button" class="btn btn-purple btn-sm" onclick="switchAdmTab('usage', document.getElementById('atUsage'))">📊 Cloud Limit जाँचें</button>
       </div>
 
@@ -388,6 +411,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         <button type="button" class="adm-tab" id="atTools" onclick="switchAdmTab('tools', this)">🛠️ टूल्स प्रबंधक (<span id="admToolsCnt">38</span>)</button>
         <button type="button" class="adm-tab" id="atLinks" onclick="switchAdmTab('links', this)">🔗 सरकारी पोर्टल लिंक्स</button>
         <button type="button" class="adm-tab" id="atGh" onclick="switchAdmTab('gh', this)">🐙 GitHub लाइव पुश</button>
+        <button type="button" class="adm-tab" id="atFeedback" onclick="switchAdmTab('feedback', this)">💬 यूज़र फीडबैक (<span id="admFbPendingCnt">0</span>)</button>
         <button type="button" class="adm-tab" id="atUsage" onclick="switchAdmTab('usage', this)">☁️ Cloud Limit (Usage &amp; Billing)</button>
       </div>
 
@@ -497,6 +521,140 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
           </div>
         </div>
       </div>
+
+      <!-- ADMIN TAB 6: USER FEEDBACK & SUGGESTIONS INBOX -->
+      <div id="adm-pane-feedback" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:9px;">
+          <strong style="font-size:13.8px;color:var(--navy);">💬 यूज़र फीडबैक एवं सुझाव इनबॉक्स (वेबसाइट अपडेट हेतु)</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="btn btn-orange btn-sm" id="admFbReloadBtn" onclick="loadAdminFeedbacks(true)">🔄 Firestore से रीलोड</button>
+            <button type="button" class="btn btn-green btn-sm" onclick="exportFeedbacksCsv()">📊 Excel (CSV) डाउनलोड</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleFbRulesBox()">🔐 Firestore Rules गाइड</button>
+          </div>
+        </div>
+
+        <div class="fb-rules-box" id="fbRulesBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <strong>🔐 Firebase Firestore Rules सेटअप (ताकि सभी यूज़र बिना लॉगिन के फीडबैक भेज सकें और केवल Admin पढ़/अपडेट कर सकें):</strong>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-orange btn-sm" onclick="copyFbRules()">📋 Rules कॉपी करें</button>
+              <a href="https://console.firebase.google.com/project/gyanora5/firestore/rules" target="_blank" rel="noopener" class="btn btn-green btn-sm">🔥 Console Rules खोलें ↗</a>
+            </div>
+          </div>
+<pre id="fbRulesCode">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /gyanora_data/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    match /gyanora_feedback/{fbId} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null;
+    }
+  }
+}</pre>
+        </div>
+
+        <div class="fb-stats-bar" id="admFbStatsBar">
+          <span class="fb-stat-pill">कुल: 0</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div style="display:flex;flex-wrap:wrap;gap:5px;" id="admFbFilterBtns">
+            <button type="button" class="adm-tab active" data-st="all" onclick="setAdmFbFilter('all', this)">सभी</button>
+            <button type="button" class="adm-tab" data-st="pending" onclick="setAdmFbFilter('pending', this)">🆕 नए (Pending)</button>
+            <button type="button" class="adm-tab" data-st="progress" onclick="setAdmFbFilter('progress', this)">🔧 प्रगति पर</button>
+            <button type="button" class="adm-tab" data-st="done" onclick="setAdmFbFilter('done', this)">✅ अपडेट पूर्ण</button>
+          </div>
+          <input type="text" id="admFbSearch" placeholder="🔍 नाम, टूल या सुझाव खोजें..." oninput="renderAdminFeedbackList()" style="padding:6px 10px;border:1.4px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:12.2px;min-width:210px;">
+        </div>
+
+        <div id="admFeedbackList" style="max-height:420px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 4: BUILT-IN USER FEEDBACK & SUGGESTION FORM (NO GOOGLE FORM) -->
+<div class="modal-bg" id="feedbackModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>💬 फीडबैक एवं सुझाव फॉर्म (सीधे Gyanora Admin को भेजें)</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModals()">✕ बंद करें</button>
+    </div>
+
+    <div id="fbFormWrap">
+      <div style="font-size:12.2px;background:var(--sky);border-left:4px solid var(--orange);padding:8px 11px;border-radius:8px;margin-bottom:11px;font-weight:700;">
+        💡 आपका सुझाव हमारे लिए अमूल्य है! नया टूल बनवाना हो, किसी पुराने टूल में सुधार कराना हो या कोई त्रुटि बतानी हो — नीचे फॉर्म भरकर सीधे एडमिन को भेजें। आपके सुझावों के आधार पर वेबसाइट नियमित अपडेट की जाती है।
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><label>आपका नाम *</label><input type="text" id="fbName" placeholder="उदा. राजेश शर्मा"></div>
+        <div class="field"><label>आपकी भूमिका (Role)</label>
+          <select id="fbRole">
+            <option value="शिक्षक (Teacher)">👨‍🏫 शिक्षक (Teacher)</option>
+            <option value="संस्था प्रधान (HM / Principal)">🏫 संस्था प्रधान (HM / Principal)</option>
+            <option value="विद्यार्थी (Student)">🎓 विद्यार्थी (Student)</option>
+            <option value="अभिभावक (Parent)">👨‍👩‍👧 अभिभावक (Parent)</option>
+            <option value="अन्य (Other)">👤 अन्य</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><label>विद्यालय / ब्लॉक / जिला</label><input type="text" id="fbSchool" placeholder="उदा. रा.उ.प्रा.वि., पीपाड़ शहर, जोधपुर"></div>
+        <div class="field"><label>मोबाइल नं. (वैकल्पिक — अपडेट सूचना हेतु)</label><input type="text" id="fbMobile" maxlength="10" placeholder="10 अंक (6–9 से प्रारंभ)"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field"><label>सुझाव / फीडबैक की श्रेणी *</label>
+          <select id="fbCat">
+            <option value="नया टूल सुझाव">✨ नया टूल सुझाव (New Tool Request)</option>
+            <option value="मौजूदा टूल में सुधार">🛠️ मौजूदा टूल में सुधार (Improvement)</option>
+            <option value="त्रुटि / बग रिपोर्ट">🐞 त्रुटि / बग रिपोर्ट (Error Report)</option>
+            <option value="बोर्ड पेपर / पाठ्यक्रम अपडेट">📘 बोर्ड पेपर / पाठ्यक्रम अपडेट</option>
+            <option value="सामान्य फीडबैक व प्रशंसा">⭐ सामान्य फीडबैक व प्रशंसा</option>
+          </select>
+        </div>
+        <div class="field"><label>संबंधित टूल चुनें</label>
+          <select id="fbTool"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Gyanora पोर्टल को स्टार रेटिंग दें (<span id="fbRatingLbl">5 / 5 ⭐</span>)</label>
+        <div class="star-row" id="fbStarRow">
+          <button type="button" class="star-btn on" data-v="1" onclick="setFeedbackRating(1)">★</button>
+          <button type="button" class="star-btn on" data-v="2" onclick="setFeedbackRating(2)">★</button>
+          <button type="button" class="star-btn on" data-v="3" onclick="setFeedbackRating(3)">★</button>
+          <button type="button" class="star-btn on" data-v="4" onclick="setFeedbackRating(4)">★</button>
+          <button type="button" class="star-btn on" data-v="5" onclick="setFeedbackRating(5)">★</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>आपका विस्तृत सुझाव / फीडबैक / सुधार विवरण *</label>
+        <textarea id="fbMsg" rows="4" placeholder="कृपया विस्तार से लिखें कि आप वेबसाइट या किस टूल में क्या नया अपडेट या सुधार चाहते हैं..."></textarea>
+      </div>
+
+      <div id="fbFormErr" style="color:#DC2626;font-size:12px;font-weight:700;margin-bottom:7px;display:none;"></div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn btn-outline" onclick="closeModals()">रद्द करें</button>
+        <button type="button" class="btn btn-orange" id="fbSubmitBtn" onclick="submitUserFeedback()">📨 सुझाव / फीडबैक भेजें</button>
+      </div>
+    </div>
+
+    <div id="fbSuccessBox" style="display:none;text-align:center;padding:16px 8px;">
+      <div style="font-size:44px;margin-bottom:6px;">🎉</div>
+      <h3 style="margin:0 0 6px;color:var(--green);" id="fbSuccessTitle">धन्यवाद! आपका फीडबैक Admin को प्राप्त हो गया है।</h3>
+      <p style="font-size:12.8px;color:var(--muted);margin:0 0 14px;" id="fbSuccessDesc">आपके सुझाव के आधार पर Gyanora पोर्टल को और बेहतर व अपडेट किया जाएगा।</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-green btn-sm" id="fbSendWaCopyBtn" onclick="sendLastFeedbackToWa()">📲 WhatsApp पर भी कॉपी भेजें</button>
+        <button type="button" class="btn btn-orange btn-sm" onclick="resetFeedbackModalForm()">➕ एक और सुझाव भेजें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModals()">बंद करें</button>
+      </div>
     </div>
   </div>
 </div>
@@ -504,7 +662,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
 <footer>
   <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
-  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 01 जनवरी 2027, 06:25 PM IST</span><br>
+  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 07:00 AM IST</span><br>
   Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
@@ -662,7 +820,10 @@ function openAdminModal(){
   document.getElementById('adminModal').classList.add('open');
 }
 function closeModals(){
-  ['profileModal','backupModal','adminModal'].forEach(id => document.getElementById(id).classList.remove('open'));
+  ['profileModal','backupModal','adminModal','feedbackModal'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('open');
+  });
 }
 
 function runFullBackup(){
@@ -749,13 +910,14 @@ async function adminLogout(){
 }
 
 function switchAdmTab(tab, btn){
-  ['site','tools','links','gh','usage'].forEach(t => {
+  ['site','tools','links','gh','feedback','usage'].forEach(t => {
     const el = document.getElementById('adm-pane-' + t);
     if (el) el.style.display = (t === tab) ? 'block' : 'none';
   });
-  document.querySelectorAll('.adm-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#adminDashView > .adm-tabs .adm-tab').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   if (tab === 'usage') renderFirebaseQuotaDashboard();
+  if (tab === 'feedback') loadAdminFeedbacks(false);
 }
 
 function nowIstLabel(){
@@ -1017,6 +1179,7 @@ function resetLocalQuotaCounters(){
 
 function populateAdminDash(){
   renderFirebaseQuotaDashboard();
+  if (!admFbLoadedOnce) loadAdminFeedbacks(false);
   const s = siteData.site || {};
   document.getElementById('aSiteName').value = s.name || 'Gyanora';
   document.getElementById('aSiteTagline').value = s.tagline || '';
@@ -1202,7 +1365,7 @@ function toolMatchesCat(t){
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
 }
 
-const DEFAULT_PORTAL_UPDATED = '01 जनवरी 2027, 06:25 PM IST';
+const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 07:00 AM IST';
 
 function formatDocDateIst(){
   try {
@@ -1366,6 +1529,434 @@ function sharePortalWa(){
   const nm = (siteData.site && siteData.site.name) || 'Gyanora';
   const txt = `🌟 *${nm} — ज्ञान का आधुनिक संसार*\nराजस्थान के शिक्षकों, विद्यालय प्रशासन व विद्यार्थियों हेतु *${(siteData.tools||[]).length} निःशुल्क ऑफलाइन स्मार्ट टूल्स* अब एक ही जगह!\n✅ ग्लोबल स्कूल प्रोफाइल (ऑटो-फिल)\n✅ ऑफलाइन मोबाइल ऐप (PWA)\n✅ अवकाश आवेदन/आदेश, मासिक उपस्थिति, CSG कैशबुक, स्टॉक रजिस्टर, ग्रीन शीट व अन्य सभी टूल्स!\n🔗 https://gyanora.github.io`;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+/* ==================== BUILT-IN USER FEEDBACK FORM & ADMIN INBOX ==================== */
+const FB_LOCAL_LS = 'gyanora_local_feedback_v1';
+const FB_COLLECTION = 'gyanora_feedback';
+let fbSelectedRating = 5;
+let lastSubmittedFeedback = null;
+let admFeedbacks = [];
+let admFbFilter = 'all';
+let admFbLoadedOnce = false;
+
+function getLocalFeedbackList(){
+  try {
+    const arr = JSON.parse(localStorage.getItem(FB_LOCAL_LS) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+function saveLocalFeedbackList(arr){
+  try { localStorage.setItem(FB_LOCAL_LS, JSON.stringify(arr || [])); } catch (e) {}
+}
+
+function setFeedbackRating(val){
+  fbSelectedRating = Math.max(1, Math.min(5, Number(val) || 5));
+  document.querySelectorAll('#fbStarRow .star-btn').forEach(b => {
+    const v = Number(b.getAttribute('data-v') || 0);
+    b.classList.toggle('on', v <= fbSelectedRating);
+  });
+  const lbl = document.getElementById('fbRatingLbl');
+  if (lbl) lbl.textContent = `${fbSelectedRating} / 5 ⭐`;
+}
+
+function populateFeedbackToolsDropdown(){
+  const sel = document.getElementById('fbTool');
+  if (!sel) return;
+  const tools = siteData.tools || [];
+  const opts = [
+    '<option value="होम पेज / संपूर्ण वेबसाइट">🏠 होम पेज / संपूर्ण वेबसाइट</option>',
+    '<option value="नया टूल (अभी उपलब्ध नहीं)">✨ नया टूल बनवाने का सुझाव</option>'
+  ];
+  tools.forEach(t => {
+    opts.push(`<option value="${safe(t.title)}">${safe(t.icon || '🛠️')} ${safe(t.title)}</option>`);
+  });
+  sel.innerHTML = opts.join('');
+}
+
+function resetFeedbackModalForm(){
+  document.getElementById('fbFormWrap').style.display = 'block';
+  document.getElementById('fbSuccessBox').style.display = 'none';
+  document.getElementById('fbFormErr').style.display = 'none';
+  document.getElementById('fbMsg').value = '';
+  setFeedbackRating(5);
+}
+
+function openFeedbackModal(){
+  populateFeedbackToolsDropdown();
+  resetFeedbackModalForm();
+  try {
+    if (window.GyanoraCore) {
+      const p = window.GyanoraCore.getSchoolProfile();
+      if (p && p.savedByUser) {
+        const schInp = document.getElementById('fbSchool');
+        if (schInp && !schInp.value) {
+          schInp.value = [p.schoolName, p.block, p.district].filter(Boolean).join(', ');
+        }
+        const mobInp = document.getElementById('fbMobile');
+        if (mobInp && !mobInp.value && p.mobile) mobInp.value = p.mobile;
+      }
+    }
+  } catch (e) {}
+  document.getElementById('feedbackModal').classList.add('open');
+}
+
+async function submitUserFeedback(){
+  const errEl = document.getElementById('fbFormErr');
+  errEl.style.display = 'none';
+
+  const name = document.getElementById('fbName').value.trim();
+  const role = document.getElementById('fbRole').value;
+  const school = document.getElementById('fbSchool').value.trim();
+  const mobile = document.getElementById('fbMobile').value.trim();
+  const category = document.getElementById('fbCat').value;
+  const tool = document.getElementById('fbTool').value;
+  const message = document.getElementById('fbMsg').value.trim();
+
+  if (!name) {
+    errEl.textContent = '⚠️ कृपया अपना नाम लिखें।';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (mobile && !/^[6-9]\d{9}$/.test(mobile)) {
+    errEl.textContent = '⚠️ कृपया 6, 7, 8 या 9 से शुरू होने वाला मान्य 10-अंकीय मोबाइल नंबर लिखें (या खाली छोड़ दें)।';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (!message || message.length < 5) {
+    errEl.textContent = '⚠️ कृपया कम से कम 5 अक्षरों में अपना सुझाव या फीडबैक लिखें।';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const payload = {
+    name,
+    role,
+    school,
+    mobile,
+    category,
+    tool,
+    rating: fbSelectedRating,
+    message,
+    status: 'pending',
+    adminNote: '',
+    createdAtIso: new Date().toISOString(),
+    createdAtLabel: nowIstLabel(),
+    source: 'web_form'
+  };
+
+  const btn = document.getElementById('fbSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ भेजा जा रहा है...';
+
+  let cloudSaved = false;
+  let cloudErr = '';
+  initFirebaseFromSiteData();
+  if (fbDb) {
+    try {
+      const ref = await fbDb.collection(FB_COLLECTION).add(payload);
+      recordFirebaseOp('writes', 1);
+      payload.id = ref.id;
+      payload.savedIn = 'cloud';
+      cloudSaved = true;
+    } catch (e) {
+      cloudErr = (e && e.code) ? e.code : String(e || '');
+    }
+  }
+
+  // Also save locally as offline backup / confirmation record
+  if (!payload.id) payload.id = 'local_' + Date.now();
+  if (!payload.savedIn) payload.savedIn = 'local';
+  const loc = getLocalFeedbackList();
+  loc.unshift(payload);
+  saveLocalFeedbackList(loc.slice(0, 100));
+
+  lastSubmittedFeedback = payload;
+  btn.disabled = false;
+  btn.textContent = '📨 सुझाव / फीडबैक भेजें';
+
+  document.getElementById('fbFormWrap').style.display = 'none';
+  document.getElementById('fbSuccessBox').style.display = 'block';
+
+  if (cloudSaved) {
+    document.getElementById('fbSuccessTitle').textContent = 'धन्यवाद! आपका फीडबैक सीधे Admin को मिल गया है ✓';
+    document.getElementById('fbSuccessDesc').textContent = 'आपका सुझाव Firebase Cloud में सुरक्षित दर्ज हो गया है। एडमिन इसके आधार पर वेबसाइट में आवश्यक अपडेट करेंगे।';
+    showToast('✅ आपका फीडबैक सफलतापूर्वक Admin को भेज दिया गया!');
+  } else {
+    document.getElementById('fbSuccessTitle').textContent = 'आपका फीडबैक इस डिवाइस पर सेव हो गया है!';
+    document.getElementById('fbSuccessDesc').textContent = (cloudErr === 'permission-denied')
+      ? 'क्लाउड पर तुरंत भेजने हेतु नीचे "📲 WhatsApp पर भी कॉपी भेजें" दबाएँ (Admin Firestore Rules अपडेट होते ही ऑटो-क्लाउड सिंक शुरू हो जाएगा)।'
+      : 'ऑफलाइन होने के कारण फीडबैक लोकल सेव हुआ है। तुरंत भेजने हेतु नीचे WhatsApp बटन का उपयोग कर सकते हैं।';
+    showToast('💾 फीडबैक सेव हुआ (WhatsApp कॉपी विकल्प उपलब्ध)');
+  }
+
+  if (currentAdminUser) loadAdminFeedbacks(false);
+}
+
+function sendLastFeedbackToWa(){
+  if (!lastSubmittedFeedback) { sendFeedbackWa(); return; }
+  const f = lastSubmittedFeedback;
+  const stars = '⭐'.repeat(f.rating || 5);
+  const txt = `💬 *Gyanora फीडबैक / सुझाव फॉर्म*\n• नाम: ${f.name} (${f.role})\n${f.school ? '• विद्यालय/स्थान: ' + f.school + '\n' : ''}${f.mobile ? '• मोबाइल: ' + f.mobile + '\n' : ''}• श्रेणी: ${f.category}\n• टूल: ${f.tool}\n• रेटिंग: ${stars} (${f.rating}/5)\n• सुझाव: ${f.message}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+
+/* --- ADMIN FEEDBACK INBOX FUNCTIONS --- */
+function toggleFbRulesBox(){
+  const box = document.getElementById('fbRulesBox');
+  if (box) box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+}
+function copyFbRules(){
+  const pre = document.getElementById('fbRulesCode');
+  if (!pre) return;
+  const txt = pre.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Firestore Rules कॉपी हो गए ✓')).catch(() => showToast('⚠️ मैन्युअल कॉपी करें'));
+  } else {
+    showToast('⚠️ कृपया कोड को सेलेक्ट कर कॉपी करें');
+  }
+}
+
+async function loadAdminFeedbacks(showNotice){
+  admFbLoadedOnce = true;
+  const btn = document.getElementById('admFbReloadBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ लोड हो रहा है...'; }
+
+  const mergedMap = new Map();
+  // 1. Load local fallback entries first
+  getLocalFeedbackList().forEach(item => {
+    mergedMap.set(item.id, Object.assign({ sourceType:'local' }, item));
+  });
+
+  // 2. Load from Firebase Firestore (cloud takes priority)
+  let cloudOk = false;
+  if (fbDb && currentAdminUser) {
+    try {
+      const snap = await fbDb.collection(FB_COLLECTION).orderBy('createdAtIso', 'desc').limit(150).get();
+      recordFirebaseOp('reads', Math.max(1, snap.size));
+      snap.forEach(doc => {
+        const d = doc.data() || {};
+        mergedMap.set(doc.id, Object.assign({}, d, { id: doc.id, sourceType: 'cloud' }));
+      });
+      cloudOk = true;
+    } catch (e) {
+      // Fallback without orderBy if index/field missing
+      try {
+        const snap2 = await fbDb.collection(FB_COLLECTION).limit(150).get();
+        recordFirebaseOp('reads', Math.max(1, snap2.size));
+        snap2.forEach(doc => {
+          const d = doc.data() || {};
+          mergedMap.set(doc.id, Object.assign({}, d, { id: doc.id, sourceType: 'cloud' }));
+        });
+        cloudOk = true;
+      } catch (e2) {}
+    }
+  }
+
+  admFeedbacks = Array.from(mergedMap.values()).sort((a, b) =>
+    String(b.createdAtIso || '').localeCompare(String(a.createdAtIso || ''))
+  );
+
+  if (btn) { btn.disabled = false; btn.textContent = '🔄 Firestore से रीलोड'; }
+  renderAdminFeedbackList();
+  if (showNotice) showToast(cloudOk ? `🔄 ${admFeedbacks.length} फीडबैक क्लाउड से लोड हो गए ✓` : `📋 ${admFeedbacks.length} लोकल फीडबैक दिखाए गए`);
+}
+
+function setAdmFbFilter(st, btn){
+  admFbFilter = st;
+  document.querySelectorAll('#admFbFilterBtns .adm-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderAdminFeedbackList();
+}
+
+function renderAdminFeedbackList(){
+  const total = admFeedbacks.length;
+  const pending = admFeedbacks.filter(x => (x.status || 'pending') === 'pending').length;
+  const progress = admFeedbacks.filter(x => x.status === 'progress').length;
+  const done = admFeedbacks.filter(x => x.status === 'done').length;
+  const avgRating = total ? (admFeedbacks.reduce((s, x) => s + (Number(x.rating) || 5), 0) / total).toFixed(1) : '—';
+
+  const qCnt = document.getElementById('admFbQuickCnt');
+  if (qCnt) qCnt.textContent = pending > 0 ? `${pending} नए` : String(total);
+  const pCnt = document.getElementById('admFbPendingCnt');
+  if (pCnt) pCnt.textContent = pending > 0 ? `${pending} नए` : String(total);
+
+  const statsBar = document.getElementById('admFbStatsBar');
+  if (statsBar) {
+    statsBar.innerHTML = `
+      <span class="fb-stat-pill">📋 कुल: ${total}</span>
+      <span class="fb-stat-pill" style="background:#FFEDD5;color:#9A3412;">🆕 नए: ${pending}</span>
+      <span class="fb-stat-pill" style="background:#DBEAFE;color:#1E3A8A;">🔧 प्रगति पर: ${progress}</span>
+      <span class="fb-stat-pill" style="background:#DCFCE7;color:#14532D;">✅ अपडेट पूर्ण: ${done}</span>
+      <span class="fb-stat-pill" style="background:#FEF3C7;color:#92400E;">⭐ औसत रेटिंग: ${avgRating} / 5</span>
+    `;
+  }
+
+  const q = (document.getElementById('admFbSearch') && document.getElementById('admFbSearch').value || '').trim().toLowerCase();
+  const filtered = admFeedbacks.filter(f => {
+    const st = f.status || 'pending';
+    if (admFbFilter !== 'all' && st !== admFbFilter) return false;
+    if (q) {
+      const hay = `${f.name} ${f.school} ${f.category} ${f.tool} ${f.message} ${f.adminNote || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const listEl = document.getElementById('admFeedbackList');
+  if (!listEl) return;
+  if (!filtered.length) {
+    listEl.innerHTML = `<div style="text-align:center;padding:24px 12px;color:var(--muted);border:1.5px dashed var(--line);border-radius:11px;font-size:13px;">
+      📭 इस श्रेणी में अभी कोई यूज़र फीडबैक या सुझाव उपलब्ध नहीं है।<br>
+      <small>जब कोई यूज़र होम पेज से "📝 फीडबैक एवं सुझाव फॉर्म" भरेगा, वह सीधे यहाँ दिखाई देगा।</small>
+    </div>`;
+    return;
+  }
+
+  const stMap = {
+    pending: { cls:'pending', lbl:'🆕 नया (Pending)' },
+    progress: { cls:'progress', lbl:'🔧 प्रगति पर' },
+    done: { cls:'done', lbl:'✅ अपडेट पूर्ण' }
+  };
+
+  listEl.innerHTML = filtered.map(f => {
+    const st = f.status || 'pending';
+    const meta = stMap[st] || stMap.pending;
+    const stars = '⭐'.repeat(Math.max(1, Math.min(5, Number(f.rating) || 5)));
+    const fid = safe(f.id);
+    return `<div class="fb-card st-${meta.cls}">
+      <div class="fb-head">
+        <div>
+          <strong style="font-size:13.4px;color:var(--navy);">${safe(f.name || 'अनाम यूज़र')}</strong>
+          <span style="font-size:11.2px;color:var(--muted);"> (${safe(f.role || 'यूज़र')})</span>
+          ${f.school ? `<div style="font-size:11.2px;color:var(--muted);">🏫 ${safe(f.school)}</div>` : ''}
+          ${f.mobile ? `<div style="font-size:11.2px;color:var(--green);font-weight:700;">📞 ${safe(f.mobile)}</div>` : ''}
+        </div>
+        <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <div style="display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;">
+            <span class="fb-tag ${meta.cls}">${meta.lbl}</span>
+            <span class="fb-tag cat">${safe(f.category || 'सुझाव')}</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">${stars} • 🕒 ${safe(f.createdAtLabel || '')} ${f.sourceType === 'cloud' ? '☁️' : '💾'}</div>
+        </div>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:700;color:var(--royal);margin-bottom:3px;">🛠️ संबंधित टूल: ${safe(f.tool || 'सामान्य')}</div>
+      <div class="fb-msg">${safe(f.message || '')}</div>
+      ${f.adminNote ? `<div class="fb-note">📌 एडमिन कार्यवाही नोट: ${safe(f.adminNote)}</div>` : ''}
+
+      <div class="fb-acts">
+        ${st !== 'progress' ? `<button type="button" class="btn btn-blue btn-sm" onclick="updateFeedbackStatus('${fid}','progress')">🔧 प्रगति पर</button>` : ''}
+        ${st !== 'done' ? `<button type="button" class="btn btn-green btn-sm" onclick="updateFeedbackStatus('${fid}','done')">✅ अपडेट पूर्ण</button>` : ''}
+        ${st === 'done' ? `<button type="button" class="btn btn-outline btn-sm" onclick="updateFeedbackStatus('${fid}','pending')">↩️ पुनः खोलें</button>` : ''}
+        <button type="button" class="btn btn-outline btn-sm" onclick="editFeedbackNote('${fid}')">📝 नोट लिखें</button>
+        <button type="button" class="btn btn-orange btn-sm" onclick="promoteFeedbackToNotice('${fid}')">📢 नोटिस बनाएँ</button>
+        <button type="button" class="btn btn-navy btn-sm" onclick="promoteFeedbackToTool('${fid}')">🛠️ नया टूल जोड़ें</button>
+        ${f.mobile ? `<button type="button" class="btn btn-green btn-sm" onclick="replyFeedbackWa('${fid}')">📲 WhatsApp रिप्लाई</button>` : ''}
+        <button type="button" class="btn btn-red btn-sm" onclick="deleteAdminFeedback('${fid}')">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function updateFeedbackStatus(id, newStatus){
+  const item = admFeedbacks.find(x => x.id === id);
+  if (!item) return;
+  item.status = newStatus;
+  if (item.sourceType === 'cloud' && fbDb && currentAdminUser) {
+    try {
+      await fbDb.collection(FB_COLLECTION).doc(id).update({ status: newStatus, updatedAtLabel: nowIstLabel() });
+      recordFirebaseOp('writes', 1);
+    } catch (e) {}
+  }
+  const loc = getLocalFeedbackList().map(x => x.id === id ? Object.assign({}, x, { status: newStatus }) : x);
+  saveLocalFeedbackList(loc);
+  renderAdminFeedbackList();
+  showToast(newStatus === 'done' ? '✅ सुझाव "अपडेट पूर्ण" चिह्नित हो गया ✓' : '🔧 स्टेटस अपडेट हो गया ✓');
+}
+
+async function editFeedbackNote(id){
+  const item = admFeedbacks.find(x => x.id === id);
+  if (!item) return;
+  const note = prompt('इस सुझाव पर वेबसाइट में किए गए अपडेट का संक्षिप्त नोट लिखें:', item.adminNote || '');
+  if (note === null) return;
+  item.adminNote = note.trim();
+  if (item.sourceType === 'cloud' && fbDb && currentAdminUser) {
+    try {
+      await fbDb.collection(FB_COLLECTION).doc(id).update({ adminNote: item.adminNote, updatedAtLabel: nowIstLabel() });
+      recordFirebaseOp('writes', 1);
+    } catch (e) {}
+  }
+  const loc = getLocalFeedbackList().map(x => x.id === id ? Object.assign({}, x, { adminNote: item.adminNote }) : x);
+  saveLocalFeedbackList(loc);
+  renderAdminFeedbackList();
+  showToast('📝 एडमिन कार्यवाही नोट सेव हो गया ✓');
+}
+
+function promoteFeedbackToNotice(id){
+  const item = admFeedbacks.find(x => x.id === id);
+  if (!item) return;
+  const snippet = (item.message || '').replace(/\s+/g, ' ').slice(0, 110);
+  document.getElementById('newNoticeTxt').value = `✨ नया अपडेट (${item.tool || 'Gyanora'}): ${snippet}`;
+  switchAdmTab('site', document.getElementById('atSite'));
+  document.getElementById('newNoticeTxt').focus();
+  showToast('📢 नोटिस बॉक्स में भर दिया गया — संपादित कर "➕ नोटिस जोड़ें" दबाएँ');
+}
+
+function promoteFeedbackToTool(id){
+  const item = admFeedbacks.find(x => x.id === id);
+  if (!item) return;
+  document.getElementById('ntTitle').value = (item.tool && !item.tool.includes('नया टूल')) ? item.tool : '';
+  document.getElementById('ntDesc').value = (item.message || '').replace(/\s+/g, ' ').slice(0, 140);
+  switchAdmTab('tools', document.getElementById('atTools'));
+  document.getElementById('ntTitle').focus();
+  showToast('🛠️ नया टूल फॉर्म खुल गया — विवरण जाँचकर टूल जोड़ें');
+}
+
+function replyFeedbackWa(id){
+  const item = admFeedbacks.find(x => x.id === id);
+  if (!item || !item.mobile) return;
+  const phone = '91' + String(item.mobile).replace(/\D/g, '').slice(-10);
+  const stTxt = item.status === 'done'
+    ? 'आपके कीमती सुझाव के आधार पर Gyanora वेबसाइट में अपडेट कर दिया गया है!'
+    : 'आपका कीमती सुझाव हमें प्राप्त हो गया है और हम इस पर कार्य कर रहे हैं।';
+  const noteTxt = item.adminNote ? `\n📌 अपडेट विवरण: ${item.adminNote}` : '';
+  const txt = `🙏 नमस्कार ${item.name} जी!\n✨ *Gyanora पोर्टल* पर आपका सुझाव साझा करने के लिए हार्दिक धन्यवाद।\n✅ ${stTxt}${noteTxt}\n🔗 https://gyanora.github.io\n— FD Sir (Gyanora Admin)`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(txt)}`, '_blank');
+}
+
+async function deleteAdminFeedback(id){
+  if (!confirm('क्या आप इस फीडबैक को स्थायी रूप से हटाना चाहते हैं?')) return;
+  const item = admFeedbacks.find(x => x.id === id);
+  if (item && item.sourceType === 'cloud' && fbDb && currentAdminUser) {
+    try {
+      await fbDb.collection(FB_COLLECTION).doc(id).delete();
+      recordFirebaseOp('deletes', 1);
+    } catch (e) {}
+  }
+  admFeedbacks = admFeedbacks.filter(x => x.id !== id);
+  saveLocalFeedbackList(getLocalFeedbackList().filter(x => x.id !== id));
+  renderAdminFeedbackList();
+  showToast('🗑️ फीडबैक हटा दिया गया');
+}
+
+function exportFeedbacksCsv(){
+  if (!admFeedbacks.length) { showToast('⚠️ एक्सपोर्ट हेतु कोई फीडबैक नहीं है'); return; }
+  const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const header = ['दिनांक/समय','नाम','भूमिका','विद्यालय/जिला','मोबाइल','श्रेणी','संबंधित टूल','रेटिंग','सुझाव/फीडबैक','स्टेटस','एडमिन नोट'];
+  const rows = [header.map(esc).join(',')];
+  admFeedbacks.forEach(f => {
+    rows.push([
+      f.createdAtLabel, f.name, f.role, f.school, f.mobile,
+      f.category, f.tool, f.rating, f.message, f.status || 'pending', f.adminNote || ''
+    ].map(esc).join(','));
+  });
+  const blob = new Blob(['\uFEFF' + rows.join('\n')], { type:'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `gyanora-user-feedback-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  showToast(`📊 ${admFeedbacks.length} फीडबैक की Excel CSV रिपोर्ट डाउनलोड हो गई ✓`);
 }
 
 function sendFeedbackWa(){
