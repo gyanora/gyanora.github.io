@@ -1,13 +1,13 @@
 /* Gyanora Offline-First PWA Service Worker v2.0 */
-const CACHE_NAME = 'gyanora-pwa-v4.4-20270102';
+const CACHE_NAME = 'gyanora-pwa-v4.5-20270102';
 const CORE_ASSETS = [
   './',
   './index.html',
   './data.json',
   './gyanora-core.js',
   './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
+  './icon-192.png',
+  './icon-512.png',
   './tools/rbse-10th-board-papers.html',
   './tools/rbse-5th-8th-board-papers.html',
   './tools/secondary-staffing-tool.html',
@@ -61,7 +61,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(c => c.put(req, clone));
         }
         return res;
-      }).catch(() => caches.match(req))
+      }).catch(() => caches.match(req).then(m => m || caches.match('./index.html')))
     );
     return;
   }

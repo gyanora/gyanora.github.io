@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0F2B5B">
 <meta name="description" content="Gyanora — राजस्थान के शिक्षकों, विद्यालय प्रशासन और विद्यार्थियों के लिए 40 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स एवं सरकारी पोर्टल लिंक्स।">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-512.png">
 <title>Gyanora — ज्ञान का आधुनिक संसार | 40 स्मार्ट शिक्षा टूल्स</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -876,7 +876,24 @@ function installPwaApp(){
       deferredPwaPrompt = null;
     });
   } else {
-    showToast('📲 Chrome मेन्यू (⋮) → "Add to Home screen" → "Install" पर क्लिक करें!');
+    // Run quick live PWA file check so user immediately knows if any file is 404 on GitHub
+    (async () => {
+      const checks = ['./manifest.json', './sw.js', './icon-192.png', './icon-512.png'];
+      const missing = [];
+      for (const u of checks) {
+        try {
+          const r = await fetch(u + '?chk=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok) missing.push(u.replace('./', ''));
+        } catch (err) {
+          missing.push(u.replace('./', ''));
+        }
+      }
+      if (missing.length) {
+        alert('⚠️ ऐप इंस्टॉल न होने का कारण: GitHub रूट फ़ोल्डर में ये फ़ाइलें नहीं मिलीं (404):\n\n• ' + missing.join('\n• ') + '\n\nकृपया इन फ़ाइलों को GitHub के मुख्य (Root) फ़ोल्डर में अपलोड करें।');
+      } else {
+        showToast('📲 सभी PWA फ़ाइलें सही हैं ✓ — Chrome मेन्यू (⋮) → "Add to Home screen" → "Install" चुनें!');
+      }
+    })();
   }
 }
 
