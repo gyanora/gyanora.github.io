@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/omr-sheet-scorer.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/omr-sheet-scorer.png">
+<link rel="apple-touch-icon" href="./icons/omr-sheet-scorer.png">
+<title>प्रिंटेबल A4 OMR शीट जनरेटर, कैमरा स्कैनर व क्विक स्कोरर (10–150 प्रश्न) | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="../gyanora-core.js"></script>
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--amber:#B45309;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 62%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;}
+.topbar-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:42px;height:42px;border-radius:11px;background:var(--orange);display:grid;place-items:center;font-size:21px;flex-shrink:0;border:2px solid #FDE047;}
+.brand h1{margin:0;font-size:15.8px;font-weight:800;}
+.brand small{display:block;font-size:11px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.4px;font-weight:800;cursor:pointer;transition:.14s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-orange{background:var(--orange);color:#fff;}.btn-navy{background:var(--navy);color:#fff;}.btn-blue{background:var(--blue);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.32);}.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:5px 10px;font-size:11.5px;}
+
+main{max-width:1240px;width:100%;margin:auto;padding:14px 14px 48px;flex:1;}
+.tabs-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px;}
+.t-btn{padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:12.6px;font-weight:800;cursor:pointer;transition:.14s;}
+.t-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 4px 12px rgba(15,43,91,.2);}
+
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 10px;font-size:15.2px;color:var(--navy);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.5px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+body.dark .field label{color:#CBD5E1;}
+.field input[type="text"],.field input[type="number"],.field select,.field textarea{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:12.6px;font-weight:700;outline:none;}
+.field input:focus,.field select:focus{border-color:var(--orange);}
+.field input[type="range"]{width:100%;accent-color:var(--orange);}
+
+/* ==================== AUTO-FIT SCAN-READY FULL A4 OMR SHEET ==================== */
+.omr-preview-shell{background:#CBD5E1;padding:14px;border-radius:12px;overflow:auto;display:flex;justify-content:center;}
+body.dark .omr-preview-shell{background:#0F172A;}
+.omr-page{
+  width:210mm;
+  height:287mm;
+  background:#FFFFFF;
+  color:#0F172A;
+  padding:4mm 5mm;
+  box-shadow:0 8px 28px rgba(0,0,0,.22);
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:2.5mm;
+  overflow:hidden;
+}
+.omr-sheet-unit{
+  border:2px solid #0F2B5B;
+  border-radius:4px;
+  padding:3mm 4mm 2.5mm;
+  position:relative;
+  background:#fff;
+  flex:1 1 0;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.omr-hdr{text-align:center;border-bottom:2px solid #0F2B5B;padding:0 10px 4px;margin-bottom:4px;flex-shrink:0;}
+.omr-hdr h3{margin:0;font-size:15.2px;color:#0F2B5B;font-weight:800;line-height:1.25;}
+.omr-hdr .sub{font-size:10.3px;color:#334155;font-weight:700;margin-top:1px;}
+.omr-hdr .exam-pill{display:inline-block;margin-top:3px;background:#0F2B5B;color:#fff;padding:1.5px 12px;border-radius:99px;font-size:10.2px;font-weight:800;}
+
+.omr-meta-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:5px;margin-bottom:4px;align-items:stretch;flex-shrink:0;}
+.omr-info-box{border:1.3px solid #334155;border-radius:4px;padding:4px 7px;font-size:10.6px;display:flex;flex-direction:column;justify-content:space-between;gap:3px;}
+.omr-info-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.omr-info-line{border-bottom:1px dotted #64748B;padding-bottom:1.5px;font-weight:700;white-space:nowrap;overflow:hidden;}
+
+.omr-roll-box{border:1.3px solid #334155;border-radius:4px;padding:3px 5px;font-size:9.4px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.omr-roll-grid{display:inline-grid;gap:1.5px 2.5px;margin-top:2px;}
+.r-cell{width:15px;height:14px;border:1.1px solid #0F2B5B;border-radius:2px;font-size:8.5px;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:Arial,Helvetica,sans-serif;}
+
+.omr-inst{background:#F8FAFC;border:1px solid #CBD5E1;border-radius:4px;padding:2px 7px;font-size:9.3px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:3px;flex-shrink:0;}
+
+/* Vector SVG Answer Grid fills remaining A4 height cleanly & matches Scanner 1:1! */
+.omr-svg-grid-wrap{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+}
+.omr-svg-grid-wrap svg{width:100%;height:100%;display:block;}
+.omr-svg-bub{display:block;flex-shrink:0;}
+
+.omr-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-top:3px;
+  padding:4px 10px 1px;
+  border-top:1.3px solid #94A3B8;
+  font-size:9.6px;
+  font-weight:700;
+  flex-shrink:0;
+}
+.omr-sig-box{text-align:center;min-width:115px;border-top:1px dashed #475569;padding-top:2px;margin-top:9px;}
+.omr-score-box{border:1.2px solid #0F2B5B;border-radius:4px;padding:2px 8px;font-size:9.4px;background:#F8FAFC;color:#0F2B5B;font-weight:800;}
+
+.cut-divider{border-top:1.6px dashed #64748B;text-align:center;font-size:9px;color:#475569;position:relative;margin:0;height:8px;flex-shrink:0;}
+.cut-divider span{background:#fff;padding:0 8px;position:relative;top:-7px;font-weight:800;}
+
+.omr-sheet-unit.is-half .omr-hdr h3{font-size:13px;}
+.omr-sheet-unit.is-half .omr-hdr .sub{font-size:9px;}
+.omr-sheet-unit.is-half .omr-hdr .exam-pill{font-size:9px;padding:1px 9px;}
+.omr-sheet-unit.is-half .omr-info-box{font-size:9.4px;padding:3px 6px;}
+.omr-sheet-unit.is-half .omr-inst{font-size:8.4px;padding:1.5px 6px;}
+.omr-sheet-unit.is-half .omr-sig-box{margin-top:5px;font-size:8.8px;}
+
+/* ==================== TAB 2: QUICK SCORER ==================== */
+.key-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px;max-height:360px;overflow-y:auto;padding:4px;}
+.kq-item{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:12px;}
+.kq-num{font-weight:800;color:var(--navy);min-width:30px;font-family:Arial,sans-serif;}
+body.dark .kq-num{color:#FDE68A;}
+.ibub{
+  width:24px;height:24px;border-radius:50%;border:1.5px solid var(--navy);
+  background:var(--card);color:var(--ink);font-family:Arial,Helvetica,sans-serif;
+  font-size:11px;font-weight:800;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;padding:0;
+}
+.ibub.sel-key{background:var(--navy);color:#fff;border-color:var(--navy);}
+.ibub.sel-right{background:#15803D;color:#fff;border-color:#15803D;}
+.ibub.sel-wrong{background:#DC2626;color:#fff;border-color:#DC2626;}
+.ibub.sel-stu{background:var(--orange);color:#fff;border-color:var(--orange);}
+.ibub.sel-multi{background:#D97706;color:#fff;border-color:#D97706;}
+
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px;margin:10px 0;}
+.kpi{background:var(--sky);border:1.4px solid var(--line);border-radius:10px;padding:8px;text-align:center;}
+.kpi small{display:block;font-size:10.8px;color:var(--muted);font-weight:700;}
+.kpi strong{font-size:19px;color:var(--navy);font-weight:900;}
+body.dark .kpi strong{color:#FDE68A;}
+
+/* ==================== TAB 3: OPTICAL CAMERA / PHOTO OMR SCANNER ==================== */
+.scan-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start;}
+.cam-box{background:#0F172A;border:2px solid var(--orange);border-radius:12px;padding:10px;text-align:center;margin-bottom:12px;display:none;}
+.cam-box.show{display:block;}
+.cam-wrap{position:relative;display:inline-block;max-width:100%;overflow:hidden;border-radius:8px;}
+#camVideo{max-width:100%;max-height:420px;display:block;border-radius:8px;}
+.cam-guide{position:absolute;inset:10% 8%;border:2.5px dashed #4ADE80;border-radius:8px;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.28);}
+
+.scan-stage{background:#E2E8F0;border:2px solid var(--navy);border-radius:12px;padding:8px;text-align:center;position:relative;}
+body.dark .scan-stage{background:#0F172A;}
+.align-wrap{position:relative;display:inline-block;max-width:100%;touch-action:none;user-select:none;line-height:0;}
+#scanSourceCanvas{max-width:100%;height:auto;display:block;border-radius:6px;}
+#scanOverlaySvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.corner-handle{
+  position:absolute;width:28px;height:28px;margin-left:-14px;margin-top:-14px;
+  border-radius:50%;background:rgba(255,107,0,.92);border:3px solid #FFFFFF;
+  box-shadow:0 2px 10px rgba(0,0,0,.45);cursor:grab;touch-action:none;
+  display:grid;place-items:center;color:#fff;font-size:10px;font-weight:900;font-family:Arial,sans-serif;
+  z-index:10;
+}
+.corner-handle:active{cursor:grabbing;transform:scale(1.18);background:#15803D;}
+
+#warpedResultCanvas{max-width:100%;height:auto;display:block;margin:auto;border:1.5px solid var(--navy);border-radius:8px;background:#fff;}
+.legend-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-size:11.4px;font-weight:800;margin-top:7px;}
+.lg-dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle;margin-right:3px;}
+.tip-strip{background:#ECFDF5;border:1.4px solid #4ADE80;border-left:5px solid #15803D;border-radius:10px;padding:8px 12px;font-size:12px;color:#14532D;font-weight:700;margin-bottom:11px;}
+body.dark .tip-strip{background:#0E291A;color:#86EFAC;border-color:#22C55E;}
+
+table{width:100%;border-collapse:collapse;font-size:12.2px;}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center;}
+th{background:var(--navy);color:#fff;}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px;border-top:3px solid var(--orange);font-size:12px;}
+
+@media(max-width:860px){.scan-layout{grid-template-columns:1fr;}}
+@media(max-width:760px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+@media print{
+  @page{size:A4 portrait;margin:5mm;}
+  .no-print,.topbar,.tabs-bar,footer{display:none !important;}
+  body{background:#fff !important;color:#000 !important;}
+  main{max-width:100% !important;padding:0 !important;}
+  body.print-sheet #pane-scorer,body.print-sheet #pane-scanner{display:none !important;}
+  body.print-sheet .card{border:none !important;box-shadow:none !important;padding:0 !important;margin:0 !important;}
+  body.print-sheet .omr-preview-shell{background:#fff !important;padding:0 !important;overflow:visible !important;}
+  body.print-sheet .omr-page{box-shadow:none !important;width:200mm !important;height:286mm !important;padding:0 !important;margin:auto !important;}
+  body.print-merit #pane-generator,body.print-merit #pane-scanner{display:none !important;}
+  body.print-merit .no-print-merit{display:none !important;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body class="print-sheet">
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">🎯</div>
+      <div>
+        <h1>प्रिंटेबल A4 OMR शीट जनरेटर, कैमरा स्कैनर व क्विक स्कोरर</h1>
+        <small>10–150 प्रश्न ऑटो-फ़िट A4 शीट • कैमरा / फ़ोटो से OMR स्कैन कर ऑटो रिजल्ट • नेगेटिव मार्किंग व मेरिट लिस्ट</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="switchTab('scanner',document.getElementById('tabScanner'))">📷 OMR स्कैन करें</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="printOmrSheet()">🖨️ A4 प्रिंट</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs-bar no-print">
+    <button type="button" class="t-btn active" id="tabGen" onclick="switchTab('generator',this)">📄 1. ऑटो-फ़िट A4 OMR शीट जनरेटर</button>
+    <button type="button" class="t-btn" id="tabScanner" onclick="switchTab('scanner',this)">📷 2. कैमरा / फ़ोटो OMR स्कैनर (ऑटो जाँच)</button>
+    <button type="button" class="t-btn" id="tabScorer" onclick="switchTab('scorer',this)">⚡ 3. Answer Key, मैन्युअल स्कोरर व मेरिट लिस्ट (<span id="savedCntLbl">0</span>)</button>
+  </div>
+
+  <!-- ==================== TAB 1: SCAN-READY A4 OMR GENERATOR ==================== -->
+  <section id="pane-generator">
+    <div class="card no-print">
+      <h2>
+        <span>⚙️ OMR शीट सेटिंग (ऑटो-फ़िट फुल A4 + 4 स्कैन-टारगेट कॉर्नर सहित)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="applyOmrPreset('weekly')">📝 साप्ताहिक (20)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="applyOmrPreset('nmms')">🎓 NMMS (100)</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="applyOmrPreset('rpsc150')">🏛️ RPSC/REET (150 • 5-ऑप्शन)</button>
+          <button type="button" class="btn btn-orange btn-sm" onclick="printOmrSheet()">🖨️ A4 प्रिंट / PDF</button>
+        </div>
+      </h2>
+      <div class="grid-3">
+        <div class="field"><label>विद्यालय / संस्था का नाम</label><input type="text" id="omrSchoolInp" value="राजकीय उच्च माध्यमिक विद्यालय, आदर्श नगर (राजस्थान)" oninput="renderOmrSheet()"></div>
+        <div class="field"><label>परीक्षा / टेस्ट शीर्षक</label><input type="text" id="omrExamInp" value="साप्ताहिक अभ्यास / बोर्ड एवं प्रतियोगी OMR उत्तर पत्रक — 2026-27" oninput="renderOmrSheet()"></div>
+        <div class="field"><label>उप-शीर्षक / पता / UDISE</label><input type="text" id="omrSubInp" value="ब्लॉक व जिला: राजस्थान शिक्षा विभाग • सत्र 2026-27" oninput="renderOmrSheet()"></div>
+      </div>
+      <div class="grid-4">
+        <div class="field">
+          <label>प्रश्नों की संख्या (ऑटो-फ़िट A4)</label>
+          <select id="omrCountSel" onchange="onCountChange()">
+            <option value="10">10 प्रश्न (बड़े स्पष्ट गोले)</option>
+            <option value="20">20 प्रश्न (2 कॉलम)</option>
+            <option value="30" selected>30 प्रश्न (2 कॉलम)</option>
+            <option value="50">50 प्रश्न (2 कॉलम × 25)</option>
+            <option value="100">100 प्रश्न (4 कॉलम × 25)</option>
+            <option value="120">120 प्रश्न (4 कॉलम × 30)</option>
+            <option value="150">150 प्रश्न (5 कॉलम × 30 — REET/RPSC)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>विकल्प (Options)</label>
+          <select id="omrOptSel" onchange="onCountChange()">
+            <option value="4" selected>4 विकल्प (A, B, C, D)</option>
+            <option value="5">5 विकल्प (A, B, C, D, E — RPSC)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>प्रति A4 पेज शीट</label>
+          <select id="omrCopiesSel" onchange="onCountChange()">
+            <option value="1" selected>1 फुल A4 ऑटो-फ़िट शीट</option>
+            <option value="2">2-इन-1 (कागज़ बचाएँ — 10/20/30 प्रश्नों हेतु)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>रोल नंबर बबल ग्रिड</label>
+          <select id="omrRollSel" onchange="renderOmrSheet()">
+            <option value="4" selected>4 अंकों का रोल नंबर (0–9 बबल)</option>
+            <option value="6">6 अंकों का रोल नंबर (0–9 बबल)</option>
+            <option value="0">केवल लिखने का बॉक्स (बबल नहीं)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>कक्षा / विषय (डिफ़ॉल्ट)</label><input type="text" id="omrClassInp" value="कक्षा: ________   विषय: __________" oninput="renderOmrSheet()"></div>
+        <div class="field"><label>अधिकतम अंक व समय</label><input type="text" id="omrMarksInp" value="पूर्णांक: 30   समय: 45 मिनट" oninput="renderOmrSheet()"></div>
+        <div class="field">
+          <label>मास्टर Answer Key प्रिंट मोड</label>
+          <select id="omrKeyOverlaySel" onchange="renderOmrSheet()">
+            <option value="blank" selected>⬜ खाली विद्यार्थी OMR शीट</option>
+            <option value="key">⬛ Answer Key भरी हुई (शिक्षक जाँच प्रति)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="omr-preview-shell">
+        <div class="omr-page" id="omrPage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: CAMERA & PHOTO OPTICAL OMR SCANNER ==================== -->
+  <section id="pane-scanner" style="display:none;">
+    <div class="card">
+      <h2>
+        <span>📷 OMR शीट ऑप्टिकल स्कैनर — कैमरा या फ़ोटो से तुरंत रिजल्ट बनाएँ (100% ऑफ़लाइन)</span>
+        <span style="font-size:11.6px;color:var(--green);font-weight:800;" id="scanKeyStatusLbl">🔑 Answer Key जाँचें</span>
+      </h2>
+
+      <div class="tip-strip">
+        📌 <strong>सटीक स्कैन के 3 आसान स्टेप:</strong> (1) पहले <strong>टैब 3</strong> में Master Answer Key भरें → (2) भरी हुई OMR शीट की सीधी व साफ़ रोशनी में फ़ोटो खींचें/अपलोड करें → (3) चारों नारंगी कोने (<strong>TL, TR, BR, BL</strong>) को उत्तर बॉक्स के <strong>4 काले चौकोर निशानों</strong> के बीच सेट करें और रिजल्ट 1 क्लिक में मेरिट लिस्ट में सेव करें!
+      </div>
+
+      <!-- Quick Scan Controls -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+        <button type="button" class="btn btn-navy" onclick="startLiveCamera()">📷 लाइव कैमरा खोलें</button>
+        <button type="button" class="btn btn-orange" onclick="document.getElementById('omrPhotoInp').click()">🖼️ फ़ोटो अपलोड / कैमरा कैप्चर</button>
+        <input type="file" id="omrPhotoInp" accept="image/*" capture="environment" style="display:none;" onchange="handleScanPhotoUpload(event)">
+        <button type="button" class="btn btn-green" onclick="loadDemoFilledOmrScan()">⚡ डेमो भरी OMR शीट स्कैन टेस्ट</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('scorer',document.getElementById('tabScorer'))">🔑 Answer Key सेट / बदलें</button>
+      </div>
+
+      <!-- Live Camera Viewfinder -->
+      <div class="cam-box" id="camBox">
+        <div style="color:#FDE68A;font-size:12.2px;font-weight:800;margin-bottom:7px;">📱 OMR उत्तर बॉक्स के चारों काले चौकोर निशानों को हरे फ्रेम के अंदर रखें और फ़ोटो खींचें</div>
+        <div class="cam-wrap">
+          <video id="camVideo" autoplay playsinline muted></video>
+          <div class="cam-guide"></div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:8px;margin-top:9px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-orange" onclick="captureCameraFrame()">📸 फ़ोटो खींचकर स्कैन करें</button>
+          <button type="button" class="btn btn-red btn-sm" onclick="stopLiveCamera()">✕ कैमरा बंद</button>
+        </div>
+      </div>
+
+      <!-- Scanner Workspace -->
+      <div id="scanEmptyMsg" style="text-align:center;padding:24px 12px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13px;font-weight:700;">
+        📷 ऊपर <strong>लाइव कैमरा खोलें</strong> या <strong>फ़ोटो अपलोड करें</strong> दबाएँ (या टूल कैसे काम करता है देखने के लिए <strong>⚡ डेमो भरी OMR शीट स्कैन टेस्ट</strong> चलाएँ)।<br>
+        <span style="font-size:11.6px;">सक्रिय शीट सेटिंग: <strong id="scanActiveCfgLbl">30 प्रश्न • 4 विकल्प (A–D) • 1-पेज A4</strong></span>
+      </div>
+
+      <div id="scanWorkspace" style="display:none;">
+        <div class="grid-4" style="background:var(--sky);border:1.3px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:12px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>पेन/पेंसिल संवेदनशीलता: <span id="sensValLbl">34%</span></label>
+            <input type="range" id="rngScanSens" min="20" max="52" value="34" oninput="onScanSensChange()">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>स्कैन की जा रही शीट टाइप</label>
+            <select id="scanHalfSel" onchange="runPerspectiveScan()">
+              <option value="0" selected>फुल A4 (1-शीट प्रति पेज)</option>
+              <option value="1">2-इन-1 हाफ़ शीट (10/20/30 Q)</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end;gap:5px;">
+            <button type="button" class="btn btn-navy btn-sm" style="flex:1;" onclick="autoDetectAndScan()">🎯 कोने ऑटो-डिटेक्ट</button>
+          </div>
+          <div class="field" style="margin-bottom:0;display:flex;align-items:flex-end;gap:5px;">
+            <button type="button" class="btn btn-orange btn-sm" style="flex:1;" onclick="runPerspectiveScan()">🔍 दोबारा स्कैन करें</button>
+          </div>
+        </div>
+
+        <div class="scan-layout">
+          <!-- Left: Original Photo + 4 Draggable Corner Alignment Handles -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:12px;font-weight:800;">
+              <span style="color:var(--navy);">1️⃣ फ़ोटो पर 4 कोने मिलाएँ (TL, TR, BR, BL खींचें)</span>
+              <span id="cornerDetectBadge" style="color:var(--green);font-size:11.2px;"></span>
+            </div>
+            <div class="scan-stage">
+              <div class="align-wrap" id="alignWrap">
+                <canvas id="scanSourceCanvas"></canvas>
+                <svg id="scanOverlaySvg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <polygon id="alignQuadPoly" points="10,10 90,10 90,90 10,90" fill="rgba(22,163,74,0.08)" stroke="#16A34A" stroke-width="0.6" stroke-dasharray="2 1"/>
+                </svg>
+                <div class="corner-handle" id="ch0" data-idx="0" title="ऊपरी-बायाँ काला चौकोर (TL)">TL</div>
+                <div class="corner-handle" id="ch1" data-idx="1" title="ऊपरी-दायाँ काला चौकोर (TR)">TR</div>
+                <div class="corner-handle" id="ch2" data-idx="2" title="निचला-दायाँ काला चौकोर (BR)">BR</div>
+                <div class="corner-handle" id="ch3" data-idx="3" title="निचला-बायाँ काला चौकोर (BL)">BL</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Warped Visual Verification & Color-Coded Bubbles -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:12px;font-weight:800;">
+              <span style="color:var(--navy);">2️⃣ स्कैन सत्यापन प्रीव्यू (सीधा किया गया OMR)</span>
+              <span style="color:var(--muted);font-size:11px;">1-क्लिक में नीचे सुधार संभव</span>
+            </div>
+            <div class="scan-stage">
+              <canvas id="warpedResultCanvas"></canvas>
+              <div class="legend-bar">
+                <span><i class="lg-dot" style="background:#15803D;"></i>सही</span>
+                <span><i class="lg-dot" style="background:#DC2626;"></i>गलत</span>
+                <span><i class="lg-dot" style="background:#2563EB;"></i>असली सही Key</span>
+                <span><i class="lg-dot" style="background:#D97706;"></i>डबल गोला</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scanned Result Summary & Direct Save to Merit Register -->
+        <div style="margin-top:12px;background:var(--sky);border:1.5px solid var(--navy);border-radius:12px;padding:12px 14px;">
+          <div class="kpi-row" style="margin-top:0;">
+            <div class="kpi"><small>✅ सही उत्तर</small><strong id="scRight" style="color:#15803D;">0</strong></div>
+            <div class="kpi"><small>❌ गलत उत्तर</small><strong id="scWrong" style="color:#DC2626;">0</strong></div>
+            <div class="kpi"><small>⬜ अनुत्तरित</small><strong id="scSkip">0</strong></div>
+            <div class="kpi"><small>⚠️ डबल गोले</small><strong id="scMulti" style="color:#B45309;">0</strong></div>
+            <div class="kpi"><small>🏆 शुद्ध प्राप्तांक</small><strong id="scScore">0 / 30</strong></div>
+            <div class="kpi"><small>📊 प्रतिशत व ग्रेड</small><strong id="scPct">0%</strong></div>
+          </div>
+
+          <div class="grid-4" style="margin-top:8px;">
+            <div class="field"><label>विद्यार्थी का नाम *</label><input type="text" id="scanStuNameInp" placeholder="जैसे: प्रिया मीणा"></div>
+            <div class="field"><label>रोल नंबर / SR नं.</label><input type="text" id="scanStuRollInp" placeholder="जैसे: 102"></div>
+            <div class="field"><label>कक्षा / वर्ग</label><input type="text" id="scanStuClassInp" value="कक्षा 8"></div>
+            <div class="field" style="display:flex;align-items:flex-end;gap:6px;">
+              <button type="button" class="btn btn-orange" style="flex:1;padding:8px;" onclick="saveScannedResultToMerit()">💾 मेरिट लिस्ट में सेव करें</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 5px;">
+            <strong style="font-size:12.4px;color:var(--navy);">✏️ स्कैन किए गए उत्तरों की त्वरित जाँच (किसी भी प्रश्न पर टैप कर तुरंत सुधारें):</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="copyScannedToManualScorer()">📋 मैन्युअल टैब में भेजें</button>
+              <button type="button" class="btn btn-green btn-sm" onclick="document.getElementById('omrPhotoInp').click()">📷 अगली OMR शीट स्कैन करें</button>
+            </div>
+          </div>
+          <div class="key-grid" id="scannedReviewGrid" style="max-height:240px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: MASTER KEY, MANUAL SCORER & MERIT LIST ==================== -->
+  <section id="pane-scorer" style="display:none;">
+    <div class="card no-print-merit">
+      <h2>
+        <span>🔑 स्टेप 1: मास्टर Answer Key सेट करें (<span id="scQCountLbl">30</span> प्रश्न — स्कैनर व स्कोरर दोनों के लिए साझा)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="fillDemoKey()">⚡ डेमो Key भरें</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearMasterKey()">🧹 Key साफ़</button>
+        </div>
+      </h2>
+      <div class="grid-4">
+        <div class="field"><label>सही उत्तर अंक (+)</label><input type="number" id="posMarkInp" value="1" step="0.5" min="0.5" oninput="recalcAllScores()"></div>
+        <div class="field">
+          <label>नेगेटिव मार्किंग (-)</label>
+          <select id="negMarkSel" onchange="recalcAllScores()">
+            <option value="0" selected>कोई नहीं (0)</option>
+            <option value="0.25">1/4 (-0.25)</option>
+            <option value="0.3333">1/3 (-0.33)</option>
+            <option value="0.5">1/2 (-0.50)</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column:span 2;">
+          <label>फ़ास्ट Key टाइप (जैसे: ABCDABCD... लिखकर लागू करें)</label>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="fastKeyInp" placeholder="जैसे: ABCDABCDAB..." style="text-transform:uppercase;">
+            <button type="button" class="btn btn-navy btn-sm" onclick="applyFastKey()">✔ लागू</button>
+          </div>
+        </div>
+      </div>
+      <div class="key-grid" id="masterKeyGrid"></div>
+    </div>
+
+    <div class="card no-print-merit">
+      <h2>
+        <span>🧑‍🎓 स्टेप 2: मैन्युअल 1-क्लिक OMR स्कोरर (बिना कैमरे के भी जाँचें)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearStudentBubbles()">🧹 उत्तर साफ़</button>
+          <button type="button" class="btn btn-orange btn-sm" onclick="saveStudentResult()">💾 परिणाम मेरिट लिस्ट में सेव करें</button>
+        </div>
+      </h2>
+      <div class="grid-4">
+        <div class="field"><label>विद्यार्थी का नाम *</label><input type="text" id="stuNameInp" placeholder="जैसे: आरव शर्मा"></div>
+        <div class="field"><label>रोल नंबर / SR नं.</label><input type="text" id="stuRollInp" placeholder="जैसे: 101"></div>
+        <div class="field"><label>कक्षा / वर्ग</label><input type="text" id="stuClassInp" value="कक्षा 8"></div>
+        <div class="field">
+          <label>फ़ास्ट रिस्पॉन्स (जैसे: AB-CD...)</label>
+          <div style="display:flex;gap:5px;">
+            <input type="text" id="fastStuInp" placeholder="छोड़े प्रश्न हेतु '-'" style="text-transform:uppercase;">
+            <button type="button" class="btn btn-blue btn-sm" onclick="applyFastStu()">✔</button>
+          </div>
+        </div>
+      </div>
+      <div class="key-grid" id="studentAnsGrid"></div>
+      <div class="kpi-row">
+        <div class="kpi"><small>✅ सही उत्तर</small><strong id="kpiRight" style="color:#15803D;">0</strong></div>
+        <div class="kpi"><small>❌ गलत उत्तर</small><strong id="kpiWrong" style="color:#DC2626;">0</strong></div>
+        <div class="kpi"><small>⬜ अनुत्तरित</small><strong id="kpiSkip">0</strong></div>
+        <div class="kpi"><small>🏆 शुद्ध प्राप्तांक</small><strong id="kpiScore">0 / 30</strong></div>
+        <div class="kpi"><small>📊 प्रतिशत व ग्रेड</small><strong id="kpiPct">0%</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>🏆 कक्षा OMR परिणाम एवं मेरिट रजिस्टर (स्कैन व मैन्युअल दोनों शामिल)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print-merit">
+          <button type="button" class="btn btn-green btn-sm" onclick="exportResultsCsv()">📊 Excel (CSV)</button>
+          <button type="button" class="btn btn-navy btn-sm" onclick="printMeritList()">🖨️ मेरिट लिस्ट प्रिंट</button>
+          <button type="button" class="btn btn-red btn-sm" onclick="clearAllSavedResults()">🗑️ सभी हटाएँ</button>
+        </div>
+      </h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>रैंक</th><th>रोल नं.</th><th>विद्यार्थी का नाम</th><th>कक्षा</th><th>मोड</th><th>सही</th><th>गलत</th><th>छोड़े</th><th>प्राप्तांक</th><th>प्रतिशत</th><th>ग्रेड</th><th class="no-print-merit">हटाएँ</th></tr></thead>
+          <tbody id="meritTableBody"><tr><td colspan="12" style="color:var(--muted);padding:14px;">अभी कोई विद्यार्थी परिणाम सेव नहीं है। स्कैनर या स्कोरर से परिणाम सेव करें।</td></tr></tbody>
+        </table>
+      </div>
+      <div id="hardestQBox" style="margin-top:10px;font-size:12px;color:var(--muted);font-weight:700;"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong> • ऑटो-फ़िट A4 OMR शीट जनरेटर, कैमरा ऑप्टिकल स्कैनर व क्विक स्कोरर • 100% ऑफ़लाइन
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_OMR_KEY = 'gyanora_omr_scorer_v3';
+let masterKey = {};
+let studentAns = {};
+let scannedAns = {};      // { q: 'A' | '' | 'MULTI' }
+let scannedMultiQs = {};  // { q: ['A','C'] }
+let savedResults = [];
+
+// Scanner state
+let camStream = null;
+let scanSourceImg = null; // HTMLCanvasElement holding full-res captured/uploaded photo
+let scanCorners = [{ x: 0.08, y: 0.12 }, { x: 0.92, y: 0.12 }, { x: 0.92, y: 0.90 }, { x: 0.08, y: 0.90 }]; // Normalized [0..1] TL, TR, BR, BL
+let draggingCornerIdx = -1;
+
+function safe(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showToast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2800); }
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', d ? 'dark' : 'light'); } catch (e) {}
+  document.getElementById('themeBtn').textContent = d ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function(){ try { if (localStorage.getItem('gyanora_theme_v1') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️ लाइट'; } } catch (e) {} })();
+
+function switchTab(tab, btn){
+  if (tab !== 'scanner') stopLiveCamera();
+  ['generator','scanner','scorer'].forEach(t => {
+    const el = document.getElementById('pane-' + t);
+    if (el) el.style.display = (t === tab) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tabs-bar .t-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (tab === 'scanner') updateScanHeaderBadges();
+}
+
+function getOpts(){ return document.getElementById('omrOptSel').value === '5' ? ['A','B','C','D','E'] : ['A','B','C','D']; }
+function getQCount(){ return parseInt(document.getElementById('omrCountSel').value, 10) || 30; }
+
+/* ==================== 1. SHARED MATHEMATICAL OMR GRID GEOMETRY (1:1 GENERATOR & SCANNER SYNC!) ==================== */
+function computeOmrGridLayout(qCnt, optCnt, isHalf){
+  const W = 1000;
+  const H = isHalf ? 360 : 960;
+  const FM = 18; // Center of the 4 black corner fiducial squares!
+  const padX = 38, padY = 34;
+  const innerW = W - padX * 2, innerH = H - padY * 2;
+
+  let cols = 2;
+  if (isHalf) {
+    cols = qCnt <= 20 ? 2 : 3;
+  } else {
+    if (qCnt <= 10) cols = 1;
+    else if (qCnt <= 50) cols = 2;
+    else if (qCnt <= 120) cols = 4;
+    else cols = 5;
+  }
+  const perCol = Math.ceil(qCnt / cols);
+  const colGap = cols >= 5 ? 10 : 14;
+  const colW = (innerW - (cols - 1) * colGap) / cols;
+  const hdrH = isHalf ? 24 : 30;
+  const rowH = (innerH - hdrH - 6) / perCol;
+  const numW = cols >= 5 ? 36 : (cols === 4 ? 40 : 58);
+  const optW = (colW - numW - 8) / optCnt;
+  const r = Math.min(optW * 0.37, rowH * 0.38, isHalf ? 15 : 22);
+
+  const columns = [];
+  const questions = [];
+  for (let c = 0; c < cols; c++) {
+    const colX = padX + c * (colW + colGap);
+    const startQ = c * perCol + 1;
+    const endQ = Math.min(qCnt, (c + 1) * perCol);
+    if (startQ > qCnt) break;
+    columns.push({ c, colX, colW, startQ, endQ });
+    for (let rIdx = 0; rIdx < perCol; rIdx++) {
+      const q = c * perCol + rIdx + 1;
+      if (q > qCnt) break;
+      const cy = padY + hdrH + 3 + (rIdx + 0.5) * rowH;
+      const rowTop = padY + hdrH + 3 + rIdx * rowH;
+      const bubs = [];
+      for (let o = 0; o < optCnt; o++) {
+        const cx = colX + numW + 4 + (o + 0.5) * optW;
+        bubs.push({ o, cx, cy });
+      }
+      questions.push({ q, c, rIdx, colX, colW, numX: colX + numW - 6, cy, rowTop, rowH, bubs });
+    }
+  }
+  return { W, H, FM, padX, padY, innerW, innerH, cols, perCol, colW, hdrH, rowH, numW, optW, r, columns, questions };
+}
+
+function buildAnswerGridSvg(qCnt, opts, isHalf, fillMap){
+  const lay = computeOmrGridLayout(qCnt, opts.length, isHalf);
+  const { W, H, FM, padY, hdrH, r } = lay;
+  const parts = [];
+
+  // Clean white background + subtle outer frame
+  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF"/>`);
+
+  // 4 High-Contrast Black Corner Fiducial Target Squares (Scanner locks onto these 4 exact centers!)
+  const fCoords = [[FM, FM], [W - FM, FM], [W - FM, H - FM], [FM, H - FM]];
+  for (const [fx, fy] of fCoords) {
+    parts.push(`<rect x="${fx - 13}" y="${fy - 13}" width="26" height="26" fill="#000000"/>`);
+    parts.push(`<rect x="${fx - 2.5}" y="${fy - 2.5}" width="5" height="5" fill="#FFFFFF"/>`);
+  }
+
+  // Columns, Headers & Question Rows
+  const qFs = Math.max(10.5, Math.min(20, r * 1.15));
+  const bFs = Math.max(9.5, Math.min(18, r * 1.05));
+  const hFs = isHalf ? 12.5 : (lay.cols >= 5 ? 13 : 15);
+
+  for (const col of lay.columns) {
+    parts.push(`<rect x="${col.colX.toFixed(1)}" y="${padY}" width="${col.colW.toFixed(1)}" height="${(H - padY * 2).toFixed(1)}" rx="5" fill="#FFFFFF" stroke="#0F2B5B" stroke-width="1.8"/>`);
+    parts.push(`<rect x="${col.colX.toFixed(1)}" y="${padY}" width="${col.colW.toFixed(1)}" height="${hdrH}" rx="4" fill="#EAF1FF" stroke="#0F2B5B" stroke-width="1.4"/>`);
+    parts.push(`<text x="${(col.colX + col.colW / 2).toFixed(1)}" y="${(padY + hdrH / 2 + 0.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans Devanagari,Arial,sans-serif" font-size="${hFs}" font-weight="800" fill="#0F2B5B">प्रश्न ${col.startQ} – ${col.endQ}</text>`);
+  }
+
+  for (const qObj of lay.questions) {
+    if (qObj.rIdx % 2 === 1) {
+      parts.push(`<rect x="${(qObj.colX + 1.5).toFixed(1)}" y="${qObj.rowTop.toFixed(1)}" width="${(qObj.colW - 3).toFixed(1)}" height="${qObj.rowH.toFixed(1)}" fill="#F8FAFC"/>`);
+    }
+    if (qObj.rIdx > 0) {
+      parts.push(`<line x1="${(qObj.colX + 4).toFixed(1)}" y1="${qObj.rowTop.toFixed(1)}" x2="${(qObj.colX + qObj.colW - 4).toFixed(1)}" y2="${qObj.rowTop.toFixed(1)}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 3"/>`);
+    }
+    parts.push(`<text x="${qObj.numX.toFixed(1)}" y="${(qObj.cy + 0.5).toFixed(1)}" text-anchor="end" dominant-baseline="central" font-family="Arial,Helvetica,sans-serif" font-size="${qFs.toFixed(1)}" font-weight="800" fill="#0F2B5B">${qObj.q}.</text>`);
+
+    const ansForQ = fillMap ? fillMap[qObj.q] : null;
+    for (const b of qObj.bubs) {
+      const optChar = opts[b.o];
+      const isFilled = Array.isArray(ansForQ) ? ansForQ.includes(optChar) : (ansForQ === optChar);
+      const fillCol = isFilled ? '#0F172A' : '#FFFFFF';
+      const txtCol = isFilled ? '#FFFFFF' : '#1E293B';
+      parts.push(`<circle cx="${b.cx.toFixed(1)}" cy="${b.cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${fillCol}" stroke="#0F2B5B" stroke-width="1.9"/>`);
+      parts.push(`<text x="${b.cx.toFixed(1)}" y="${(b.cy + 0.6).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Arial,Helvetica,sans-serif" font-size="${bFs.toFixed(1)}" font-weight="800" fill="${txtCol}">${optChar}</text>`);
+    }
+  }
+
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${parts.join('')}</svg>`;
+}
+
+function svgMiniBubble(label, px, filled, strokeCol){
+  const fill = filled ? '#0F2B5B' : '#FFFFFF';
+  const txtCol = filled ? '#FFFFFF' : '#1E293B';
+  return `<svg class="omr-svg-bub" width="${px}" height="${px}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2" fill="${fill}" stroke="${strokeCol || '#0F2B5B'}" stroke-width="1.8"/><text x="12" y="12.4" text-anchor="middle" dominant-baseline="central" font-family="Arial,Helvetica,sans-serif" font-size="11.5" font-weight="800" fill="${txtCol}">${label}</text></svg>`;
+}
+
+function applyOmrPreset(type){
+  if (type === 'weekly') {
+    document.getElementById('omrCountSel').value = '20';
+    document.getElementById('omrOptSel').value = '4';
+    document.getElementById('omrCopiesSel').value = '2';
+    document.getElementById('omrRollSel').value = '4';
+    document.getElementById('omrExamInp').value = 'साप्ताहिक वस्तुनिष्ठ मूल्यांकन टेस्ट (20 प्रश्न)';
+    document.getElementById('omrMarksInp').value = 'पूर्णांक: 20   समय: 30 मिनट';
+  } else if (type === 'nmms') {
+    document.getElementById('omrCountSel').value = '100';
+    document.getElementById('omrOptSel').value = '4';
+    document.getElementById('omrCopiesSel').value = '1';
+    document.getElementById('omrRollSel').value = '6';
+    document.getElementById('omrExamInp').value = 'NMMS / छात्रवृत्ति अभ्यास OMR उत्तर पत्रक (100 प्रश्न)';
+    document.getElementById('omrMarksInp').value = 'पूर्णांक: 100   समय: 90 मिनट';
+  } else if (type === 'rpsc150') {
+    document.getElementById('omrCountSel').value = '150';
+    document.getElementById('omrOptSel').value = '5';
+    document.getElementById('omrCopiesSel').value = '1';
+    document.getElementById('omrRollSel').value = '6';
+    document.getElementById('omrExamInp').value = 'RPSC / REET / प्रतियोगी OMR उत्तर पत्रक (150 प्रश्न • 5 विकल्प)';
+    document.getElementById('omrMarksInp').value = 'पूर्णांक: 150   समय: 150 मिनट';
+  }
+  onCountChange();
+  showToast('✅ प्रीसेट लागू हो गया');
+}
+
+function onCountChange(){
+  const qCnt = getQCount();
+  if (qCnt > 30) document.getElementById('omrCopiesSel').value = '1';
+  const isTwo = (document.getElementById('omrCopiesSel').value === '2' && qCnt <= 30);
+  document.getElementById('scanHalfSel').value = isTwo ? '1' : '0';
+  document.getElementById('scQCountLbl').textContent = String(qCnt);
+  renderOmrSheet();
+  renderScorerGrids();
+  recalcAllScores();
+  updateScanHeaderBadges();
+  if (scanSourceImg) runPerspectiveScan();
+}
+
+function buildRollGridHtml(digits, isCompact){
+  if (!digits) {
+    return `<div style="font-size:10.4px;font-weight:800;padding:3px;text-align:left;width:100%;">
+      <div style="border-bottom:1px dotted #64748B;padding-bottom:2px;margin-bottom:4px;">रोल नं.: __________________</div>
+      <div style="border-bottom:1px dotted #64748B;padding-bottom:2px;margin-bottom:4px;">SR / पंजीयन नं.: __________</div>
+      <div style="border-bottom:1px dotted #64748B;padding-bottom:1px;">बुकलेट सेट: A / B / C / D</div>
+    </div>`;
+  }
+  let topRow = '';
+  for (let d = 0; d < digits; d++) topRow += '<div class="r-cell"></div>';
+  if (isCompact) {
+    const setBubs = ['A','B','C','D'].map(s => svgMiniBubble(s, 14, false, '#0F2B5B')).join('');
+    return `<div style="font-weight:800;color:#0F2B5B;font-size:8.8px;">रोल नंबर (स्पष्ट अंक लिखें)</div>
+      <div class="omr-roll-grid" style="grid-template-columns:repeat(${digits},16px);">${topRow}</div>
+      <div style="display:flex;align-items:center;gap:4px;margin-top:4px;font-size:8.6px;font-weight:800;color:#0F2B5B;">
+        <span>बुकलेट सेट:</span>${setBubs}
+      </div>`;
+  }
+  let bubRows = '';
+  for (let r = 0; r < 10; r++) {
+    for (let d = 0; d < digits; d++) bubRows += svgMiniBubble(String(r), 10.5, false, '#334155');
+  }
+  return `<div style="font-weight:800;color:#0F2B5B;font-size:8.8px;">रोल नंबर (अंक लिखें व गोले भरें)</div>
+    <div class="omr-roll-grid" style="grid-template-columns:repeat(${digits},13.5px);">${topRow}</div>
+    <div class="omr-roll-grid" style="grid-template-columns:repeat(${digits},13.5px);gap:1px 2px;">${bubRows}</div>`;
+}
+
+function buildSingleOmrUnitHtml(isHalf){
+  const school = document.getElementById('omrSchoolInp').value.trim() || 'विद्यालय का नाम';
+  const exam = document.getElementById('omrExamInp').value.trim() || 'OMR उत्तर पत्रक';
+  const sub = document.getElementById('omrSubInp').value.trim();
+  const clsTxt = document.getElementById('omrClassInp').value.trim();
+  const marksTxt = document.getElementById('omrMarksInp').value.trim();
+  const qCnt = getQCount();
+  const opts = getOpts();
+  const rollDig = parseInt(document.getElementById('omrRollSel').value, 10) || 0;
+  const showKey = document.getElementById('omrKeyOverlaySel').value === 'key';
+  const rollCompact = isHalf || qCnt >= 100;
+
+  const sampleFilled = svgMiniBubble('A', 12, true, '#0F2B5B');
+  const sampleEmpty = svgMiniBubble('B', 12, false, '#0F2B5B');
+  const gridSvg = buildAnswerGridSvg(qCnt, opts, isHalf, showKey ? masterKey : null);
+
+  return `<div class="omr-sheet-unit ${isHalf ? 'is-half' : ''}">
+    <div class="omr-hdr">
+      <h3>${safe(school)}</h3>
+      ${sub ? `<div class="sub">${safe(sub)}</div>` : ''}
+      <span class="exam-pill">${safe(exam)} ${showKey ? '— [MASTER ANSWER KEY]' : ''}</span>
+    </div>
+    <div class="omr-meta-grid" style="${rollCompact ? 'grid-template-columns:1.7fr 1fr;' : ''}">
+      <div class="omr-info-box">
+        <div class="omr-info-line">विद्यार्थी का नाम: _____________________________________________</div>
+        <div class="omr-info-line">पिता का नाम: ________________________________________________</div>
+        <div class="omr-info-row">
+          <div class="omr-info-line">${safe(clsTxt)}</div>
+          <div class="omr-info-line">दिनांक: ____ / ____ / 202__</div>
+        </div>
+        <div class="omr-info-row">
+          <div class="omr-info-line">${safe(marksTxt)}</div>
+          <div class="omr-info-line">कुल प्रश्न: ${qCnt} (${opts.join('/')}) • Scan-Ready</div>
+        </div>
+      </div>
+      <div class="omr-roll-box">${buildRollGridHtml(rollDig, rollCompact)}</div>
+    </div>
+    <div class="omr-inst">
+      <span><strong>निर्देश:</strong> केवल गहरे नीले/काले बॉल पेन से सही गोला पूरा भरें। चारों काले चौकोर निशान साफ़ रखें (स्कैन हेतु)।</span>
+      <span style="display:inline-flex;align-items:center;gap:4px;">सही: ${sampleFilled} &nbsp; खाली: ${sampleEmpty} &nbsp; गलत: ✖/✔</span>
+    </div>
+    <div class="omr-svg-grid-wrap">${gridSvg}</div>
+    <div class="omr-foot">
+      <div class="omr-sig-box">विद्यार्थी के हस्ताक्षर</div>
+      <div class="omr-score-box">सही: ____ &nbsp;|&nbsp; गलत: ____ &nbsp;|&nbsp; प्राप्तांक: ______ / ${qCnt}</div>
+      <div class="omr-sig-box">वीक्षक / शिक्षक हस्ताक्षर</div>
+    </div>
+  </div>`;
+}
+
+function renderOmrSheet(){
+  const copies = parseInt(document.getElementById('omrCopiesSel').value, 10) || 1;
+  const qCnt = getQCount();
+  const isTwo = (copies === 2 && qCnt <= 30);
+  const page = document.getElementById('omrPage');
+  if (isTwo) {
+    page.innerHTML = buildSingleOmrUnitHtml(true) + '<div class="cut-divider"><span>✂️ यहाँ से काटें (2-in-1 A4 OMR)</span></div>' + buildSingleOmrUnitHtml(true);
+  } else {
+    page.innerHTML = buildSingleOmrUnitHtml(false);
+  }
+}
+
+/* ==================== 2. PURE-JS OPTICAL OMR SCANNER (HOMOGRAPHY + FIDUCIAL DETECTOR) ==================== */
+function updateScanHeaderBadges(){
+  const qCnt = getQCount();
+  const opts = getOpts();
+  const isHalf = document.getElementById('scanHalfSel').value === '1';
+  const filledKeys = Object.keys(masterKey).filter(k => parseInt(k, 10) <= qCnt && masterKey[k]).length;
+  const kEl = document.getElementById('scanKeyStatusLbl');
+  if (filledKeys === 0) {
+    kEl.style.color = '#DC2626';
+    kEl.textContent = `⚠️ Answer Key खाली है (0/${qCnt}) — पहले टैब 3 में Key भरें`;
+  } else if (filledKeys < qCnt) {
+    kEl.style.color = '#B45309';
+    kEl.textContent = `🔑 Answer Key आंशिक (${filledKeys}/${qCnt} प्रश्न सेट)`;
+  } else {
+    kEl.style.color = '#15803D';
+    kEl.textContent = `✅ Master Answer Key तैयार (${filledKeys}/${qCnt} प्रश्न)`;
+  }
+  const cfgEl = document.getElementById('scanActiveCfgLbl');
+  if (cfgEl) cfgEl.textContent = `${qCnt} प्रश्न • ${opts.length} विकल्प (${opts.join('–')}) • ${isHalf ? '2-इन-1 हाफ़ शीट' : 'फुल A4 शीट'}`;
+}
+
+async function startLiveCamera(){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast('⚠️ आपका ब्राउज़र लाइव कैमरा सपोर्ट नहीं करता — "फ़ोटो अपलोड" बटन उपयोग करें');
+    return;
+  }
+  try {
+    stopLiveCamera();
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false
+    });
+    const vid = document.getElementById('camVideo');
+    vid.srcObject = camStream;
+    document.getElementById('camBox').classList.add('show');
+    showToast('📷 रियर कैमरा चालू हो गया — शीट को हरे फ्रेम में रखकर कैप्चर दबाएँ');
+  } catch (err) {
+    showToast('⚠️ कैमरा अनुमति नहीं मिली — कृपया "फ़ोटो अपलोड / कैमरा कैप्चर" उपयोग करें');
+  }
+}
+
+function stopLiveCamera(){
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+  document.getElementById('camBox').classList.remove('show');
+}
+
+function captureCameraFrame(){
+  const vid = document.getElementById('camVideo');
+  if (!vid || !vid.videoWidth) { showToast('⚠️ कैमरा अभी लोड हो रहा है'); return; }
+  const c = document.createElement('canvas');
+  c.width = vid.videoWidth; c.height = vid.videoHeight;
+  c.getContext('2d').drawImage(vid, 0, 0);
+  stopLiveCamera();
+  loadCanvasIntoScanner(c, 'कैमरा कैप्चर');
+}
+
+function handleScanPhotoUpload(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      // Normalize large mobile camera images cleanly to <= 1600px max edge for fast sharp processing
+      const maxDim = 1600;
+      const sc = Math.min(1, maxDim / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * sc);
+      c.height = Math.round(im.height * sc);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      loadCanvasIntoScanner(c, f.name);
+    };
+    im.src = reader.result;
+  };
+  reader.readAsDataURL(f);
+  ev.target.value = '';
+}
+
+function loadCanvasIntoScanner(srcCanvas, label){
+  scanSourceImg = srcCanvas;
+  document.getElementById('scanEmptyMsg').style.display = 'none';
+  document.getElementById('scanWorkspace').style.display = 'block';
+
+  // Render preview on #scanSourceCanvas
+  const prevC = document.getElementById('scanSourceCanvas');
+  prevC.width = srcCanvas.width;
+  prevC.height = srcCanvas.height;
+  prevC.getContext('2d').drawImage(srcCanvas, 0, 0);
+
+  autoDetectAndScan();
+  showToast(`✅ "${label}" लोड व स्कैन हो गई!`);
+}
+
+/* Integral-Image Multi-Scale Fiducial Marker Detector (finds the 4 black target squares in TL, TR, BR, BL quadrants!) */
+function autoDetectFiducials(srcCanvas){
+  const sw = 420;
+  const sh = Math.max(200, Math.round(srcCanvas.height * (sw / srcCanvas.width)));
+  const tmp = document.createElement('canvas');
+  tmp.width = sw; tmp.height = sh;
+  const ctx = tmp.getContext('2d');
+  ctx.drawImage(srcCanvas, 0, 0, sw, sh);
+  const data = ctx.getImageData(0, 0, sw, sh).data;
+
+  // Build summed-area table (integral image) of grayscale luminance
+  const W1 = sw + 1;
+  const sat = new Float64Array(W1 * (sh + 1));
+  for (let y = 0; y < sh; y++) {
+    let rowSum = 0;
+    for (let x = 0; x < sw; x++) {
+      const o = (y * sw + x) * 4;
+      const lum = 0.299 * data[o] + 0.587 * data[o + 1] + 0.114 * data[o + 2];
+      rowSum += lum;
+      sat[(y + 1) * W1 + (x + 1)] = sat[y * W1 + (x + 1)] + rowSum;
+    }
+  }
+  const boxSum = (x0, y0, x1, y1) => {
+    x0 = Math.max(0, Math.min(sw, x0)); x1 = Math.max(0, Math.min(sw, x1));
+    y0 = Math.max(0, Math.min(sh, y0)); y1 = Math.max(0, Math.min(sh, y1));
+    if (x1 <= x0 || y1 <= y0) return 0;
+    return sat[y1 * W1 + x1] - sat[y0 * W1 + x1] - sat[y1 * W1 + x0] + sat[y0 * W1 + x0];
+  };
+
+  // Search 4 quadrants: TL, TR, BR, BL
+  const quads = [
+    { x0: 8, x1: Math.floor(sw * 0.45), y0: 8, y1: Math.floor(sh * 0.52) },
+    { x0: Math.floor(sw * 0.55), x1: sw - 8, y0: 8, y1: Math.floor(sh * 0.52) },
+    { x0: Math.floor(sw * 0.55), x1: sw - 8, y0: Math.floor(sh * 0.48), y1: sh - 8 },
+    { x0: 8, x1: Math.floor(sw * 0.45), y0: Math.floor(sh * 0.48), y1: sh - 8 }
+  ];
+  const scales = [4, 6, 8, 11]; // half-width of black fiducial square in 420px-wide image
+
+  const found = [];
+  let minContrast = 999;
+  for (const q of quads) {
+    let bestScore = -1e9, bestX = (q.x0 + q.x1) / 2, bestY = (q.y0 + q.y1) / 2, bestContrast = 0;
+    for (const hs of scales) {
+      const os = Math.round(hs * 2.1);
+      for (let y = Math.max(os, q.y0); y < Math.min(sh - os, q.y1); y += 2) {
+        for (let x = Math.max(os, q.x0); x < Math.min(sw - os, q.x1); x += 2) {
+          const inArea = (2 * hs) * (2 * hs);
+          const outArea = (2 * os) * (2 * os) - inArea;
+          const inSum = boxSum(x - hs, y - hs, x + hs, y + hs);
+          const totSum = boxSum(x - os, y - os, x + os, y + os);
+          const inMean = inSum / inArea;
+          if (inMean > 105) continue;
+          const ringMean = (totSum - inSum) / outArea;
+          const contrast = ringMean - inMean;
+          if (contrast < 55) continue;
+          const score = contrast - 0.55 * inMean;
+          if (score > bestScore) {
+            bestScore = score; bestX = x; bestY = y; bestContrast = contrast;
+          }
+        }
+      }
+    }
+    minContrast = Math.min(minContrast, bestContrast);
+    found.push({ x: bestX / sw, y: bestY / sh });
+  }
+
+  // Sanity check quadrilateral geometry (width > 30%, height > 20%, non-crossing)
+  const wTop = found[1].x - found[0].x;
+  const wBot = found[2].x - found[3].x;
+  const hLeft = found[3].y - found[0].y;
+  const hRight = found[2].y - found[1].y;
+  if (minContrast >= 60 && wTop > 0.30 && wBot > 0.30 && hLeft > 0.18 && hRight > 0.18) {
+    return { ok: true, corners: found };
+  }
+  return {
+    ok: false,
+    corners: [{ x: 0.08, y: 0.14 }, { x: 0.92, y: 0.14 }, { x: 0.92, y: 0.90 }, { x: 0.08, y: 0.90 }]
+  };
+}
+
+function autoDetectAndScan(){
+  if (!scanSourceImg) return;
+  const det = autoDetectFiducials(scanSourceImg);
+  scanCorners = det.corners;
+  const b = document.getElementById('cornerDetectBadge');
+  if (b) {
+    b.style.color = det.ok ? '#15803D' : '#B45309';
+    b.textContent = det.ok ? '✅ 4 काले कोने ऑटो-डिटेक्ट हो गए' : '👆 चारों नारंगी बिंदुओं को 4 काले चौकोरों पर खींचें';
+  }
+  syncCornerHandlesUi();
+  runPerspectiveScan();
+}
+
+function syncCornerHandlesUi(){
+  for (let i = 0; i < 4; i++) {
+    const h = document.getElementById('ch' + i);
+    if (h) {
+      h.style.left = (scanCorners[i].x * 100) + '%';
+      h.style.top = (scanCorners[i].y * 100) + '%';
+    }
+  }
+  const poly = document.getElementById('alignQuadPoly');
+  if (poly) {
+    poly.setAttribute('points', scanCorners.map(c => `${(c.x * 100).toFixed(2)},${(c.y * 100).toFixed(2)}`).join(' '));
+  }
+}
+
+/* Solve 8-DOF 2D Projective Homography H mapping 4 dst points -> 4 src points */
+function solveHomography(dstPts, srcPts){
+  const A = [];
+  const b = [];
+  for (let i = 0; i < 4; i++) {
+    const dx = dstPts[i][0], dy = dstPts[i][1];
+    const sx = srcPts[i][0], sy = srcPts[i][1];
+    A.push([dx, dy, 1, 0, 0, 0, -dx * sx, -dy * sx]); b.push(sx);
+    A.push([0, 0, 0, dx, dy, 1, -dx * sy, -dy * sy]); b.push(sy);
+  }
+  // Gaussian elimination with partial pivoting
+  const n = 8;
+  for (let col = 0; col < n; col++) {
+    let piv = col;
+    for (let r = col + 1; r < n; r++) {
+      if (Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+    }
+    [A[col], A[piv]] = [A[piv], A[col]];
+    [b[col], b[piv]] = [b[piv], b[col]];
+    const div = A[col][col] || 1e-12;
+    for (let c = col; c < n; c++) A[col][c] /= div;
+    b[col] /= div;
+    for (let r = 0; r < n; r++) {
+      if (r === col) continue;
+      const f = A[r][col];
+      for (let c = col; c < n; c++) A[r][c] -= f * A[col][c];
+      b[r] -= f * b[col];
+    }
+  }
+  return [b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], 1];
+}
+
+function warpSourceToCanonical(srcCanvas, cornersNorm, W, H, FM){
+  const sw = srcCanvas.width, sh = srcCanvas.height;
+  const sData = srcCanvas.getContext('2d').getImageData(0, 0, sw, sh).data;
+
+  const srcPts = cornersNorm.map(c => [c.x * sw, c.y * sh]);
+  const dstPts = [[FM, FM], [W - FM, FM], [W - FM, H - FM], [FM, H - FM]];
+  const Hm = solveHomography(dstPts, srcPts);
+
+  const outC = document.createElement('canvas');
+  outC.width = W; outC.height = H;
+  const oCtx = outC.getContext('2d');
+  const oImg = oCtx.createImageData(W, H);
+  const oData = oImg.data;
+  const grayOut = new Uint8Array(W * H);
+
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const denom = Hm[6] * x + Hm[7] * y + 1;
+      const sx = (Hm[0] * x + Hm[1] * y + Hm[2]) / denom;
+      const sy = (Hm[3] * x + Hm[4] * y + Hm[5]) / denom;
+      const idx = (y * W + x) * 4;
+      const ix = Math.floor(sx), iy = Math.floor(sy);
+      if (ix >= 0 && ix < sw - 1 && iy >= 0 && iy < sh - 1) {
+        const fx = sx - ix, fy = sy - iy;
+        const p00 = (iy * sw + ix) * 4;
+        const p10 = p00 + 4;
+        const p01 = p00 + sw * 4;
+        const p11 = p01 + 4;
+        const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+        const r = Math.round(sData[p00]*w00 + sData[p10]*w10 + sData[p01]*w01 + sData[p11]*w11);
+        const g = Math.round(sData[p00+1]*w00 + sData[p10+1]*w10 + sData[p01+1]*w01 + sData[p11+1]*w11);
+        const b = Math.round(sData[p00+2]*w00 + sData[p10+2]*w10 + sData[p01+2]*w01 + sData[p11+2]*w11);
+        oData[idx] = r; oData[idx + 1] = g; oData[idx + 2] = b; oData[idx + 3] = 255;
+        grayOut[y * W + x] = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+      } else {
+        oData[idx] = 255; oData[idx + 1] = 255; oData[idx + 2] = 255; oData[idx + 3] = 255;
+        grayOut[y * W + x] = 255;
+      }
+    }
+  }
+  oCtx.putImageData(oImg, 0, 0);
+  return { canvas: outC, gray: grayOut };
+}
+
+function onScanSensChange(){
+  document.getElementById('sensValLbl').textContent = document.getElementById('rngScanSens').value + '%';
+  runPerspectiveScan();
+}
+
+function runPerspectiveScan(){
+  if (!scanSourceImg) return;
+  const qCnt = getQCount();
+  const opts = getOpts();
+  const isHalf = document.getElementById('scanHalfSel').value === '1';
+  const lay = computeOmrGridLayout(qCnt, opts.length, isHalf);
+  const { W, H, FM, r } = lay;
+  const thresh = (parseInt(document.getElementById('rngScanSens').value, 10) || 34) / 100;
+
+  const warped = warpSourceToCanonical(scanSourceImg, scanCorners, W, H, FM);
+  const gray = warped.gray;
+
+  scannedAns = {};
+  scannedMultiQs = {};
+
+  // Evaluate each question row with local adaptive paper white & row-relative darkness!
+  for (const qObj of lay.questions) {
+    // 1. Estimate local paper brightness from clean margins around this row (80th percentile ignores text/lines)
+    const paperSamples = [];
+    const ySamTop = Math.max(2, Math.round(qObj.rowTop + 2));
+    const ySamBot = Math.min(H - 3, Math.round(qObj.rowTop + qObj.rowH - 2));
+    for (const b of qObj.bubs) {
+      const mx = Math.round(b.cx + lay.optW * 0.5);
+      if (mx > 1 && mx < W - 2) {
+        paperSamples.push(gray[ySamTop * W + mx], gray[ySamBot * W + mx], gray[Math.round(qObj.cy) * W + mx]);
+      }
+    }
+    paperSamples.sort((a, b) => a - b);
+    const paperLum = paperSamples.length ? Math.max(120, paperSamples[Math.floor(paperSamples.length * 0.80)]) : 235;
+
+    // 2. Measure inner-circle fill score for each option A..D/E
+    const sr = Math.max(3, Math.round(r * 0.66));
+    const sr2 = sr * sr;
+    const fills = [];
+    for (const b of qObj.bubs) {
+      const x0 = Math.max(0, Math.floor(b.cx - sr)), x1 = Math.min(W - 1, Math.ceil(b.cx + sr));
+      const y0 = Math.max(0, Math.floor(b.cy - sr)), y1 = Math.min(H - 1, Math.ceil(b.cy + sr));
+      let cnt = 0, darkCnt = 0, lumSum = 0;
+      const darkCut = paperLum - Math.max(32, paperLum * 0.19);
+      for (let py = y0; py <= y1; py++) {
+        const dy = py - b.cy;
+        for (let px = x0; px <= x1; px++) {
+          const dx = px - b.cx;
+          if (dx * dx + dy * dy <= sr2) {
+            const v = gray[py * W + px];
+            cnt++;
+            lumSum += v;
+            if (v < darkCut) darkCnt++;
+          }
+        }
+      }
+      const meanLum = cnt ? (lumSum / cnt) : paperLum;
+      const darkRatio = cnt ? (darkCnt / cnt) : 0;
+      const meanDrop = Math.max(0, paperLum - meanLum) / Math.max(85, paperLum);
+      fills.push(0.65 * darkRatio + 0.35 * meanDrop);
+    }
+
+    const minFill = Math.min(...fills);
+    const markedOpts = [];
+    for (let i = 0; i < opts.length; i++) {
+      if (fills[i] >= thresh && (fills[i] - minFill) >= thresh * 0.38) {
+        markedOpts.push(opts[i]);
+      }
+    }
+    if (markedOpts.length === 0) {
+      scannedAns[qObj.q] = '';
+    } else if (markedOpts.length === 1) {
+      scannedAns[qObj.q] = markedOpts[0];
+    } else {
+      scannedAns[qObj.q] = 'MULTI';
+      scannedMultiQs[qObj.q] = markedOpts;
+    }
+  }
+
+  // Keep warped base canvas for quick re-overlay when user manually corrects a bubble
+  window._lastWarpedBase = warped.canvas;
+  window._lastScanLayout = lay;
+  redrawScanVerificationOverlay();
+  renderScannedReviewGrid();
+  recalcScannedScore();
+}
+
+function redrawScanVerificationOverlay(){
+  const baseC = window._lastWarpedBase;
+  const lay = window._lastScanLayout;
+  if (!baseC || !lay) return;
+  const outC = document.getElementById('warpedResultCanvas');
+  outC.width = lay.W; outC.height = lay.H;
+  const ctx = outC.getContext('2d');
+  ctx.drawImage(baseC, 0, 0);
+
+  const opts = getOpts();
+  const r = lay.r;
+  for (const qObj of lay.questions) {
+    const sa = scannedAns[qObj.q] || '';
+    const mk = masterKey[qObj.q] || '';
+    for (const b of qObj.bubs) {
+      const o = opts[b.o];
+      let strokeCol = null, lineW = 3.5;
+      if (sa === 'MULTI' && (scannedMultiQs[qObj.q] || []).includes(o)) {
+        strokeCol = '#D97706'; lineW = 4.5;
+      } else if (sa === o) {
+        if (!mk) strokeCol = '#FF6B00';
+        else strokeCol = (mk === o) ? '#15803D' : '#DC2626';
+        lineW = 4.5;
+      } else if (mk === o && sa !== mk) {
+        strokeCol = '#2563EB'; lineW = 3.2; // Hint correct Answer Key
+      }
+      if (strokeCol) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(b.cx, b.cy, r + 3.2, 0, Math.PI * 2);
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = lineW;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+}
+
+function computeStatsForMap(ansMap){
+  const qCnt = getQCount();
+  const pos = parseFloat(document.getElementById('posMarkInp').value) || 1;
+  const neg = parseFloat(document.getElementById('negMarkSel').value) || 0;
+  let right = 0, wrong = 0, skip = 0, multi = 0;
+  const wrongQs = [];
+  for (let q = 1; q <= qCnt; q++) {
+    const sa = ansMap[q] || '';
+    const mk = masterKey[q] || '';
+    if (!sa) skip++;
+    else if (sa === 'MULTI') { multi++; wrong++; wrongQs.push(q); }
+    else if (mk && sa === mk) right++;
+    else if (mk) { wrong++; wrongQs.push(q); }
+    else skip++;
+  }
+  const maxScore = qCnt * pos;
+  const net = Math.round((right * pos - wrong * neg) * 100) / 100;
+  const pct = maxScore > 0 ? Math.max(0, Math.round((net / maxScore) * 1000) / 10) : 0;
+  const grade = pct >= 90 ? 'A+' : (pct >= 75 ? 'A' : (pct >= 60 ? 'B' : (pct >= 45 ? 'C' : (pct >= 33 ? 'D' : 'E'))));
+  return { qCnt, right, wrong, skip, multi, net, maxScore, pct, grade, wrongQs };
+}
+
+function recalcScannedScore(){
+  const st = computeStatsForMap(scannedAns);
+  document.getElementById('scRight').textContent = String(st.right);
+  document.getElementById('scWrong').textContent = String(st.wrong);
+  document.getElementById('scSkip').textContent = String(st.skip);
+  document.getElementById('scMulti').textContent = String(st.multi);
+  document.getElementById('scScore').textContent = `${st.net} / ${st.maxScore}`;
+  document.getElementById('scPct').textContent = `${st.pct}% (${st.grade})`;
+  return st;
+}
+
+function renderScannedReviewGrid(){
+  const qCnt = getQCount();
+  const opts = getOpts();
+  let html = '';
+  for (let q = 1; q <= qCnt; q++) {
+    const sa = scannedAns[q] || '';
+    const mk = masterKey[q] || '';
+    const bubs = opts.map(o => {
+      let cls = '';
+      if (sa === 'MULTI' && (scannedMultiQs[q] || []).includes(o)) cls = 'sel-multi';
+      else if (sa === o) cls = !mk ? 'sel-stu' : (mk === o ? 'sel-right' : 'sel-wrong');
+      return `<button type="button" class="ibub ${cls}" onclick="toggleScannedAns(${q},'${o}')">${o}</button>`;
+    }).join('');
+    html += `<div class="kq-item"><span class="kq-num">Q${q}</span><div style="display:flex;gap:3px;">${bubs}</div></div>`;
+  }
+  document.getElementById('scannedReviewGrid').innerHTML = html;
+}
+
+function toggleScannedAns(q, opt){
+  scannedAns[q] = (scannedAns[q] === opt) ? '' : opt;
+  delete scannedMultiQs[q];
+  renderScannedReviewGrid();
+  redrawScanVerificationOverlay();
+  recalcScannedScore();
+}
+
+function copyScannedToManualScorer(){
+  studentAns = {};
+  const qCnt = getQCount();
+  for (let q = 1; q <= qCnt; q++) {
+    if (scannedAns[q] && scannedAns[q] !== 'MULTI') studentAns[q] = scannedAns[q];
+  }
+  document.getElementById('stuNameInp').value = document.getElementById('scanStuNameInp').value;
+  document.getElementById('stuRollInp').value = document.getElementById('scanStuRollInp').value;
+  document.getElementById('stuClassInp').value = document.getElementById('scanStuClassInp').value;
+  renderScorerGrids();
+  recalcAllScores();
+  switchTab('scorer', document.getElementById('tabScorer'));
+  showToast('📋 स्कैन उत्तर मैन्युअल स्कोरर में कॉपी हो गए');
+}
+
+function saveScannedResultToMerit(){
+  const name = document.getElementById('scanStuNameInp').value.trim();
+  if (!name) { showToast('⚠️ कृपया विद्यार्थी का नाम दर्ज करें'); return; }
+  const st = recalcScannedScore();
+  savedResults.push({
+    id: Date.now(),
+    name,
+    roll: document.getElementById('scanStuRollInp').value.trim() || '-',
+    cls: document.getElementById('scanStuClassInp').value.trim() || '-',
+    via: '📷 स्कैन',
+    ...st
+  });
+  savedResults.sort((a, b) => b.net - a.net || b.right - a.right);
+  persistState();
+  renderMeritTable();
+  document.getElementById('scanStuNameInp').value = '';
+  document.getElementById('scanStuRollInp').value = '';
+  showToast(`✅ ${name} का स्कैन रिजल्ट (${st.net}/${st.maxScore}) मेरिट लिस्ट में सेव हो गया!`);
+}
+
+/* Realistic Demo Filled OMR Photo Generator (with slight perspective tilt + paper lighting) for 1-Tap Scanner Test! */
+function loadDemoFilledOmrScan(){
+  const qCnt = getQCount();
+  const opts = getOpts();
+  const isHalf = document.getElementById('scanHalfSel').value === '1';
+
+  // Ensure Master Key exists so user immediately sees Green/Red/Score results!
+  const filledKeys = Object.keys(masterKey).filter(k => parseInt(k, 10) <= qCnt && masterKey[k]).length;
+  if (filledKeys < Math.min(5, qCnt)) {
+    for (let q = 1; q <= qCnt; q++) masterKey[q] = opts[(q * 3 + 1) % opts.length];
+    renderScorerGrids();
+    persistState();
+    updateScanHeaderBadges();
+  }
+
+  // Generate demo student answers (~80% right, ~10% wrong, ~7% blank, ~3% double-marked)
+  const demoFill = {};
+  for (let q = 1; q <= qCnt; q++) {
+    const mod = q % 15;
+    if (mod === 0) demoFill[q] = '';
+    else if (mod === 14) demoFill[q] = [opts[0], opts[2]];
+    else if (mod === 5 || mod === 11) demoFill[q] = opts[(opts.indexOf(masterKey[q] || 'A') + 1) % opts.length];
+    else demoFill[q] = masterKey[q] || opts[0];
+  }
+
+  const lay = computeOmrGridLayout(qCnt, opts.length, isHalf);
+  const svgStr = buildAnswerGridSvg(qCnt, opts, isHalf, demoFill);
+  const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const im = new Image();
+  im.onload = () => {
+    URL.revokeObjectURL(url);
+    // Place on slightly padded, subtly rotated desk photo canvas to prove real corner auto-detection + perspective warp!
+    const cw = 1140, ch = Math.round(lay.H * 1.16) + 40;
+    const c = document.createElement('canvas');
+    c.width = cw; c.height = ch;
+    const ctx = c.getContext('2d');
+    // Subtle wooden desk backdrop around white paper sheet
+    ctx.fillStyle = '#CBD5E1';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.save();
+    ctx.translate(cw / 2, ch / 2);
+    ctx.rotate(-0.025); // Realistic slight phone camera tilt (~1.5 deg)
+    ctx.shadowColor = 'rgba(0,0,0,0.22)'; ctx.shadowBlur = 16;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(-lay.W / 2 - 22, -lay.H / 2 - 26, lay.W + 44, lay.H + 52);
+    ctx.shadowColor = 'transparent';
+    ctx.drawImage(im, -lay.W / 2, -lay.H / 2, lay.W, lay.H);
+    ctx.restore();
+    // Subtle ambient lighting gradient
+    const lg = ctx.createLinearGradient(0, 0, cw, ch);
+    lg.addColorStop(0, 'rgba(255,255,255,0.04)');
+    lg.addColorStop(1, 'rgba(15,23,42,0.08)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(0, 0, cw, ch);
+
+    document.getElementById('scanStuNameInp').value = 'डेमो छात्र (रोहित)';
+    document.getElementById('scanStuRollInp').value = '101';
+    loadCanvasIntoScanner(c, 'डेमो भरी OMR शीट');
+  };
+  im.src = url;
+}
+
+/* Pointer Drag Handlers for the 4 Corner Handles (TL, TR, BR, BL) */
+function setupCornerDragHandlers(){
+  const wrap = document.getElementById('alignWrap');
+  for (let i = 0; i < 4; i++) {
+    const h = document.getElementById('ch' + i);
+    if (!h) continue;
+    h.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      draggingCornerIdx = i;
+      h.setPointerCapture(e.pointerId);
+    });
+    h.addEventListener('pointermove', e => {
+      if (draggingCornerIdx !== i || !wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const nx = Math.max(0.01, Math.min(0.99, (e.clientX - rect.left) / rect.width));
+      const ny = Math.max(0.01, Math.min(0.99, (e.clientY - rect.top) / rect.height));
+      scanCorners[i] = { x: nx, y: ny };
+      syncCornerHandlesUi();
+    });
+    const finish = () => {
+      if (draggingCornerIdx !== i) return;
+      draggingCornerIdx = -1;
+      runPerspectiveScan();
+    };
+    h.addEventListener('pointerup', finish);
+    h.addEventListener('pointercancel', finish);
+  }
+}
+
+/* ==================== 3. MANUAL SCORER & SHARED MERIT REGISTER ==================== */
+function renderScorerGrids(){
+  const qCnt = getQCount();
+  const opts = getOpts();
+  let kHtml = '', sHtml = '';
+  for (let q = 1; q <= qCnt; q++) {
+    const kBubs = opts.map(o => `<button type="button" class="ibub ${masterKey[q] === o ? 'sel-key' : ''}" onclick="toggleMasterKey(${q},'${o}')">${o}</button>`).join('');
+    kHtml += `<div class="kq-item"><span class="kq-num">Q${q}</span><div style="display:flex;gap:3px;">${kBubs}</div></div>`;
+
+    const sBubs = opts.map(o => {
+      let cls = '';
+      if (studentAns[q] === o) {
+        if (!masterKey[q]) cls = 'sel-stu';
+        else cls = (masterKey[q] === o) ? 'sel-right' : 'sel-wrong';
+      }
+      return `<button type="button" class="ibub ${cls}" onclick="toggleStuAns(${q},'${o}')">${o}</button>`;
+    }).join('');
+    sHtml += `<div class="kq-item"><span class="kq-num">Q${q}</span><div style="display:flex;gap:3px;">${sBubs}</div></div>`;
+  }
+  document.getElementById('masterKeyGrid').innerHTML = kHtml;
+  document.getElementById('studentAnsGrid').innerHTML = sHtml;
+}
+
+function toggleMasterKey(q, opt){
+  masterKey[q] = (masterKey[q] === opt) ? '' : opt;
+  renderScorerGrids();
+  recalcAllScores();
+  updateScanHeaderBadges();
+  if (document.getElementById('omrKeyOverlaySel').value === 'key') renderOmrSheet();
+  persistState();
+}
+
+function toggleStuAns(q, opt){
+  studentAns[q] = (studentAns[q] === opt) ? '' : opt;
+  renderScorerGrids();
+  recalcAllScores();
+}
+
+function applyFastKey(){
+  const raw = document.getElementById('fastKeyInp').value.toUpperCase().replace(/[^A-E]/g, '');
+  const qCnt = getQCount();
+  const opts = getOpts();
+  for (let i = 0; i < Math.min(qCnt, raw.length); i++) {
+    if (opts.includes(raw[i])) masterKey[i + 1] = raw[i];
+  }
+  renderScorerGrids(); recalcAllScores(); updateScanHeaderBadges(); persistState();
+  showToast(`✅ ${Math.min(qCnt, raw.length)} प्रश्नों की Answer Key लागू हो गई`);
+}
+
+function applyFastStu(){
+  const raw = document.getElementById('fastStuInp').value.toUpperCase().replace(/[^A-E\-_0]/g, '');
+  const qCnt = getQCount();
+  const opts = getOpts();
+  for (let i = 0; i < Math.min(qCnt, raw.length); i++) {
+    studentAns[i + 1] = opts.includes(raw[i]) ? raw[i] : '';
+  }
+  renderScorerGrids(); recalcAllScores();
+  showToast('✅ विद्यार्थी के उत्तर भर गए');
+}
+
+function fillDemoKey(){
+  const qCnt = getQCount();
+  const opts = getOpts();
+  for (let q = 1; q <= qCnt; q++) masterKey[q] = opts[(q * 3 + 1) % opts.length];
+  renderScorerGrids(); recalcAllScores(); updateScanHeaderBadges(); persistState();
+  showToast('⚡ डेमो Answer Key भर गई');
+}
+
+function clearMasterKey(){ masterKey = {}; renderScorerGrids(); recalcAllScores(); updateScanHeaderBadges(); persistState(); }
+function clearStudentBubbles(){ studentAns = {}; document.getElementById('fastStuInp').value = ''; renderScorerGrids(); recalcAllScores(); }
+
+function recalcAllScores(){
+  const st = computeStatsForMap(studentAns);
+  document.getElementById('kpiRight').textContent = String(st.right);
+  document.getElementById('kpiWrong').textContent = String(st.wrong);
+  document.getElementById('kpiSkip').textContent = String(st.skip);
+  document.getElementById('kpiScore').textContent = `${st.net} / ${st.maxScore}`;
+  document.getElementById('kpiPct').textContent = `${st.pct}% (${st.grade})`;
+  if (scanSourceImg) {
+    redrawScanVerificationOverlay();
+    renderScannedReviewGrid();
+    recalcScannedScore();
+  }
+}
+
+function saveStudentResult(){
+  const name = document.getElementById('stuNameInp').value.trim();
+  if (!name) { showToast('⚠️ कृपया विद्यार्थी का नाम लिखें'); return; }
+  const st = computeStatsForMap(studentAns);
+  savedResults.push({
+    id: Date.now(),
+    name,
+    roll: document.getElementById('stuRollInp').value.trim() || '-',
+    cls: document.getElementById('stuClassInp').value.trim() || '-',
+    via: '⚡ मैन्युअल',
+    ...st
+  });
+  savedResults.sort((a, b) => b.net - a.net || b.right - a.right);
+  persistState();
+  renderMeritTable();
+  document.getElementById('stuNameInp').value = '';
+  document.getElementById('stuRollInp').value = '';
+  clearStudentBubbles();
+  showToast(`✅ ${name} का परिणाम (${st.net}/${st.maxScore}) सेव हो गया!`);
+}
+
+function deleteSavedResult(id){
+  savedResults = savedResults.filter(r => r.id !== id);
+  persistState();
+  renderMeritTable();
+}
+
+function clearAllSavedResults(){
+  if (!savedResults.length) return;
+  savedResults = [];
+  persistState();
+  renderMeritTable();
+  showToast('🗑️ सभी सेव परिणाम हटा दिए गए');
+}
+
+function renderMeritTable(){
+  document.getElementById('savedCntLbl').textContent = String(savedResults.length);
+  const tb = document.getElementById('meritTableBody');
+  const hBox = document.getElementById('hardestQBox');
+  if (!savedResults.length) {
+    tb.innerHTML = '<tr><td colspan="12" style="color:var(--muted);padding:14px;">अभी कोई विद्यार्थी परिणाम सेव नहीं है। स्कैनर या स्कोरर से परिणाम सेव करें।</td></tr>';
+    hBox.textContent = '';
+    return;
+  }
+  tb.innerHTML = savedResults.map((r, idx) => `<tr>
+    <td><strong>#${idx + 1}</strong></td>
+    <td>${safe(r.roll)}</td>
+    <td style="text-align:left;font-weight:800;">${safe(r.name)}</td>
+    <td>${safe(r.cls)}</td>
+    <td style="font-size:11px;">${safe(r.via || '⚡ मैन्युअल')}</td>
+    <td style="color:#15803D;font-weight:800;">${r.right}</td>
+    <td style="color:#DC2626;font-weight:800;">${r.wrong}</td>
+    <td>${r.skip}</td>
+    <td><strong>${r.net} / ${r.maxScore}</strong></td>
+    <td><strong>${r.pct}%</strong></td>
+    <td><strong>${r.grade}</strong></td>
+    <td class="no-print-merit"><button type="button" class="btn btn-outline btn-sm" onclick="deleteSavedResult(${r.id})">✕</button></td>
+  </tr>`).join('');
+
+  const wrongFreq = {};
+  savedResults.forEach(r => (r.wrongQs || []).forEach(q => { wrongFreq[q] = (wrongFreq[q] || 0) + 1; }));
+  const topHard = Object.entries(wrongFreq).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  hBox.innerHTML = topHard.length
+    ? '📊 <strong>सर्वाधिक गलत हुए प्रश्न (पुनः शिक्षण हेतु):</strong> ' + topHard.map(([q, c]) => `प्रश्न ${q} (${c} छात्र)`).join(' • ')
+    : '';
+}
+
+function exportResultsCsv(){
+  if (!savedResults.length) { showToast('⚠️ पहले कम से कम 1 परिणाम सेव करें'); return; }
+  const rows = [['Rank','RollNo','StudentName','Class','Mode','Right','Wrong','Unattempted','NetScore','MaxScore','Percent','Grade']];
+  savedResults.forEach((r, i) => rows.push([i+1, r.roll, r.name, r.cls, r.via || 'Manual', r.right, r.wrong, r.skip, r.net, r.maxScore, r.pct+'%', r.grade]));
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = 'Gyanora-OMR-Merit-List.csv';
+  a.click();
+  showToast('📊 CSV / Excel फ़ाइल डाउनलोड हो गई');
+}
+
+function printOmrSheet(){
+  document.body.classList.remove('print-merit');
+  document.body.classList.add('print-sheet');
+  switchTab('generator', document.getElementById('tabGen'));
+  setTimeout(() => window.print(), 100);
+}
+
+function printMeritList(){
+  document.body.classList.remove('print-sheet');
+  document.body.classList.add('print-merit');
+  switchTab('scorer', document.getElementById('tabScorer'));
+  setTimeout(() => window.print(), 100);
+}
+
+function persistState(){
+  try { localStorage.setItem(LS_OMR_KEY, JSON.stringify({ masterKey, savedResults })); } catch (e) {}
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const raw = localStorage.getItem(LS_OMR_KEY) || localStorage.getItem('gyanora_omr_scorer_v2');
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p.masterKey) masterKey = p.masterKey;
+      if (Array.isArray(p.savedResults)) savedResults = p.savedResults;
+    }
+  } catch (e) {}
+  if (window.GyanoraCore) {
+    try {
+      const sp = window.GyanoraCore.getSchoolProfile();
+      if (sp && sp.savedByUser && sp.schoolName) {
+        document.getElementById('omrSchoolInp').value = sp.schoolName;
+        const parts = [sp.block ? 'ब्लॉक: ' + sp.block : '', sp.district ? 'जिला: ' + sp.district : '', sp.udise ? 'UDISE: ' + sp.udise : ''].filter(Boolean);
+        if (parts.length) document.getElementById('omrSubInp').value = parts.join(' • ');
+      }
+    } catch (e) {}
+  }
+  setupCornerDragHandlers();
+  renderOmrSheet();
+  renderScorerGrids();
+  recalcAllScores();
+  renderMeritTable();
+  updateScanHeaderBadges();
+});
+</script>
+</body>
+</html>

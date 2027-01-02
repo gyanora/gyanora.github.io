@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/school-qr-studio.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/school-qr-studio.png">
+<link rel="apple-touch-icon" href="./icons/school-qr-studio.png">
+<title>स्कूल व पोर्टल QR कोड स्टूडियो | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="../gyanora-core.js"></script>
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.48;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 62%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;}
+.topbar-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:42px;height:42px;border-radius:11px;background:var(--orange);display:grid;place-items:center;font-size:21px;flex-shrink:0;border:2px solid #FDE047;}
+.brand h1{margin:0;font-size:16.2px;font-weight:800;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.4px;font-weight:800;cursor:pointer;transition:.14s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn-orange{background:var(--orange);color:#fff;}.btn-navy{background:var(--navy);color:#fff;}.btn-blue{background:var(--blue);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.32);}.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:5px 10px;font-size:11.5px;}
+
+main{max-width:1240px;width:100%;margin:auto;padding:14px 14px 48px;flex:1;}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 10px;font-size:15.2px;color:var(--navy);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+
+.type-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.tpill{padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:12.2px;font-weight:800;cursor:pointer;}
+.tpill.active{background:var(--navy);color:#fff;border-color:var(--orange);}
+
+.studio-grid{display:grid;grid-template-columns:minmax(295px,1fr) minmax(0,1.25fr);gap:14px;align-items:start;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.5px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+body.dark .field label{color:#CBD5E1;}
+.field input,.field select,.field textarea{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:700;outline:none;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);}
+
+.poster-shell{background:#CBD5E1;border:2px solid var(--navy);border-radius:12px;padding:12px;text-align:center;overflow:auto;max-height:740px;}
+body.dark .poster-shell{background:#0F172A;}
+#posterCanvas{max-width:100%;height:auto;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.22);display:inline-block;}
+.err-txt{font-size:11.4px;color:#DC2626;font-weight:800;margin-top:3px;display:none;}
+
+.print-poster-img{display:none;width:100%;height:auto;}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px;border-top:3px solid var(--orange);font-size:12px;}
+
+@media(max-width:860px){.studio-grid{grid-template-columns:1fr;}}
+@media print{
+  @page{size:A4 portrait;margin:6mm;}
+  .no-print,.topbar,footer{display:none !important;}
+  body{background:#fff !important;margin:0 !important;}
+  main{max-width:100% !important;padding:0 !important;}
+  .card{display:none !important;}
+  .print-poster-img{display:block !important;width:198mm !important;margin:auto !important;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">📱</div>
+      <div>
+        <h1>स्कूल व पोर्टल QR कोड स्टूडियो (100% ऑफ़लाइन)</h1>
+        <small>विद्यालय वेबसाइट, Google Drive, Wi-Fi, WhatsApp व नोटिस के लिए स्कूल लोगो वाला A4 QR पोस्टर</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="downloadPosterPng()">⬇️ A4 पोस्टर PNG</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="printQrPoster()">🖨️ A4 प्रिंट</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card no-print">
+    <h2>
+      <span>📲 QR प्रकार चुनें (100% ऑफ़लाइन ISO QR इंजन)</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="downloadOnlyQrPng()">⬇️ केवल HD QR कोड PNG</button>
+    </h2>
+
+    <div class="type-pills" id="typePills">
+      <button type="button" class="tpill active" onclick="setQrType('url',this)">🌐 स्कूल वेबसाइट / पोर्टल</button>
+      <button type="button" class="tpill" onclick="setQrType('drive',this)">📁 Google Drive / PDF लिंक</button>
+      <button type="button" class="tpill" onclick="setQrType('wifi',this)">📶 स्कूल Wi-Fi ऑटो-जॉइन</button>
+      <button type="button" class="tpill" onclick="setQrType('whatsapp',this)">💬 WhatsApp / फ़ोन संपर्क</button>
+      <button type="button" class="tpill" onclick="setQrType('notice',this)">📢 नोटिस / जानकारी टेक्स्ट</button>
+      <button type="button" class="tpill" onclick="setQrType('upi',this)">💳 विद्यालय भामाशाह / UPI</button>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Controls -->
+      <div>
+        <div id="grpUrl">
+          <div class="field"><label id="urlLbl">वेबसाइट / पोर्टल URL लिंक *</label><input type="url" id="qrUrlInp" value="https://gyanora.github.io" placeholder="https://..." oninput="renderPoster()"></div>
+        </div>
+        <div id="grpWifi" style="display:none;">
+          <div class="grid-2">
+            <div class="field"><label>Wi-Fi नेटवर्क नाम (SSID) *</label><input type="text" id="wifiSsidInp" value="School_Smart_WiFi" oninput="renderPoster()"></div>
+            <div class="field"><label>सुरक्षा (Security)</label><select id="wifiSecSel" onchange="renderPoster()"><option value="WPA" selected>WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">Open (बिना पासवर्ड)</option></select></div>
+          </div>
+          <div class="field"><label>Wi-Fi पासवर्ड</label><input type="text" id="wifiPassInp" value="School@2027" oninput="renderPoster()"></div>
+        </div>
+        <div id="grpWa" style="display:none;">
+          <div class="grid-2">
+            <div class="field">
+              <label>10-अंकीय मोबाइल नंबर (6/7/8/9 से शुरू) *</label>
+              <input type="text" id="waMobInp" maxlength="10" value="9876543210" placeholder="10 अंक दर्ज करें" oninput="validateAndRenderWa()">
+              <div class="err-txt" id="waMobErr">⚠️ मान्य 10-अंकीय भारतीय मोबाइल नंबर (6, 7, 8 या 9 से शुरू) दर्ज करें</div>
+            </div>
+            <div class="field">
+              <label>स्कैन एक्शन</label>
+              <select id="waModeSel" onchange="renderPoster()">
+                <option value="wa" selected>💬 WhatsApp चैट खोलें</option>
+                <option value="tel">📞 सीधे फ़ोन कॉल करें</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label>प्री-फ़िल्ड WhatsApp संदेश (वैकल्पिक)</label><input type="text" id="waMsgInp" value="नमस्कार, विद्यालय प्रवेश/जानकारी हेतु संपर्क।" oninput="renderPoster()"></div>
+        </div>
+        <div id="grpNotice" style="display:none;">
+          <div class="field"><label>नोटिस / संदेश टेक्स्ट (अधिकतम 220 अक्षर)</label><textarea id="noticeTxtInp" rows="3" maxlength="220" oninput="renderPoster()">राजकीय विद्यालय प्रवेश सूचना सत्र 2026-27: कक्षा 1 से 8 में निःशुल्क प्रवेश प्रारंभ। समय: प्रातः 07:30 से 01:00 बजे तक।</textarea></div>
+        </div>
+        <div id="grpUpi" style="display:none;">
+          <div class="grid-2">
+            <div class="field"><label>UPI ID *</label><input type="text" id="upiIdInp" value="school.sdmc@upi" placeholder="example@bank" oninput="renderPoster()"></div>
+            <div class="field"><label>प्राप्तकर्ता नाम (Payee Name)</label><input type="text" id="upiNameInp" value="SDMC School Fund" oninput="renderPoster()"></div>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1.5px dashed var(--line);margin:10px 0;">
+        <strong style="font-size:13px;color:var(--navy);display:block;margin-bottom:7px;">🏫 पोस्टर ब्रांडिंग व प्रिंट लेआउट</strong>
+
+        <div class="field"><label>विद्यालय / संस्था का नाम</label><input type="text" id="schoolTitleInp" value="राजकीय उच्च माध्यमिक विद्यालय, आदर्श नगर" oninput="renderPoster()"></div>
+        <div class="field"><label>उप-शीर्षक / पता / UDISE</label><input type="text" id="schoolSubInp" value="राजस्थान शिक्षा विभाग • डिजिटल विद्यालय पोर्टल" oninput="renderPoster()"></div>
+        <div class="grid-2">
+          <div class="field"><label>पोस्टर मुख्य शीर्षक (Call to Action)</label><input type="text" id="ctaTitleInp" value="स्कैन करें — विद्यालय पोर्टल खोलें" oninput="renderPoster()"></div>
+          <div class="field"><label>नीचे सूचना / निर्देश पट्टी</label><input type="text" id="footNoteInp" value="मोबाइल कैमरा या Google Lens से QR कोड स्कैन करें" oninput="renderPoster()"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>रंग थीम (QR Color)</label>
+            <select id="qrColorSel" onchange="renderPoster()">
+              <option value="#0F2B5B" selected>🔵 नेवी ब्लू (#0F2B5B — Gyanora)</option>
+              <option value="#0F172A">⬛ क्लासिक ब्लैक (#0F172A)</option>
+              <option value="#15803D">🟢 एमराल्ड ग्रीन (#15803D)</option>
+              <option value="#9A3412">🟠 डीप केसरिया (#9A3412)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>प्रिंट लेआउट (A4 पेज पर)</label>
+            <select id="layoutSel" onchange="renderPoster()">
+              <option value="1" selected>📄 1 बड़ा A4 वॉल पोस्टर (नोटिस बोर्ड हेतु)</option>
+              <option value="2">📋 2-इन-1 A4 कार्ड्स (कक्षा / ऑफिस हेतु)</option>
+              <option value="4">🏷️ 4-इन-1 A4 स्टिकर कार्ड्स (गेट / डेस्क हेतु)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>QR के बीच लोगो टेक्स्ट (1–3 अक्षर)</label><input type="text" id="centerBadgeInp" maxlength="4" value="G" placeholder="खाली = बिना लोगो" oninput="renderPoster()"></div>
+          <div class="field"><label>या कस्टम स्कूल लोगो इमेज चुनें</label><input type="file" id="logoFileInp" accept="image/*" onchange="handleLogoUpload(event)" style="padding:4px;"></div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="button" class="btn btn-orange" style="flex:1;padding:10px;" onclick="downloadPosterPng()">⬇️ A4 पोस्टर PNG डाउनलोड</button>
+          <button type="button" class="btn btn-navy" style="flex:1;padding:10px;" onclick="printQrPoster()">🖨️ A4 प्रिंट करें</button>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:800;">
+          <span style="color:var(--navy);">🖼️ लाइव प्रिंटेबल A4 पोस्टर प्रीव्यू</span>
+          <span style="color:var(--green);" id="qrPayloadInfo">Version Auto • Error Correction H</span>
+        </div>
+        <div class="poster-shell">
+          <canvas id="posterCanvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <img id="printPosterImg" class="print-poster-img" alt="School QR Poster">
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong> • स्कूल व पोर्टल QR कोड स्टूडियो • 100% ऑफ़लाइन व निःशुल्क
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================== PURE-JS ISO/IEC 18004 QR CODE ENCODER (VERSIONS 1–10, BYTE MODE, EC LEVEL H/M) ==================== */
+const QREngine = (function(){
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+
+  function rsGenPoly(deg){
+    let p = [1];
+    for (let i = 0; i < deg; i++) {
+      const nxt = new Array(p.length + 1).fill(0);
+      for (let j = 0; j < p.length; j++) {
+        nxt[j] ^= p[j];
+        nxt[j + 1] ^= gfMul(p[j], EXP[i]);
+      }
+      p = nxt;
+    }
+    return p;
+  }
+
+  function rsRemainder(data, ecLen){
+    const gen = rsGenPoly(ecLen);
+    const res = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ res[0];
+      for (let j = 0; j < ecLen - 1; j++) res[j] = res[j + 1] ^ gfMul(gen[j + 1], factor);
+      res[ecLen - 1] = gfMul(gen[ecLen], factor);
+    }
+    return res;
+  }
+
+  // [version, totalCodewords, ecPerBlock, [[numBlocks, dataCwPerBlock], ...], alignmentCoords]
+  // Using EC Level M (15% recovery) & Level H (30% recovery for center logo) for Versions 1..10
+  const SPECS_M = [
+    null,
+    [1,  26, 10, [[1, 16]], []],
+    [2,  44, 16, [[1, 28]], [6, 18]],
+    [3,  70, 26, [[1, 44]], [6, 22]],
+    [4, 100, 18, [[2, 32]], [6, 26]],
+    [5, 134, 24, [[2, 43]], [6, 30]],
+    [6, 172, 16, [[4, 27]], [6, 34]],
+    [7, 196, 18, [[4, 31]], [6, 22, 38]],
+    [8, 242, 22, [[2, 38], [2, 39]], [6, 24, 42]],
+    [9, 292, 22, [[3, 36], [2, 37]], [6, 26, 46]],
+    [10,346, 26, [[4, 43], [1, 44]], [6, 28, 50]]
+  ];
+  const SPECS_H = [
+    null,
+    [1,  26, 17, [[1,  9]], []],
+    [2,  44, 28, [[1, 16]], [6, 18]],
+    [3,  70, 22, [[2, 13]], [6, 22]],
+    [4, 100, 16, [[4,  9]], [6, 26]],
+    [5, 134, 22, [[2, 11], [2, 12]], [6, 30]],
+    [6, 172, 28, [[4, 15]], [6, 34]],
+    [7, 196, 26, [[4, 13], [1, 14]], [6, 22, 38]],
+    [8, 242, 26, [[4, 14], [2, 15]], [6, 24, 42]],
+    [9, 292, 24, [[4, 12], [4, 13]], [6, 26, 46]],
+    [10,346, 28, [[6, 15], [2, 16]], [6, 28, 50]]
+  ];
+
+  // Precomputed 15-bit BCH Format Strings (EC M = 00 -> idx 0, EC H = 10 -> idx 2) XOR 0x5412
+  function calcFormatBits(ecFormatCode, mask){
+    const data = (ecFormatCode << 3) | mask;
+    let rem = data;
+    for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) * 0x537);
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+  function calcVersionBits(ver){
+    let rem = ver;
+    for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) * 0x1F25);
+    return (ver << 12) | rem;
+  }
+
+  function encode(text, highEc){
+    const utf8 = new TextEncoder().encode(text || 'https://gyanora.github.io');
+    const table = highEc ? SPECS_H : SPECS_M;
+    const ecCode = highEc ? 2 : 0; // M=0 (00), H=2 (10)
+    let chosen = null;
+    for (let v = 1; v <= 10; v++) {
+      const sp = table[v];
+      const cap = sp[3].reduce((a, b) => a + b[0] * b[1], 0);
+      const overhead = (v <= 9) ? 2 : 3; // 4-bit mode + 8/16-bit len + 4-bit term
+      if (utf8.length + overhead <= cap) { chosen = { sp, cap }; break; }
+    }
+    if (!chosen && highEc) return encode(text, false); // Auto-fallback to Level M for long text
+    if (!chosen) return encode(text.slice(0, 180), false);
+
+    const [ver, totalCw, ecPerBlk, blkDefs, alignCoords] = chosen.sp;
+    const dataCap = chosen.cap;
+
+    // Build bit stream (Mode 0100 = Byte)
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(0b0100, 4);
+    pushBits(utf8.length, ver <= 9 ? 8 : 16);
+    for (let i = 0; i < utf8.length; i++) pushBits(utf8[i], 8);
+    const maxBits = dataCap * 8;
+    const termLen = Math.min(4, maxBits - bits.length);
+    for (let i = 0; i < termLen; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const dataCw = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataCw.push(b);
+    }
+    let padToggle = true;
+    while (dataCw.length < dataCap) { dataCw.push(padToggle ? 0xEC : 0x11); padToggle = !padToggle; }
+
+    // Split into RS blocks & interleave
+    const dataBlocks = [], ecBlocks = [];
+    let off = 0;
+    for (const [cnt, len] of blkDefs) {
+      for (let b = 0; b < cnt; b++) {
+        const blk = dataCw.slice(off, off + len);
+        off += len;
+        dataBlocks.push(blk);
+        ecBlocks.push(Array.from(rsRemainder(blk, ecPerBlk)));
+      }
+    }
+    const finalCw = [];
+    const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
+    for (let i = 0; i < maxDataLen; i++) {
+      for (const blk of dataBlocks) if (i < blk.length) finalCw.push(blk[i]);
+    }
+    for (let i = 0; i < ecPerBlk; i++) {
+      for (const eblk of ecBlocks) finalCw.push(eblk[i]);
+    }
+
+    // Matrix initialization
+    const size = ver * 4 + 17;
+    const mod = Array.from({ length: size }, () => new Int8Array(size));
+    const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+    const setFunc = (r, c, dark) => {
+      if (r < 0 || c < 0 || r >= size || c >= size) return;
+      mod[r][c] = dark ? 1 : 0;
+      isFunc[r][c] = 1;
+    };
+
+    // Finder patterns + separators
+    const drawFinder = (cr, cc) => {
+      for (let dr = -4; dr <= 4; dr++) {
+        for (let dc = -4; dc <= 4; dc++) {
+          const d = Math.max(Math.abs(dr), Math.abs(dc));
+          setFunc(cr + dr, cc + dc, d !== 2 && d !== 4);
+        }
+      }
+    };
+    drawFinder(3, 3);
+    drawFinder(3, size - 4);
+    drawFinder(size - 4, 3);
+
+    // Alignment patterns
+    for (const ar of alignCoords) {
+      for (const ac of alignCoords) {
+        if ((ar === 6 && ac === 6) || (ar === 6 && ac === size - 7) || (ar === size - 7 && ac === 6)) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFunc(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
+      if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
+    }
+
+    // Dark module & reserve format/version areas
+    setFunc(size - 8, 8, true);
+    for (let i = 0; i <= 8; i++) {
+      if (!isFunc[8][i]) setFunc(8, i, false);
+      if (!isFunc[i][8]) setFunc(i, 8, false);
+    }
+    for (let i = size - 8; i < size; i++) {
+      if (!isFunc[8][i]) setFunc(8, i, false);
+      if (!isFunc[i][8]) setFunc(i, 8, false);
+    }
+    if (ver >= 7) {
+      const vBits = calcVersionBits(ver);
+      for (let i = 0; i < 18; i++) {
+        const bit = ((vBits >> i) & 1) === 1;
+        const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+        setFunc(a, b, bit);
+        setFunc(b, a, bit);
+      }
+    }
+
+    // Place data bits in upward/downward zigzag
+    const allBits = [];
+    for (const cw of finalCw) { for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1); }
+    let bi = 0;
+    for (let right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      const upward = ((right + 1) & 2) === 0;
+      for (let step = 0; step < size; step++) {
+        const r = upward ? (size - 1 - step) : step;
+        for (let k = 0; k < 2; k++) {
+          const c = right - k;
+          if (!isFunc[r][c]) {
+            mod[r][c] = bi < allBits.length ? allBits[bi++] : 0;
+          }
+        }
+      }
+    }
+
+    // Evaluate all 8 masks & pick lowest penalty score
+    const maskCond = (m, r, c) => {
+      switch (m) {
+        case 0: return (r + c) % 2 === 0;
+        case 1: return r % 2 === 0;
+        case 2: return c % 3 === 0;
+        case 3: return (r + c) % 3 === 0;
+        case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+        case 5: return ((r * c) % 2 + (r * c) % 3) === 0;
+        case 6: return (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+        default: return (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+      }
+    };
+
+    let bestMask = 0, bestPenalty = 1e9, bestGrid = null;
+    for (let m = 0; m < 8; m++) {
+      const g = mod.map((row, r) => row.map((v, c) => isFunc[r][c] ? v : (v ^ (maskCond(m, r, c) ? 1 : 0))));
+      // Write format info
+      const fmt = calcFormatBits(ecCode, m);
+      for (let i = 0; i <= 5; i++) g[8][i] = (fmt >> (14 - i)) & 1;
+      g[8][7] = (fmt >> 8) & 1; g[8][8] = (fmt >> 7) & 1; g[7][8] = (fmt >> 6) & 1;
+      for (let i = 0; i <= 5; i++) g[5 - i][8] = (fmt >> (5 - i)) & 1;
+      for (let i = 0; i < 8; i++) g[8][size - 1 - i] = (fmt >> i) & 1;
+      for (let i = 0; i < 7; i++) g[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+
+      // Quick penalty: runs + 2x2 blocks + balance
+      let pen = 0, darkCnt = 0;
+      for (let r = 0; r < size; r++) {
+        let runR = 1, runC = 1;
+        for (let c = 0; c < size; c++) {
+          if (g[r][c]) darkCnt++;
+          if (c > 0) {
+            if (g[r][c] === g[r][c - 1]) { runR++; if (runR === 5) pen += 3; else if (runR > 5) pen++; } else runR = 1;
+            if (g[c][r] === g[c - 1][r]) { runC++; if (runC === 5) pen += 3; else if (runC > 5) pen++; } else runC = 1;
+          }
+          if (r > 0 && c > 0 && g[r][c] === g[r-1][c] && g[r][c] === g[r][c-1] && g[r][c] === g[r-1][c-1]) pen += 3;
+        }
+      }
+      pen += Math.floor(Math.abs(darkCnt * 20 - size * size * 10) / (size * size)) * 10;
+      if (pen < bestPenalty) { bestPenalty = pen; bestMask = m; bestGrid = g; }
+    }
+    return { size, version: ver, ecLevel: highEc ? 'H' : 'M', modules: bestGrid };
+  }
+  return { encode };
+})();
+
+let curQrType = 'url';
+let uploadedLogoImg = null;
+
+function showToast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2600); }
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', d ? 'dark' : 'light'); } catch (e) {}
+  document.getElementById('themeBtn').textContent = d ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function(){ try { if (localStorage.getItem('gyanora_theme_v1') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️ लाइट'; } } catch (e) {} })();
+
+function setQrType(type, btn){
+  curQrType = type;
+  document.querySelectorAll('#typePills .tpill').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('grpUrl').style.display = (type === 'url' || type === 'drive') ? 'block' : 'none';
+  document.getElementById('grpWifi').style.display = (type === 'wifi') ? 'block' : 'none';
+  document.getElementById('grpWa').style.display = (type === 'whatsapp') ? 'block' : 'none';
+  document.getElementById('grpNotice').style.display = (type === 'notice') ? 'block' : 'none';
+  document.getElementById('grpUpi').style.display = (type === 'upi') ? 'block' : 'none';
+
+  if (type === 'drive') {
+    document.getElementById('urlLbl').textContent = 'Google Drive फ़ोल्डर / PDF लिंक *';
+    document.getElementById('ctaTitleInp').value = 'स्कैन करें — PDF / अध्ययन सामग्री डाउनलोड करें';
+  } else if (type === 'url') {
+    document.getElementById('urlLbl').textContent = 'वेबसाइट / पोर्टल URL लिंक *';
+    document.getElementById('ctaTitleInp').value = 'स्कैन करें — विद्यालय पोर्टल खोलें';
+  } else if (type === 'wifi') {
+    document.getElementById('ctaTitleInp').value = 'स्कैन करें — विद्यालय Wi-Fi से जुड़ें';
+  } else if (type === 'whatsapp') {
+    document.getElementById('ctaTitleInp').value = 'स्कैन करें — विद्यालय संपर्क / WhatsApp';
+  } else if (type === 'notice') {
+    document.getElementById('ctaTitleInp').value = 'स्कैन करें — आवश्यक विद्यालय सूचना पढ़ें';
+  } else if (type === 'upi') {
+    document.getElementById('ctaTitleInp').value = 'स्कैन करें — विद्यालय विकास सहयोग (UPI)';
+  }
+  renderPoster();
+}
+
+function validateAndRenderWa(){
+  const inp = document.getElementById('waMobInp');
+  inp.value = inp.value.replace(/\D/g, '').slice(0, 10);
+  const ok = /^[6-9]\d{9}$/.test(inp.value);
+  document.getElementById('waMobErr').style.display = (inp.value.length > 0 && !ok) ? 'block' : 'none';
+  renderPoster();
+}
+
+function handleLogoUpload(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) { uploadedLogoImg = null; renderPoster(); return; }
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => { uploadedLogoImg = im; renderPoster(); showToast('✅ कस्टम लोगो QR में जुड़ गया'); };
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+
+function buildQrPayload(){
+  if (curQrType === 'url' || curQrType === 'drive') {
+    return document.getElementById('qrUrlInp').value.trim() || 'https://gyanora.github.io';
+  }
+  if (curQrType === 'wifi') {
+    const ssid = document.getElementById('wifiSsidInp').value.trim() || 'SchoolWiFi';
+    const sec = document.getElementById('wifiSecSel').value;
+    const pass = document.getElementById('wifiPassInp').value;
+    return `WIFI:T:${sec};S:${ssid};P:${sec === 'nopass' ? '' : pass};;`;
+  }
+  if (curQrType === 'whatsapp') {
+    const mob = document.getElementById('waMobInp').value.replace(/\D/g, '');
+    const validMob = /^[6-9]\d{9}$/.test(mob) ? mob : '9876543210';
+    if (document.getElementById('waModeSel').value === 'tel') return `tel:+91${validMob}`;
+    const msg = encodeURIComponent(document.getElementById('waMsgInp').value.trim());
+    return `https://wa.me/91${validMob}${msg ? '?text=' + msg : ''}`;
+  }
+  if (curQrType === 'upi') {
+    const pa = encodeURIComponent(document.getElementById('upiIdInp').value.trim() || 'school@upi');
+    const pn = encodeURIComponent(document.getElementById('upiNameInp').value.trim() || 'School');
+    return `upi://pay?pa=${pa}&pn=${pn}&cu=INR`;
+  }
+  return document.getElementById('noticeTxtInp').value.trim() || 'Gyanora School QR';
+}
+
+function buildSingleQrCanvas(pxSize){
+  const payload = buildQrPayload();
+  const badgeTxt = document.getElementById('centerBadgeInp').value.trim();
+  const needHighEc = Boolean(uploadedLogoImg || badgeTxt);
+  const qr = QREngine.encode(payload, needHighEc);
+  document.getElementById('qrPayloadInfo').textContent = `QR v${qr.version} (${qr.size}×${qr.size}) • EC Level ${qr.ecLevel}`;
+
+  const c = document.createElement('canvas');
+  c.width = pxSize; c.height = pxSize;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, pxSize, pxSize);
+
+  const quiet = 3;
+  const totalMods = qr.size + quiet * 2;
+  const cell = pxSize / totalMods;
+  const fg = document.getElementById('qrColorSel').value || '#0F2B5B';
+
+  ctx.fillStyle = fg;
+  for (let r = 0; r < qr.size; r++) {
+    for (let col = 0; col < qr.size; col++) {
+      if (qr.modules[r][col]) {
+        ctx.fillRect(
+          Math.floor((col + quiet) * cell),
+          Math.floor((r + quiet) * cell),
+          Math.ceil(cell),
+          Math.ceil(cell)
+        );
+      }
+    }
+  }
+
+  // Optional Center Logo / Badge (kept <= 18% width so EC Level H scans 100% reliably!)
+  if (uploadedLogoImg || badgeTxt) {
+    const bw = Math.round(pxSize * 0.18);
+    const bx = Math.round((pxSize - bw) / 2);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(bx - 5, bx - 5, bw + 10, bw + 10);
+    ctx.strokeStyle = '#FF6B00';
+    ctx.lineWidth = Math.max(3, Math.round(pxSize * 0.008));
+    ctx.strokeRect(bx - 3, bx - 3, bw + 6, bw + 6);
+    if (uploadedLogoImg) {
+      ctx.drawImage(uploadedLogoImg, bx, bx, bw, bw);
+    } else {
+      ctx.fillStyle = fg;
+      ctx.fillRect(bx, bx, bw, bw);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `900 ${Math.round(bw * 0.54)}px Arial, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(badgeTxt, pxSize / 2, pxSize / 2 + 2, bw - 8);
+    }
+  }
+  return c;
+}
+
+function drawPosterCard(ctx, x, y, w, h, qrCanvas){
+  const school = document.getElementById('schoolTitleInp').value.trim() || 'विद्यालय का नाम';
+  const sub = document.getElementById('schoolSubInp').value.trim();
+  const cta = document.getElementById('ctaTitleInp').value.trim() || 'स्कैन करें';
+  const foot = document.getElementById('footNoteInp').value.trim();
+  const theme = document.getElementById('qrColorSel').value || '#0F2B5B';
+
+  ctx.save();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(x, y, w, h);
+
+  // Outer Frame
+  ctx.strokeStyle = theme;
+  ctx.lineWidth = Math.max(4, w * 0.009);
+  ctx.strokeRect(x + 8, y + 8, w - 16, h - 16);
+
+  // Header Banner
+  const hdrH = Math.round(h * 0.175);
+  ctx.fillStyle = theme;
+  ctx.fillRect(x + 8, y + 8, w - 16, hdrH);
+  ctx.fillStyle = '#FF6B00';
+  ctx.fillRect(x + 8, y + 8 + hdrH - Math.max(4, h * 0.008), w - 16, Math.max(4, h * 0.008));
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `800 ${Math.round(w * 0.046)}px "Noto Sans Devanagari", Arial, sans-serif`;
+  ctx.fillText(school, x + w / 2, y + 8 + hdrH * 0.38, w - 44);
+  if (sub) {
+    ctx.fillStyle = '#FDE68A';
+    ctx.font = `700 ${Math.round(w * 0.028)}px "Noto Sans Devanagari", Arial, sans-serif`;
+    ctx.fillText(sub, x + w / 2, y + 8 + hdrH * 0.74, w - 44);
+  }
+
+  // CTA Pill
+  const pillY = y + hdrH + Math.round(h * 0.04);
+  const pillH = Math.round(h * 0.068);
+  const pillW = Math.round(w * 0.84);
+  ctx.fillStyle = '#FF6B00';
+  ctx.fillRect(x + (w - pillW) / 2, pillY, pillW, pillH);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `800 ${Math.round(w * 0.036)}px "Noto Sans Devanagari", Arial, sans-serif`;
+  ctx.fillText(cta, x + w / 2, pillY + pillH / 2 + 1, pillW - 24);
+
+  // QR Box centered cleanly
+  const qrSize = Math.round(Math.min(w * 0.68, h * 0.49));
+  const qrX = x + Math.round((w - qrSize) / 2);
+  const qrY = pillY + pillH + Math.round(h * 0.038);
+  ctx.strokeStyle = '#CBD5E1';
+  ctx.lineWidth = Math.max(2, w * 0.004);
+  ctx.strokeRect(qrX - 8, qrY - 8, qrSize + 16, qrSize + 16);
+  ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
+
+  // Extra readable caption (e.g. Wi-Fi SSID or URL)
+  const capY = qrY + qrSize + Math.round(h * 0.048);
+  ctx.fillStyle = theme;
+  ctx.font = `700 ${Math.round(w * 0.026)}px Arial, "Noto Sans Devanagari", sans-serif`;
+  let capTxt = '';
+  if (curQrType === 'wifi') capTxt = `Wi-Fi: ${document.getElementById('wifiSsidInp').value.trim()}`;
+  else if (curQrType === 'url' || curQrType === 'drive') capTxt = document.getElementById('qrUrlInp').value.trim();
+  else if (curQrType === 'whatsapp') capTxt = `मोबाइल: +91 ${document.getElementById('waMobInp').value.trim()}`;
+  else if (curQrType === 'upi') capTxt = `UPI: ${document.getElementById('upiIdInp').value.trim()}`;
+  if (capTxt) ctx.fillText(capTxt, x + w / 2, capY, w - 50);
+
+  // Footer Strip
+  const footH = Math.round(h * 0.072);
+  ctx.fillStyle = '#EAF1FF';
+  ctx.fillRect(x + 12, y + h - footH - 12, w - 24, footH);
+  ctx.fillStyle = '#0F2B5B';
+  ctx.font = `700 ${Math.round(w * 0.026)}px "Noto Sans Devanagari", Arial, sans-serif`;
+  ctx.fillText(foot || 'मोबाइल कैमरा से QR कोड स्कैन करें', x + w / 2, y + h - footH / 2 - 12, w - 44);
+  ctx.restore();
+}
+
+function renderPoster(){
+  const layout = parseInt(document.getElementById('layoutSel').value, 10) || 1;
+  const qrCanvas = buildSingleQrCanvas(640);
+  const c = document.getElementById('posterCanvas');
+  c.width = 1240; c.height = 1754; // Crisp A4 @ 150 DPI
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  if (layout === 1) {
+    drawPosterCard(ctx, 24, 24, c.width - 48, c.height - 48, qrCanvas);
+  } else if (layout === 2) {
+    const ch = Math.floor((c.height - 72) / 2);
+    drawPosterCard(ctx, 36, 24, c.width - 72, ch, qrCanvas);
+    drawPosterCard(ctx, 36, 48 + ch, c.width - 72, ch, qrCanvas);
+    ctx.setLineDash([12, 10]); ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(20, c.height / 2); ctx.lineTo(c.width - 20, c.height / 2); ctx.stroke();
+    ctx.setLineDash([]);
+  } else {
+    const cw = Math.floor((c.width - 60) / 2), ch = Math.floor((c.height - 60) / 2);
+    drawPosterCard(ctx, 20, 20, cw, ch, qrCanvas);
+    drawPosterCard(ctx, 40 + cw, 20, cw, ch, qrCanvas);
+    drawPosterCard(ctx, 20, 40 + ch, cw, ch, qrCanvas);
+    drawPosterCard(ctx, 40 + cw, 40 + ch, cw, ch, qrCanvas);
+  }
+}
+
+function downloadPosterPng(){
+  const a = document.createElement('a');
+  a.href = document.getElementById('posterCanvas').toDataURL('image/png');
+  a.download = `Gyanora-School-QR-Poster-${curQrType}.png`;
+  a.click();
+  showToast('⬇️ A4 QR पोस्टर PNG डाउनलोड हो गया ✓');
+}
+
+function downloadOnlyQrPng(){
+  const qrc = buildSingleQrCanvas(900);
+  const a = document.createElement('a');
+  a.href = qrc.toDataURL('image/png');
+  a.download = `Gyanora-QR-${curQrType}.png`;
+  a.click();
+  showToast('⬇️ केवल HD QR कोड PNG डाउनलोड हो गया ✓');
+}
+
+function printQrPoster(){
+  const img = document.getElementById('printPosterImg');
+  img.src = document.getElementById('posterCanvas').toDataURL('image/png');
+  img.onload = () => setTimeout(() => window.print(), 100);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.GyanoraCore) {
+    try {
+      const sp = window.GyanoraCore.getSchoolProfile();
+      if (sp && sp.savedByUser && sp.schoolName) {
+        document.getElementById('schoolTitleInp').value = sp.schoolName;
+        const sub = [sp.block ? 'ब्लॉक: ' + sp.block : '', sp.district ? 'जिला: ' + sp.district : '', sp.udise ? 'UDISE: ' + sp.udise : ''].filter(Boolean).join(' • ');
+        if (sub) document.getElementById('schoolSubInp').value = sub;
+      }
+    } catch (e) {}
+  }
+  renderPoster();
+});
+</script>
+</body>
+</html>

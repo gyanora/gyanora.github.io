@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/passport-photo-sheet.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/passport-photo-sheet.png">
+<link rel="apple-touch-icon" href="./icons/passport-photo-sheet.png">
+<title>A4 पासपोर्ट-साइज़ फ़ोटो शीट मेकर | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="../gyanora-core.js"></script>
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.48;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 62%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;}
+.topbar-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:42px;height:42px;border-radius:11px;background:var(--orange);display:grid;place-items:center;font-size:21px;flex-shrink:0;border:2px solid #FDE047;}
+.brand h1{margin:0;font-size:16.2px;font-weight:800;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.4px;font-weight:800;cursor:pointer;transition:.14s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn-orange{background:var(--orange);color:#fff;}.btn-navy{background:var(--navy);color:#fff;}.btn-blue{background:var(--blue);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.32);}.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:5px 10px;font-size:11.5px;}
+
+main{max-width:1240px;width:100%;margin:auto;padding:14px 14px 48px;flex:1;}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 10px;font-size:15.2px;color:var(--navy);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+
+.studio-grid{display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,1.45fr);gap:14px;align-items:start;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.5px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+body.dark .field label{color:#CBD5E1;}
+.field input[type="text"],.field input[type="date"],.field select{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:700;outline:none;}
+.field input[type="range"]{width:100%;accent-color:var(--orange);}
+
+.upload-box{border:2.2px dashed var(--orange);background:var(--sky);border-radius:12px;padding:16px 12px;text-align:center;cursor:pointer;margin-bottom:10px;}
+.upload-box:hover{background:#FFF7ED;border-color:var(--green);}
+.single-prev-wrap{display:flex;align-items:center;gap:12px;background:var(--bg);border:1.4px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;}
+#singleCanvas{width:84px;height:108px;border:1.5px solid var(--navy);border-radius:4px;background:#fff;flex-shrink:0;}
+
+.sheet-shell{background:#CBD5E1;border:2px solid var(--navy);border-radius:12px;padding:12px;text-align:center;overflow:auto;max-height:740px;}
+body.dark .sheet-shell{background:#0F172A;}
+#sheetCanvas{max-width:100%;height:auto;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.22);display:inline-block;}
+
+.print-sheet-img{display:none;width:100%;height:auto;}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px;border-top:3px solid var(--orange);font-size:12px;}
+
+@media(max-width:860px){.studio-grid{grid-template-columns:1fr;}}
+@media print{
+  @page{size:A4 portrait;margin:0;}
+  .no-print,.topbar,footer{display:none !important;}
+  body{background:#fff !important;margin:0 !important;}
+  main{max-width:100% !important;padding:0 !important;}
+  .card{display:none !important;}
+  .print-sheet-img{display:block !important;width:210mm !important;height:auto !important;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">📸</div>
+      <div>
+        <h1>A4 पासपोर्ट-साइज़ फ़ोटो शीट मेकर</h1>
+        <small>1 फ़ोटो से 8 / 12 / 16 / 24 / 30 कट-रेडी पासपोर्ट फ़ोटो • नाम व दिनांक पट्टी • 300 DPI प्रिंट</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="downloadSheetPng()">⬇️ HD शीट PNG</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="printPassportSheet()">🖨️ A4 प्रिंट</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card no-print">
+    <h2>
+      <span>🖼️ पासपोर्ट फ़ोटो क्रॉप एवं A4 शीट स्टूडियो (100% लोकल व सुरक्षित)</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="loadDemoPhoto()">⚡ डेमो फ़ोटो टेस्ट</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="downloadSinglePhotoPng()">⬇️ 1 सिंगल पासपोर्ट फ़ोटो</button>
+      </div>
+    </h2>
+
+    <div class="studio-grid">
+      <!-- Left Controls -->
+      <div>
+        <div class="upload-box" onclick="document.getElementById('photoInp').click()">
+          <div style="font-size:30px;line-height:1;">📷</div>
+          <div style="font-size:13.5px;font-weight:800;color:var(--navy);margin-top:3px;">यहाँ क्लिक कर विद्यार्थी / अभ्यर्थी की फ़ोटो चुनें</div>
+          <div style="font-size:11.2px;color:var(--muted);font-weight:700;">JPG / PNG / WebP • फ़ोटो आपके फ़ोन/PC से बाहर नहीं जाती</div>
+          <input type="file" id="photoInp" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+        </div>
+
+        <div class="single-prev-wrap">
+          <canvas id="singleCanvas" width="413" height="531"></canvas>
+          <div style="font-size:11.8px;flex:1;">
+            <strong style="color:var(--navy);display:block;margin-bottom:4px;">1 पासपोर्ट फ़ोटो लाइव प्रीव्यू</strong>
+            <div style="color:var(--muted);font-weight:700;" id="photoDimInfo">मानक साइज़: 35×45 mm (300 DPI)</div>
+            <button type="button" class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="resetAdjustments()">🔄 क्रॉप रीसेट</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>फ़ोटो साइज़ मानक</label>
+            <select id="sizePresetSel" onchange="renderAll()">
+              <option value="35x45" selected>🇮🇳 भारत पासपोर्ट / RBSE (35×45 mm)</option>
+              <option value="35x35">🪪 PAN / वीज़ा (35×35 mm)</option>
+              <option value="25x30">🔖 स्टाम्प साइज़ (25×30 mm)</option>
+              <option value="51x51">🌐 2×2 इंच (51×51 mm)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>शीट पेपर व फ़ोटो संख्या</label>
+            <select id="countPresetSel" onchange="renderAll()">
+              <option value="a4_8">A4 शीट — 8 फ़ोटो (2 पंक्तियाँ)</option>
+              <option value="a4_12" selected>A4 शीट — 12 फ़ोटो (3 पंक्तियाँ)</option>
+              <option value="a4_16">A4 शीट — 16 फ़ोटो (4 पंक्तियाँ)</option>
+              <option value="a4_24">A4 शीट — 24 फ़ोटो (5 पंक्तियाँ)</option>
+              <option value="a4_30">A4 शीट — 30 फ़ोटो (6 पंक्तियाँ)</option>
+              <option value="4x6_8">4×6 इंच लैब पेपर — 8 फ़ोटो</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label>ज़ूम (Zoom): <span id="lblZoom">100%</span></label><input type="range" id="rngZoom" min="100" max="260" value="100" oninput="renderAll()"></div>
+          <div class="field"><label>रोटेट (Tilt): <span id="lblRot">0°</span></label><input type="range" id="rngRot" min="-15" max="15" value="0" oninput="renderAll()"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>बाएँ-दाएँ (Pan X)</label><input type="range" id="rngX" min="-50" max="50" value="0" oninput="renderAll()"></div>
+          <div class="field"><label>ऊपर-नीचे (Pan Y)</label><input type="range" id="rngY" min="-50" max="50" value="0" oninput="renderAll()"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>ब्राइटनेस: <span id="lblBri">100%</span></label><input type="range" id="rngBri" min="70" max="140" value="100" oninput="renderAll()"></div>
+          <div class="field"><label>कॉन्ट्रास्ट: <span id="lblCon">100%</span></label><input type="range" id="rngCon" min="75" max="140" value="100" oninput="renderAll()"></div>
+        </div>
+
+        <div style="background:var(--sky);border:1.3px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:6px;">
+          <strong style="font-size:12px;color:var(--navy);display:block;margin-bottom:5px;">📝 वैकल्पिक: फ़ोटो पर नाम व दिनांक (परीक्षा फ़ॉर्म हेतु)</strong>
+          <div class="grid-2">
+            <div class="field" style="margin-bottom:4px;"><label>नाम (खाली छोड़ने पर नहीं दिखेगा)</label><input type="text" id="stripNameInp" placeholder="जैसे: AARAV SHARMA" oninput="renderAll()"></div>
+            <div class="field" style="margin-bottom:4px;"><label>दिनांक (DOP)</label><input type="text" id="stripDateInp" placeholder="जैसे: 02-01-2027" oninput="renderAll()"></div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:11.6px;font-weight:800;margin-top:4px;">
+            <label style="cursor:pointer;"><input type="checkbox" id="chkBorder" checked onchange="renderAll()"> ⬛ पतला बॉर्डर</label>
+            <label style="cursor:pointer;"><input type="checkbox" id="chkCutMarks" checked onchange="renderAll()"> ✂️ कटिंग गाइड लाइन</label>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="button" class="btn btn-orange" style="flex:1;padding:10px;" onclick="downloadSheetPng()">⬇️ HD 300 DPI शीट डाउनलोड</button>
+          <button type="button" class="btn btn-navy" style="flex:1;padding:10px;" onclick="printPassportSheet()">🖨️ A4 प्रिंट करें</button>
+        </div>
+      </div>
+
+      <!-- Right Live Sheet Preview -->
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;font-weight:800;">
+          <span style="color:var(--navy);">📄 प्रिंट-रेडी शीट प्रीव्यू</span>
+          <span style="color:var(--green);" id="sheetMetaLbl">A4 (210×297 mm) • 12 पासपोर्ट फ़ोटो</span>
+        </div>
+        <div class="sheet-shell">
+          <canvas id="sheetCanvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <img id="printSheetImg" class="print-sheet-img" alt="Passport Photo Sheet">
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong> • A4 पासपोर्ट-साइज़ फ़ोटो शीट मेकर • 100% लोकल व निःशुल्क
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DPI = 300;
+const MM_TO_PX = DPI / 25.4;
+let loadedImg = null;
+
+function showToast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2600); }
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', d ? 'dark' : 'light'); } catch (e) {}
+  document.getElementById('themeBtn').textContent = d ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function(){ try { if (localStorage.getItem('gyanora_theme_v1') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️ लाइट'; } } catch (e) {} })();
+
+function handlePhotoUpload(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => { loadedImg = im; resetAdjustments(); showToast('✅ फ़ोटो लोड हो गई — ज़रूरत हो तो ज़ूम/क्रॉप सेट करें'); };
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+  ev.target.value = '';
+}
+
+function loadDemoPhoto(){
+  const c = document.createElement('canvas');
+  c.width = 500; c.height = 640;
+  const ctx = c.getContext('2d');
+  // Clean studio sky-blue passport backdrop
+  const g = ctx.createLinearGradient(0, 0, 0, 640);
+  g.addColorStop(0, '#DBEAFE'); g.addColorStop(1, '#BFDBFE');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 500, 640);
+  // Stylized student silhouette / blazer avatar
+  ctx.fillStyle = '#0F2B5B';
+  ctx.beginPath(); ctx.ellipse(250, 620, 210, 190, 0, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.beginPath(); ctx.moveTo(205, 445); ctx.lineTo(250, 520); ctx.lineTo(295, 445); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#FF6B00';
+  ctx.beginPath(); ctx.moveTo(242, 465); ctx.lineTo(258, 465); ctx.lineTo(264, 540); ctx.lineTo(250, 558); ctx.lineTo(236, 540); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#FDBA74';
+  ctx.fillRect(222, 390, 56, 65);
+  ctx.beginPath(); ctx.ellipse(250, 275, 102, 128, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#1E293B';
+  ctx.beginPath(); ctx.ellipse(250, 192, 104, 62, 0, Math.PI, 0); ctx.fill();
+  ctx.beginPath(); ctx.arc(212, 265, 9, 0, Math.PI * 2); ctx.arc(288, 265, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#9A3412'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(250, 315, 28, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+  ctx.fillStyle = '#0F2B5B'; ctx.font = 'bold 20px Arial'; ctx.textAlign = 'center';
+  ctx.fillText('DEMO STUDENT PHOTO', 250, 616);
+
+  const im = new Image();
+  im.onload = () => { loadedImg = im; resetAdjustments(); showToast('⚡ डेमो पासपोर्ट फ़ोटो लोड हो गई'); };
+  im.src = c.toDataURL('image/png');
+}
+
+function resetAdjustments(){
+  document.getElementById('rngZoom').value = 100;
+  document.getElementById('rngRot').value = 0;
+  document.getElementById('rngX').value = 0;
+  document.getElementById('rngY').value = 0;
+  document.getElementById('rngBri').value = 100;
+  document.getElementById('rngCon').value = 100;
+  renderAll();
+}
+
+function getPhotoSizeMm(){
+  const v = document.getElementById('sizePresetSel').value;
+  const [w, h] = v.split('x').map(Number);
+  return { wMm: w || 35, hMm: h || 45 };
+}
+
+function renderSinglePhotoCanvas(){
+  const { wMm, hMm } = getPhotoSizeMm();
+  const c = document.getElementById('singleCanvas');
+  c.width = Math.round(wMm * MM_TO_PX);
+  c.height = Math.round(hMm * MM_TO_PX);
+  c.style.aspectRatio = `${wMm} / ${hMm}`;
+  document.getElementById('photoDimInfo').textContent = `मानक साइज़: ${wMm}×${hMm} mm (${c.width}×${c.height} px @ 300 DPI)`;
+
+  const zoom = parseInt(document.getElementById('rngZoom').value, 10) / 100;
+  const rot = parseInt(document.getElementById('rngRot').value, 10) * Math.PI / 180;
+  const panX = parseInt(document.getElementById('rngX').value, 10) / 100;
+  const panY = parseInt(document.getElementById('rngY').value, 10) / 100;
+  const bri = parseInt(document.getElementById('rngBri').value, 10);
+  const con = parseInt(document.getElementById('rngCon').value, 10);
+  document.getElementById('lblZoom').textContent = Math.round(zoom * 100) + '%';
+  document.getElementById('lblRot').textContent = document.getElementById('rngRot').value + '°';
+  document.getElementById('lblBri').textContent = bri + '%';
+  document.getElementById('lblCon').textContent = con + '%';
+
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  const nameTxt = document.getElementById('stripNameInp').value.trim();
+  const dateTxt = document.getElementById('stripDateInp').value.trim();
+  const hasStrip = Boolean(nameTxt || dateTxt);
+  const stripH = hasStrip ? Math.round(c.height * (nameTxt && dateTxt ? 0.16 : 0.11)) : 0;
+  const photoH = c.height - stripH;
+
+  if (loadedImg) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, c.width, photoH);
+    ctx.clip();
+    ctx.filter = `brightness(${bri}%) contrast(${con}%)`;
+
+    const baseScale = Math.max(c.width / loadedImg.width, photoH / loadedImg.height);
+    const drawW = loadedImg.width * baseScale * zoom;
+    const drawH = loadedImg.height * baseScale * zoom;
+    ctx.translate(c.width / 2 + panX * c.width, photoH / 2 + panY * photoH);
+    ctx.rotate(rot);
+    ctx.drawImage(loadedImg, -drawW / 2, -drawH / 2, drawW, drawH);
+    ctx.restore();
+  }
+
+  if (hasStrip) {
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, photoH, c.width, stripH);
+    ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, photoH); ctx.lineTo(c.width, photoH); ctx.stroke();
+    ctx.fillStyle = '#0F172A'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (nameTxt && dateTxt) {
+      ctx.font = `bold ${Math.round(c.width * 0.075)}px Arial, sans-serif`;
+      ctx.fillText(nameTxt, c.width / 2, photoH + stripH * 0.34, c.width - 14);
+      ctx.font = `bold ${Math.round(c.width * 0.068)}px Arial, sans-serif`;
+      ctx.fillText('DOP: ' + dateTxt, c.width / 2, photoH + stripH * 0.72, c.width - 14);
+    } else {
+      ctx.font = `bold ${Math.round(c.width * 0.078)}px Arial, sans-serif`;
+      ctx.fillText(nameTxt || ('DOP: ' + dateTxt), c.width / 2, photoH + stripH * 0.52, c.width - 14);
+    }
+  }
+
+  if (document.getElementById('chkBorder').checked) {
+    ctx.strokeStyle = '#1E293B';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, c.width - 4, c.height - 4);
+  }
+  return c;
+}
+
+function renderAll(){
+  const single = renderSinglePhotoCanvas();
+  const { wMm, hMm } = getPhotoSizeMm();
+  const preset = document.getElementById('countPresetSel').value;
+  const is4x6 = preset.startsWith('4x6');
+  const targetCount = parseInt(preset.split('_')[1], 10) || 12;
+
+  const paperW = is4x6 ? 152.4 : 210; // 6x4 landscape or A4 portrait
+  const paperH = is4x6 ? 101.6 : 297;
+  const sheet = document.getElementById('sheetCanvas');
+  // Render sheet at 150 DPI on screen/PNG (1240x1754 for A4 — super sharp & fast on mobile!)
+  const S_DPI = 200;
+  const k = S_DPI / 25.4;
+  sheet.width = Math.round(paperW * k);
+  sheet.height = Math.round(paperH * k);
+  const ctx = sheet.getContext('2d');
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, sheet.width, sheet.height);
+
+  const marginMm = is4x6 ? 4 : 8;
+  const gapMm = is4x6 ? 2.5 : 3.5;
+  const maxCols = Math.max(1, Math.floor((paperW - marginMm * 2 + gapMm) / (wMm + gapMm)));
+  const maxRows = Math.max(1, Math.floor((paperH - marginMm * 2 + gapMm) / (hMm + gapMm)));
+  const actualCount = Math.min(targetCount, maxCols * maxRows);
+  const usedCols = Math.min(maxCols, actualCount);
+  const usedRows = Math.ceil(actualCount / usedCols);
+
+  const totalGridW = usedCols * wMm + (usedCols - 1) * gapMm;
+  const startXMm = (paperW - totalGridW) / 2;
+  const startYMm = marginMm + (is4x6 ? 0 : 4);
+
+  const pw = wMm * k, ph = hMm * k;
+  const showCut = document.getElementById('chkCutMarks').checked;
+
+  let drawn = 0;
+  for (let r = 0; r < usedRows && drawn < actualCount; r++) {
+    for (let c = 0; c < usedCols && drawn < actualCount; c++) {
+      const x = (startXMm + c * (wMm + gapMm)) * k;
+      const y = (startYMm + r * (hMm + gapMm)) * k;
+      ctx.drawImage(single, x, y, pw, ph);
+      if (showCut) {
+        ctx.save();
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 6]);
+        ctx.strokeRect(x - gapMm * k * 0.45, y - gapMm * k * 0.45, pw + gapMm * k * 0.9, ph + gapMm * k * 0.9);
+        ctx.restore();
+      }
+      drawn++;
+    }
+  }
+
+  // Subtle bottom print label on A4
+  if (!is4x6) {
+    ctx.fillStyle = '#94A3B8';
+    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Gyanora Passport Photo Sheet • ${actualCount} Photos (${wMm}x${hMm} mm) • Print at 100% / Actual Size`, sheet.width / 2, sheet.height - 26);
+  }
+  document.getElementById('sheetMetaLbl').textContent = `${is4x6 ? '4×6 इंच पेपर' : 'A4 (210×297 mm)'} • ${actualCount} पासपोर्ट फ़ोटो (${usedCols}×${usedRows})`;
+}
+
+function downloadSheetPng(){
+  const a = document.createElement('a');
+  a.href = document.getElementById('sheetCanvas').toDataURL('image/png');
+  a.download = `Gyanora-Passport-Sheet-${document.getElementById('countPresetSel').value}.png`;
+  a.click();
+  showToast('⬇️ HD पासपोर्ट फ़ोटो शीट PNG डाउनलोड हो गई ✓');
+}
+
+function downloadSinglePhotoPng(){
+  const a = document.createElement('a');
+  a.href = document.getElementById('singleCanvas').toDataURL('image/png');
+  a.download = `Gyanora-Passport-Single-${document.getElementById('sizePresetSel').value}.png`;
+  a.click();
+  showToast('⬇️ सिंगल पासपोर्ट फ़ोटो PNG डाउनलोड हो गई ✓');
+}
+
+function printPassportSheet(){
+  const img = document.getElementById('printSheetImg');
+  img.src = document.getElementById('sheetCanvas').toDataURL('image/png');
+  img.onload = () => setTimeout(() => window.print(), 100);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadDemoPhoto();
+});
+</script>
+</body>
+</html>

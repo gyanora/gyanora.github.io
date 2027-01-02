@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/typing-speed-test.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/typing-speed-test.png">
+<link rel="apple-touch-icon" href="./icons/typing-speed-test.png">
+<title>हिन्दी-अंग्रेज़ी टाइपिंग स्पीड टेस्ट (Mangal / Kruti Dev) | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="../gyanora-core.js"></script>
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--red:#DC2626;--amber:#B45309;--shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 62%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;}
+.topbar-in{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:42px;height:42px;border-radius:11px;background:var(--orange);display:grid;place-items:center;font-size:21px;flex-shrink:0;border:2px solid #FDE047;}
+.brand h1{margin:0;font-size:16.2px;font-weight:800;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.4px;font-weight:800;cursor:pointer;transition:.14s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn-orange{background:var(--orange);color:#fff;}.btn-navy{background:var(--navy);color:#fff;}.btn-blue{background:var(--blue);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.32);}.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:5px 10px;font-size:11.5px;}
+
+main{max-width:1200px;width:100%;margin:auto;padding:14px 14px 48px;flex:1;}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 10px;font-size:15.2px;color:var(--navy);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.5px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+body.dark .field label{color:#CBD5E1;}
+.field input,.field select{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:12.6px;font-weight:700;outline:none;}
+
+.kpi-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:12px;}
+.kpi{background:var(--sky);border:1.5px solid var(--line);border-radius:11px;padding:9px 8px;text-align:center;}
+.kpi small{display:block;font-size:11px;color:var(--muted);font-weight:800;}
+.kpi strong{font-size:21px;color:var(--navy);font-weight:900;}
+body.dark .kpi strong{color:#FDE68A;}
+.kpi.timer-kpi{background:#0F2B5B;border-color:var(--orange);}
+.kpi.timer-kpi small{color:#FDE68A;}.kpi.timer-kpi strong{color:#FFFFFF;}
+
+.passage-box{background:var(--bg);border:2px solid var(--navy);border-radius:12px;padding:15px 17px;font-size:19px;line-height:1.95;max-height:210px;overflow-y:auto;user-select:none;margin-bottom:10px;letter-spacing:.2px;}
+.w-tok{display:inline-block;padding:0 3px;border-radius:5px;margin-right:4px;}
+.w-cur{background:#FEF08A;color:#0F172A;border-bottom:3px solid var(--orange);font-weight:800;}
+.w-ok{color:#15803D;background:#DCFCE7;}
+.w-err{color:#DC2626;background:#FEE2E2;text-decoration:underline;}
+
+.kruti-hint-bar{background:#FFF7ED;border:1.4px solid #FB923C;border-left:5px solid var(--orange);border-radius:10px;padding:7px 12px;margin-bottom:10px;font-size:12.6px;font-weight:800;color:#7C2D12;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .kruti-hint-bar{background:#2D1A09;color:#FDE68A;}
+
+.type-area{width:100%;min-height:92px;padding:12px 14px;border:2px solid var(--orange);border-radius:12px;background:var(--card);color:var(--ink);font-family:inherit;font-size:18px;font-weight:700;outline:none;resize:vertical;}
+.type-area:focus{box-shadow:0 0 0 3px rgba(255,107,0,.22);}
+
+.kmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:5px;margin-top:8px;}
+.km-cell{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:4px 6px;text-align:center;font-size:12px;font-weight:800;}
+.km-cell span{color:var(--orange);font-family:monospace;font-size:12.5px;}
+
+table{width:100%;border-collapse:collapse;font-size:12.2px;}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center;}
+th{background:var(--navy);color:#fff;}
+
+/* Printable Certificate */
+.cert-print{display:none;border:6px double #0F2B5B;border-radius:8px;padding:20px 26px;text-align:center;background:#fff;color:#0F172A;}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:13px;border-top:3px solid var(--orange);font-size:12px;}
+
+@media(max-width:780px){.grid-4,.kpi-bar{grid-template-columns:repeat(2,1fr);}}
+@media print{
+  @page{size:A4 landscape;margin:10mm;}
+  .no-print,.topbar,footer{display:none !important;}
+  body{background:#fff !important;}
+  main{max-width:100% !important;padding:0 !important;}
+  .card{display:none !important;}
+  .cert-print{display:block !important;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">⌨️</div>
+      <div>
+        <h1>हिन्दी-अंग्रेज़ी टाइपिंग स्पीड टेस्ट (Mangal / Kruti Dev)</h1>
+        <small>LDC, IA, पटवारी व विद्यार्थियों हेतु ऑफ़लाइन WPM, Net WPM, Accuracy टेस्ट एवं प्रमाण-पत्र</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="printTypingCert()">🖨️ स्कोर प्रमाण-पत्र</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card no-print">
+    <h2>
+      <span>⚙️ टाइपिंग परीक्षा सेटअप</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-navy btn-sm" onclick="resetTypingTest()">🔄 नया टेस्ट शुरू</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleKeyChart()">🗺️ Kruti Dev / Inscript कुंजी चार्ट</button>
+      </div>
+    </h2>
+    <div class="grid-4">
+      <div class="field">
+        <label>भाषा एवं फ़ॉन्ट मोड</label>
+        <select id="modeSel" onchange="onModeOrPassageChange()">
+          <option value="english">🔤 English Typing (LDC / SSC / IA)</option>
+          <option value="mangal" selected>🇮🇳 हिन्दी यूनिकोड (Mangal / Gboard)</option>
+          <option value="krutidev">🏛️ Kruti Dev 010 (Remington अभ्यास)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>अभ्यास अनुच्छेद (Passage)</label>
+        <select id="passageSel" onchange="onModeOrPassageChange()"></select>
+      </div>
+      <div class="field">
+        <label>परीक्षा समय (Timer)</label>
+        <select id="timeSel" onchange="resetTypingTest()">
+          <option value="60">1 मिनट (क्विक चेक)</option>
+          <option value="120" selected>2 मिनट (अभ्यास)</option>
+          <option value="300">5 मिनट (टेस्ट)</option>
+          <option value="600">10 मिनट (LDC / पटवारी पैटर्न)</option>
+          <option value="900">15 मिनट (पूर्ण परीक्षा)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>परीक्षार्थी का नाम (सर्टिफिकेट हेतु)</label>
+        <input type="text" id="candNameInp" placeholder="जैसे: रोहित मीणा">
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:12.4px;font-weight:800;">
+      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;"><input type="checkbox" id="chkLockBackspace"> 🔒 Backspace लॉक (Exam Mode)</label>
+      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;" id="krutiAutoMapLbl"><input type="checkbox" id="chkKrutiAuto" checked onchange="updateHintBar()"> ⌨️ ऑटो Remington Kruti Dev टाइपिंग (बिना फ़ॉन्ट इंस्टॉल किए अंग्रेजी कीबोर्ड से हिन्दी टाइप करें)</label>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <div class="kpi-bar">
+      <div class="kpi timer-kpi"><small>⏱️ शेष समय</small><strong id="kpiTimer">02:00</strong></div>
+      <div class="kpi"><small>🚀 Net WPM</small><strong id="kpiNetWpm" style="color:#15803D;">0</strong></div>
+      <div class="kpi"><small>⚡ Gross WPM</small><strong id="kpiGrossWpm">0</strong></div>
+      <div class="kpi"><small>🎯 सटीकता (Accuracy)</small><strong id="kpiAcc">100%</strong></div>
+      <div class="kpi"><small>❌ त्रुटियाँ / शब्द</small><strong id="kpiErrs">0 / 0</strong></div>
+    </div>
+
+    <div class="kruti-hint-bar" id="krutiHintBar">
+      <span id="krutiWordHint">💡 वर्तमान शब्द कुंजी संकेत: —</span>
+      <span style="font-size:11.4px;">(Space दबाने पर अगला शब्द आगे बढ़ेगा)</span>
+    </div>
+
+    <div class="passage-box" id="passageBox"></div>
+
+    <textarea id="typingInput" class="type-area" placeholder="यहाँ टाइप करना शुरू करें — पहली कुंजी दबाते ही टाइमर अपने-आप चालू हो जाएगा..." spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:9px;">
+      <span style="font-size:12px;color:var(--muted);font-weight:700;" id="statusNote">💡 टिप: प्रत्येक शब्द के बाद Space दबाएँ। समय पूरा होने पर या "टेस्ट समाप्त करें" दबाकर परिणाम देखें।</span>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-green btn-sm" onclick="finishTypingTest()">🏁 टेस्ट समाप्त कर परिणाम सेव करें</button>
+        <button type="button" class="btn btn-orange btn-sm" onclick="printTypingCert()">🖨️ स्कोर प्रमाण-पत्र प्रिंट</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEYBOARD REFERENCE CHART -->
+  <div class="card no-print" id="keyChartCard" style="display:none;">
+    <h2>
+      <span>🗺️ Kruti Dev 010 (Remington) प्रमुख कुंजी संदर्भ चार्ट</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="toggleKeyChart()">✕ बंद करें</button>
+    </h2>
+    <div class="kmap-grid" id="krutiChartGrid"></div>
+  </div>
+
+  <!-- HISTORY LOG -->
+  <div class="card no-print">
+    <h2>
+      <span>📊 आपका टाइपिंग प्रगति इतिहास (Local History)</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="clearHistory()">🧹 इतिहास साफ़</button>
+    </h2>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>दिनांक/समय</th><th>परीक्षार्थी</th><th>मोड</th><th>समय</th><th>Net WPM</th><th>Gross WPM</th><th>सटीकता</th><th>सही / गलत शब्द</th></tr></thead>
+        <tbody id="histTableBody"><tr><td colspan="8" style="color:var(--muted);padding:12px;">अभी कोई टेस्ट रिकॉर्ड नहीं है।</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PRINTABLE A4 CERTIFICATE -->
+  <div class="cert-print" id="certPrintArea">
+    <div style="font-size:13px;font-weight:800;color:#FF6B00;letter-spacing:1px;">GYANORA DIGITAL EDUCATION PORTAL • RAJASTHAN</div>
+    <h1 style="margin:6px 0;font-size:28px;color:#0F2B5B;">टाईपिंग गति एवं सटीकता प्रदर्शन प्रमाण-पत्र</h1>
+    <div style="font-size:14px;color:#475569;font-weight:700;margin-bottom:14px;">(Typing Speed &amp; Accuracy Performance Certificate)</div>
+    <p style="font-size:17px;margin:10px 0;">यह प्रमाणित किया जाता है कि <strong id="certName" style="font-size:21px;color:#0F2B5B;border-bottom:2px solid #FF6B00;padding:0 10px;">परीक्षार्थी</strong> ने</p>
+    <p style="font-size:15px;margin:6px 0;"><strong id="certMode">हिन्दी यूनिकोड (Mangal)</strong> माध्यम में ऑनलाइन/ऑफ़लाइन टाइपिंग परीक्षण पूर्ण किया, जिसका विवरण निम्नानुसार है:</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0;">
+      <div style="border:2px solid #0F2B5B;border-radius:10px;padding:10px;"><div style="font-size:12px;color:#64748B;font-weight:700;">शुद्ध गति (Net WPM)</div><div id="certNet" style="font-size:26px;font-weight:900;color:#15803D;">0 WPM</div></div>
+      <div style="border:2px solid #0F2B5B;border-radius:10px;padding:10px;"><div style="font-size:12px;color:#64748B;font-weight:700;">सकल गति (Gross WPM)</div><div id="certGross" style="font-size:26px;font-weight:900;color:#0F2B5B;">0 WPM</div></div>
+      <div style="border:2px solid #0F2B5B;border-radius:10px;padding:10px;"><div style="font-size:12px;color:#64748B;font-weight:700;">सटीकता (Accuracy)</div><div id="certAcc" style="font-size:26px;font-weight:900;color:#FF6B00;">0%</div></div>
+      <div style="border:2px solid #0F2B5B;border-radius:10px;padding:10px;"><div style="font-size:12px;color:#64748B;font-weight:700;">अवधि / दिनांक</div><div id="certDate" style="font-size:14px;font-weight:800;color:#0F2B5B;margin-top:6px;">—</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:26px;font-size:13px;font-weight:700;color:#334155;">
+      <span>पोर्टल: https://gyanora.github.io</span>
+      <span>स्वतः जनरेटेड अभ्यास प्रमाण-पत्र (Gyanora Typing Studio)</span>
+    </div>
+  </div>
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong> • हिन्दी-अंग्रेज़ी टाइपिंग स्पीड टेस्ट (Mangal / Kruti Dev 010) • 100% ऑफ़लाइन
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_TYPING = 'gyanora_typing_hist_v1';
+
+const PASSAGES = {
+  english: [
+    { title:'Rajasthan Education & Digital Schools', text:'Education is the foundation of a progressive society. Across Rajasthan, government schools are adopting modern digital tools to make classroom teaching and administration faster, transparent, and student friendly. Teachers prepare question papers, attendance registers, and board revision exercises with great dedication every day. Regular typing practice improves office efficiency, reduces clerical errors, and builds confidence for competitive examinations like LDC, Informatics Assistant, and Patwari.' },
+    { title:'Office Correspondence & Governance', text:'Efficient office communication depends on clarity, accuracy, and timely action. When drafting official circulars, sanction orders, or monthly progress reports, a clerk must verify all dates, reference numbers, and numerical totals carefully. Modern e-governance portals require rapid and error-free keyboard skills in both English and Hindi so that citizens and students receive seamless public services without unnecessary delay.' },
+    { title:'Science, Solar Energy & Environment', text:'Renewable energy plays a vital role in protecting our environment and reducing electricity costs for households and schools. Solar panels convert abundant sunlight into clean electrical power, making desert regions like western Rajasthan ideal leaders in green energy. Planting native trees, conserving rainwater, and avoiding single-use plastic are simple habits that every student can practice daily.' }
+  ],
+  mangal: [
+    { title:'राजस्थान की शिक्षा एवं डिजिटल विद्यालय', text:'शिक्षा किसी भी समाज और राष्ट्र की प्रगति का सबसे मजबूत आधार होती है। राजस्थान के राजकीय विद्यालयों में आज आधुनिक डिजिटल तकनीक का उपयोग शिक्षण और कार्यालय प्रबंधन को सरल तथा पारदर्शी बना रहा है। नियमित अभ्यास और अनुशासन से विद्यार्थी न केवल बोर्ड परीक्षाओं में उत्कृष्ट परिणाम प्राप्त करते हैं बल्कि भविष्य की प्रतियोगी परीक्षाओं के लिए भी स्वयं को तैयार करते हैं। समय का सदुपयोग ही सफलता की सबसे बड़ी कुंजी है।' },
+    { title:'पर्यावरण संरक्षण एवं जल संचयन', text:'हमारा पर्यावरण हमारे जीवन का आधार है। स्वच्छ हवा, शुद्ध जल और हरे-भरे वृक्षों के बिना स्वस्थ जीवन की कल्पना नहीं की जा सकती। राजस्थान जैसे मरुस्थलीय प्रदेश में वर्षा जल का संचयन और वृक्षारोपण अत्यंत आवश्यक है। प्रत्येक विद्यार्थी को अपने विद्यालय और घर के आसपास कम से कम एक पौधा लगाकर उसकी देखभाल करनी चाहिए ताकि आने वाली पीढ़ियों को स्वच्छ और सुंदर धरती मिल सके।' },
+    { title:'कार्यालय प्रशासन एवं टाइपिंग दक्षता', text:'राजकीय कार्यालयों में समयबद्ध कार्य संपादन के लिए हिन्दी एवं अंग्रेजी टाइपिंग की शुद्धता और गति अत्यंत महत्वपूर्ण है। लिपिक, सूचना सहायक और पटवारी जैसी प्रतियोगी परीक्षाओं में अभ्यर्थियों का मूल्यांकन उनकी शुद्ध टाइपिंग गति और सटीकता के आधार पर किया जाता है। प्रतिदिन पंद्रह मिनट का एकाग्र अभ्यास आपकी गति को चालीस शब्द प्रति मिनट से अधिक पहुँचा सकता है।' }
+  ],
+  krutidev: [
+    { title:'सरल अभ्यास (क, म, न, र, स, ह शब्द)', text:'कमल नगर चल मन कर घर पर रह अब जल भर कर रख नल पर मत चल सफर सरल कर हर पल सच कह सब जन एक बन कर रह करम कर फल मत देख समय पर काम कर अपना नाम अमर कर' },
+    { title:'राजस्थान लिपिक (LDC) परीक्षा अनुच्छेद', text:'राजस्थान भारत का एक महान और गौरवशाली राज्य है। यहाँ की संस्कृति, लोक कला और परंपरा पूरे देश में प्रसिद्ध है। शिक्षा के क्षेत्र में नए प्रयासों से छात्र और शिक्षक निरंतर आगे बढ़ रहे हैं। नियमित अभ्यास से टाइपिंग की गति और शुद्धता दोनों में बड़ा सुधार आता है।' },
+    { title:'विद्यालय व कार्यालय व्यवहारिक शब्द', text:'राजकीय उच्च प्राथमिक विद्यालय में सभी छात्र समय पर उपस्थित होकर प्रार्थना सभा में भाग लेते हैं। शिक्षक अपने कर्तव्य का पालन निष्ठा के साथ करते हैं। कार्यालय के आदेश और पत्र स्पष्ट भाषा में तैयार किए जाते हैं।' }
+  ]
+};
+
+// Authentic Remington Kruti Dev 010 Key-to-Unicode Mapper (for practicing Kruti Dev on standard English keyboards without installing font!)
+const KRUTI_KEY_MAP = {
+  'd':'क', 'D':'क्', 'k':'ा', 'K':'ज्ञ', 'f':'ि', 'F':'थ्', 'h':'ी', 'H':'भ्',
+  'q':'ु', 'Q':'फ', 'w':'ू', 'W':'ॅ', 's':'े', 'S':'ै', 'a':'ं', 'A':'।',
+  'e':'म', 'E':'म्', 'r':'त', 'R':'त्', 't':'ज', 'T':'ज्', 'y':'ल', 'Y':'ल्',
+  'u':'न', 'U':'न्', 'i':'प', 'I':'प्', 'o':'व', 'O':'व्', 'p':'च', 'P':'च्',
+  'g':'ह', 'G':'ळ', 'j':'र', 'J':'श्र', 'l':'स', 'L':'स्', ';':'य', ':':'रू',
+  'z':'्र', 'x':'ग', 'X':'ग्', 'c':'ब', 'C':'ब्', 'v':'अ', 'V':'ट',
+  'b':'इ', 'B':'ठ', 'n':'द', 'N':'छ', 'm':'उ', 'M':'ड', ',':'ए', '<':'ढ',
+  '.':'ण', '>':'झ', '/':'ध', '?':'घ', '[':'ख', '{':'क्ष', ']':',', '}':'द्व',
+  '`':'ृ', '~':'्', "'":'श', '"':'ष'
+};
+// Reverse lookup for Kruti Dev live key hint
+const CHAR_TO_KRUTI_HINT = {};
+Object.entries(KRUTI_KEY_MAP).forEach(([k, v]) => { if (!CHAR_TO_KRUTI_HINT[v]) CHAR_TO_KRUTI_HINT[v] = k; });
+
+let words = [];
+let wordStates = []; // 'ok' | 'err' | null
+let curWordIdx = 0;
+let started = false;
+let finished = false;
+let timerInt = null;
+let totalSecs = 120;
+let remSecs = 120;
+let totalKeystrokes = 0;
+let historyList = [];
+let lastResult = { net:0, gross:0, acc:100, ok:0, err:0, mode:'हिन्दी यूनिकोड (Mangal)', date:'—' };
+
+function safe(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showToast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 2600); }
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', d ? 'dark' : 'light'); } catch (e) {}
+  document.getElementById('themeBtn').textContent = d ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function(){ try { if (localStorage.getItem('gyanora_theme_v1') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️ लाइट'; } } catch (e) {} })();
+
+function populatePassageDropdown(){
+  const mode = document.getElementById('modeSel').value;
+  const sel = document.getElementById('passageSel');
+  const list = PASSAGES[mode] || PASSAGES.english;
+  sel.innerHTML = list.map((p, i) => `<option value="${i}">${safe(p.title)}</option>`).join('');
+  document.getElementById('krutiAutoMapLbl').style.display = (mode === 'krutidev') ? 'inline-flex' : 'none';
+}
+
+function onModeOrPassageChange(){
+  const sel = document.getElementById('passageSel');
+  const mode = document.getElementById('modeSel').value;
+  if (!sel.options.length || sel.dataset.mode !== mode) {
+    populatePassageDropdown();
+    sel.dataset.mode = mode;
+  }
+  resetTypingTest();
+}
+
+function resetTypingTest(){
+  clearInterval(timerInt);
+  started = false; finished = false;
+  totalSecs = parseInt(document.getElementById('timeSel').value, 10) || 120;
+  remSecs = totalSecs;
+  totalKeystrokes = 0;
+  curWordIdx = 0;
+
+  const mode = document.getElementById('modeSel').value;
+  const pIdx = parseInt(document.getElementById('passageSel').value, 10) || 0;
+  const baseText = (PASSAGES[mode] && PASSAGES[mode][pIdx] ? PASSAGES[mode][pIdx].text : PASSAGES.english[0].text);
+  // Repeat passage smoothly for longer 10/15-min tests
+  const fullText = totalSecs >= 300 ? (baseText + ' ' + baseText + ' ' + baseText) : (baseText + ' ' + baseText);
+  words = fullText.trim().split(/\s+/);
+  wordStates = new Array(words.length).fill(null);
+
+  const inp = document.getElementById('typingInput');
+  inp.value = '';
+  inp.disabled = false;
+  updateTimerDisplay();
+  renderPassage();
+  updateMetrics();
+  updateHintBar();
+}
+
+function renderPassage(){
+  const box = document.getElementById('passageBox');
+  box.innerHTML = words.map((w, i) => {
+    const cls = i === curWordIdx ? 'w-cur' : (wordStates[i] === 'ok' ? 'w-ok' : (wordStates[i] === 'err' ? 'w-err' : ''));
+    return `<span class="w-tok ${cls}" id="wt_${i}">${safe(w)}</span>`;
+  }).join(' ');
+  const curEl = document.getElementById('wt_' + curWordIdx);
+  if (curEl) curEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function updateHintBar(){
+  const mode = document.getElementById('modeSel').value;
+  const bar = document.getElementById('krutiHintBar');
+  if (mode !== 'krutidev') { bar.style.display = 'none'; return; }
+  bar.style.display = 'flex';
+  const curW = words[curWordIdx] || '';
+  const hints = Array.from(curW).map(ch => CHAR_TO_KRUTI_HINT[ch] ? `${ch}[${CHAR_TO_KRUTI_HINT[ch]}]` : ch).join(' ');
+  document.getElementById('krutiWordHint').textContent = `💡 Kruti Dev कुंजी संकेत (${curW}): ${hints}`;
+}
+
+function updateTimerDisplay(){
+  const m = String(Math.floor(remSecs / 60)).padStart(2, '0');
+  const s = String(remSecs % 60).padStart(2, '0');
+  document.getElementById('kpiTimer').textContent = `${m}:${s}`;
+}
+
+function startTimerIfNeeded(){
+  if (started || finished) return;
+  started = true;
+  timerInt = setInterval(() => {
+    remSecs--;
+    updateTimerDisplay();
+    updateMetrics();
+    if (remSecs <= 0) finishTypingTest();
+  }, 1000);
+}
+
+function updateMetrics(){
+  const elapsedMin = Math.max(1 / 60, (totalSecs - remSecs) / 60);
+  const okCount = wordStates.filter(s => s === 'ok').length;
+  const errCount = wordStates.filter(s => s === 'err').length;
+  const attempted = okCount + errCount;
+  const grossWpm = started ? Math.round((totalKeystrokes / 5) / elapsedMin) : 0;
+  const netWpm = started ? Math.max(0, Math.round(grossWpm - (errCount / elapsedMin))) : 0;
+  const acc = attempted > 0 ? Math.round((okCount / attempted) * 100) : 100;
+
+  document.getElementById('kpiNetWpm').textContent = String(netWpm);
+  document.getElementById('kpiGrossWpm').textContent = String(grossWpm);
+  document.getElementById('kpiAcc').textContent = acc + '%';
+  document.getElementById('kpiErrs').textContent = `${errCount} / ${attempted}`;
+  return { netWpm, grossWpm, acc, okCount, errCount, attempted };
+}
+
+function finishTypingTest(){
+  if (finished) return;
+  clearInterval(timerInt);
+  finished = true;
+  document.getElementById('typingInput').disabled = true;
+  const st = updateMetrics();
+  const modeTxt = document.getElementById('modeSel').selectedOptions[0].textContent;
+  const cand = document.getElementById('candNameInp').value.trim() || 'विद्यार्थी / अभ्यर्थी';
+  const nowStr = new Date().toLocaleString('en-IN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  const durMin = Math.round(totalSecs / 60) + ' मिनट';
+
+  lastResult = { net: st.netWpm, gross: st.grossWpm, acc: st.acc, ok: st.okCount, err: st.errCount, mode: modeTxt, date: `${durMin} | ${nowStr}`, cand };
+  historyList.unshift({ date: nowStr, cand, mode: modeTxt, dur: durMin, net: st.netWpm, gross: st.grossWpm, acc: st.acc, ok: st.okCount, err: st.errCount });
+  historyList = historyList.slice(0, 25);
+  try { localStorage.setItem(LS_TYPING, JSON.stringify(historyList)); } catch (e) {}
+  renderHistory();
+  showToast(`🏁 टेस्ट समाप्त! Net Speed: ${st.netWpm} WPM • Accuracy: ${st.acc}%`);
+}
+
+function renderHistory(){
+  const tb = document.getElementById('histTableBody');
+  if (!historyList.length) {
+    tb.innerHTML = '<tr><td colspan="8" style="color:var(--muted);padding:12px;">अभी कोई टेस्ट रिकॉर्ड नहीं है।</td></tr>';
+    return;
+  }
+  tb.innerHTML = historyList.map(r => `<tr>
+    <td>${safe(r.date)}</td>
+    <td><strong>${safe(r.cand)}</strong></td>
+    <td>${safe(r.mode)}</td>
+    <td>${safe(r.dur)}</td>
+    <td style="color:#15803D;font-weight:900;">${r.net} WPM</td>
+    <td>${r.gross} WPM</td>
+    <td><strong>${r.acc}%</strong></td>
+    <td>${r.ok} / ${r.err}</td>
+  </tr>`).join('');
+}
+
+function clearHistory(){
+  historyList = [];
+  try { localStorage.removeItem(LS_TYPING); } catch (e) {}
+  renderHistory();
+  showToast('🧹 इतिहास साफ़ हो गया');
+}
+
+function printTypingCert(){
+  const cand = document.getElementById('candNameInp').value.trim() || lastResult.cand || 'अभ्यर्थी';
+  document.getElementById('certName').textContent = cand;
+  document.getElementById('certMode').textContent = lastResult.mode || document.getElementById('modeSel').selectedOptions[0].textContent;
+  document.getElementById('certNet').textContent = `${lastResult.net} WPM`;
+  document.getElementById('certGross').textContent = `${lastResult.gross} WPM`;
+  document.getElementById('certAcc').textContent = `${lastResult.acc}%`;
+  document.getElementById('certDate').textContent = lastResult.date !== '—' ? lastResult.date : new Date().toLocaleDateString('en-IN');
+  window.print();
+}
+
+function toggleKeyChart(){
+  const c = document.getElementById('keyChartCard');
+  c.style.display = (c.style.display === 'none') ? 'block' : 'none';
+}
+
+function renderKrutiChart(){
+  const entries = Object.entries(KRUTI_KEY_MAP);
+  document.getElementById('krutiChartGrid').innerHTML = entries.map(([k, v]) => `<div class="km-cell"><span>${safe(k)}</span> → ${safe(v)}</div>`).join('');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const raw = localStorage.getItem(LS_TYPING);
+    if (raw) historyList = JSON.parse(raw) || [];
+  } catch (e) {}
+  populatePassageDropdown();
+  document.getElementById('passageSel').dataset.mode = document.getElementById('modeSel').value;
+  renderKrutiChart();
+  renderHistory();
+  resetTypingTest();
+
+  const inp = document.getElementById('typingInput');
+  inp.addEventListener('keydown', e => {
+    if (finished) return;
+    if (e.key === 'Backspace' && document.getElementById('chkLockBackspace').checked) {
+      e.preventDefault();
+      showToast('🔒 Exam Mode में Backspace लॉक है');
+      return;
+    }
+    const mode = document.getElementById('modeSel').value;
+    if (mode === 'krutidev' && document.getElementById('chkKrutiAuto').checked && !e.ctrlKey && !e.altKey && !e.metaKey && e.key.length === 1 && KRUTI_KEY_MAP[e.key]) {
+      e.preventDefault();
+      startTimerIfNeeded();
+      totalKeystrokes++;
+      const mapped = KRUTI_KEY_MAP[e.key];
+      const stPos = inp.selectionStart;
+      inp.value = inp.value.slice(0, stPos) + mapped + inp.value.slice(inp.selectionEnd);
+      inp.selectionStart = inp.selectionEnd = stPos + mapped.length;
+      updateMetrics();
+    }
+  });
+
+  inp.addEventListener('input', () => {
+    if (finished) return;
+    startTimerIfNeeded();
+    totalKeystrokes++;
+    const val = inp.value;
+    if (val.endsWith(' ') || val.endsWith('\n')) {
+      const typed = val.trim();
+      if (typed.length > 0 && curWordIdx < words.length) {
+        wordStates[curWordIdx] = (typed === words[curWordIdx]) ? 'ok' : 'err';
+        curWordIdx++;
+        inp.value = '';
+        if (curWordIdx >= words.length) { finishTypingTest(); return; }
+        renderPassage();
+        updateHintBar();
+      } else {
+        inp.value = '';
+      }
+    }
+    updateMetrics();
+  });
+});
+</script>
+</body>
+</html>
