@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "02 जनवरी 2027, 11:38 AM IST",
+    "lastUpdated": "02 जनवरी 2027, 12:00 PM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -31,7 +31,7 @@
       },
       {
         "icon": "🌙",
-        "text": "नया उर्दू बोर्ड पेपर टूल लाइव: RBSE कक्षा 10वीं (जान पहचान • कोड 72) — अब्दुल कयूम सर के 177 नस्त्र, नज़्म व क़वायद प्रश्नों से रैंडम 80-अंक पेपर व क्विज़ बनाएँ!",
+        "text": "नया उर्दू बोर्ड पेपर टूल लाइव: RBSE कक्षा 10वीं (जान पहचान • कोड 72) — अब्दुल कय्यूम सर के 177 नस्त्र, नज़्म व क़वायद प्रश्नों से रैंडम 80-अंक पेपर व क्विज़ बनाएँ!",
         "url": "./tools/rbse-10th-board-papers.html?sub=urdu"
       },
       {
@@ -55,7 +55,7 @@
         "url": "#tools"
       }
     ],
-    "dataVersion": 2027010235,
+    "dataVersion": 2027010240,
     "homeInitialCount": 12
   },
   "tools": [
@@ -110,7 +110,7 @@
       "id": "rbse-10th-board-papers",
       "icon": "📘",
       "title": "RBSE कक्षा 10वीं बोर्ड पेपर — PARAKH (हिन्दी + English + उर्दू)",
-      "description": "RBSE PARAKH 2026-27 (80 अंक) — हिन्दी + English Medium + उर्दू (जान पहचान • कयूम सर के 177 नस्त्र/नज़्म/क़वायद प्रश्न बैंक सहित) रैंडम पेपर व क्विज़!",
+      "description": "RBSE PARAKH 2026-27 (80 अंक) — हिन्दी + English Medium + उर्दू (जान पहचान • अब्दुल कय्यूम सर के 177 नस्त्र/नज़्म/क़वायद प्रश्न बैंक सहित) रैंडम पेपर व क्विज़!",
       "search": "rbse 10th board papers model paper pyq 2026 2025 2024 hindi english sanskrit urdu jaan pehchan जान पहचान maths science sst blueprint कक्षा 10 बोर्ड पेपर मॉडल पेपर english medium mggs bilingual urdu jaan pehchan kayum sir qawaid",
       "url": "./tools/rbse-10th-board-papers.html",
       "status": "खोलें",
@@ -126,9 +126,9 @@
       "icon": "🌙",
       "iconSvg": "./tools/icons/rbse-10th-urdu-papers.svg",
       "iconPng": "./tools/icons/rbse-10th-urdu-papers.png",
-      "title": "RBSE कक्षा 10वीं उर्दू बोर्ड पेपर (जान पहचान • कयूम सर 177 बैंक)",
-      "description": "NCERT जान पहचान कक्षा 10 (कोड 72) — अब्दुल कयूम सर (बोरावड़) के 107 सबक़ + 70 क़वायद प्रश्नों सहित 250+ MCQ, 3 वर्ष PYQ, 10 रैंडम 80-अंक RTL पेपर, लाइव क्विज़ व A4 PDF!",
-      "search": "urdu class 10 board paper jaan pehchan kayum sir abdul kayum qawaid rbse parakh 2026 2027 rtl",
+      "title": "RBSE कक्षा 10वीं उर्दू बोर्ड पेपर (जान पहचान • अब्दुल कय्यूम सर 177 बैंक)",
+      "description": "NCERT जान पहचान कक्षा 10 (कोड 72) — अब्दुल कय्यूम सर (बोरावड़) के हिस्सा-अलिफ़ (107 सबक़ व असनाफ़) + हिस्सा-बे (70 क़वायद) प्रश्नों सहित 250+ MCQ, 3 वर्ष PYQ, 10 रैंडम 80-अंक RTL पेपर व लाइव क्विज़!",
+      "search": "urdu class 10 board paper jaan pehchan kayum sir abdul kayum qawaid rbse parakh 2026 2027 rtl abdul qayyum sir अब्दुल कय्यूम सर कयूम",
       "url": "./tools/rbse-10th-board-papers.html?sub=urdu",
       "status": "उर्दू पेपर खोलें",
       "live": true,
@@ -903,7 +903,7 @@
     {
       "icon": "🌙",
       "iconSvg": "./tools/icons/rbse-10th-urdu-papers.svg",
-      "title": "RBSE कक्षा 10वीं उर्दू बोर्ड पेपर (जान पहचान • कयूम सर 177 प्रश्न बैंक)",
+      "title": "RBSE कक्षा 10वीं उर्दू बोर्ड पेपर (जान पहचान • अब्दुल कय्यूम सर 177 प्रश्न बैंक)",
       "url": "./tools/rbse-10th-board-papers.html?sub=urdu",
       "status": "उर्दू पेपर खोलें"
     },
