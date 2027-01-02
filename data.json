@@ -1,778 +1,1240 @@
 {
+  "site": {
+    "name": "Gyanora",
+    "tagline": "ज्ञान का आधुनिक संसार",
+    "description": "राजस्थान के शिक्षकों, विद्यालय प्रशासन और विद्यार्थियों के लिए 39 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स।",
+    "theme": {
+      "royalBlue": "#123B80",
+      "blue": "#2563EB",
+      "white": "#FFFFFF",
+      "lightBlue": "#EAF1FF"
+    },
+    "lastUpdated": "02 जनवरी 2027, 10:05 AM IST",
+    "githubRepo": "gyanora/gyanora.github.io",
+    "firebaseDatabaseURL": "",
+    "firestoreCollection": "gyanora_data",
+    "firestoreDoc": "main",
+    "firebaseConfig": {
+      "apiKey": "AIzaSyBqbA8fMf9V3n7RcSwZ4CgurXjCRhUDLEE",
+      "authDomain": "gyanora5.firebaseapp.com",
+      "projectId": "gyanora5",
+      "storageBucket": "gyanora5.firebasestorage.app",
+      "messagingSenderId": "123685090522",
+      "appId": "1:123685090522:web:9145678ae42a5c6e84a1e3",
+      "measurementId": "G-PW0Z2TG8D0"
+    },
+    "notices": [
+      {
+        "icon": "🎓",
+        "text": "बोर्ड परीक्षा महा-अपडेट: RBSE कक्षा 5वीं, 8वीं (2026-27 व 2027-28 NEP) एवं 10वीं (PARAKH) मॉडल पेपर अब हिन्दी व English Medium (MGGS) दोनों में लाइव!",
+        "url": "./tools/rbse-5th-8th-board-papers.html"
+      },
+      {
+        "icon": "📣",
+        "text": "नया टूल: ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर (अवकाश, PTM, परीक्षा, बाल सभा — HD PNG डाउनलोड)",
+        "url": "./tools/whatsapp-poster-maker.html"
+      },
+      {
+        "icon": "🏛️",
+        "text": "सरकारी शिक्षा योजनाएँ 2026-27 (लाडो प्रोत्साहन ₹1.5 लाख सहित 29 योजनाएँ) एवं नवीनतम विभागीय परिपत्र देखें",
+        "url": "./tools/schemes.html"
+      },
+      {
+        "icon": "💬",
+        "text": "अब बिना Google Form के सीधे पोर्टल पर अपना फीडबैक एवं नया टूल सुझाव भेजें — हर अपडेट आपके सुझावों से!",
+        "url": "#tools"
+      }
+    ],
+    "dataVersion": 2027010215,
+    "homeInitialCount": 12
+  },
   "tools": [
     {
+      "id": "income-tax",
+      "icon": "🧾",
+      "title": "आयकर गणना (GA-55A + Form 124)",
+      "description": "IFMS 3.0 GA-55A PDF ऑटो-सिंक, Old vs New टैक्स तुलना, A4 Landscape GA-55A व Form 124 PDF।",
+      "search": "income tax ga55 ga-55a form 124 ifms आयकर टैक्स गणना",
+      "url": "./tools/incometax.html",
       "status": "खोलें",
-      "installUrl": "https://gups-tkd.github.io/tkd/?install=1",
-      "iconSvg": "./tools/icons/mdm-calculator.svg",
       "live": true,
+      "installUrl": "https://gups-tkd.github.io/itax/?install=1",
+      "iconSvg": "./tools/icons/income-tax.svg",
+      "iconPng": "./tools/icons/income-tax.png",
+      "priority": 1,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "mdm-calculator",
       "icon": "🍲",
+      "title": "MDM Calculator",
       "description": "दैनिक व बल्क एंट्री, स्टॉक रजिस्टर, मासिक UC, CBEO दूध सूचना, ADCF और 9-शीट लिंक्ड A4 Excel/PDF टूल।",
       "search": "mdm calculator mid day meal posahar uc cbeo adcf पोषाहार एमडीएम",
-      "iconPng": "./tools/icons/mdm-calculator.png",
       "url": "./tools/mdm/",
-      "id": "mdm-calculator",
-      "title": "MDM Calculator"
-    },
-    {
       "status": "खोलें",
-      "installUrl": "https://gups-tkd.github.io/itax/?install=1",
-      "iconPng": "./tools/icons/income-tax.png",
       "live": true,
-      "icon": "🧾",
-      "search": "income tax ga55 ga-55a form 124 ifms आयकर टैक्स गणना",
-      "iconSvg": "./tools/icons/income-tax.svg",
-      "url": "./tools/incometax.html",
-      "description": "IFMS 3.0 GA-55A PDF ऑटो-सिंक, Old vs New टैक्स तुलना, A4 Landscape GA-55A व Form 124 PDF।",
-      "title": "आयकर गणना (GA-55A + Form 124)",
-      "id": "income-tax"
+      "installUrl": "https://gups-tkd.github.io/tkd/?install=1",
+      "iconSvg": "./tools/icons/mdm-calculator.svg",
+      "iconPng": "./tools/icons/mdm-calculator.png",
+      "priority": 2,
+      "featured": false,
+      "hidden": false
     },
     {
+      "id": "rbse-5th-8th-board-papers",
+      "icon": "🎓",
+      "title": "RBSE कक्षा 5वीं व 8वीं बोर्ड पेपर (हिन्दी व English Medium)",
+      "description": "RSCERT कक्षा 5वीं व 8वीं (सत्र 2026-27 व 2027-28 NEP) — अब हिन्दी व English Medium (MGGS) दोनों में 15-15 रैंडम मॉडल पेपर्स, PYQ, उत्तर-कुंजी, MCQ क्विज़ व A4 PDF!",
+      "search": "rbse rscert class 5 8 board papers pyq 2026 2025 2024 model paper 15 sets ruchira 3 jaan pehchan nep 2027 28 कक्षा 5 8 बोर्ड पेपर मॉडल पेपर english medium mggs bilingual",
+      "url": "./tools/rbse-5th-8th-board-papers.html",
+      "status": "खोलें",
       "live": true,
-      "icon": "🏅",
-      "url": "./tools/seniority-search.html",
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/seniority-search.svg",
-      "id": "seniority-search",
-      "search": "seniority search principal vice principal lecturer 2nd 3rd grade वरिष्ठता",
-      "description": "Principal, Vice Principal, Lecturer, 2nd Grade व 3rd Grade मण्डलवार वरिष्ठता खोज, सीनियर गणना व आपत्ति पत्र।",
-      "iconPng": "./tools/icons/seniority-search.png",
-      "title": "Seniority Search (वरिष्ठता खोज)"
+      "iconSvg": "./tools/icons/rbse-5th-8th-board-papers.svg",
+      "iconPng": "./tools/icons/rbse-5th-8th-board-papers.png",
+      "priority": 3,
+      "featured": true,
+      "hidden": false
     },
     {
-      "iconPng": "./tools/icons/apar-acr.png",
-      "installUrl": "https://gups-tkd.github.io/acr/?install=1",
-      "search": "apar acr ipr annual performance appraisal report वार्षिक कार्य मूल्यांकन प्रतिवेदन स्थावर सम्पत्ति",
-      "icon": "📋",
-      "title": "ACR / APAR फॉर्म मेकर (+ IPR)",
+      "id": "rbse-10th-board-papers",
+      "icon": "📘",
+      "title": "RBSE कक्षा 10वीं बोर्ड पेपर — PARAKH (हिन्दी व English Medium)",
+      "description": "नवीनतम RBSE PARAKH 2026-27 (80 अंक) पैटर्न पर हिन्दी व English Medium (MGGS) Maths, Science, SST (+Map) सहित 7 विषयों के 15-15 रैंडम मॉडल पेपर्स व क्विज़!",
+      "search": "rbse 10th board papers model paper pyq 2026 2025 2024 hindi english sanskrit urdu jaan pehchan जान पहचान maths science sst blueprint कक्षा 10 बोर्ड पेपर मॉडल पेपर english medium mggs bilingual",
+      "url": "./tools/rbse-10th-board-papers.html",
+      "status": "खोलें",
       "live": true,
-      "id": "apar-acr",
-      "description": "वार्षिक कार्य मूल्यांकन प्रतिवेदन (भाग I से IV), स्थावर सम्पत्ति विवरण (IPR), सत्रवार वॉल्ट, Batch Print, Word व Excel।",
-      "iconSvg": "./tools/icons/apar-acr.svg",
-      "status": "खोलें",
-      "url": "./tools/apar-acr.html"
+      "iconSvg": "./tools/icons/rbse-10th-board-papers.svg",
+      "iconPng": "./tools/icons/rbse-10th-board-papers.png",
+      "priority": 4,
+      "featured": true,
+      "hidden": false
     },
     {
-      "iconSvg": "./tools/icons/letterhead-pro.svg",
-      "search": "letterhead id card pro poster pamphlet invitation certificate barcode excel लेटर पैड पहचान पत्र पोस्टर पंपलेट आमंत्रण प्रमाण पत्र",
-      "id": "letterhead-pro",
+      "id": "question-paper",
+      "icon": "📄",
+      "title": "प्रश्न पत्र मेकर (RSCERT कक्षा 6–8 • हिन्दी व अंग्रेज़ी माध्यम)",
+      "description": "RSCERT उदयपुर पाठ्यक्रम अनुसार हिन्दी व अंग्रेज़ी माध्यम के ऑटो-रैंडम पेपर: कक्षा 6–7 (मल्हार, Poorvi, गणित प्रकाश, जिज्ञासा, दीपकम्), कक्षा 8 (2026-27 रुचिरा-3 एवं 2027-28 नई NEP पुस्तकें) व उर्दू जान पहचान।",
+      "search": "question paper maker rbse class 6 7 8 exam answer key प्रश्न पत्र परीक्षा english medium rscert deepakam ruchira 3 jaan pehchan malhar poorvi ganita prakash curiosity 2027-28 nep",
+      "url": "./tools/question-paper.html",
+      "status": "खोलें",
       "live": true,
-      "icon": "📜",
-      "description": "4-in-1 विद्यालय डॉक्यूमेंट स्टूडियो: लेटर पैड व प्रमाण-पत्र (12 बॉर्डर, 1/2 सील), आमंत्रण पत्र, 29 पोस्टर/टाइम-टेबल एवं विद्यार्थी ID कार्ड (बारकोड + Excel बैच)।",
-      "iconPng": "./tools/icons/letterhead-pro.png",
-      "url": "./tools/letterhead-pro.html",
-      "installUrl": "https://gups-tkd.github.io/letterhead-pro/?install=1",
-      "status": "खोलें",
-      "title": "Letterhead & ID Pro (लेटर पैड, ID, पोस्टर व आमंत्रण)"
+      "iconSvg": "./tools/icons/question-paper.svg",
+      "iconPng": "./tools/icons/question-paper.png",
+      "priority": 5,
+      "featured": true,
+      "hidden": false
     },
     {
+      "id": "fln-worksheet-maker",
+      "icon": "📝",
+      "title": "RSCERT सिलेबस एवं FLN/RKSMBK 10-वर्कबुक सेट मेकर (कक्षा 1–8)",
+      "description": "कक्षा 1–5 (FLN/RKSMBK) एवं कक्षा 6–8 (RSCERT सिलेबस — हिन्दी व अंग्रेज़ी माध्यम, 6–7 दीपकम्, 8 रुचिरा-3 व 2027-28 नई NEP पुस्तकें, उर्दू जान पहचान) की 10-कार्यपत्रक वर्कबुक + कवर पेज + उत्तर-कुंजी।",
+      "search": "fln rksmbk worksheet generator primary class 1 2 3 4 5 math hindi english वर्कशीट कार्यपत्रक pahade tables workbook 10 set पहाड़े वर्कबुक class 6 7 8 english medium rscert syllabus workbook deepakam ruchira 3 jaan pehchan 2027-28",
+      "url": "./tools/fln-worksheet-maker.html",
       "status": "खोलें",
-      "iconPng": "./tools/icons/govt-schemes.png",
-      "search": "sarkari yojana schemes lado protsahan gargi bicycle textbook uniform tablet pm poshan सरकारी योजनाएं छात्रवृत्ति",
-      "title": "सरकारी शिक्षा योजनाएँ (2026-27)",
-      "description": "लाडो प्रोत्साहन (₹1.5 लाख), साइकिल, गार्गी, PM POSHAN, टैबलेट सहायता सहित 29 योजनाएँ — JSON से कभी भी अपडेट करें।",
-      "id": "govt-schemes",
-      "iconSvg": "./tools/icons/govt-schemes.svg",
-      "url": "./tools/schemes.html",
       "live": true,
-      "icon": "🏛️"
+      "iconSvg": "./tools/icons/fln-worksheet-maker.svg",
+      "iconPng": "./tools/icons/fln-worksheet-maker.png",
+      "priority": 6,
+      "featured": true,
+      "hidden": false
     },
     {
+      "id": "result-greensheet",
+      "icon": "📊",
+      "title": "स्थानीय परीक्षा ग्रीन शीट व रिपोर्ट कार्ड मेकर",
+      "description": "कक्षा 1–4 व 6–7 के परख/अर्द्धवार्षिक/वार्षिक अंकों से ऑटो ग्रीन शीट, रैंक लिस्ट, ग्रेडिंग, CSV अपलोड व बैच A4 प्रगति-पत्र।",
+      "search": "result green sheet report card marksheet local exam कक्षा 1 2 3 4 6 7 ग्रीन शीट प्रगति पत्र परिणाम",
+      "url": "./tools/result-greensheet.html",
       "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/result-greensheet.svg",
+      "iconPng": "./tools/icons/result-greensheet.png",
+      "priority": 7,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "sessional-marks",
+      "icon": "📊",
+      "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)",
+      "description": "कक्षा 5 व 8 के विषयवार सत्रांक, समेकित शीट, विद्यालय स्तरीय विषय (100 अंक/ग्रेड) व Excel बल्क अपलोड।",
+      "search": "sessional marks board class 5 8 सत्रांक मूल्यांकन परीक्षा",
+      "url": "./tools/sessional-marks.html",
+      "status": "खोलें",
+      "live": true,
       "installUrl": "https://gups-tkd.github.io/sessional-marks/?install=1",
       "iconSvg": "./tools/icons/sessional-marks.svg",
-      "search": "sessional marks board class 5 8 सत्रांक मूल्यांकन परीक्षा",
-      "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)",
-      "url": "./tools/sessional-marks.html",
       "iconPng": "./tools/icons/sessional-marks.png",
-      "live": true,
-      "id": "sessional-marks",
-      "description": "कक्षा 5 व 8 के विषयवार सत्रांक, समेकित शीट, विद्यालय स्तरीय विषय (100 अंक/ग्रेड) व Excel बल्क अपलोड।",
-      "icon": "📊"
+      "priority": 8,
+      "featured": false,
+      "hidden": false
     },
     {
-      "live": true,
-      "icon": "📄",
-      "id": "question-paper",
-      "title": "प्रश्न पत्र मेकर (RSCERT कक्षा 6–8 • हिन्दी व अंग्रेज़ी माध्यम)",
-      "iconSvg": "./tools/icons/question-paper.svg",
+      "id": "letterhead-pro",
+      "icon": "📜",
+      "title": "Letterhead & ID Pro (लेटर पैड, ID, पोस्टर व आमंत्रण)",
+      "description": "4-in-1 विद्यालय डॉक्यूमेंट स्टूडियो: लेटर पैड व प्रमाण-पत्र (12 बॉर्डर, 1/2 सील), आमंत्रण पत्र, 29 पोस्टर/टाइम-टेबल एवं विद्यार्थी ID कार्ड (बारकोड + Excel बैच)।",
+      "search": "letterhead id card pro poster pamphlet invitation certificate barcode excel लेटर पैड पहचान पत्र पोस्टर पंपलेट आमंत्रण प्रमाण पत्र",
+      "url": "./tools/letterhead-pro.html",
       "status": "खोलें",
-      "description": "RSCERT उदयपुर पाठ्यक्रम अनुसार हिन्दी व अंग्रेज़ी माध्यम के ऑटो-रैंडम पेपर: कक्षा 6–7 (मल्हार, Poorvi, गणित प्रकाश, जिज्ञासा, दीपकम्), कक्षा 8 (2026-27 रुचिरा-3 एवं 2027-28 नई NEP पुस्तकें) व उर्दू जान पहचान।",
-      "url": "./tools/question-paper.html",
-      "search": "question paper maker rbse class 6 7 8 exam answer key प्रश्न पत्र परीक्षा english medium rscert deepakam ruchira 3 jaan pehchan malhar poorvi ganita prakash curiosity 2027-28 nep",
-      "iconPng": "./tools/icons/question-paper.png"
-    },
-    {
-      "description": "उपार्जित अवकाश (PL) जमा आवेदन, कार्यालय आदेश, 15 दिन समर्पण व नकद भुगतान आदेश (PDF/Word/Excel)।",
-      "status": "खोलें",
-      "iconPng": "./tools/icons/pl-order.png",
-      "search": "pl order surrender earned leave application उपार्जित अवकाश समर्पण आदेश",
-      "title": "PL आदेश मेकर (4-in-1)",
-      "url": "./tools/pl-order.html",
-      "iconSvg": "./tools/icons/pl-order.svg",
-      "id": "pl-order",
       "live": true,
-      "icon": "📝"
+      "installUrl": "https://gups-tkd.github.io/letterhead-pro/?install=1",
+      "iconSvg": "./tools/icons/letterhead-pro.svg",
+      "iconPng": "./tools/icons/letterhead-pro.png",
+      "priority": 9,
+      "featured": false,
+      "hidden": false
     },
     {
-      "title": "एरियर मेकर (Auto & Manual)",
+      "id": "csg-cashbook-uc",
+      "icon": "📒",
+      "title": "CSG रोकड़ बही, व्यय रजिस्टर व UC मेकर",
+      "description": "कंपोजिट स्कूल ग्रांट (CSG) बजट, बिल-वाउचर रोकड़ बही, 10% स्वच्छता मद अनुपालन जाँच व प्रिंटेबल A4 उपयोगिता प्रमाण-पत्र (UC / GFR-12A)।",
+      "search": "csg composite school grant cashbook voucher expense register uc utilization certificate gfr 12a रोकड़ बही व्यय",
+      "url": "./tools/csg-cashbook-uc.html",
       "status": "खोलें",
-      "iconSvg": "./tools/icons/arrear-maker.svg",
-      "description": "DA एरियर, ACP/MACP, फिक्सेशन, वेतन वृद्धि व बकाया वेतन अंतर गणना शीट (A4 Landscape PDF व Excel)।",
-      "id": "arrear-maker",
-      "icon": "💰",
-      "search": "arrear maker da acp macp fixation increment salary एरियर वेतन अंतर",
       "live": true,
-      "iconPng": "./tools/icons/arrear-maker.png",
-      "url": "./tools/arrear.html"
+      "iconSvg": "./tools/icons/csg-cashbook-uc.svg",
+      "iconPng": "./tools/icons/csg-cashbook-uc.png",
+      "priority": 10,
+      "featured": true,
+      "hidden": false
     },
     {
+      "id": "leave-application-maker",
+      "icon": "📝",
+      "title": "अवकाश आवेदन व स्वीकृति आदेश मेकर",
+      "description": "CL, मेडिकल, CCL, पितृत्व (15 दिन), मातृत्व (180 दिन — केवल श्रीमती), HPL व ड्यूटी लीव के संशोधन योग्य डिफ़ॉल्ट मैटर, उच्चाधिकारी प्रतिलिपि प्रबंधक, स्वीकृति आदेश व कार्यग्रहण सूचना (A4/Word)।",
+      "search": "leave application sanction order cl medical ccl paternity maternity hpl duty joining report अवकाश आवेदन स्वीकृति आदेश कार्यग्रहण",
+      "url": "./tools/leave-application-maker.html",
       "status": "खोलें",
-      "iconSvg": "./tools/icons/si-emi-calculator.svg",
-      "id": "si-emi-calculator",
-      "description": "राज्य बीमा (SI) लोन ब्याज गणना (DoD स्लैब), 60+ माह कटौती, बैंक EMI व तुलनात्मक रिपोर्ट।",
-      "url": "./tools/si-emi-calculator.html",
-      "title": "SI Loan Interest & EMI कैलकुलेटर",
-      "search": "si loan interest emi calculator sipf राज्य बीमा लोन ब्याज ईएमआई",
       "live": true,
-      "icon": "🏦",
-      "iconPng": "./tools/icons/si-emi-calculator.png"
+      "iconSvg": "./tools/icons/leave-application-maker.svg",
+      "iconPng": "./tools/icons/leave-application-maker.png",
+      "priority": 11,
+      "featured": true,
+      "hidden": false
     },
     {
-      "title": "प्रारम्भिक शिक्षा स्टाफिंग पैटर्न 2026",
-      "id": "staffing-elementary",
-      "iconSvg": "./tools/icons/staffing-elementary.svg",
-      "url": "./tools/staffing-tool.html",
-      "search": "staffing pattern elementary ps ups surplus पद गणना स्टाफिंग प्रारम्भिक",
-      "icon": "🏫",
+      "id": "whatsapp-poster-maker",
+      "icon": "📣",
+      "iconSvg": "./tools/icons/whatsapp-poster-maker.svg",
+      "iconPng": "./tools/icons/whatsapp-poster-maker.png",
+      "title": "ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर",
+      "description": "एडमिन व स्कूलों के लिए 1-क्लिक HD PNG पोस्टर (1080×1080 व स्टेटस 1080×1350): पोर्टल अपडेट, अवकाश सूचना, PTM, परीक्षा, बाल सभा, प्रवेश व बधाई कार्ड + ऑटो WhatsApp कैप्शन।",
+      "search": "whatsapp poster notice card maker school holiday ptm exam update png banner",
+      "url": "./tools/whatsapp-poster-maker.html",
+      "status": "पोस्टर बनाएँ",
       "live": true,
-      "iconPng": "./tools/icons/staffing-elementary.png",
+      "priority": 12,
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "seniority-search",
+      "icon": "🏅",
+      "title": "Seniority Search (वरिष्ठता खोज)",
+      "description": "Principal, Vice Principal, Lecturer, 2nd Grade व 3rd Grade मण्डलवार वरिष्ठता खोज, सीनियर गणना व आपत्ति पत्र।",
+      "search": "seniority search principal vice principal lecturer 2nd 3rd grade वरिष्ठता",
+      "url": "./tools/seniority-search.html",
       "status": "खोलें",
-      "description": "PS/UPS स्वीकृत पद गणना, विषय आवंटन, अधिशेष (Surplus) विश्लेषण व 41 जिला/संभाग कोटा।"
+      "live": true,
+      "iconSvg": "./tools/icons/seniority-search.svg",
+      "iconPng": "./tools/icons/seniority-search.png",
+      "priority": 13,
+      "featured": false,
+      "hidden": false
     },
     {
-      "id": "staffing-secondary",
-      "iconPng": "./tools/icons/staffing-secondary.png",
+      "id": "apar-acr",
+      "icon": "📋",
+      "title": "ACR / APAR फॉर्म मेकर (+ IPR)",
+      "description": "वार्षिक कार्य मूल्यांकन प्रतिवेदन (भाग I से IV), स्थावर सम्पत्ति विवरण (IPR), सत्रवार वॉल्ट, Batch Print, Word व Excel।",
+      "search": "apar acr ipr annual performance appraisal report वार्षिक कार्य मूल्यांकन प्रतिवेदन स्थावर सम्पत्ति",
+      "url": "./tools/apar-acr.html",
+      "status": "खोलें",
+      "live": true,
+      "installUrl": "https://gups-tkd.github.io/acr/?install=1",
+      "iconSvg": "./tools/icons/apar-acr.svg",
+      "iconPng": "./tools/icons/apar-acr.png",
+      "priority": 14,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "govt-schemes",
       "icon": "🏛️",
-      "search": "secondary staffing pattern gsss mggs peeo माध्यमिक स्टाफिंग पैटर्न",
+      "title": "सरकारी शिक्षा योजनाएँ (2026-27)",
+      "description": "लाडो प्रोत्साहन (₹1.5 लाख), साइकिल, गार्गी, PM POSHAN, टैबलेट सहायता सहित 29 योजनाएँ — JSON से कभी भी अपडेट करें।",
+      "search": "sarkari yojana schemes lado protsahan gargi bicycle textbook uniform tablet pm poshan सरकारी योजनाएं छात्रवृत्ति",
+      "url": "./tools/schemes.html",
+      "status": "खोलें",
       "live": true,
-      "title": "माध्यमिक शिक्षा स्टाफिंग पैटर्न",
-      "iconSvg": "./tools/icons/staffing-secondary.svg",
-      "url": "./tools/secondary-staffing-tool.html",
-      "description": "उ.मा.वि. (1–4 संकाय), संकायवार व्याख्याता विषय, MGGS, नवक्रमोन्नत, लैब, मंत्रालयिक व PEEO पद गणना।",
-      "status": "खोलें"
+      "iconSvg": "./tools/icons/govt-schemes.svg",
+      "iconPng": "./tools/icons/govt-schemes.png",
+      "priority": 15,
+      "featured": false,
+      "hidden": false
     },
     {
-      "icon": "📢",
-      "live": true,
-      "title": "आदेश एवं परिपत्र (Circulars)",
-      "iconPng": "./tools/icons/circulars.png",
-      "status": "खोलें",
-      "url": "./tools/circular.html",
       "id": "circulars",
-      "search": "circulars orders notification pdf आदेश परिपत्र सूचना",
+      "icon": "📢",
+      "title": "आदेश एवं परिपत्र (Circulars)",
       "description": "विभागीय आदेश, परिपत्र एवं नवीनतम शिक्षा सूचनाएँ — लाइव PDF प्रीव्यू व डाउनलोड।",
-      "iconSvg": "./tools/icons/circulars.svg"
-    },
-    {
+      "search": "circulars orders notification pdf आदेश परिपत्र सूचना",
+      "url": "./tools/circular.html",
       "status": "खोलें",
-      "iconSvg": "./tools/icons/image-pdf-tools.svg",
       "live": true,
-      "icon": "🖼️",
-      "search": "image pdf tools compress 20kb 50kb passport crop merge split फोटो कंप्रेसर पीडीएफ",
-      "iconPng": "./tools/icons/image-pdf-tools.png",
-      "description": "शाला दर्पण/SSO हेतु 20 KB व 50 KB फोटो कम्प्रेशन, पासपोर्ट क्रॉप, फोटो से PDF, PDF मर्ज और पेज स्प्लिट (100% प्राइवेट)।",
-      "id": "image-pdf-tools",
-      "url": "./tools/image-pdf-tools.html",
-      "title": "Image & PDF Pro (KB कंप्रेसर, मर्ज व स्प्लिट)"
+      "iconSvg": "./tools/icons/circulars.svg",
+      "iconPng": "./tools/icons/circulars.png",
+      "priority": 16,
+      "featured": false,
+      "hidden": false
     },
     {
-      "iconSvg": "./tools/icons/hindi-font-converter.svg",
-      "search": "hindi font converter kruti dev 010 devlys unicode mangal हिंदी फॉन्ट कन्वर्टर कुर्तिदेव",
-      "icon": "🔤",
-      "title": "हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev ↔ Unicode)",
-      "live": true,
-      "id": "hindi-font-converter",
-      "description": "Kruti Dev 010 / DevLys 010 से Unicode (Mangal) व MS Word (.doc) 1-क्लिक ऑफलाइन कन्वर्टर।",
-      "iconPng": "./tools/icons/hindi-font-converter.png",
-      "url": "./tools/hindi-font-converter.html",
-      "status": "खोलें"
-    },
-    {
-      "title": "शिविरा पंचांग 2026-27 (सत्रारंभ 01 अप्रैल)",
-      "status": "खोलें",
-      "url": "./tools/shivira-panchang.html",
-      "iconSvg": "./tools/icons/shivira-panchang.svg",
-      "live": true,
+      "id": "shivira-panchang",
       "icon": "📅",
+      "title": "शिविरा पंचांग 2026-27 (सत्रारंभ 01 अप्रैल)",
       "description": "01 अप्रैल 2026 से 31 मार्च 2027 तक माहवार व पूर्ण 12-माह वार्षिक कैलेंडर, 2 व 4 शनिवार नो-बैग-डे, PDF/फोटो ऑटो-सिंक और MDM कार्यदिवस गणक।",
       "search": "shivira panchang 2026 27 april march calendar holiday mdm working days annual शिविरा पंचांग कैलेंडर अवकाश सत्रारंभ",
-      "iconPng": "./tools/icons/shivira-panchang.png",
-      "id": "shivira-panchang"
-    },
-    {
-      "iconPng": "./tools/icons/age-service-calculator.png",
-      "search": "age calculator rte admission service retirement rsr 60 acp macp 9 18 27 आयु सेवा अवधि सेवानिवृत्ति",
-      "description": "सटीक आयु गणना, RTE कक्षा-1 प्रवेश पात्रता, RSR 60 वर्ष सेवानिवृत्ति तिथि व 9/18/27 ACP/MACP गणना।",
-      "url": "./tools/age-service-calculator.html",
+      "url": "./tools/shivira-panchang.html",
       "status": "खोलें",
-      "iconSvg": "./tools/icons/age-service-calculator.svg",
-      "title": "आयु, RTE एवं सेवा अवधि कैलकुलेटर",
-      "id": "age-service-calculator",
-      "icon": "🧮",
-      "live": true
+      "live": true,
+      "iconSvg": "./tools/icons/shivira-panchang.svg",
+      "iconPng": "./tools/icons/shivira-panchang.png",
+      "priority": 17,
+      "featured": false,
+      "hidden": false
     },
     {
-      "iconSvg": "./tools/icons/pay-matrix-calculator.svg",
-      "title": "राजस्थान 7th Pay Matrix, HRA व Fixation",
-      "search": "7th pay matrix rajasthan salary da hra si increment fixation 26b पे मैट्रिक्स वेतन फिक्सेशन",
-      "iconPng": "./tools/icons/pay-matrix-calculator.png",
+      "id": "monthly-attendance-calc",
+      "icon": "📅",
+      "title": "मासिक छात्र उपस्थिति व औसत गणक",
+      "description": "कक्षावार बालक-बालिका नामांकन, मासिक उपस्थिति प्रतिशत, दैनिक औसत (MDM) व 75% से कम उपस्थिति वाले छात्रों की अलर्ट सूची (WhatsApp सहित)।",
+      "search": "monthly student attendance average calculator 75 percent short attendance alert मासिक छात्र उपस्थिति औसत",
+      "url": "./tools/monthly-attendance-calc.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/monthly-attendance-calc.svg",
+      "iconPng": "./tools/icons/monthly-attendance-calc.png",
+      "priority": 18,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "school-stock-register",
+      "icon": "📦",
+      "title": "विद्यालय स्टॉक व भौतिक सत्यापन रजिस्टर",
+      "description": "स्थायी/अस्थायी सामग्री (फर्नीचर, पंखे, खेल, लैब, ICT) का ऑफलाइन डिजिटल रजिस्टर व वार्षिक भौतिक सत्यापन प्रमाण-पत्र (Excel/A4 प्रिंट)।",
+      "search": "school stock register permanent consumable furniture physical verification certificate स्टॉक रजिस्टर भौतिक सत्यापन",
+      "url": "./tools/school-stock-register.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/school-stock-register.svg",
+      "iconPng": "./tools/icons/school-stock-register.png",
+      "priority": 19,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "exam-seating-plan",
+      "icon": "🪑",
+      "title": "परीक्षा बैठक व्यवस्था प्लानर (Exam Seating Plan)",
+      "description": "कक्ष क्षमता व रोल नंबर से एंटी-चीटिंग सीटिंग चार्ट, कमरावार छात्र संख्या सारणी एवं कक्ष वीक्षक व विद्यार्थी उपस्थिति पत्रक।",
+      "search": "exam seating plan chart room roll number invigilator attendance परीक्षा बैठक व्यवस्था सीटिंग प्लान",
+      "url": "./tools/exam-seating-plan.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/exam-seating-plan.svg",
+      "iconPng": "./tools/icons/exam-seating-plan.png",
+      "priority": 20,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "timetable-generator",
+      "icon": "⏰",
+      "title": "स्मार्ट टाइम-टेबल जनरेटर (Clash-Free)",
+      "description": "बिना कालांश टकराव (Zero Clash) कक्षावार, शिक्षकवार व मास्टर साप्ताहिक समय-विभाग चक्र (शीत/ग्रीष्मकालीन टंकोर व Excel)।",
+      "search": "smart timetable generator clash free class teacher weekly schedule समय विभाग चक्र टाइम टेबल",
+      "url": "./tools/timetable-generator.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/timetable-generator.svg",
+      "iconPng": "./tools/icons/timetable-generator.png",
+      "priority": 21,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "textbook-library-register",
+      "icon": "📚",
+      "title": "निशुल्क पाठ्यपुस्तक व पुस्तकालय रजिस्टर",
+      "description": "कक्षा 1–8 नई/पुरानी पुस्तक स्टॉक, विद्यार्थी वितरण रजिस्टर व पुस्तकालय इश्यू-रिटर्न का ऑफलाइन डिजिटल रजिस्टर।",
+      "search": "free textbook stock distribution library issue return register निशुल्क पाठ्यपुस्तक पुस्तकालय रजिस्टर",
+      "url": "./tools/textbook-library-register.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/textbook-library-register.svg",
+      "iconPng": "./tools/icons/textbook-library-register.png",
+      "priority": 22,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "sdmc-smc-balsansad",
+      "icon": "🤝",
+      "title": "SDMC / SMC व बाल संसद कार्यवाही रजिस्टर",
+      "description": "मासिक बैठक सूचना, एजेंडा बिंदु, तैयार कार्यवाही विवरण (Minutes of Meeting) व बाल संसद मंत्रिमण्डल के A4/Word फॉर्मेट।",
+      "search": "sdmc smc ptm bal sansad meeting notice agenda minutes register कार्यवाही रजिस्टर बाल संसद",
+      "url": "./tools/sdmc-smc-balsansad.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/sdmc-smc-balsansad.svg",
+      "iconPng": "./tools/icons/sdmc-smc-balsansad.png",
+      "priority": 23,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "pension-ta-calculator",
+      "icon": "👴",
+      "title": "पेंशन / ग्रेच्युटी (OPS/NPS/UPS) + GA-102 TA बिल",
+      "description": "राजस्थान OPS (न्यूनतम ₹8,850 • 25 वर्ष पूर्ण पेंशन • 1/3 कम्यूटेशन • 14 वर्ष बहाली • आज तक सेवा अवधि) + NPS/UPS तुलना एवं GA-102 TA बिल।",
+      "search": "pension gratuity commutation ops nps ups ta bill ga 102 da travelling allowance पेंशन ग्रेच्युटी यात्रा भत्ता",
+      "url": "./tools/pension-ta-calculator.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/pension-ta-calculator.svg",
+      "iconPng": "./tools/icons/pension-ta-calculator.png",
+      "priority": 24,
+      "featured": false,
+      "hidden": false
+    },
+    {
       "id": "pay-matrix-calculator",
+      "icon": "💵",
+      "title": "राजस्थान 7th Pay Matrix, HRA व Fixation",
+      "description": "Level L-1 से L-24 बेसिक पे, DA, HRA (9/18 व 10/20%), SI कटौती, वार्षिक Increment व पदोन्नति Fixation।",
+      "search": "7th pay matrix rajasthan salary da hra si increment fixation 26b पे मैट्रिक्स वेतन फिक्सेशन",
       "url": "./tools/pay-matrix-calculator.html",
       "status": "खोलें",
       "live": true,
-      "icon": "💵",
-      "description": "Level L-1 से L-24 बेसिक पे, DA, HRA (9/18 व 10/20%), SI कटौती, वार्षिक Increment व पदोन्नति Fixation।"
+      "iconSvg": "./tools/icons/pay-matrix-calculator.svg",
+      "iconPng": "./tools/icons/pay-matrix-calculator.png",
+      "priority": 25,
+      "featured": false,
+      "hidden": false
     },
     {
-      "url": "./tools/student-quiz.html",
-      "iconPng": "./tools/icons/student-quiz.png",
+      "id": "arrear-maker",
+      "icon": "💰",
+      "title": "एरियर मेकर (Auto & Manual)",
+      "description": "DA एरियर, ACP/MACP, फिक्सेशन, वेतन वृद्धि व बकाया वेतन अंतर गणना शीट (A4 Landscape PDF व Excel)।",
+      "search": "arrear maker da acp macp fixation increment salary एरियर वेतन अंतर",
+      "url": "./tools/arrear.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/arrear-maker.svg",
+      "iconPng": "./tools/icons/arrear-maker.png",
+      "priority": 26,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "pl-order",
+      "icon": "📝",
+      "title": "PL आदेश मेकर (4-in-1)",
+      "description": "उपार्जित अवकाश (PL) जमा आवेदन, कार्यालय आदेश, 15 दिन समर्पण व नकद भुगतान आदेश (PDF/Word/Excel)।",
+      "search": "pl order surrender earned leave application उपार्जित अवकाश समर्पण आदेश",
+      "url": "./tools/pl-order.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/pl-order.svg",
+      "iconPng": "./tools/icons/pl-order.png",
+      "priority": 27,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "si-emi-calculator",
+      "icon": "🏦",
+      "title": "SI Loan Interest & EMI कैलकुलेटर",
+      "description": "राज्य बीमा (SI) लोन ब्याज गणना (DoD स्लैब), 60+ माह कटौती, बैंक EMI व तुलनात्मक रिपोर्ट।",
+      "search": "si loan interest emi calculator sipf राज्य बीमा लोन ब्याज ईएमआई",
+      "url": "./tools/si-emi-calculator.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/si-emi-calculator.svg",
+      "iconPng": "./tools/icons/si-emi-calculator.png",
+      "priority": 28,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "age-service-calculator",
+      "icon": "🧮",
+      "title": "आयु, RTE एवं सेवा अवधि कैलकुलेटर",
+      "description": "सटीक आयु गणना, RTE कक्षा-1 प्रवेश पात्रता, RSR 60 वर्ष सेवानिवृत्ति तिथि व 9/18/27 ACP/MACP गणना।",
+      "search": "age calculator rte admission service retirement rsr 60 acp macp 9 18 27 आयु सेवा अवधि सेवानिवृत्ति",
+      "url": "./tools/age-service-calculator.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/age-service-calculator.svg",
+      "iconPng": "./tools/icons/age-service-calculator.png",
+      "priority": 29,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "staffing-elementary",
+      "icon": "🏫",
+      "title": "प्रारम्भिक शिक्षा स्टाफिंग पैटर्न 2026",
+      "description": "PS/UPS स्वीकृत पद गणना, विषय आवंटन, अधिशेष (Surplus) विश्लेषण व 41 जिला/संभाग कोटा।",
+      "search": "staffing pattern elementary ps ups surplus पद गणना स्टाफिंग प्रारम्भिक",
+      "url": "./tools/staffing-tool.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/staffing-elementary.svg",
+      "iconPng": "./tools/icons/staffing-elementary.png",
+      "priority": 30,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "staffing-secondary",
+      "icon": "🏛️",
+      "title": "माध्यमिक शिक्षा स्टाफिंग पैटर्न",
+      "description": "उ.मा.वि. (1–4 संकाय), संकायवार व्याख्याता विषय, MGGS, नवक्रमोन्नत, लैब, मंत्रालयिक व PEEO पद गणना।",
+      "search": "secondary staffing pattern gsss mggs peeo माध्यमिक स्टाफिंग पैटर्न",
+      "url": "./tools/secondary-staffing-tool.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/staffing-secondary.svg",
+      "iconPng": "./tools/icons/staffing-secondary.png",
+      "priority": 31,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "nmms-jnvst-sainik-test",
+      "icon": "🏆",
+      "title": "NMMS, नवोदय (JNVST) व सैनिक स्कूल प्रैक्टिस टेस्ट",
+      "description": "प्रत्येक परीक्षा हेतु 15-15 नॉन-रिपीट पेपर सेट (कुल 45 सेट • 1,125 प्रश्न), विगत 3 वर्षों (2023–25) के 9 हल PYQ पेपर, लाइव टाइमर व A4 प्रमाण-पत्र।",
+      "search": "nmms jnvst navodaya sainik school aissee mock test mat sat pyq नवोदय सैनिक स्कूल छात्रवृत्ति परीक्षा",
+      "url": "./tools/nmms-jnvst-sainik-test.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/nmms-jnvst-sainik-test.svg",
+      "iconPng": "./tools/icons/nmms-jnvst-sainik-test.png",
+      "priority": 32,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "student-quiz",
+      "icon": "🎓",
+      "title": "RBSE क्विज़ (737 रैंडम प्रश्न), सूत्र शीट व छात्रवृत्ति",
       "description": "कक्षा 5 व 8 के सभी 7 विषयों (गणित, विज्ञान, हिंदी, अंग्रेज़ी, SST, राजस्थान GK व संस्कृत) के 737 रैंडम MCQ, A4 प्रमाण-पत्र, सूत्र शीट और छात्रवृत्ति जाँचक।",
       "search": "student quiz rbse class 5 8 mcq sanskrit math science hindi english sst rajasthan gk formula scholarship छात्रवृत्ति क्विज संस्कृत",
-      "id": "student-quiz",
-      "title": "RBSE क्विज़ (737 रैंडम प्रश्न), सूत्र शीट व छात्रवृत्ति",
-      "live": true,
+      "url": "./tools/student-quiz.html",
       "status": "खोलें",
-      "icon": "🎓",
-      "iconSvg": "./tools/icons/student-quiz.svg"
+      "live": true,
+      "iconSvg": "./tools/icons/student-quiz.svg",
+      "iconPng": "./tools/icons/student-quiz.png",
+      "priority": 33,
+      "featured": false,
+      "hidden": false
     },
     {
+      "id": "assembly-nobagday",
+      "icon": "🌅",
+      "title": "दैनिक प्रार्थना सभा + No Bag Day बैंक",
+      "description": "तारीख अनुसार सुविचार, इतिहास, 5 GK प्रश्न, नया शब्द, विस्तृत प्रेरक प्रसंग/कहानी एवं 5 शनिवार No Bag Day (खेल, 30 पहेलियाँ, प्रयोग, बाल गीत व रिपोर्ट)।",
+      "search": "prayer morning assembly thought gk story no bag day saturday प्रार्थना सभा सुविचार बाल सभा नो बैग डे",
+      "url": "./tools/assembly-nobagday.html",
       "status": "खोलें",
-      "description": "Excel/CSV ↔ JSON कन्वर्टर, JSON वैलिडेटर, डुप्लीकेट रिमूवर, 10-अंक मोबाइल वैलिडेटर और हिंदी/अंग्रेज़ी सॉर्टर।",
-      "iconSvg": "./tools/icons/excel-json-tools.svg",
-      "url": "./tools/excel-json-tools.html",
-      "title": "Excel & JSON स्टूडियो (कन्वर्टर व क्लीनर)",
-      "search": "excel json csv converter validator duplicate remover mobile sort एक्सेल जेसन",
       "live": true,
-      "icon": "📈",
-      "id": "excel-json-tools",
-      "iconPng": "./tools/icons/excel-json-tools.png"
+      "iconSvg": "./tools/icons/assembly-nobagday.svg",
+      "iconPng": "./tools/icons/assembly-nobagday.png",
+      "priority": 34,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "career-guide-10-12",
+      "icon": "🧭",
+      "title": "कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका",
+      "description": "संकाय चयन, ITI, पॉलिटेक्निक, BSTC/PTET, कृषि, नर्सिंग, रक्षा, राजस्थान CET व इंटरैक्टिव 'मेरा करियर खोजें' विज़ार्ड।",
+      "search": "career guide after 10th 12th iti polytechnic bstc ptet nursing agriculture defence cet करियर मार्गदर्शिका",
+      "url": "./tools/career-guide-10-12.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/career-guide-10-12.svg",
+      "iconPng": "./tools/icons/career-guide-10-12.png",
+      "priority": 35,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "image-pdf-tools",
+      "icon": "🖼️",
+      "title": "Image & PDF Pro (KB कंप्रेसर, मर्ज व स्प्लिट)",
+      "description": "शाला दर्पण/SSO हेतु 20 KB व 50 KB फोटो कम्प्रेशन, पासपोर्ट क्रॉप, फोटो से PDF, PDF मर्ज और पेज स्प्लिट (100% प्राइवेट)।",
+      "search": "image pdf tools compress 20kb 50kb passport crop merge split फोटो कंप्रेसर पीडीएफ",
+      "url": "./tools/image-pdf-tools.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/image-pdf-tools.svg",
+      "iconPng": "./tools/icons/image-pdf-tools.png",
+      "priority": 36,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "hindi-font-converter",
+      "icon": "🔤",
+      "title": "हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev ↔ Unicode)",
+      "description": "Kruti Dev 010 / DevLys 010 से Unicode (Mangal) व MS Word (.doc) 1-क्लिक ऑफलाइन कन्वर्टर।",
+      "search": "hindi font converter kruti dev 010 devlys unicode mangal हिंदी फॉन्ट कन्वर्टर कुर्तिदेव",
+      "url": "./tools/hindi-font-converter.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/hindi-font-converter.svg",
+      "iconPng": "./tools/icons/hindi-font-converter.png",
+      "priority": 37,
+      "featured": false,
+      "hidden": false
     },
     {
       "id": "pdf-to-json-pro",
       "icon": "🧾",
-      "live": true,
       "title": "PDF to JSON Pro (टेबल, OCR व Kruti Dev)",
       "description": "PDF से स्मार्ट टेबल, वरिष्ठता सूची, Key-Value, Kruti Dev→Unicode और स्कैन्ड PDF OCR द्वारा एडिटेबल JSON व Excel CSV बनाएँ (100% प्राइवेट)।",
-      "iconPng": "./tools/icons/pdf-to-json-pro.png",
-      "status": "खोलें",
-      "url": "./tools/pdf-to-json-pro.html",
       "search": "pdf to json pro converter table seniority ocr kruti dev unicode csv पीडीएफ जेसन कन्वर्टर",
+      "url": "./tools/pdf-to-json-pro.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/pdf-to-json-pro.svg",
+      "iconPng": "./tools/icons/pdf-to-json-pro.png",
+      "priority": 38,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "excel-json-tools",
+      "icon": "📈",
+      "title": "Excel & JSON स्टूडियो (कन्वर्टर व क्लीनर)",
+      "description": "Excel/CSV ↔ JSON कन्वर्टर, JSON वैलिडेटर, डुप्लीकेट रिमूवर, 10-अंक मोबाइल वैलिडेटर और हिंदी/अंग्रेज़ी सॉर्टर।",
+      "search": "excel json csv converter validator duplicate remover mobile sort एक्सेल जेसन",
+      "url": "./tools/excel-json-tools.html",
+      "status": "खोलें",
+      "live": true,
+      "iconSvg": "./tools/icons/excel-json-tools.svg",
+      "iconPng": "./tools/icons/excel-json-tools.png",
+      "priority": 39,
+      "featured": false,
+      "hidden": false
+    },
+    {
+      "id": "board-revision-hub",
+      "icon": "⚡",
+      "iconSvg": "./tools/icons/board-revision-hub.svg",
+      "iconPng": "./tools/icons/board-revision-hub.png",
+      "title": "बोर्ड परीक्षा 45-Day सुपरफास्ट रिवीज़न व फ़ॉर्मूला हब (कक्षा 8 व 10)",
+      "description": "हिन्दी व English Medium में 45-Day इंटरैक्टिव स्टडी प्लान ट्रैकर, गणित के सभी सूत्र, विज्ञान के समीकरण/नियम, SST वन-लाइनर व भारत/राजस्थान मानचित्र अभ्यास + A4 PDF/Word बुकलेट।",
+      "search": "45 day revision formula notes hub class 8 10 maths science sst map rbse board english hindi medium",
+      "url": "./tools/board-revision-hub.html",
+      "status": "रिवीज़न हब खोलें",
+      "live": true,
+      "priority": 40,
+      "featured": false,
+      "hidden": true
+    }
+  ],
+  "teacherLinks": [
+    {
+      "icon": "📣",
+      "iconSvg": "./tools/icons/whatsapp-poster-maker.svg",
+      "title": "ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर (HD PNG)",
+      "url": "./tools/whatsapp-poster-maker.html",
+      "status": "पोस्टर बनाएँ"
+    },
+    {
+      "icon": "🏛️",
+      "title": "राजस्थान शिक्षा विभाग की योजनाएँ (2026-27)",
+      "url": "./tools/schemes.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/govt-schemes.svg"
+    },
+    {
+      "icon": "🍲",
+      "title": "MDM कैलकुलेटर (पोषाहार व UC)",
+      "url": "./tools/mdm/",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/mdm-calculator.svg"
+    },
+    {
+      "icon": "🧾",
+      "title": "आयकर गणना (GA-55A + Form 124)",
+      "url": "./tools/incometax.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/income-tax.svg"
+    },
+    {
+      "icon": "🏅",
+      "title": "वरिष्ठता एवं कर्मचारी खोज (Seniority)",
+      "url": "./tools/seniority-search.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/seniority-search.svg"
+    },
+    {
+      "icon": "📜",
+      "title": "Letterhead & ID Pro (लेटर पैड, ID कार्ड व पोस्टर)",
+      "url": "./tools/letterhead-pro.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/letterhead-pro.svg"
+    },
+    {
+      "icon": "📋",
+      "title": "ACR / APAR फॉर्म मेकर (IPR सहित)",
+      "url": "./tools/apar-acr.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/apar-acr.svg"
+    },
+    {
+      "icon": "🏫",
+      "title": "स्टाफिंग पैटर्न (प्रारम्भिक 2026)",
+      "url": "./tools/staffing-tool.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/staffing-elementary.svg"
+    },
+    {
+      "icon": "🏛️",
+      "title": "स्टाफिंग पैटर्न (माध्यमिक शिक्षा)",
+      "url": "./tools/secondary-staffing-tool.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/staffing-secondary.svg"
+    },
+    {
+      "icon": "📢",
+      "title": "विभागीय आदेश एवं परिपत्र (Circulars)",
+      "url": "./tools/circular.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/circulars.svg"
+    },
+    {
+      "icon": "🖼️",
+      "title": "Image & PDF KB कंप्रेसर (20/50 KB)",
+      "url": "./tools/image-pdf-tools.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/image-pdf-tools.svg"
+    },
+    {
+      "icon": "🔤",
+      "title": "हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev ↔ Unicode)",
+      "url": "./tools/hindi-font-converter.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/hindi-font-converter.svg"
+    },
+    {
+      "icon": "📅",
+      "title": "शिविरा पंचांग 2026-27 व MDM कार्यदिवस",
+      "url": "./tools/shivira-panchang.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/shivira-panchang.svg"
+    },
+    {
+      "icon": "💵",
+      "title": "राजस्थान 7th Pay Matrix, HRA व Fixation",
+      "url": "./tools/pay-matrix-calculator.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/pay-matrix-calculator.svg"
+    },
+    {
+      "icon": "🧮",
+      "title": "आयु, RTE व RSR 60 वर्ष सेवा कैलकुलेटर",
+      "url": "./tools/age-service-calculator.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/age-service-calculator.svg"
+    },
+    {
+      "icon": "📈",
+      "title": "Excel & JSON कन्वर्टर व लिस्ट क्लीनर",
+      "url": "./tools/excel-json-tools.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/excel-json-tools.svg"
+    },
+    {
+      "icon": "🧾",
+      "title": "PDF to JSON Pro (टेबल, OCR व Kruti Dev कन्वर्टर)",
+      "url": "./tools/pdf-to-json-pro.html",
+      "status": "खोलें",
       "iconSvg": "./tools/icons/pdf-to-json-pro.svg"
     },
     {
-      "description": "कक्षा 1–4 व 6–7 के परख/अर्द्धवार्षिक/वार्षिक अंकों से ऑटो ग्रीन शीट, रैंक लिस्ट, ग्रेडिंग, CSV अपलोड व बैच A4 प्रगति-पत्र।",
-      "iconSvg": "./tools/icons/result-greensheet.svg",
-      "live": true,
       "icon": "📊",
-      "search": "result green sheet report card marksheet local exam कक्षा 1 2 3 4 6 7 ग्रीन शीट प्रगति पत्र परिणाम",
+      "title": "स्थानीय परीक्षा ग्रीन शीट व प्रगति-पत्र मेकर",
       "url": "./tools/result-greensheet.html",
-      "title": "स्थानीय परीक्षा ग्रीन शीट व रिपोर्ट कार्ड मेकर",
-      "iconPng": "./tools/icons/result-greensheet.png",
       "status": "खोलें",
-      "id": "result-greensheet"
+      "iconSvg": "./tools/icons/result-greensheet.svg"
     },
     {
-      "id": "assembly-nobagday",
-      "description": "तारीख अनुसार सुविचार, इतिहास, 5 GK प्रश्न, नया शब्द, विस्तृत प्रेरक प्रसंग/कहानी एवं 5 शनिवार No Bag Day (खेल, 30 पहेलियाँ, प्रयोग, बाल गीत व रिपोर्ट)।",
-      "title": "दैनिक प्रार्थना सभा + No Bag Day बैंक",
-      "status": "खोलें",
-      "iconPng": "./tools/icons/assembly-nobagday.png",
-      "url": "./tools/assembly-nobagday.html",
       "icon": "🌅",
-      "live": true,
-      "search": "prayer morning assembly thought gk story no bag day saturday प्रार्थना सभा सुविचार बाल सभा नो बैग डे",
+      "title": "दैनिक प्रार्थना सभा + No Bag Day बैंक",
+      "url": "./tools/assembly-nobagday.html",
+      "status": "खोलें",
       "iconSvg": "./tools/icons/assembly-nobagday.svg"
     },
     {
-      "iconSvg": "./tools/icons/pension-ta-calculator.svg",
       "icon": "👴",
-      "description": "राजस्थान OPS (न्यूनतम ₹8,850 • 25 वर्ष पूर्ण पेंशन • 1/3 कम्यूटेशन • 14 वर्ष बहाली • आज तक सेवा अवधि) + NPS/UPS तुलना एवं GA-102 TA बिल।",
-      "live": true,
-      "title": "पेंशन / ग्रेच्युटी (OPS/NPS/UPS) + GA-102 TA बिल",
-      "status": "खोलें",
-      "id": "pension-ta-calculator",
-      "search": "pension gratuity commutation ops nps ups ta bill ga 102 da travelling allowance पेंशन ग्रेच्युटी यात्रा भत्ता",
+      "title": "पेंशन / ग्रेच्युटी (OPS/NPS) व GA-102 TA बिल",
       "url": "./tools/pension-ta-calculator.html",
-      "iconPng": "./tools/icons/pension-ta-calculator.png"
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/pension-ta-calculator.svg"
     },
     {
-      "title": "RSCERT सिलेबस एवं FLN/RKSMBK 10-वर्कबुक सेट मेकर (कक्षा 1–8)",
-      "url": "./tools/fln-worksheet-maker.html",
-      "description": "कक्षा 1–5 (FLN/RKSMBK) एवं कक्षा 6–8 (RSCERT सिलेबस — हिन्दी व अंग्रेज़ी माध्यम, 6–7 दीपकम्, 8 रुचिरा-3 व 2027-28 नई NEP पुस्तकें, उर्दू जान पहचान) की 10-कार्यपत्रक वर्कबुक + कवर पेज + उत्तर-कुंजी।",
-      "iconSvg": "./tools/icons/fln-worksheet-maker.svg",
-      "search": "fln rksmbk worksheet generator primary class 1 2 3 4 5 math hindi english वर्कशीट कार्यपत्रक pahade tables workbook 10 set पहाड़े वर्कबुक class 6 7 8 english medium rscert syllabus workbook deepakam ruchira 3 jaan pehchan 2027-28",
-      "id": "fln-worksheet-maker",
-      "live": true,
       "icon": "📝",
-      "iconPng": "./tools/icons/fln-worksheet-maker.png",
-      "status": "खोलें"
-    },
-    {
-      "live": true,
-      "iconSvg": "./tools/icons/nmms-jnvst-sainik-test.svg",
-      "icon": "🏆",
-      "description": "प्रत्येक परीक्षा हेतु 15-15 नॉन-रिपीट पेपर सेट (कुल 45 सेट • 1,125 प्रश्न), विगत 3 वर्षों (2023–25) के 9 हल PYQ पेपर, लाइव टाइमर व A4 प्रमाण-पत्र।",
-      "search": "nmms jnvst navodaya sainik school aissee mock test mat sat pyq नवोदय सैनिक स्कूल छात्रवृत्ति परीक्षा",
-      "url": "./tools/nmms-jnvst-sainik-test.html",
-      "title": "NMMS, नवोदय (JNVST) व सैनिक स्कूल प्रैक्टिस टेस्ट",
-      "iconPng": "./tools/icons/nmms-jnvst-sainik-test.png",
-      "id": "nmms-jnvst-sainik-test",
-      "status": "खोलें"
-    },
-    {
+      "title": "RSCERT सिलेबस एवं FLN/RKSMBK 10-वर्कबुक सेट मेकर (कक्षा 1–8 • हिन्दी/अंग्रेज़ी)",
+      "url": "./tools/fln-worksheet-maker.html",
       "status": "खोलें",
-      "iconSvg": "./tools/icons/career-guide-10-12.svg",
-      "icon": "🧭",
-      "live": true,
-      "id": "career-guide-10-12",
-      "search": "career guide after 10th 12th iti polytechnic bstc ptet nursing agriculture defence cet करियर मार्गदर्शिका",
-      "iconPng": "./tools/icons/career-guide-10-12.png",
-      "description": "संकाय चयन, ITI, पॉलिटेक्निक, BSTC/PTET, कृषि, नर्सिंग, रक्षा, राजस्थान CET व इंटरैक्टिव 'मेरा करियर खोजें' विज़ार्ड।",
-      "url": "./tools/career-guide-10-12.html",
-      "title": "कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका"
+      "iconSvg": "./tools/icons/fln-worksheet-maker.svg"
     },
     {
-      "status": "खोलें",
-      "iconPng": "./tools/icons/exam-seating-plan.png",
-      "description": "कक्ष क्षमता व रोल नंबर से एंटी-चीटिंग सीटिंग चार्ट, कमरावार छात्र संख्या सारणी एवं कक्ष वीक्षक व विद्यार्थी उपस्थिति पत्रक।",
+      "icon": "🪑",
       "title": "परीक्षा बैठक व्यवस्था प्लानर (Exam Seating Plan)",
-      "search": "exam seating plan chart room roll number invigilator attendance परीक्षा बैठक व्यवस्था सीटिंग प्लान",
       "url": "./tools/exam-seating-plan.html",
-      "iconSvg": "./tools/icons/exam-seating-plan.svg",
-      "id": "exam-seating-plan",
-      "live": true,
-      "icon": "🪑"
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/exam-seating-plan.svg"
     },
     {
-      "search": "smart timetable generator clash free class teacher weekly schedule समय विभाग चक्र टाइम टेबल",
-      "iconSvg": "./tools/icons/timetable-generator.svg",
-      "live": true,
       "icon": "⏰",
-      "url": "./tools/timetable-generator.html",
-      "iconPng": "./tools/icons/timetable-generator.png",
-      "status": "खोलें",
-      "id": "timetable-generator",
       "title": "स्मार्ट टाइम-टेबल जनरेटर (Clash-Free)",
-      "description": "बिना कालांश टकराव (Zero Clash) कक्षावार, शिक्षकवार व मास्टर साप्ताहिक समय-विभाग चक्र (शीत/ग्रीष्मकालीन टंकोर व Excel)।"
-    },
-    {
-      "iconSvg": "./tools/icons/textbook-library-register.svg",
-      "url": "./tools/textbook-library-register.html",
-      "search": "free textbook stock distribution library issue return register निशुल्क पाठ्यपुस्तक पुस्तकालय रजिस्टर",
-      "id": "textbook-library-register",
-      "title": "निशुल्क पाठ्यपुस्तक व पुस्तकालय रजिस्टर",
-      "icon": "📚",
+      "url": "./tools/timetable-generator.html",
       "status": "खोलें",
-      "live": true,
-      "iconPng": "./tools/icons/textbook-library-register.png",
-      "description": "कक्षा 1–8 नई/पुरानी पुस्तक स्टॉक, विद्यार्थी वितरण रजिस्टर व पुस्तकालय इश्यू-रिटर्न का ऑफलाइन डिजिटल रजिस्टर।"
+      "iconSvg": "./tools/icons/timetable-generator.svg"
     },
     {
+      "icon": "📚",
+      "title": "निशुल्क पाठ्यपुस्तक व पुस्तकालय डिजिटल रजिस्टर",
+      "url": "./tools/textbook-library-register.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/textbook-library-register.svg"
+    },
+    {
+      "icon": "🤝",
       "title": "SDMC / SMC व बाल संसद कार्यवाही रजिस्टर",
       "url": "./tools/sdmc-smc-balsansad.html",
       "status": "खोलें",
-      "id": "sdmc-smc-balsansad",
-      "iconSvg": "./tools/icons/sdmc-smc-balsansad.svg",
-      "live": true,
-      "icon": "🤝",
-      "description": "मासिक बैठक सूचना, एजेंडा बिंदु, तैयार कार्यवाही विवरण (Minutes of Meeting) व बाल संसद मंत्रिमण्डल के A4/Word फॉर्मेट।",
-      "search": "sdmc smc ptm bal sansad meeting notice agenda minutes register कार्यवाही रजिस्टर बाल संसद",
-      "iconPng": "./tools/icons/sdmc-smc-balsansad.png"
+      "iconSvg": "./tools/icons/sdmc-smc-balsansad.svg"
     },
     {
-      "title": "अवकाश आवेदन व स्वीकृति आदेश मेकर",
-      "url": "./tools/leave-application-maker.html",
-      "iconPng": "./tools/icons/leave-application-maker.png",
-      "search": "leave application sanction order cl medical ccl paternity maternity hpl duty joining report अवकाश आवेदन स्वीकृति आदेश कार्यग्रहण",
-      "id": "leave-application-maker",
-      "live": true,
       "icon": "📝",
-      "iconSvg": "./tools/icons/leave-application-maker.svg",
-      "description": "CL, मेडिकल, CCL, पितृत्व (15 दिन), मातृत्व (180 दिन — केवल श्रीमती), HPL व ड्यूटी लीव के संशोधन योग्य डिफ़ॉल्ट मैटर, उच्चाधिकारी प्रतिलिपि प्रबंधक, स्वीकृति आदेश व कार्यग्रहण सूचना (A4/Word)।",
-      "status": "खोलें"
+      "title": "अवकाश आवेदन व स्वीकृति आदेश मेकर (CL/Medical/CCL)",
+      "url": "./tools/leave-application-maker.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/leave-application-maker.svg"
     },
     {
-      "id": "monthly-attendance-calc",
-      "title": "मासिक छात्र उपस्थिति व औसत गणक",
-      "description": "कक्षावार बालक-बालिका नामांकन, मासिक उपस्थिति प्रतिशत, दैनिक औसत (MDM) व 75% से कम उपस्थिति वाले छात्रों की अलर्ट सूची (WhatsApp सहित)।",
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/monthly-attendance-calc.svg",
-      "url": "./tools/monthly-attendance-calc.html",
       "icon": "📅",
-      "live": true,
-      "iconPng": "./tools/icons/monthly-attendance-calc.png",
-      "search": "monthly student attendance average calculator 75 percent short attendance alert मासिक छात्र उपस्थिति औसत"
+      "title": "मासिक छात्र उपस्थिति व औसत गणक (75% अलर्ट)",
+      "url": "./tools/monthly-attendance-calc.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/monthly-attendance-calc.svg"
     },
     {
-      "title": "CSG रोकड़ बही, व्यय रजिस्टर व UC मेकर",
-      "iconPng": "./tools/icons/csg-cashbook-uc.png",
-      "id": "csg-cashbook-uc",
-      "search": "csg composite school grant cashbook voucher expense register uc utilization certificate gfr 12a रोकड़ बही व्यय",
-      "description": "कंपोजिट स्कूल ग्रांट (CSG) बजट, बिल-वाउचर रोकड़ बही, 10% स्वच्छता मद अनुपालन जाँच व प्रिंटेबल A4 उपयोगिता प्रमाण-पत्र (UC / GFR-12A)।",
-      "url": "./tools/csg-cashbook-uc.html",
-      "iconSvg": "./tools/icons/csg-cashbook-uc.svg",
       "icon": "📒",
-      "live": true,
-      "status": "खोलें"
+      "title": "CSG रोकड़ बही, व्यय रजिस्टर व UC मेकर",
+      "url": "./tools/csg-cashbook-uc.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/csg-cashbook-uc.svg"
     },
     {
-      "iconSvg": "./tools/icons/school-stock-register.svg",
-      "title": "विद्यालय स्टॉक व भौतिक सत्यापन रजिस्टर",
-      "search": "school stock register permanent consumable furniture physical verification certificate स्टॉक रजिस्टर भौतिक सत्यापन",
-      "id": "school-stock-register",
-      "iconPng": "./tools/icons/school-stock-register.png",
-      "description": "स्थायी/अस्थायी सामग्री (फर्नीचर, पंखे, खेल, लैब, ICT) का ऑफलाइन डिजिटल रजिस्टर व वार्षिक भौतिक सत्यापन प्रमाण-पत्र (Excel/A4 प्रिंट)।",
-      "status": "खोलें",
       "icon": "📦",
+      "title": "विद्यालय स्टॉक व वार्षिक भौतिक सत्यापन रजिस्टर",
       "url": "./tools/school-stock-register.html",
-      "live": true
-    },
-    {
-      "id": "rbse-10th-board-papers",
       "status": "खोलें",
-      "iconPng": "./tools/icons/rbse-10th-board-papers.png",
-      "icon": "📘",
-      "live": true,
-      "search": "rbse 10th board papers model paper pyq 2026 2025 2024 hindi english sanskrit urdu jaan pehchan जान पहचान maths science sst blueprint कक्षा 10 बोर्ड पेपर मॉडल पेपर english medium mggs bilingual",
-      "url": "./tools/rbse-10th-board-papers.html",
-      "iconSvg": "./tools/icons/rbse-10th-board-papers.svg",
-      "title": "RBSE कक्षा 10वीं बोर्ड पेपर — PARAKH (हिन्दी व English Medium)",
-      "description": "नवीनतम RBSE PARAKH 2026-27 (80 अंक) पैटर्न पर हिन्दी व English Medium (MGGS) Maths, Science, SST (+Map) सहित 7 विषयों के 15-15 रैंडम मॉडल पेपर्स व क्विज़!"
-    },
+      "iconSvg": "./tools/icons/school-stock-register.svg"
+    }
+  ],
+  "studentLinks": [
     {
-      "iconSvg": "./tools/icons/rbse-5th-8th-board-papers.svg",
-      "search": "rbse rscert class 5 8 board papers pyq 2026 2025 2024 model paper 15 sets ruchira 3 jaan pehchan nep 2027 28 कक्षा 5 8 बोर्ड पेपर मॉडल पेपर english medium mggs bilingual",
       "icon": "🎓",
-      "live": true,
+      "title": "RBSE कक्षा 5वीं व 8वीं बोर्ड पेपर (हिन्दी व English Medium)",
       "url": "./tools/rbse-5th-8th-board-papers.html",
-      "id": "rbse-5th-8th-board-papers",
-      "iconPng": "./tools/icons/rbse-5th-8th-board-papers.png",
       "status": "खोलें",
-      "description": "RSCERT कक्षा 5वीं व 8वीं (सत्र 2026-27 व 2027-28 NEP) — अब हिन्दी व English Medium (MGGS) दोनों में 15-15 रैंडम मॉडल पेपर्स, PYQ, उत्तर-कुंजी, MCQ क्विज़ व A4 PDF!",
-      "title": "RBSE कक्षा 5वीं व 8वीं बोर्ड पेपर (हिन्दी व English Medium)"
+      "iconSvg": "./tools/icons/rbse-5th-8th-board-papers.svg"
     },
     {
-      "iconSvg": "./tools/icons/board-revision-hub.svg",
-      "icon": "⚡",
-      "title": "बोर्ड परीक्षा 45-Day सुपरफास्ट रिवीज़न व फ़ॉर्मूला हब (कक्षा 8 व 10)",
-      "status": "रिवीज़न हब खोलें",
-      "live": true,
-      "description": "हिन्दी व English Medium में 45-Day इंटरैक्टिव स्टडी प्लान ट्रैकर, गणित के सभी सूत्र, विज्ञान के समीकरण/नियम, SST वन-लाइनर व भारत/राजस्थान मानचित्र अभ्यास + A4 PDF/Word बुकलेट।",
-      "id": "board-revision-hub",
-      "search": "45 day revision formula notes hub class 8 10 maths science sst map rbse board english hindi medium",
-      "iconPng": "./tools/icons/board-revision-hub.png",
-      "url": "./tools/board-revision-hub.html"
+      "icon": "📘",
+      "title": "RBSE कक्षा 10वीं बोर्ड पेपर — PARAKH (हिन्दी व English Medium)",
+      "url": "./tools/rbse-10th-board-papers.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/rbse-10th-board-papers.svg"
     },
     {
-      "search": "whatsapp poster notice card maker school holiday ptm exam update png banner",
-      "iconSvg": "./tools/icons/whatsapp-poster-maker.svg",
-      "icon": "📣",
-      "live": true,
-      "url": "./tools/whatsapp-poster-maker.html",
-      "description": "एडमिन व स्कूलों के लिए 1-क्लिक HD PNG पोस्टर (1080×1080 व स्टेटस 1080×1350): पोर्टल अपडेट, अवकाश सूचना, PTM, परीक्षा, बाल सभा, प्रवेश व बधाई कार्ड + ऑटो WhatsApp कैप्शन।",
-      "iconPng": "./tools/icons/whatsapp-poster-maker.png",
-      "id": "whatsapp-poster-maker",
-      "status": "पोस्टर बनाएँ",
-      "title": "ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर"
+      "icon": "📄",
+      "title": "प्रश्न पत्र मेकर (RSCERT कक्षा 6–8 • हिन्दी व अंग्रेज़ी माध्यम • 2026-27 व 2027-28)",
+      "url": "./tools/question-paper.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/question-paper.svg"
+    },
+    {
+      "icon": "📊",
+      "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)",
+      "url": "./tools/sessional-marks.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/sessional-marks.svg"
+    },
+    {
+      "icon": "🏅",
+      "title": "छात्रवृत्ति एवं सरकारी योजनाएँ (2026-27)",
+      "url": "./tools/schemes.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/govt-schemes.svg"
+    },
+    {
+      "icon": "🎯",
+      "title": "RBSE कक्षा 5 व 8 रैंडम क्विज़ (737 प्रश्न — संस्कृत सहित) व सूत्र शीट",
+      "url": "./tools/student-quiz.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/student-quiz.svg"
+    },
+    {
+      "icon": "🧮",
+      "title": "आयु एवं RTE प्रवेश पात्रता कैलकुलेटर",
+      "url": "./tools/age-service-calculator.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/age-service-calculator.svg"
+    },
+    {
+      "icon": "🖼️",
+      "title": "फोटो KB कंप्रेसर एवं PDF मेकर (ऑनलाइन फॉर्म हेतु)",
+      "url": "./tools/image-pdf-tools.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/image-pdf-tools.svg"
+    },
+    {
+      "icon": "🌅",
+      "title": "दैनिक प्रार्थना सभा GK, सुविचार व No Bag Day बैंक",
+      "url": "./tools/assembly-nobagday.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/assembly-nobagday.svg"
+    },
+    {
+      "icon": "📝",
+      "title": "RSCERT सिलेबस एवं FLN/RKSMBK 10-वर्कबुक सेट मेकर (कक्षा 1–8 • हिन्दी/अंग्रेज़ी)",
+      "url": "./tools/fln-worksheet-maker.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/fln-worksheet-maker.svg"
+    },
+    {
+      "icon": "🏆",
+      "title": "NMMS, नवोदय (JNVST) व सैनिक स्कूल मॉक टेस्ट + PYQ",
+      "url": "./tools/nmms-jnvst-sainik-test.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/nmms-jnvst-sainik-test.svg"
+    },
+    {
+      "icon": "🧭",
+      "title": "कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका (सरल हिंदी)",
+      "url": "./tools/career-guide-10-12.html",
+      "status": "खोलें",
+      "iconSvg": "./tools/icons/career-guide-10-12.svg"
     }
   ],
   "usefulLinks": [
     {
+      "id": "school-portals",
+      "icon": "🏫",
+      "title": "विद्यालय पोर्टल",
+      "subtitle": "शाला दर्पण, PSP, UDISE+, RTE एवं विद्यालय प्रबंधन",
       "links": [
         {
-          "title": "एकीकृत शाला दर्पण",
-          "keywords": "shala darpan integrated school portal शाला दर्पण",
           "icon": "🏛️",
+          "title": "एकीकृत शाला दर्पण",
           "description": "विद्यालय, विद्यार्थी एवं स्टाफ संबंधी सभी प्रमुख कार्य।",
-          "url": "https://rajshaladarpan.rajasthan.gov.in/"
+          "url": "https://rajshaladarpan.rajasthan.gov.in/",
+          "keywords": "shala darpan integrated school portal शाला दर्पण"
         },
         {
-          "keywords": "schools in rajasthan school search विद्यालय जानकारी",
-          "title": "Schools in Rajasthan",
           "icon": "🔍",
+          "title": "Schools in Rajasthan",
           "description": "राजस्थान के राजकीय एवं निजी विद्यालयों की खोज व जानकारी।",
-          "url": "https://rajshaladarpan.rajasthan.gov.in/"
+          "url": "https://rajshaladarpan.rajasthan.gov.in/",
+          "keywords": "schools in rajasthan school search विद्यालय जानकारी"
         },
         {
           "icon": "📊",
-          "url": "https://udiseplus.gov.in/",
           "title": "UDISE+",
           "description": "विद्यालय की वार्षिक जानकारी, नामांकन एवं डेटा प्रविष्टि।",
+          "url": "https://udiseplus.gov.in/",
           "keywords": "udise plus annual data यूडाइस"
         },
         {
-          "title": "UDISE+ Report Module",
           "icon": "📑",
+          "title": "UDISE+ Report Module",
           "description": "UDISE रिपोर्ट, स्कूल रिपोर्ट कार्ड एवं स्कूल प्रोफाइल।",
           "url": "https://src.udiseplus.gov.in/",
           "keywords": "udise report module school profile report card"
         },
         {
-          "url": "https://pgi.udiseplus.gov.in/",
-          "keywords": "pgi performance grading index गुणवत्ता मूल्यांकन",
           "icon": "📈",
           "title": "Performance Grading Index (PGI)",
-          "description": "विद्यालयी शिक्षा की गुणवत्ता एवं प्रदर्शन का राष्ट्रीय मूल्यांकन।"
+          "description": "विद्यालयी शिक्षा की गुणवत्ता एवं प्रदर्शन का राष्ट्रीय मूल्यांकन।",
+          "url": "https://pgi.udiseplus.gov.in/",
+          "keywords": "pgi performance grading index गुणवत्ता मूल्यांकन"
         },
         {
+          "icon": "🏢",
           "title": "राजस्थान प्राइवेट स्कूल पोर्टल (PSP)",
           "description": "निजी विद्यालय मान्यता, RTE एवं अन्य प्रशासनिक कार्य।",
-          "keywords": "psp private school portal मान्यता",
-          "icon": "🏢",
-          "url": "https://rajpsp.nic.in/"
+          "url": "https://rajpsp.nic.in/",
+          "keywords": "psp private school portal मान्यता"
         },
         {
+          "icon": "🎒",
           "title": "RTE Admission Portal",
           "description": "निःशुल्क एवं अनिवार्य बाल शिक्षा (RTE) प्रवेश आवेदन व जानकारी।",
-          "icon": "🎒",
-          "keywords": "rte admission portal आरटीई प्रवेश",
-          "url": "https://rajpsp.nic.in/"
+          "url": "https://rajpsp.nic.in/",
+          "keywords": "rte admission portal आरटीई प्रवेश"
         },
         {
-          "url": "https://gyansankalp.rajasthan.gov.in/",
           "icon": "🤝",
           "title": "ज्ञान संकल्प पोर्टल",
           "description": "विद्यालयों की आधारभूत सुविधाओं व विकास हेतु CSR एवं दानदाता सहयोग।",
+          "url": "https://gyansankalp.rajasthan.gov.in/",
           "keywords": "gyan sankalp csr donation ज्ञान संकल्प"
         },
         {
-          "description": "शिक्षा संबंधी डिजिटल निगरानी एवं डेटा आधारित समीक्षा।",
           "icon": "📡",
-          "keywords": "vidya samiksha kendra vsk विद्या समीक्षा केंद्र",
+          "title": "विद्या समीक्षा केंद्र (VSK)",
+          "description": "शिक्षा संबंधी डिजिटल निगरानी एवं डेटा आधारित समीक्षा।",
           "url": "https://rajshiksha.gov.in/",
-          "title": "विद्या समीक्षा केंद्र (VSK)"
+          "keywords": "vidya samiksha kendra vsk विद्या समीक्षा केंद्र"
         },
         {
-          "description": "विद्यालय विकास, प्रशिक्षण एवं समग्र शिक्षा कार्यक्रम।",
           "icon": "🌱",
-          "url": "https://rajsmsa.nic.in/",
           "title": "समग्र शिक्षा राजस्थान",
+          "description": "विद्यालय विकास, प्रशिक्षण एवं समग्र शिक्षा कार्यक्रम।",
+          "url": "https://rajsmsa.nic.in/",
           "keywords": "samagra shiksha smsa समग्र शिक्षा"
-        }
-      ],
-      "title": "विद्यालय पोर्टल",
-      "icon": "🏫",
-      "subtitle": "शाला दर्पण, PSP, UDISE+, RTE एवं विद्यालय प्रबंधन",
-      "id": "school-portals"
-    },
-    {
-      "subtitle": "Staff Window, PayManager, IFMS, SIPF एवं Treasury",
-      "links": [
-        {
-          "keywords": "staff window shala darpan स्टाफ विंडो",
-          "description": "शिक्षक लॉगिन, प्रोफाइल, ट्रांसफर एवं स्टाफ संबंधी प्रमुख कार्य।",
-          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx",
-          "title": "शाला दर्पण Staff Window",
-          "icon": "🪟"
-        },
-        {
-          "description": "शिक्षक एवं कार्मिक व्यक्तिगत लॉगिन (अवकाश, APAR, प्रपत्र-10)।",
-          "title": "Staff Login",
-          "icon": "🔐",
-          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx",
-          "keywords": "staff login teacher login शिक्षक लॉगिन"
-        },
-        {
-          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx",
-          "keywords": "staff profile prapatra 10 कर्मचारी प्रोफाइल",
-          "icon": "🪪",
-          "title": "Staff Profile",
-          "description": "कर्मचारी प्रोफाइल, सेवा विवरण एवं व्यक्तिगत जानकारी अपडेट।"
-        },
-        {
-          "keywords": "teacher transfer orders स्थानांतरण आदेश",
-          "description": "शिक्षक स्थानांतरण आदेश, कार्यग्रहण एवं कार्यक्रम संबंधी सूचनाएँ।",
-          "url": "https://rajshaladarpan.rajasthan.gov.in/",
-          "title": "Teacher Transfer Orders",
-          "icon": "🔄"
-        },
-        {
-          "keywords": "staff circulars orders परिपत्र आदेश",
-          "description": "शाला दर्पण एवं शिक्षा विभाग के विभागीय परिपत्र व आदेश।",
-          "icon": "📢",
-          "url": "https://rajshiksha.gov.in/",
-          "title": "Staff Circulars"
-        },
-        {
-          "title": "IFMS 3.0 Rajasthan",
-          "icon": "💼",
-          "keywords": "ifms 3.0 rajasthan ga55 वित्तीय प्रबंधन",
-          "url": "https://ifms.rajasthan.gov.in/",
-          "description": "एकीकृत वित्तीय प्रबंधन, वेतन एवं GA-55 संबंधी सेवाएँ।"
-        },
-        {
-          "url": "https://paymanager.rajasthan.gov.in/",
-          "icon": "💵",
-          "description": "कर्मचारी वेतन पर्ची (Pay Slip), GA-55 एवं वेतन संबंधी कार्य।",
-          "title": "PayManager (कर्मचारी)",
-          "keywords": "paymanager salary slip पेमैनेजर वेतन पर्ची"
-        },
-        {
-          "icon": "🧾",
-          "keywords": "paymanager ddo salary bill वेतन बिल",
-          "description": "DDO द्वारा वेतन बिल, एरियर एवं अन्य कार्यालयी बिल तैयार करना।",
-          "title": "PayManager DDO",
-          "url": "https://paymanager.rajasthan.gov.in/"
-        },
-        {
-          "description": "GPF, राज्य बीमा (SI) एवं कर्मचारी बीमा संबंधी सेवाएँ।",
-          "title": "SIPF Rajasthan",
-          "icon": "🛡️",
-          "url": "https://sipf.rajasthan.gov.in/",
-          "keywords": "sipf gpf si loan राज्य बीमा"
-        },
-        {
-          "url": "https://sipfportal.rajasthan.gov.in/",
-          "title": "SIPF Employee Portal",
-          "icon": "📋",
-          "description": "कर्मचारियों हेतु GPF लेजर, SI पॉलिसी एवं लोन ऑनलाइन पोर्टल।",
-          "keywords": "sipf employee portal gpf ledger si policy"
-        },
-        {
-          "keywords": "rajasthan treasury rajkosh कोष एवं लेखा",
-          "url": "https://rajkosh.rajasthan.gov.in/",
-          "description": "कोष एवं लेखा, ई-ग्रास एवं विभागीय कोषागार संबंधी जानकारी।",
-          "title": "Rajasthan Treasury (राजकोष)",
-          "icon": "🏦"
-        }
-      ],
-      "title": "शिक्षक एवं कर्मचारी",
-      "id": "teacher-employee",
-      "icon": "👨‍🏫"
-    },
-    {
-      "icon": "🎓",
-      "id": "student-scholarship",
-      "subtitle": "Beneficiary Portal, लाडो, गार्गी, पालनहार, NMMS एवं छात्रवृत्ति",
-      "title": "विद्यार्थी एवं छात्रवृत्ति",
-      "links": [
-        {
-          "description": "छात्रवृत्ति, गार्गी पुरस्कार, आपकी बेटी एवं विद्यालय स्तर की छात्र योजनाएँ।",
-          "title": "Beneficiary Scheme Portal (शाला दर्पण)",
-          "keywords": "beneficiary scheme portal bsp gargi apki beti छात्र लाभार्थी योजनाएं",
-          "icon": "🎁",
-          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/BSP/Home/ApplyForScheme.aspx"
-        },
-        {
-          "icon": "💳",
-          "title": "DBT Beneficiary Login",
-          "url": "https://dbt.rajasthan.gov.in/",
-          "keywords": "dbt beneficiary login डीबीटी",
-          "description": "विद्यार्थी कल्याण योजनाओं के प्रत्यक्ष लाभ अंतरण (DBT) संबंधी कार्य।"
-        },
-        {
-          "title": "सामाजिक न्याय एवं अधिकारिता विभाग (SJMS)",
-          "url": "https://sje.rajasthan.gov.in/",
-          "icon": "⚖️",
-          "keywords": "sje sjms sc st obc scholarship सामाजिक न्याय",
-          "description": "SC, ST, OBC, EWS एवं अन्य सामाजिक सुरक्षा व छात्रवृत्ति योजनाएँ।"
-        },
-        {
-          "icon": "🏅",
-          "keywords": "rajasthan scholarship portal छात्रवृत्ति आवेदन",
-          "description": "उत्तर मैट्रिक एवं अन्य राज्य छात्रवृत्ति आवेदन व स्थिति जाँच।",
-          "title": "राजस्थान छात्रवृत्ति पोर्टल",
-          "url": "https://sjmsnew.rajasthan.gov.in/scholarship/"
-        },
-        {
-          "title": "National Scholarship Portal (NSP)",
-          "icon": "🇮🇳",
-          "url": "https://scholarships.gov.in/",
-          "keywords": "nsp national scholarship portal केंद्र सरकार छात्रवृत्ति",
-          "description": "केंद्र सरकार की प्री-मैट्रिक, पोस्ट-मैट्रिक एवं मेरिट छात्रवृत्तियाँ।"
-        },
-        {
-          "description": "बालिका के जन्म से स्नातक शिक्षा तक ₹1.5 लाख की चरणबद्ध आर्थिक सहायता।",
-          "keywords": "lado protsahan yojana लाडो प्रोत्साहन योजना",
-          "title": "लाडो प्रोत्साहन योजना",
-          "url": "https://lado.rajasthan.gov.in/",
-          "icon": "👧"
-        },
-        {
-          "keywords": "palanhar yojana पालनहार योजना",
-          "url": "https://sje.rajasthan.gov.in/",
-          "description": "पात्र अनाथ एवं जरूरतमंद बच्चों के पालन-पोषण व शिक्षा हेतु मासिक सहायता।",
-          "title": "पालनहार योजना",
-          "icon": "🤲"
-        },
-        {
-          "description": "पात्र विद्यार्थियों को प्रतियोगी परीक्षाओं की निःशुल्क कोचिंग हेतु सहायता।",
-          "url": "https://sje.rajasthan.gov.in/",
-          "icon": "🎯",
-          "title": "मुख्यमंत्री अनुप्रति कोचिंग योजना",
-          "keywords": "anuprati coaching yojana अनुप्रति कोचिंग"
-        },
-        {
-          "description": "कक्षा 8 के मेधावी विद्यार्थियों हेतु राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति।",
-          "keywords": "nmms scholarship राष्ट्रीय साधन सह योग्यता छात्रवृत्ति",
-          "icon": "🏆",
-          "title": "NMMS Scholarship",
-          "url": "https://scholarships.gov.in/"
         }
       ]
     },
     {
-      "subtitle": "DIKSHA, NCERT, ePathshala, RSCERT, शाला संवाद एवं ई-लर्निंग",
-      "id": "learning-content",
+      "id": "teacher-employee",
+      "icon": "👨‍🏫",
+      "title": "शिक्षक एवं कर्मचारी",
+      "subtitle": "Staff Window, PayManager, IFMS, SIPF एवं Treasury",
       "links": [
         {
+          "icon": "🪟",
+          "title": "शाला दर्पण Staff Window",
+          "description": "शिक्षक लॉगिन, प्रोफाइल, ट्रांसफर एवं स्टाफ संबंधी प्रमुख कार्य।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx",
+          "keywords": "staff window shala darpan स्टाफ विंडो"
+        },
+        {
+          "icon": "🔐",
+          "title": "Staff Login",
+          "description": "शिक्षक एवं कार्मिक व्यक्तिगत लॉगिन (अवकाश, APAR, प्रपत्र-10)।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx",
+          "keywords": "staff login teacher login शिक्षक लॉगिन"
+        },
+        {
+          "icon": "🪪",
+          "title": "Staff Profile",
+          "description": "कर्मचारी प्रोफाइल, सेवा विवरण एवं व्यक्तिगत जानकारी अपडेट।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/Home/Staff/StaffLogin.aspx",
+          "keywords": "staff profile prapatra 10 कर्मचारी प्रोफाइल"
+        },
+        {
+          "icon": "🔄",
+          "title": "Teacher Transfer Orders",
+          "description": "शिक्षक स्थानांतरण आदेश, कार्यग्रहण एवं कार्यक्रम संबंधी सूचनाएँ।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/",
+          "keywords": "teacher transfer orders स्थानांतरण आदेश"
+        },
+        {
+          "icon": "📢",
+          "title": "Staff Circulars",
+          "description": "शाला दर्पण एवं शिक्षा विभाग के विभागीय परिपत्र व आदेश।",
+          "url": "https://rajshiksha.gov.in/",
+          "keywords": "staff circulars orders परिपत्र आदेश"
+        },
+        {
+          "icon": "💼",
+          "title": "IFMS 3.0 Rajasthan",
+          "description": "एकीकृत वित्तीय प्रबंधन, वेतन एवं GA-55 संबंधी सेवाएँ।",
+          "url": "https://ifms.rajasthan.gov.in/",
+          "keywords": "ifms 3.0 rajasthan ga55 वित्तीय प्रबंधन"
+        },
+        {
+          "icon": "💵",
+          "title": "PayManager (कर्मचारी)",
+          "description": "कर्मचारी वेतन पर्ची (Pay Slip), GA-55 एवं वेतन संबंधी कार्य।",
+          "url": "https://paymanager.rajasthan.gov.in/",
+          "keywords": "paymanager salary slip पेमैनेजर वेतन पर्ची"
+        },
+        {
+          "icon": "🧾",
+          "title": "PayManager DDO",
+          "description": "DDO द्वारा वेतन बिल, एरियर एवं अन्य कार्यालयी बिल तैयार करना।",
+          "url": "https://paymanager.rajasthan.gov.in/",
+          "keywords": "paymanager ddo salary bill वेतन बिल"
+        },
+        {
+          "icon": "🛡️",
+          "title": "SIPF Rajasthan",
+          "description": "GPF, राज्य बीमा (SI) एवं कर्मचारी बीमा संबंधी सेवाएँ।",
+          "url": "https://sipf.rajasthan.gov.in/",
+          "keywords": "sipf gpf si loan राज्य बीमा"
+        },
+        {
+          "icon": "📋",
+          "title": "SIPF Employee Portal",
+          "description": "कर्मचारियों हेतु GPF लेजर, SI पॉलिसी एवं लोन ऑनलाइन पोर्टल।",
+          "url": "https://sipfportal.rajasthan.gov.in/",
+          "keywords": "sipf employee portal gpf ledger si policy"
+        },
+        {
+          "icon": "🏦",
+          "title": "Rajasthan Treasury (राजकोष)",
+          "description": "कोष एवं लेखा, ई-ग्रास एवं विभागीय कोषागार संबंधी जानकारी।",
+          "url": "https://rajkosh.rajasthan.gov.in/",
+          "keywords": "rajasthan treasury rajkosh कोष एवं लेखा"
+        }
+      ]
+    },
+    {
+      "id": "student-scholarship",
+      "icon": "🎓",
+      "title": "विद्यार्थी एवं छात्रवृत्ति",
+      "subtitle": "Beneficiary Portal, लाडो, गार्गी, पालनहार, NMMS एवं छात्रवृत्ति",
+      "links": [
+        {
+          "icon": "🎁",
+          "title": "Beneficiary Scheme Portal (शाला दर्पण)",
+          "description": "छात्रवृत्ति, गार्गी पुरस्कार, आपकी बेटी एवं विद्यालय स्तर की छात्र योजनाएँ।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/SD1/BSP/Home/ApplyForScheme.aspx",
+          "keywords": "beneficiary scheme portal bsp gargi apki beti छात्र लाभार्थी योजनाएं"
+        },
+        {
+          "icon": "💳",
+          "title": "DBT Beneficiary Login",
+          "description": "विद्यार्थी कल्याण योजनाओं के प्रत्यक्ष लाभ अंतरण (DBT) संबंधी कार्य।",
+          "url": "https://dbt.rajasthan.gov.in/",
+          "keywords": "dbt beneficiary login डीबीटी"
+        },
+        {
+          "icon": "⚖️",
+          "title": "सामाजिक न्याय एवं अधिकारिता विभाग (SJMS)",
+          "description": "SC, ST, OBC, EWS एवं अन्य सामाजिक सुरक्षा व छात्रवृत्ति योजनाएँ।",
+          "url": "https://sje.rajasthan.gov.in/",
+          "keywords": "sje sjms sc st obc scholarship सामाजिक न्याय"
+        },
+        {
+          "icon": "🏅",
+          "title": "राजस्थान छात्रवृत्ति पोर्टल",
+          "description": "उत्तर मैट्रिक एवं अन्य राज्य छात्रवृत्ति आवेदन व स्थिति जाँच।",
+          "url": "https://sjmsnew.rajasthan.gov.in/scholarship/",
+          "keywords": "rajasthan scholarship portal छात्रवृत्ति आवेदन"
+        },
+        {
+          "icon": "🇮🇳",
+          "title": "National Scholarship Portal (NSP)",
+          "description": "केंद्र सरकार की प्री-मैट्रिक, पोस्ट-मैट्रिक एवं मेरिट छात्रवृत्तियाँ।",
+          "url": "https://scholarships.gov.in/",
+          "keywords": "nsp national scholarship portal केंद्र सरकार छात्रवृत्ति"
+        },
+        {
+          "icon": "👧",
+          "title": "लाडो प्रोत्साहन योजना",
+          "description": "बालिका के जन्म से स्नातक शिक्षा तक ₹1.5 लाख की चरणबद्ध आर्थिक सहायता।",
+          "url": "https://lado.rajasthan.gov.in/",
+          "keywords": "lado protsahan yojana लाडो प्रोत्साहन योजना"
+        },
+        {
+          "icon": "🤲",
+          "title": "पालनहार योजना",
+          "description": "पात्र अनाथ एवं जरूरतमंद बच्चों के पालन-पोषण व शिक्षा हेतु मासिक सहायता।",
+          "url": "https://sje.rajasthan.gov.in/",
+          "keywords": "palanhar yojana पालनहार योजना"
+        },
+        {
+          "icon": "🎯",
+          "title": "मुख्यमंत्री अनुप्रति कोचिंग योजना",
+          "description": "पात्र विद्यार्थियों को प्रतियोगी परीक्षाओं की निःशुल्क कोचिंग हेतु सहायता।",
+          "url": "https://sje.rajasthan.gov.in/",
+          "keywords": "anuprati coaching yojana अनुप्रति कोचिंग"
+        },
+        {
+          "icon": "🏆",
+          "title": "NMMS Scholarship",
+          "description": "कक्षा 8 के मेधावी विद्यार्थियों हेतु राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति।",
+          "url": "https://scholarships.gov.in/",
+          "keywords": "nmms scholarship राष्ट्रीय साधन सह योग्यता छात्रवृत्ति"
+        }
+      ]
+    },
+    {
+      "id": "learning-content",
+      "icon": "📚",
+      "title": "शिक्षण सामग्री",
+      "subtitle": "DIKSHA, NCERT, ePathshala, RSCERT, शाला संवाद एवं ई-लर्निंग",
+      "links": [
+        {
+          "icon": "📱",
+          "title": "DIKSHA राजस्थान",
           "description": "राजस्थान के शिक्षकों व विद्यार्थियों के लिए डिजिटल पाठ्य सामग्री व प्रशिक्षण।",
           "url": "https://diksha.gov.in/rj/",
-          "keywords": "diksha rajasthan दीक्षा राजस्थान",
-          "title": "DIKSHA राजस्थान",
-          "icon": "📱"
+          "keywords": "diksha rajasthan दीक्षा राजस्थान"
         },
         {
-          "description": "QR कोड आधारित पाठ्यपुस्तक सामग्री, वीडियो एवं ई-लर्निंग संसाधन।",
-          "keywords": "diksha national qr code e-learning",
           "icon": "🌐",
+          "title": "DIKSHA राष्ट्रीय पोर्टल",
+          "description": "QR कोड आधारित पाठ्यपुस्तक सामग्री, वीडियो एवं ई-लर्निंग संसाधन।",
           "url": "https://diksha.gov.in/",
-          "title": "DIKSHA राष्ट्रीय पोर्टल"
+          "keywords": "diksha national qr code e-learning"
         },
         {
-          "keywords": "epathshala ncert digital books ई-पाठशाला",
-          "description": "NCERT की कक्षा 1 से 12 तक की निःशुल्क डिजिटल पुस्तकें एवं ऑडियो-वीडियो।",
           "icon": "📖",
+          "title": "ePathshala",
+          "description": "NCERT की कक्षा 1 से 12 तक की निःशुल्क डिजिटल पुस्तकें एवं ऑडियो-वीडियो।",
           "url": "https://epathshala.nic.in/",
-          "title": "ePathshala"
+          "keywords": "epathshala ncert digital books ई-पाठशाला"
         },
         {
-          "description": "राष्ट्रीय पाठ्यक्रम, पाठ्यपुस्तकें, शिक्षक सामग्री एवं शैक्षणिक संसाधन।",
           "icon": "📘",
           "title": "NCERT",
-          "keywords": "ncert syllabus textbooks एनसीईआरटी",
-          "url": "https://ncert.nic.in/"
+          "description": "राष्ट्रीय पाठ्यक्रम, पाठ्यपुस्तकें, शिक्षक सामग्री एवं शैक्षणिक संसाधन।",
+          "url": "https://ncert.nic.in/",
+          "keywords": "ncert syllabus textbooks एनसीईआरटी"
         },
         {
-          "url": "https://rscert.rajasthan.gov.in/",
+          "icon": "🏫",
           "title": "RSCERT उदयपुर",
           "description": "राज्य शैक्षणिक अनुसंधान, शिक्षक प्रशिक्षण, पाठ्यक्रम एवं शैक्षणिक सामग्री।",
-          "keywords": "rscert udaipur training आरएससीईआरटी उदयपुर",
-          "icon": "🏫"
+          "url": "https://rscert.rajasthan.gov.in/",
+          "keywords": "rscert udaipur training आरएससीईआरटी उदयपुर"
         },
         {
-          "title": "राजस्थान राज्य पाठ्यपुस्तक मंडल (RSTB)",
-          "url": "https://rstb.rajasthan.gov.in/",
-          "keywords": "rstb textbook board पाठ्यपुस्तक मंडल",
           "icon": "📚",
-          "description": "राजकीय विद्यालयों हेतु पाठ्यपुस्तक मुद्रण एवं पुस्तक वितरण संबंधी जानकारी।"
+          "title": "राजस्थान राज्य पाठ्यपुस्तक मंडल (RSTB)",
+          "description": "राजकीय विद्यालयों हेतु पाठ्यपुस्तक मुद्रण एवं पुस्तक वितरण संबंधी जानकारी।",
+          "url": "https://rstb.rajasthan.gov.in/",
+          "keywords": "rstb textbook board पाठ्यपुस्तक मंडल"
         },
         {
-          "keywords": "shala samvad smile prayas शाला संवाद",
-          "title": "शाला संवाद",
-          "url": "https://rajshaladarpan.rajasthan.gov.in/",
           "icon": "💬",
-          "description": "SMILE, ई-कंटेंट, PRAYAS एवं विद्यार्थी अध्ययन सामग्री।"
+          "title": "शाला संवाद",
+          "description": "SMILE, ई-कंटेंट, PRAYAS एवं विद्यार्थी अध्ययन सामग्री।",
+          "url": "https://rajshaladarpan.rajasthan.gov.in/",
+          "keywords": "shala samvad smile prayas शाला संवाद"
         },
         {
           "icon": "🎬",
@@ -782,503 +1244,155 @@
           "keywords": "shala samvad e-learning e-kaksha question bank"
         },
         {
-          "url": "https://pmevidya.education.gov.in/",
+          "icon": "📺",
           "title": "PM e-Vidya",
-          "keywords": "pm evidya digital learning पीएम ई-विद्या",
           "description": "ऑनलाइन शिक्षा, टीवी चैनल एवं राष्ट्रीय डिजिटल अध्ययन सामग्री।",
-          "icon": "📺"
+          "url": "https://pmevidya.education.gov.in/",
+          "keywords": "pm evidya digital learning पीएम ई-विद्या"
         },
         {
-          "url": "https://swayam.gov.in/",
-          "title": "SWAYAM",
           "icon": "💻",
-          "keywords": "swayam online courses स्वयं",
-          "description": "भारत सरकार के निःशुल्क ऑनलाइन पाठ्यक्रम एवं प्रमाणित शिक्षा।"
+          "title": "SWAYAM",
+          "description": "भारत सरकार के निःशुल्क ऑनलाइन पाठ्यक्रम एवं प्रमाणित शिक्षा।",
+          "url": "https://swayam.gov.in/",
+          "keywords": "swayam online courses स्वयं"
         },
         {
-          "title": "NIOS",
           "icon": "🕊️",
-          "url": "https://nios.ac.in/",
+          "title": "NIOS",
           "description": "राष्ट्रीय मुक्त विद्यालयी शिक्षा संस्थान एवं ओपन परीक्षा संबंधी जानकारी।",
+          "url": "https://nios.ac.in/",
           "keywords": "nios open schooling एनआईओएस"
         }
-      ],
-      "title": "शिक्षण सामग्री",
-      "icon": "📚"
+      ]
     },
     {
+      "id": "exams-results",
+      "icon": "📝",
       "title": "परीक्षा एवं परिणाम",
+      "subtitle": "RBSE अजमेर (कक्षा 5, 8, 10, 12), NTA एवं CBSE",
       "links": [
         {
-          "keywords": "rbse ajmer bser board आरबीएसई अजमेर",
+          "icon": "🏛️",
+          "title": "RBSE अजमेर",
           "description": "राजस्थान माध्यमिक शिक्षा बोर्ड की आधिकारिक सूचनाएँ, आदेश एवं सेवाएँ।",
           "url": "https://rajeduboard.rajasthan.gov.in/",
-          "icon": "🏛️",
-          "title": "RBSE अजमेर"
+          "keywords": "rbse ajmer bser board आरबीएसई अजमेर"
         },
         {
-          "url": "https://rajresults.nic.in/",
-          "keywords": "rbse result board parinam परीक्षा परिणाम",
-          "description": "कक्षा 10, 12 एवं अन्य राजस्थान बोर्ड परीक्षा परिणाम पोर्टल।",
+          "icon": "🎉",
           "title": "RBSE Result",
-          "icon": "🎉"
+          "description": "कक्षा 10, 12 एवं अन्य राजस्थान बोर्ड परीक्षा परिणाम पोर्टल।",
+          "url": "https://rajresults.nic.in/",
+          "keywords": "rbse result board parinam परीक्षा परिणाम"
         },
         {
           "icon": "🗓️",
-          "keywords": "rbse time table exam schedule समय सारणी",
+          "title": "RBSE Time Table",
           "description": "माध्यमिक एवं उच्च माध्यमिक बोर्ड परीक्षा समय सारणी।",
           "url": "https://rajeduboard.rajasthan.gov.in/",
-          "title": "RBSE Time Table"
+          "keywords": "rbse time table exam schedule समय सारणी"
         },
         {
           "icon": "📄",
+          "title": "RBSE Model Papers",
           "description": "बोर्ड परीक्षा के आधिकारिक मॉडल प्रश्न पत्र एवं अभ्यास सामग्री।",
           "url": "https://rajeduboard.rajasthan.gov.in/",
-          "title": "RBSE Model Papers",
           "keywords": "rbse model papers sample paper मॉडल पेपर"
         },
         {
-          "url": "https://rajeduboard.rajasthan.gov.in/",
+          "icon": "📑",
           "title": "RBSE Syllabus",
-          "keywords": "rbse syllabus curriculum पाठ्यक्रम",
           "description": "कक्षा 9 से 12 तक का नवीनतम पाठ्यक्रम एवं परीक्षा योजना।",
-          "icon": "📑"
+          "url": "https://rajeduboard.rajasthan.gov.in/",
+          "keywords": "rbse syllabus curriculum पाठ्यक्रम"
         },
         {
-          "title": "NTA (राष्ट्रीय परीक्षा एजेंसी)",
           "icon": "🧪",
-          "url": "https://nta.ac.in/",
+          "title": "NTA (राष्ट्रीय परीक्षा एजेंसी)",
           "description": "JEE, NEET, CUET सहित राष्ट्रीय स्तर की प्रतियोगी परीक्षाएँ।",
+          "url": "https://nta.ac.in/",
           "keywords": "nta national testing agency jee neet cuet"
         },
         {
-          "description": "विभिन्न राष्ट्रीय परीक्षाओं के ऑनलाइन आवेदन, एडमिट कार्ड व परिणाम।",
           "icon": "🖥️",
-          "url": "https://exams.nta.ac.in/",
           "title": "NTA Examination Portal",
+          "description": "विभिन्न राष्ट्रीय परीक्षाओं के ऑनलाइन आवेदन, एडमिट कार्ड व परिणाम।",
+          "url": "https://exams.nta.ac.in/",
           "keywords": "nta examination portal admit card application"
         },
         {
+          "icon": "🎓",
           "title": "CBSE",
           "description": "केंद्रीय माध्यमिक शिक्षा बोर्ड की परीक्षा, परिणाम एवं शैक्षणिक सूचनाएँ।",
           "url": "https://www.cbse.gov.in/",
-          "icon": "🎓",
           "keywords": "cbse central board सीबीएसई"
         },
         {
           "icon": "📣",
-          "url": "https://www.education.gov.in/",
           "title": "राष्ट्रीय परीक्षा सूचनाएँ",
-          "keywords": "national exam updates ministry of education परीक्षा सूचनाएं",
-          "description": "भारत सरकार के शिक्षा मंत्रालय की प्रवेश एवं प्रतियोगी परीक्षा अपडेट।"
+          "description": "भारत सरकार के शिक्षा मंत्रालय की प्रवेश एवं प्रतियोगी परीक्षा अपडेट।",
+          "url": "https://www.education.gov.in/",
+          "keywords": "national exam updates ministry of education परीक्षा सूचनाएं"
         }
-      ],
-      "subtitle": "RBSE अजमेर (कक्षा 5, 8, 10, 12), NTA एवं CBSE",
-      "icon": "📝",
-      "id": "exams-results"
+      ]
     },
     {
-      "icon": "🏛️",
       "id": "govt-portals",
+      "icon": "🏛️",
       "title": "सरकारी पोर्टल",
+      "subtitle": "राजस्थान सरकार, SSO, जन आधार, RajKaj एवं वित्त विभाग",
       "links": [
         {
-          "title": "राजस्थान SSO",
-          "url": "https://sso.rajasthan.gov.in/signin",
           "icon": "🔑",
+          "title": "राजस्थान SSO",
           "description": "राजस्थान सरकार की सभी ऑनलाइन एवं विभागीय सेवाओं का एकीकृत लॉगिन।",
+          "url": "https://sso.rajasthan.gov.in/signin",
           "keywords": "rajasthan sso single sign on एसएसओ"
         },
         {
           "icon": "👨‍👩‍👧‍👦",
-          "url": "https://janaadhaar.rajasthan.gov.in/",
-          "keywords": "jan aadhaar janaadhaar जन आधार",
           "title": "जन आधार पोर्टल",
-          "description": "जन आधार कार्ड, परिवार विवरण एवं सरकारी योजनाओं की पात्रता सेवाएँ।"
+          "description": "जन आधार कार्ड, परिवार विवरण एवं सरकारी योजनाओं की पात्रता सेवाएँ।",
+          "url": "https://janaadhaar.rajasthan.gov.in/",
+          "keywords": "jan aadhaar janaadhaar जन आधार"
         },
         {
-          "keywords": "rajkaj e-office ipr apar राजकाज",
           "icon": "📂",
-          "url": "https://rajkaj.rajasthan.gov.in/",
           "title": "RajKaj",
-          "description": "सरकारी कार्यालयों की ई-ऑफिस, IPR, APAR एवं फाइल ट्रैकिंग सेवाएँ।"
+          "description": "सरकारी कार्यालयों की ई-ऑफिस, IPR, APAR एवं फाइल ट्रैकिंग सेवाएँ।",
+          "url": "https://rajkaj.rajasthan.gov.in/",
+          "keywords": "rajkaj e-office ipr apar राजकाज"
         },
         {
           "icon": "💰",
+          "title": "वित्त विभाग राजस्थान",
           "description": "राज्य बजट, DA आदेश, वेतन नियम, वित्तीय आदेश एवं परिपत्र।",
           "url": "https://finance.rajasthan.gov.in/",
-          "title": "वित्त विभाग राजस्थान",
           "keywords": "finance department rajasthan budget da वित्त विभाग"
         },
         {
+          "icon": "🏰",
           "title": "राजस्थान सरकार",
-          "keywords": "rajasthan government official portal राजस्थान सरकार",
           "description": "राजस्थान राज्य सरकार की मुख्य आधिकारिक वेबसाइट एवं विभाग निर्देशिका।",
           "url": "https://rajasthan.gov.in/",
-          "icon": "🏰"
+          "keywords": "rajasthan government official portal राजस्थान सरकार"
         },
         {
-          "url": "https://education.rajasthan.gov.in/",
-          "keywords": "rajasthan education sector portal शिक्षा सेक्टर",
-          "description": "राजस्थान शिक्षा विभाग के विभिन्न निदेशालयों एवं सेवाओं के एकीकृत लिंक।",
           "icon": "🎓",
-          "title": "राजस्थान शिक्षा सेक्टर पोर्टल"
+          "title": "राजस्थान शिक्षा सेक्टर पोर्टल",
+          "description": "राजस्थान शिक्षा विभाग के विभिन्न निदेशालयों एवं सेवाओं के एकीकृत लिंक।",
+          "url": "https://education.rajasthan.gov.in/",
+          "keywords": "rajasthan education sector portal शिक्षा सेक्टर"
         },
         {
-          "description": "निदेशालय माध्यमिक शिक्षा बीकानेर के आधिकारिक आदेश, पदस्थापन एवं सूचनाएँ।",
-          "url": "https://rajshiksha.gov.in/",
           "icon": "🏫",
           "title": "माध्यमिक शिक्षा विभाग",
+          "description": "निदेशालय माध्यमिक शिक्षा बीकानेर के आधिकारिक आदेश, पदस्थापन एवं सूचनाएँ।",
+          "url": "https://rajshiksha.gov.in/",
           "keywords": "secondary education department bikaner माध्यमिक शिक्षा विभाग"
         }
-      ],
-      "subtitle": "राजस्थान सरकार, SSO, जन आधार, RajKaj एवं वित्त विभाग"
+      ]
     }
-  ],
-  "studentLinks": [
-    {
-      "iconSvg": "./tools/icons/board-revision-hub.svg",
-      "icon": "⚡",
-      "title": "बोर्ड परीक्षा 45-Day सुपरफास्ट रिवीज़न व फ़ॉर्मूला हब (कक्षा 8 व 10 • HI/EN)",
-      "url": "./tools/board-revision-hub.html",
-      "status": "रिवीज़न हब खोलें"
-    },
-    {
-      "status": "खोलें",
-      "title": "RBSE कक्षा 5वीं व 8वीं बोर्ड पेपर (हिन्दी व English Medium)",
-      "iconSvg": "./tools/icons/rbse-5th-8th-board-papers.svg",
-      "url": "./tools/rbse-5th-8th-board-papers.html",
-      "icon": "🎓"
-    },
-    {
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/rbse-10th-board-papers.svg",
-      "url": "./tools/rbse-10th-board-papers.html",
-      "icon": "📘",
-      "title": "RBSE कक्षा 10वीं बोर्ड पेपर — PARAKH (हिन्दी व English Medium)"
-    },
-    {
-      "url": "./tools/question-paper.html",
-      "title": "प्रश्न पत्र मेकर (RSCERT कक्षा 6–8 • हिन्दी व अंग्रेज़ी माध्यम • 2026-27 व 2027-28)",
-      "icon": "📄",
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/question-paper.svg"
-    },
-    {
-      "title": "बोर्ड सत्रांक कैलकुलेटर (कक्षा 5 व 8)",
-      "url": "./tools/sessional-marks.html",
-      "icon": "📊",
-      "iconSvg": "./tools/icons/sessional-marks.svg",
-      "status": "खोलें"
-    },
-    {
-      "title": "छात्रवृत्ति एवं सरकारी योजनाएँ (2026-27)",
-      "status": "खोलें",
-      "icon": "🏅",
-      "url": "./tools/schemes.html",
-      "iconSvg": "./tools/icons/govt-schemes.svg"
-    },
-    {
-      "iconSvg": "./tools/icons/student-quiz.svg",
-      "url": "./tools/student-quiz.html",
-      "status": "खोलें",
-      "icon": "🎯",
-      "title": "RBSE कक्षा 5 व 8 रैंडम क्विज़ (737 प्रश्न — संस्कृत सहित) व सूत्र शीट"
-    },
-    {
-      "iconSvg": "./tools/icons/age-service-calculator.svg",
-      "icon": "🧮",
-      "url": "./tools/age-service-calculator.html",
-      "title": "आयु एवं RTE प्रवेश पात्रता कैलकुलेटर",
-      "status": "खोलें"
-    },
-    {
-      "iconSvg": "./tools/icons/image-pdf-tools.svg",
-      "status": "खोलें",
-      "icon": "🖼️",
-      "title": "फोटो KB कंप्रेसर एवं PDF मेकर (ऑनलाइन फॉर्म हेतु)",
-      "url": "./tools/image-pdf-tools.html"
-    },
-    {
-      "status": "खोलें",
-      "title": "दैनिक प्रार्थना सभा GK, सुविचार व No Bag Day बैंक",
-      "url": "./tools/assembly-nobagday.html",
-      "icon": "🌅",
-      "iconSvg": "./tools/icons/assembly-nobagday.svg"
-    },
-    {
-      "title": "RSCERT सिलेबस एवं FLN/RKSMBK 10-वर्कबुक सेट मेकर (कक्षा 1–8 • हिन्दी/अंग्रेज़ी)",
-      "status": "खोलें",
-      "url": "./tools/fln-worksheet-maker.html",
-      "icon": "📝",
-      "iconSvg": "./tools/icons/fln-worksheet-maker.svg"
-    },
-    {
-      "url": "./tools/nmms-jnvst-sainik-test.html",
-      "status": "खोलें",
-      "icon": "🏆",
-      "iconSvg": "./tools/icons/nmms-jnvst-sainik-test.svg",
-      "title": "NMMS, नवोदय (JNVST) व सैनिक स्कूल मॉक टेस्ट + PYQ"
-    },
-    {
-      "iconSvg": "./tools/icons/career-guide-10-12.svg",
-      "icon": "🧭",
-      "title": "कक्षा 10वीं व 12वीं के बाद करियर मार्गदर्शिका (सरल हिंदी)",
-      "status": "खोलें",
-      "url": "./tools/career-guide-10-12.html"
-    }
-  ],
-  "teacherLinks": [
-    {
-      "title": "ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर (HD PNG)",
-      "status": "पोस्टर बनाएँ",
-      "icon": "📣",
-      "url": "./tools/whatsapp-poster-maker.html",
-      "iconSvg": "./tools/icons/whatsapp-poster-maker.svg"
-    },
-    {
-      "icon": "🏛️",
-      "url": "./tools/schemes.html",
-      "title": "राजस्थान शिक्षा विभाग की योजनाएँ (2026-27)",
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/govt-schemes.svg"
-    },
-    {
-      "icon": "🍲",
-      "url": "./tools/mdm/",
-      "title": "MDM कैलकुलेटर (पोषाहार व UC)",
-      "iconSvg": "./tools/icons/mdm-calculator.svg",
-      "status": "खोलें"
-    },
-    {
-      "status": "खोलें",
-      "title": "आयकर गणना (GA-55A + Form 124)",
-      "icon": "🧾",
-      "url": "./tools/incometax.html",
-      "iconSvg": "./tools/icons/income-tax.svg"
-    },
-    {
-      "iconSvg": "./tools/icons/seniority-search.svg",
-      "status": "खोलें",
-      "url": "./tools/seniority-search.html",
-      "icon": "🏅",
-      "title": "वरिष्ठता एवं कर्मचारी खोज (Seniority)"
-    },
-    {
-      "status": "खोलें",
-      "url": "./tools/letterhead-pro.html",
-      "title": "Letterhead & ID Pro (लेटर पैड, ID कार्ड व पोस्टर)",
-      "iconSvg": "./tools/icons/letterhead-pro.svg",
-      "icon": "📜"
-    },
-    {
-      "iconSvg": "./tools/icons/apar-acr.svg",
-      "url": "./tools/apar-acr.html",
-      "icon": "📋",
-      "status": "खोलें",
-      "title": "ACR / APAR फॉर्म मेकर (IPR सहित)"
-    },
-    {
-      "title": "स्टाफिंग पैटर्न (प्रारम्भिक 2026)",
-      "icon": "🏫",
-      "url": "./tools/staffing-tool.html",
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/staffing-elementary.svg"
-    },
-    {
-      "title": "स्टाफिंग पैटर्न (माध्यमिक शिक्षा)",
-      "icon": "🏛️",
-      "url": "./tools/secondary-staffing-tool.html",
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/staffing-secondary.svg"
-    },
-    {
-      "iconSvg": "./tools/icons/circulars.svg",
-      "url": "./tools/circular.html",
-      "icon": "📢",
-      "title": "विभागीय आदेश एवं परिपत्र (Circulars)",
-      "status": "खोलें"
-    },
-    {
-      "title": "Image & PDF KB कंप्रेसर (20/50 KB)",
-      "url": "./tools/image-pdf-tools.html",
-      "iconSvg": "./tools/icons/image-pdf-tools.svg",
-      "icon": "🖼️",
-      "status": "खोलें"
-    },
-    {
-      "iconSvg": "./tools/icons/hindi-font-converter.svg",
-      "status": "खोलें",
-      "icon": "🔤",
-      "title": "हिंदी फ़ॉन्ट कन्वर्टर (Kruti Dev ↔ Unicode)",
-      "url": "./tools/hindi-font-converter.html"
-    },
-    {
-      "url": "./tools/shivira-panchang.html",
-      "status": "खोलें",
-      "icon": "📅",
-      "iconSvg": "./tools/icons/shivira-panchang.svg",
-      "title": "शिविरा पंचांग 2026-27 व MDM कार्यदिवस"
-    },
-    {
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/pay-matrix-calculator.svg",
-      "title": "राजस्थान 7th Pay Matrix, HRA व Fixation",
-      "icon": "💵",
-      "url": "./tools/pay-matrix-calculator.html"
-    },
-    {
-      "status": "खोलें",
-      "url": "./tools/age-service-calculator.html",
-      "iconSvg": "./tools/icons/age-service-calculator.svg",
-      "icon": "🧮",
-      "title": "आयु, RTE व RSR 60 वर्ष सेवा कैलकुलेटर"
-    },
-    {
-      "iconSvg": "./tools/icons/excel-json-tools.svg",
-      "status": "खोलें",
-      "icon": "📈",
-      "url": "./tools/excel-json-tools.html",
-      "title": "Excel & JSON कन्वर्टर व लिस्ट क्लीनर"
-    },
-    {
-      "icon": "🧾",
-      "title": "PDF to JSON Pro (टेबल, OCR व Kruti Dev कन्वर्टर)",
-      "url": "./tools/pdf-to-json-pro.html",
-      "iconSvg": "./tools/icons/pdf-to-json-pro.svg",
-      "status": "खोलें"
-    },
-    {
-      "icon": "📊",
-      "status": "खोलें",
-      "title": "स्थानीय परीक्षा ग्रीन शीट व प्रगति-पत्र मेकर",
-      "url": "./tools/result-greensheet.html",
-      "iconSvg": "./tools/icons/result-greensheet.svg"
-    },
-    {
-      "iconSvg": "./tools/icons/assembly-nobagday.svg",
-      "status": "खोलें",
-      "icon": "🌅",
-      "title": "दैनिक प्रार्थना सभा + No Bag Day बैंक",
-      "url": "./tools/assembly-nobagday.html"
-    },
-    {
-      "status": "खोलें",
-      "title": "पेंशन / ग्रेच्युटी (OPS/NPS) व GA-102 TA बिल",
-      "iconSvg": "./tools/icons/pension-ta-calculator.svg",
-      "icon": "👴",
-      "url": "./tools/pension-ta-calculator.html"
-    },
-    {
-      "status": "खोलें",
-      "title": "RSCERT सिलेबस एवं FLN/RKSMBK 10-वर्कबुक सेट मेकर (कक्षा 1–8 • हिन्दी/अंग्रेज़ी)",
-      "icon": "📝",
-      "iconSvg": "./tools/icons/fln-worksheet-maker.svg",
-      "url": "./tools/fln-worksheet-maker.html"
-    },
-    {
-      "title": "परीक्षा बैठक व्यवस्था प्लानर (Exam Seating Plan)",
-      "url": "./tools/exam-seating-plan.html",
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/exam-seating-plan.svg",
-      "icon": "🪑"
-    },
-    {
-      "status": "खोलें",
-      "icon": "⏰",
-      "title": "स्मार्ट टाइम-टेबल जनरेटर (Clash-Free)",
-      "iconSvg": "./tools/icons/timetable-generator.svg",
-      "url": "./tools/timetable-generator.html"
-    },
-    {
-      "iconSvg": "./tools/icons/textbook-library-register.svg",
-      "icon": "📚",
-      "url": "./tools/textbook-library-register.html",
-      "title": "निशुल्क पाठ्यपुस्तक व पुस्तकालय डिजिटल रजिस्टर",
-      "status": "खोलें"
-    },
-    {
-      "title": "SDMC / SMC व बाल संसद कार्यवाही रजिस्टर",
-      "icon": "🤝",
-      "url": "./tools/sdmc-smc-balsansad.html",
-      "status": "खोलें",
-      "iconSvg": "./tools/icons/sdmc-smc-balsansad.svg"
-    },
-    {
-      "iconSvg": "./tools/icons/leave-application-maker.svg",
-      "url": "./tools/leave-application-maker.html",
-      "icon": "📝",
-      "status": "खोलें",
-      "title": "अवकाश आवेदन व स्वीकृति आदेश मेकर (CL/Medical/CCL)"
-    },
-    {
-      "title": "मासिक छात्र उपस्थिति व औसत गणक (75% अलर्ट)",
-      "iconSvg": "./tools/icons/monthly-attendance-calc.svg",
-      "status": "खोलें",
-      "icon": "📅",
-      "url": "./tools/monthly-attendance-calc.html"
-    },
-    {
-      "status": "खोलें",
-      "title": "CSG रोकड़ बही, व्यय रजिस्टर व UC मेकर",
-      "iconSvg": "./tools/icons/csg-cashbook-uc.svg",
-      "icon": "📒",
-      "url": "./tools/csg-cashbook-uc.html"
-    },
-    {
-      "status": "खोलें",
-      "title": "विद्यालय स्टॉक व वार्षिक भौतिक सत्यापन रजिस्टर",
-      "iconSvg": "./tools/icons/school-stock-register.svg",
-      "icon": "📦",
-      "url": "./tools/school-stock-register.html"
-    }
-  ],
-  "site": {
-    "firebaseConfig": {
-      "projectId": "gyanora5",
-      "measurementId": "G-PW0Z2TG8D0",
-      "messagingSenderId": "123685090522",
-      "storageBucket": "gyanora5.firebasestorage.app",
-      "apiKey": "AIzaSyBqbA8fMf9V3n7RcSwZ4CgurXjCRhUDLEE",
-      "authDomain": "gyanora5.firebaseapp.com",
-      "appId": "1:123685090522:web:9145678ae42a5c6e84a1e3"
-    },
-    "notices": [
-      {
-        "url": "./tools/board-revision-hub.html",
-        "text": "नया मेगा अपडेट (02 जनवरी 2027): कक्षा 5वीं, 8वीं व 10वीं बोर्ड पेपर्स में English Medium लाइव + नया 45-Day बोर्ड रिवीज़न हब + WhatsApp अपडेट पोस्टर मेकर + सभी 40 टूल्स के नए कस्टम आइकन!",
-        "icon": "🚀"
-      },
-      {
-        "url": "./tools/rbse-5th-8th-board-papers.html",
-        "text": "RBSE/RSCERT कक्षा 5वीं, 8वीं (2026-27 व 2027-28 NEP) एवं 10वीं (PARAKH) बोर्ड मॉडल पेपर्स अब हिन्दी व English Medium दोनों में!",
-        "icon": "🎓"
-      },
-      {
-        "url": "./tools/whatsapp-poster-maker.html",
-        "text": "नया टूल: ऑटो WhatsApp अपडेट पोस्टर व विद्यालय सूचना कार्ड मेकर (अवकाश, PTM, परीक्षा, बाल सभा — HD PNG डाउनलोड)",
-        "icon": "📣"
-      },
-      {
-        "url": "#tools",
-        "text": "अब बिना Google Form के सीधे पोर्टल पर अपना फीडबैक एवं नया टूल सुझाव भेजें — हर अपडेट आपके सुझावों से!",
-        "icon": "💬"
-      }
-    ],
-    "dataVersion": 1798864158193,
-    "theme": {
-      "lightBlue": "#EAF1FF",
-      "royalBlue": "#123B80",
-      "white": "#FFFFFF",
-      "blue": "#2563EB"
-    },
-    "lastUpdated": "2 जनवरी 2027, 09:59 AM IST",
-    "description": "राजस्थान के शिक्षकों, विद्यालय प्रशासन और विद्यार्थियों के लिए 40 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स।",
-    "firebaseDatabaseURL": "",
-    "githubRepo": "gyanora/gyanora.github.io",
-    "firestoreCollection": "gyanora_data",
-    "firestoreDoc": "main",
-    "tagline": "ज्ञान का आधुनिक संसार",
-    "name": "Gyanora"
-  }
+  ]
 }

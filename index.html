@@ -132,6 +132,12 @@ body.dark .modal-head h3{color:#FDE68A;}
 .adm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;border-bottom:1.5px solid var(--line);padding-bottom:8px;}
 .adm-tab{padding:6px 11px;border-radius:8px;border:1.4px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:12.2px;font-weight:800;cursor:pointer;}
 .adm-tab.active{background:var(--navy);color:#fff;border-color:var(--orange);}
+.adm-prio-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1.3px solid var(--line);border-left:4px solid var(--navy);border-radius:9px;margin-bottom:6px;background:var(--bg);font-size:12.2px;flex-wrap:wrap;}
+.adm-prio-row.is-hidden{opacity:.62;border-left-color:#94A3B8;background:rgba(148,163,184,.12);}
+.adm-prio-row.is-feat{border-left-color:#FF6B00;}
+.prio-num{width:54px !important;padding:4px 6px !important;text-align:center;font-weight:800;font-size:12.4px !important;border:1.4px solid var(--orange) !important;border-radius:7px !important;}
+.prio-btns{display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.prio-badge{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;background:#0F2B5B;color:#FDE68A;margin-right:4px;}
 .adm-list-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;background:var(--bg);font-size:12.4px;}
 .usage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px;margin:10px 0;}
 .u-card{background:var(--bg);border:1.4px solid var(--line);border-radius:11px;padding:11px 12px;}
@@ -262,7 +268,7 @@ body.dark .disc-details summary{color:#FDE68A;}
         </div>
       </div>
     </div>
-    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 09:45 AM IST</span>
+    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 10:05 AM IST</span>
   </div>
 </div>
 
@@ -327,7 +333,7 @@ body.dark .disc-details summary{color:#FDE68A;}
     </div>
     <div class="cat-pills" id="catPills">
       <button type="button" class="c-pill active" onclick="setCatFilter('ALL', this)">सभी टूल्स</button>
-      <button type="button" class="c-pill" onclick="setCatFilter('NEW', this)">✨ नए 8 टूल्स</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('NEW', this)">⭐ प्रमुख / TOP टूल्स</button>
       <button type="button" class="c-pill" onclick="setCatFilter('SCHOOL', this)">🏫 विद्यालय व परीक्षा</button>
       <button type="button" class="c-pill" onclick="setCatFilter('TEACHER', this)">👨‍🏫 शिक्षक व कार्मिक</button>
       <button type="button" class="c-pill" onclick="setCatFilter('STUDENT', this)">🎓 विद्यार्थी</button>
@@ -507,22 +513,48 @@ body.dark .disc-details summary{color:#FDE68A;}
         </div>
       </div>
 
-      <!-- ADMIN TAB 2: TOOLS MANAGER -->
+      <!-- ADMIN TAB 2: TOOLS PRIORITY & MANAGER -->
       <div id="adm-pane-tools" style="display:none;">
-        <div style="background:var(--sky);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;">
-          <strong style="font-size:12.6px;color:var(--navy);display:block;margin-bottom:6px;">➕ नया टूल जोड़ें</strong>
-          <div class="grid-3">
-            <div class="field"><label>टूल ID (अंग्रेज़ी)</label><input type="text" id="ntId" placeholder="my-new-tool"></div>
-            <div class="field"><label>आइकॉन (इमोजी)</label><input type="text" id="ntIcon" value="🛠️"></div>
-            <div class="field"><label>टूल शीर्षक *</label><input type="text" id="ntTitle" placeholder="टूल का हिंदी नाम"></div>
+        <div style="background:linear-gradient(135deg,#0F2B5B,#123B80);color:#fff;border-radius:11px;padding:10px 12px;margin-bottom:10px;border-left:5px solid var(--orange);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong style="font-size:13.2px;color:#FDE68A;">🎯 टूल प्राथमिकता (Priority Order) प्रबंधक — यूज़र को सबसे पहले कौन-सा टूल दिखे</strong>
+              <div style="font-size:11.3px;color:#DBE8FF;margin-top:2px;">किसी भी टूल का रैंक नंबर (1, 2, 3...) बदलें, <strong>📌 Top</strong> या <strong>⬆️/⬇️</strong> दबाएँ, <strong>⭐ TOP बैज</strong> लगाएँ या <strong>👁️ छिपाएँ</strong> — फिर ऊपर <strong>☁️ Firestore पर लाइव सेव</strong> या <strong>🚀 GitHub पुश</strong> करें।</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);padding:5px 9px;border-radius:9px;">
+              <label for="admHomeLimitSel" style="font-size:11.2px;font-weight:800;color:#FDE68A;white-space:nowrap;">होम पर पहले दिखें:</label>
+              <select id="admHomeLimitSel" onchange="updateHomeInitialCount(this.value)" style="padding:4px 7px;border-radius:7px;border:1px solid #FF6B00;font-size:11.6px;font-weight:800;background:#fff;color:#0F172A;width:auto;">
+                <option value="8">शीर्ष 8 टूल्स</option>
+                <option value="12" selected>शीर्ष 12 टूल्स</option>
+                <option value="16">शीर्ष 16 टूल्स</option>
+                <option value="20">शीर्ष 20 टूल्स</option>
+                <option value="999">सभी टूल्स</option>
+              </select>
+            </div>
           </div>
-          <div class="grid-2">
-            <div class="field"><label>विवरण (Description)</label><input type="text" id="ntDesc" placeholder="संक्षिप्त जानकारी"></div>
-            <div class="field"><label>URL पाथ *</label><input type="text" id="ntUrl" placeholder="./tools/my-tool.html"></div>
-          </div>
-          <button type="button" class="btn btn-green btn-sm" onclick="addAdminTool()">➕ टूल सूची में जोड़ें</button>
         </div>
-        <div id="admToolsList" style="max-height:320px;overflow-y:auto;"></div>
+
+        <details style="background:var(--sky);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:10px;">
+          <summary style="cursor:pointer;font-size:12.6px;font-weight:800;color:var(--navy);">➕ नया टूल जोड़ें (खोलने के लिए क्लिक करें ▾)</summary>
+          <div style="margin-top:8px;">
+            <div class="grid-3">
+              <div class="field"><label>टूल ID (अंग्रेज़ी)</label><input type="text" id="ntId" placeholder="my-new-tool"></div>
+              <div class="field"><label>आइकॉन (इमोजी)</label><input type="text" id="ntIcon" value="🛠️"></div>
+              <div class="field"><label>टूल शीर्षक *</label><input type="text" id="ntTitle" placeholder="टूल का हिंदी नाम"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>विवरण (Description)</label><input type="text" id="ntDesc" placeholder="संक्षिप्त जानकारी"></div>
+              <div class="field"><label>URL पाथ *</label><input type="text" id="ntUrl" placeholder="./tools/my-tool.html"></div>
+            </div>
+            <button type="button" class="btn btn-green btn-sm" onclick="addAdminTool()">➕ टूल सूची में #1 प्राथमिकता पर जोड़ें</button>
+          </div>
+        </details>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <input type="text" id="admToolSearch" placeholder="🔍 टूल खोजकर प्राथमिकता बदलें..." oninput="renderAdminToolsList()" style="padding:6px 10px;border:1.4px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:12.2px;flex:1;min-width:200px;">
+          <span style="font-size:11.3px;font-weight:800;color:var(--muted);" id="admToolsSummary">सक्रिय: 39 | छिपे: 1</span>
+        </div>
+        <div id="admToolsList" style="max-height:380px;overflow-y:auto;"></div>
       </div>
 
       <!-- ADMIN TAB 3: USEFUL PORTAL LINKS -->
@@ -746,7 +778,7 @@ service cloud.firestore {
 <footer>
   <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
-  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 09:45 AM IST</span><br>
+  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 10:05 AM IST</span><br>
   Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
@@ -1285,15 +1317,10 @@ function populateAdminDash(){
     </div>
   `).join('');
 
-  // Tools
-  const tools = siteData.tools || [];
-  document.getElementById('admToolsCnt').textContent = tools.length;
-  document.getElementById('admToolsList').innerHTML = tools.map((t, i) => `
-    <div class="adm-list-row">
-      <div style="flex:1;"><strong>${safe(t.icon)} ${safe(t.title)}</strong><div style="font-size:11px;color:var(--muted);">${safe(t.url)}</div></div>
-      <button type="button" class="btn btn-red btn-sm" onclick="delAdminTool(${i})">हटाएँ</button>
-    </div>
-  `).join('');
+  // Tools (with full Priority Manager)
+  const limSel = document.getElementById('admHomeLimitSel');
+  if (limSel) limSel.value = String((siteData.site && siteData.site.homeInitialCount) || INITIAL_VISIBLE_TOOLS);
+  renderAdminToolsList();
 
   // Useful links
   const cats = siteData.usefulLinks || [];
@@ -1331,16 +1358,138 @@ function addAdminNotice(){
 }
 function delAdminNotice(i){ siteData.site.notices.splice(i, 1); applySiteHeaderMeta(); populateAdminDash(); }
 
+function normalizeToolPriorities(){
+  if (!Array.isArray(siteData.tools)) siteData.tools = [];
+  siteData.tools.forEach((t, idx) => { t.priority = idx + 1; });
+}
+
+function updateHomeInitialCount(val){
+  const n = Math.max(4, Number(val) || 12);
+  if (!siteData.site) siteData.site = {};
+  siteData.site.homeInitialCount = n;
+  siteData.site.lastUpdated = nowIstLabel();
+  renderTools();
+  showToast(n >= 100 ? '✅ होम पेज पर सभी सक्रिय टूल्स एक साथ दिखेंगे (सेव करें)' : `✅ होम पेज पर शीर्ष ${n} प्राथमिकता वाले टूल्स पहले दिखेंगे`);
+}
+
+function renderAdminToolsList(){
+  normalizeToolPriorities();
+  const tools = siteData.tools || [];
+  const activeCnt = tools.filter(t => !t.hidden).length;
+  const hiddenCnt = tools.length - activeCnt;
+  const cntEl = document.getElementById('admToolsCnt');
+  if (cntEl) cntEl.textContent = activeCnt;
+  const sumEl = document.getElementById('admToolsSummary');
+  if (sumEl) sumEl.textContent = `सक्रिय: ${activeCnt} | छिपे हुए: ${hiddenCnt}`;
+
+  const q = (document.getElementById('admToolSearch') && document.getElementById('admToolSearch').value || '').trim().toLowerCase();
+  const rows = [];
+  tools.forEach((t, i) => {
+    if (q) {
+      const hay = `${t.title} ${t.id} ${t.url} ${t.search || ''}`.toLowerCase();
+      if (!hay.includes(q)) return;
+    }
+    const isHid = Boolean(t.hidden);
+    const isFeat = Boolean(t.featured);
+    rows.push(`<div class="adm-prio-row ${isHid ? 'is-hidden' : (isFeat ? 'is-feat' : '')}">
+      <div style="display:flex;align-items:center;gap:7px;flex:1;min-width:210px;">
+        <input type="number" class="prio-num" value="${i + 1}" min="1" max="${tools.length}" title="प्राथमिकता नंबर बदलें (1 = सबसे पहले)" onchange="setToolPriorityRank(${i}, this.value)">
+        <div style="min-width:0;">
+          <div>
+            <span class="prio-badge">#${i + 1}</span>
+            <strong>${safe(t.icon)} ${safe(t.title)}</strong>
+            ${isFeat ? '<span style="font-size:10px;background:#FF6B00;color:#fff;padding:1px 6px;border-radius:99px;font-weight:800;margin-left:4px;">TOP</span>' : ''}
+            ${isHid ? '<span style="font-size:10px;background:#64748B;color:#fff;padding:1px 6px;border-radius:99px;font-weight:800;margin-left:4px;">छिपा हुआ</span>' : ''}
+          </div>
+          <div style="font-size:10.8px;color:var(--muted);">${safe(t.url)}</div>
+        </div>
+      </div>
+      <div class="prio-btns">
+        <button type="button" class="btn btn-orange btn-sm" title="सबसे ऊपर (#1) लाएँ" onclick="pinToolToTop(${i})" ${i === 0 ? 'disabled style="opacity:.45;"' : ''}>📌 Top</button>
+        <button type="button" class="btn btn-outline btn-sm" title="1 स्थान ऊपर" onclick="moveToolOrder(${i}, -1)" ${i === 0 ? 'disabled style="opacity:.45;"' : ''}>⬆️</button>
+        <button type="button" class="btn btn-outline btn-sm" title="1 स्थान नीचे" onclick="moveToolOrder(${i}, 1)" ${i === tools.length - 1 ? 'disabled style="opacity:.45;"' : ''}>⬇️</button>
+        <button type="button" class="btn ${isFeat ? 'btn-purple' : 'btn-outline'} btn-sm" title="TOP/NEW बैज टॉगल करें" onclick="toggleToolFeatured(${i})">${isFeat ? '⭐ TOP' : '☆ बैज'}</button>
+        <button type="button" class="btn ${isHid ? 'btn-green' : 'btn-outline'} btn-sm" title="होम पेज पर दिखाएँ / छिपाएँ" onclick="toggleToolHidden(${i})">${isHid ? '👁️ दिखाएँ' : '🙈 छिपाएँ'}</button>
+        <button type="button" class="btn btn-red btn-sm" title="स्थायी रूप से हटाएँ" onclick="delAdminTool(${i})">🗑️</button>
+      </div>
+    </div>`);
+  });
+
+  const listEl = document.getElementById('admToolsList');
+  if (listEl) listEl.innerHTML = rows.join('') || '<div style="padding:14px;text-align:center;color:var(--muted);font-size:12.5px;">कोई टूल नहीं मिला।</div>';
+}
+
+function moveToolOrder(index, delta){
+  const tools = siteData.tools || [];
+  const target = index + delta;
+  if (target < 0 || target >= tools.length) return;
+  const [moved] = tools.splice(index, 1);
+  tools.splice(target, 0, moved);
+  normalizeToolPriorities();
+  siteData.site.lastUpdated = nowIstLabel();
+  renderTools();
+  renderAdminToolsList();
+  showToast(`✅ "${moved.title}" अब #${target + 1} प्राथमिकता पर है (अब Firestore/GitHub सेव करें)`);
+}
+
+function pinToolToTop(index){
+  const tools = siteData.tools || [];
+  if (index <= 0 || index >= tools.length) return;
+  const [moved] = tools.splice(index, 1);
+  moved.hidden = false;
+  tools.unshift(moved);
+  normalizeToolPriorities();
+  siteData.site.lastUpdated = nowIstLabel();
+  renderTools();
+  renderAdminToolsList();
+  showToast(`📌 "${moved.title}" सबसे पहले (#1) प्राथमिकता पर सेट हो गया!`);
+}
+
+function setToolPriorityRank(index, newRankVal){
+  const tools = siteData.tools || [];
+  let target = Math.max(1, Math.min(tools.length, parseInt(newRankVal, 10) || (index + 1))) - 1;
+  if (target === index) { renderAdminToolsList(); return; }
+  const [moved] = tools.splice(index, 1);
+  tools.splice(target, 0, moved);
+  normalizeToolPriorities();
+  siteData.site.lastUpdated = nowIstLabel();
+  renderTools();
+  renderAdminToolsList();
+  showToast(`🎯 "${moved.title}" को प्राथमिकता #${target + 1} पर सेट किया गया ✓`);
+}
+
+function toggleToolFeatured(index){
+  const t = siteData.tools && siteData.tools[index];
+  if (!t) return;
+  t.featured = !t.featured;
+  siteData.site.lastUpdated = nowIstLabel();
+  renderTools();
+  renderAdminToolsList();
+  showToast(t.featured ? `⭐ "${t.title}" पर TOP बैज लगाया गया` : `बैज हटाया गया`);
+}
+
+function toggleToolHidden(index){
+  const t = siteData.tools && siteData.tools[index];
+  if (!t) return;
+  t.hidden = !t.hidden;
+  siteData.site.lastUpdated = nowIstLabel();
+  renderTools();
+  renderAdminToolsList();
+  showToast(t.hidden ? `🙈 "${t.title}" अब यूज़र्स से छिपा दिया गया है` : `👁️ "${t.title}" अब होम पेज पर दिखेगा`);
+}
+
 function addAdminTool(){
   const title = document.getElementById('ntTitle').value.trim();
   const url = document.getElementById('ntUrl').value.trim();
   if (!title || !url) { showToast('⚠️ टूल शीर्षक और URL आवश्यक हैं'); return; }
   const id = document.getElementById('ntId').value.trim() || ('tool-' + Date.now());
-  siteData.tools.push({
+  siteData.tools.unshift({
     id, icon: document.getElementById('ntIcon').value.trim() || '🛠️',
     title, description: document.getElementById('ntDesc').value.trim(),
-    search: title.toLowerCase(), url, status:'खोलें', live:true
+    search: title.toLowerCase(), url, status:'खोलें', live:true,
+    priority:1, featured:true, hidden:false
   });
+  normalizeToolPriorities();
   document.getElementById('ntId').value = ''; document.getElementById('ntTitle').value = '';
   document.getElementById('ntDesc').value = ''; document.getElementById('ntUrl').value = '';
   siteData.site.lastUpdated = nowIstLabel();
@@ -1584,14 +1733,14 @@ function handlePinClick(ev, id){
 
 function toolMatchesCat(t){
   if (activeCat === 'ALL') return true;
-  if (activeCat === 'NEW') return NEW_4_IDS.has(t.id);
+  if (activeCat === 'NEW') return Boolean(t.featured || NEW_4_IDS.has(t.id));
   if (activeCat === 'SCHOOL') return SCHOOL_IDS.has(t.id);
   if (activeCat === 'TEACHER') return TEACHER_IDS.has(t.id);
   if (activeCat === 'STUDENT') return STUDENT_IDS.has(t.id);
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
 }
 
-const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 09:45 AM IST';
+const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 10:05 AM IST';
 
 function formatDocDateIst(){
   try {
@@ -1629,7 +1778,7 @@ function applySiteHeaderMeta(){
   document.getElementById('siteLogoLetter').textContent = nm.charAt(0).toUpperCase();
   document.getElementById('footerBrand').textContent = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
   document.title = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
-  document.getElementById('siteTaglineHdr').textContent = (s.tagline || 'ज्ञान का आधुनिक संसार') + ' • ' + (siteData.tools && siteData.tools.length ? siteData.tools.length : 40) + ' स्मार्ट टूल्स';
+  document.getElementById('siteTaglineHdr').textContent = (s.tagline || 'ज्ञान का आधुनिक संसार') + ' • ' + (siteData.tools && siteData.tools.length ? siteData.tools.filter(t => !t.hidden).length : 39) + ' स्मार्ट टूल्स';
   const updTxt = (s.lastUpdated && String(s.lastUpdated).trim()) ? String(s.lastUpdated).trim() : (DEFAULT_PORTAL_UPDATED || formatDocDateIst());
   document.getElementById('lastUpdBadge').textContent = '🕒 अपडेट: ' + updTxt;
   const fUpd = document.getElementById('footerLastUpd');
@@ -1660,9 +1809,14 @@ function handleIconErr(img){
 function renderTools(){
   const q = (document.getElementById('globalSearch').value || '').trim().toLowerCase();
   const favs = window.GyanoraCore ? window.GyanoraCore.getFavorites() : [];
-  const allTools = siteData.tools || [];
+  const allTools = (siteData.tools || []).filter(t => !t.hidden);
 
-  const favTools = favs.map(id => allTools.find(t => t.id === id)).filter(Boolean);
+  // Respect exact Admin Priority Order (1, 2, 3...)
+  const orderedTools = allTools.map((t, idx) => ({ t, rank: Number(t.priority || (idx + 1)), idx }))
+    .sort((a, b) => (a.rank - b.rank) || (a.idx - b.idx))
+    .map(x => x.t);
+
+  const favTools = favs.map(id => orderedTools.find(t => t.id === id)).filter(Boolean);
   const favSec = document.getElementById('favSection');
   if (favTools.length) {
     favSec.style.display = 'block';
@@ -1673,7 +1827,7 @@ function renderTools(){
     favSec.style.display = 'none';
   }
 
-  const filtered = allTools.filter(t => {
+  const filtered = orderedTools.filter(t => {
     if (!toolMatchesCat(t)) return false;
     if (q) {
       const hay = (t.title + ' ' + t.description + ' ' + (t.search || '')).toLowerCase();
@@ -1682,34 +1836,28 @@ function renderTools(){
     return true;
   });
 
-  // Prioritize pinned favorites first, then NEW tools, then regular order
-  filtered.sort((a, b) => {
-    const pa = favs.includes(a.id) ? 0 : (NEW_4_IDS.has(a.id) ? 1 : 2);
-    const pb = favs.includes(b.id) ? 0 : (NEW_4_IDS.has(b.id) ? 1 : 2);
-    return pa - pb;
-  });
-
-  // Apply compact pagination (top 12 initially) only on ALL tab when not searching
-  const needCap = (!q && activeCat === 'ALL' && !showAllToolsExpanded && filtered.length > INITIAL_VISIBLE_TOOLS);
-  const visibleTools = needCap ? filtered.slice(0, INITIAL_VISIBLE_TOOLS) : filtered;
+  // Home page initial visible limit controlled by Admin (default 12)
+  const homeCap = Number((siteData.site && siteData.site.homeInitialCount) || INITIAL_VISIBLE_TOOLS);
+  const needCap = (!q && activeCat === 'ALL' && !showAllToolsExpanded && filtered.length > homeCap);
+  const visibleTools = needCap ? filtered.slice(0, homeCap) : filtered;
 
   document.getElementById('toolCountLbl').textContent = filtered.length;
-  const cT = document.getElementById('mnCntTools'); if (cT) cT.textContent = String((siteData.tools || []).length);
+  const cT = document.getElementById('mnCntTools'); if (cT) cT.textContent = String(orderedTools.length);
   const cS = document.getElementById('mnCntStudent'); if (cS) cS.textContent = String((siteData.studentLinks || []).length);
   const totalPortals = (siteData.usefulLinks || []).reduce((acc, c) => acc + ((c.links || []).length), 0);
   const cP = document.getElementById('mnCntPortals'); if (cP) cP.textContent = String(totalPortals);
 
   document.getElementById('toolsGrid').innerHTML = visibleTools.map(t => {
     const isPin = favs.includes(t.id);
-    const isNew = NEW_4_IDS.has(t.id);
+    const isFeat = Boolean(t.featured);
     const icoHtml = renderCardIconHtml(t, '🛠️');
-    return `<div class="tool-card ${isPin ? 'pinned' : ''}">
+    return `<div class="tool-card ${isPin || isFeat ? 'pinned' : ''}">
       <div class="tc-top">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;">
           <div class="tc-ico">${icoHtml}</div>
           <div style="min-width:0;">
             <h3 class="tc-title">${safe(t.title)}</h3>
-            ${isNew ? '<span style="font-size:9.8px;background:#FF6B00;color:#fff;padding:1px 6px;border-radius:99px;font-weight:800;">NEW</span>' : ''}
+            ${isFeat ? '<span style="font-size:9.8px;background:#FF6B00;color:#fff;padding:1px 6px;border-radius:99px;font-weight:800;">TOP</span>' : ''}
           </div>
         </div>
         <button type="button" class="pin-btn ${isPin ? 'active' : ''}" title="पसंदीदा पिन करें" onclick="handlePinClick(event, '${safe(t.id)}')">${isPin ? '★' : '☆'}</button>
@@ -1724,11 +1872,11 @@ function renderTools(){
   const smWrap = document.getElementById('showMoreWrap');
   const smBtn = document.getElementById('showMoreToolsBtn');
   if (smWrap && smBtn) {
-    if (!q && activeCat === 'ALL' && filtered.length > INITIAL_VISIBLE_TOOLS) {
+    if (!q && activeCat === 'ALL' && filtered.length > homeCap) {
       smWrap.style.display = 'block';
-      const rem = filtered.length - INITIAL_VISIBLE_TOOLS;
+      const rem = filtered.length - homeCap;
       smBtn.textContent = showAllToolsExpanded
-        ? `⬆️ कम दिखाएँ (केवल प्रमुख ${INITIAL_VISIBLE_TOOLS} टूल्स)`
+        ? `⬆️ कम दिखाएँ (केवल प्रमुख ${homeCap} टूल्स)`
         : `⬇️ शेष ${rem} टूल्स और देखें (सभी ${filtered.length} टूल्स)`;
     } else {
       smWrap.style.display = 'none';
