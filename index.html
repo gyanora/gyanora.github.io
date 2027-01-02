@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0F2B5B">
 <meta name="description" content="Gyanora — राजस्थान के शिक्षकों, विद्यालय प्रशासन और विद्यार्थियों के लिए 40 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स एवं सरकारी पोर्टल लिंक्स।">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-512.png">
+<link rel="manifest" href="./manifest.json?v=46">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=46">
+<link rel="apple-touch-icon" href="./icon-512.png?v=46">
 <title>Gyanora — ज्ञान का आधुनिक संसार | 40 स्मार्ट शिक्षा टूल्स</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -876,23 +876,42 @@ function installPwaApp(){
       deferredPwaPrompt = null;
     });
   } else {
-    // Run quick live PWA file check so user immediately knows if any file is 404 on GitHub
+    // Full live PWA diagnostic on mobile Chrome (checks 404, valid JSON, PNG icons & SW state)
     (async () => {
-      const checks = ['./manifest.json', './sw.js', './icon-192.png', './icon-512.png'];
-      const missing = [];
-      for (const u of checks) {
-        try {
-          const r = await fetch(u + '?chk=' + Date.now(), { cache: 'no-store' });
-          if (!r.ok) missing.push(u.replace('./', ''));
-        } catch (err) {
-          missing.push(u.replace('./', ''));
+      const report = [];
+      let hasIssue = false;
+      // Check manifest.json
+      try {
+        const rm = await fetch('./manifest.json?chk=' + Date.now(), { cache: 'no-store' });
+        if (!rm.ok) { report.push('❌ manifest.json नहीं मिली (HTTP ' + rm.status + ')'); hasIssue = true; }
+        else {
+          const mj = await rm.json();
+          report.push('✅ manifest.json सही है (' + (mj.short_name || mj.name || 'OK') + ')');
         }
+      } catch (e) { report.push('❌ manifest.json अमान्य JSON है'); hasIssue = true; }
+      // Check icons
+      for (const ic of ['icon-192.png', 'icon-512.png']) {
+        try {
+          const ri = await fetch('./' + ic + '?chk=' + Date.now(), { cache: 'no-store' });
+          const ct = (ri.headers.get('content-type') || '').toLowerCase();
+          if (!ri.ok || !ct.includes('image')) { report.push('❌ ' + ic + ' नहीं मिली (404 / गलत फ़ाइल)'); hasIssue = true; }
+          else report.push('✅ ' + ic + ' सही है');
+        } catch (e) { report.push('❌ ' + ic + ' लोड विफल'); hasIssue = true; }
       }
-      if (missing.length) {
-        alert('⚠️ ऐप इंस्टॉल न होने का कारण: GitHub रूट फ़ोल्डर में ये फ़ाइलें नहीं मिलीं (404):\n\n• ' + missing.join('\n• ') + '\n\nकृपया इन फ़ाइलों को GitHub के मुख्य (Root) फ़ोल्डर में अपलोड करें।');
-      } else {
-        showToast('📲 सभी PWA फ़ाइलें सही हैं ✓ — Chrome मेन्यू (⋮) → "Add to Home screen" → "Install" चुनें!');
-      }
+      // Check sw.js & active registration
+      try {
+        const rs = await fetch('./sw.js?chk=' + Date.now(), { cache: 'no-store' });
+        if (!rs.ok) { report.push('❌ sw.js नहीं मिली (HTTP ' + rs.status + ')'); hasIssue = true; }
+        else {
+          const reg = ('serviceWorker' in navigator) ? await navigator.serviceWorker.getRegistration() : null;
+          if (reg && reg.active) report.push('✅ sw.js सक्रिय है');
+          else { report.push('⚠️ sw.js मिली पर अभी सक्रिय नहीं (पेज 1 बार रीलोड करें)'); hasIssue = true; }
+        }
+      } catch (e) { report.push('❌ sw.js जाँच विफल'); hasIssue = true; }
+
+      alert((hasIssue ? '⚠️ PWA इंस्टॉल जाँच रिपोर्ट (त्रुटि मिली):\n\n' : '✅ सभी PWA फ़ाइलें 100% सही हैं!\n\n')
+        + report.join('\n')
+        + (hasIssue ? '\n\n👉 लाल (❌) वाली फ़ाइल को GitHub रूट फ़ोल्डर में अपलोड कर 2 मिनट बाद पेज रीलोड करें।' : '\n\n👉 अब Chrome मेन्यू (⋮) → "Add to Home screen" → "Install" पर टैप करें।'));
     })();
   }
 }
