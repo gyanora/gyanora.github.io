@@ -1,5 +1,5 @@
 /* Gyanora Offline-First PWA Service Worker v2.0 */
-const CACHE_NAME = 'gyanora-pwa-v3.3-20270102';
+const CACHE_NAME = 'gyanora-pwa-v3.4-20270102';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -174,6 +174,50 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
 .toast.show{display:block;}
 
+/* === COMPACT TABBED HOME LAYOUT === */
+.hero{padding:14px 16px;margin-bottom:12px;}
+.hero h2{font-size:18px;}
+.search-box{margin-top:9px;}
+.search-box input{padding:9px 13px;font-size:13.5px;}
+.main-nav-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px;}
+.mn-tab{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 10px;border-radius:12px;border:1.8px solid var(--line);background:var(--card);color:var(--navy);font-family:inherit;font-size:13.4px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(15,43,91,.06);transition:.15s;}
+body.dark .mn-tab{color:#E2E8F0;}
+.mn-tab:hover{border-color:var(--orange);transform:translateY(-1px);}
+.mn-tab.active{background:linear-gradient(135deg,#0F2B5B,#123B80);color:#fff;border-color:var(--orange);box-shadow:0 5px 15px rgba(15,43,91,.22);}
+.mn-tab .mn-cnt{background:rgba(255,107,0,.18);color:#9A3412;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;}
+.mn-tab.active .mn-cnt{background:var(--orange);color:#fff;}
+body.dark .mn-tab:not(.active) .mn-cnt{background:rgba(255,107,0,.25);color:#FDE68A;}
+
+.view-toggle{display:inline-flex;border:1.4px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card);}
+.vt-btn{padding:4px 9px;border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:11.4px;font-weight:800;cursor:pointer;}
+.vt-btn.active{background:var(--navy);color:#fff;}
+
+/* Compact Tool Grid Mode */
+.tools-grid.compact-grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:9px;}
+.tools-grid.compact-grid .tool-card{padding:10px 11px;gap:5px;border-top-width:3px;border-radius:12px;}
+.tools-grid.compact-grid .tc-ico{width:38px;height:38px;border-radius:9px;font-size:18px;}
+.tools-grid.compact-grid .tc-title{font-size:13.2px;line-height:1.25;}
+.tools-grid.compact-grid .tc-desc{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:11.3px;margin:0;}
+.tools-grid.compact-grid .tc-foot{margin-top:2px;}
+.tools-grid.compact-grid .tc-foot .btn{padding:4px 8px;font-size:11.2px;}
+
+.show-more-wrap{text-align:center;margin-top:12px;}
+.search-banner{background:#FEF3C7;color:#92400E;border:1.4px solid #F59E0B;border-radius:10px;padding:7px 12px;font-size:12.2px;font-weight:800;margin-bottom:10px;display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+body.dark .search-banner{background:#2D1A09;color:#FDE68A;}
+
+/* Collapsible Portal Categories */
+.link-acc{background:var(--card);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}
+.link-acc summary{list-style:none;cursor:pointer;padding:11px 13px;font-size:14px;font-weight:800;color:var(--navy);display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--sky);user-select:none;}
+body.dark .link-acc summary{color:#FDE68A;}
+.link-acc summary::-webkit-details-marker{display:none;}
+.link-acc summary::after{content:"▾";font-size:14px;color:var(--orange);transition:transform .16s;}
+.link-acc[open] summary::after{transform:rotate(180deg);}
+.link-acc-body{padding:6px 12px 10px;}
+
+.disc-details summary{cursor:pointer;font-size:13.4px;font-weight:800;color:var(--navy);list-style:none;display:flex;align-items:center;justify-content:space-between;}
+body.dark .disc-details summary{color:#FDE68A;}
+.disc-details summary::-webkit-details-marker{display:none;}
+@media(max-width:640px){.main-nav-tabs{grid-template-columns:1fr;gap:6px;}.mn-tab{padding:9px 10px;font-size:13px;}.tools-grid.compact-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}}
 @media(max-width:700px){.grid-2,.grid-3{grid-template-columns:1fr;}}
 </style>
 </head>
@@ -218,7 +262,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         </div>
       </div>
     </div>
-    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 09:30 AM IST</span>
+    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 09:45 AM IST</span>
   </div>
 </div>
 
@@ -251,56 +295,85 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
     <div class="fav-strip" id="favStrip"></div>
   </section>
 
-  <!-- ALL TOOLS SECTION -->
+  <!-- MAIN HOME SECTION TABS (COMPACT CLEAN NAVIGATION) -->
+  <nav class="main-nav-tabs" aria-label="मुख्य अनुभाग">
+    <button type="button" class="mn-tab active" id="mnTabTools" onclick="switchHomeSection('tools')">
+      <span>🛠️ स्मार्ट टूल्स</span><span class="mn-cnt" id="mnCntTools">40</span>
+    </button>
+    <button type="button" class="mn-tab" id="mnTabStudent" onclick="switchHomeSection('student')">
+      <span>🎓 विद्यार्थी कॉर्नर</span><span class="mn-cnt" id="mnCntStudent">10</span>
+    </button>
+    <button type="button" class="mn-tab" id="mnTabPortals" onclick="switchHomeSection('portals')">
+      <span>🏛️ सरकारी पोर्टल लिंक्स</span><span class="mn-cnt" id="mnCntPortals">45+</span>
+    </button>
+  </nav>
+
+  <div class="search-banner" id="globalSearchBanner">
+    <span id="globalSearchTxt">🔍 खोज परिणाम (सभी अनुभागों में)</span>
+    <button type="button" class="btn btn-outline btn-sm" onclick="clearGlobalSearch()">✕ खोज साफ़ करें</button>
+  </div>
+
+  <!-- TAB 1: ALL TOOLS SECTION -->
   <section id="tools">
-    <div class="sec-head">
-      <h2>🛠️ सभी स्मार्ट शिक्षा टूल्स (<span id="toolCountLbl">40</span>)</h2>
-      <span class="badge">⭐ स्टार दबाकर ऊपर पिन करें</span>
+    <div class="sec-head" style="margin-top:6px;">
+      <h2>🛠️ स्मार्ट शिक्षा टूल्स (<span id="toolCountLbl">40</span>)</h2>
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+        <div class="view-toggle" title="कार्ड व्यू बदलें">
+          <button type="button" class="vt-btn active" id="vtCompact" onclick="setGridDensity('compact')">📱 कॉम्पैक्ट</button>
+          <button type="button" class="vt-btn" id="vtDetail" onclick="setGridDensity('detail')">📋 विस्तृत</button>
+        </div>
+        <span class="badge">⭐ स्टार से पिन करें</span>
+      </div>
     </div>
     <div class="cat-pills" id="catPills">
       <button type="button" class="c-pill active" onclick="setCatFilter('ALL', this)">सभी टूल्स</button>
-      <button type="button" class="c-pill" onclick="setCatFilter('NEW', this)">✨ नए 8 ज़रूरी टूल्स</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('NEW', this)">✨ नए 8 टूल्स</button>
       <button type="button" class="c-pill" onclick="setCatFilter('SCHOOL', this)">🏫 विद्यालय व परीक्षा</button>
       <button type="button" class="c-pill" onclick="setCatFilter('TEACHER', this)">👨‍🏫 शिक्षक व कार्मिक</button>
-      <button type="button" class="c-pill" onclick="setCatFilter('STUDENT', this)">🎓 विद्यार्थी कॉर्नर</button>
-      <button type="button" class="c-pill" onclick="setCatFilter('UTIL', this)">🔧 PDF / फ़ॉन्ट / यूटिलिटी</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('STUDENT', this)">🎓 विद्यार्थी</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('UTIL', this)">🔧 PDF / फ़ॉन्ट</button>
     </div>
-    <div class="tools-grid" id="toolsGrid"></div>
+    <div class="tools-grid compact-grid" id="toolsGrid"></div>
+    <div class="show-more-wrap" id="showMoreWrap" style="display:none;">
+      <button type="button" class="btn btn-orange" id="showMoreToolsBtn" onclick="toggleShowAllTools()">⬇️ सभी 40 टूल्स देखें</button>
+    </div>
   </section>
 
-  <!-- DEDICATED STUDENT CORNER SECTION -->
-  <section id="student-corner">
-    <div class="sec-head">
-      <h2>🎓 विद्यार्थी कॉर्नर (Student Corner — कक्षा 1 से 10 बोर्ड व छात्रवृत्ति अभ्यास)</h2>
-      <span class="badge">RBSE कक्षा 5वीं, 8वीं व 10वीं बोर्ड पेपर सहित</span>
+  <!-- TAB 2: DEDICATED STUDENT CORNER SECTION -->
+  <section id="student-corner" style="display:none;">
+    <div class="sec-head" style="margin-top:6px;">
+      <h2>🎓 विद्यार्थी कॉर्नर (कक्षा 1 से 10 बोर्ड, रिवीज़न व छात्रवृत्ति)</h2>
+      <span class="badge">हिन्दी + English Medium बोर्ड बैंक</span>
     </div>
-    <div class="tools-grid" id="studentCornerGrid"></div>
+    <div class="tools-grid compact-grid" id="studentCornerGrid"></div>
   </section>
 
-  <!-- USEFUL GOVT PORTAL LINKS -->
-  <section id="portals">
-    <div class="sec-head">
-      <h2>🏛️ राजस्थान व भारत सरकार के प्रमुख शैक्षिक पोर्टल लिंक्स</h2>
-      <span class="badge">आधिकारिक वेबसाइट्स</span>
+  <!-- TAB 3: USEFUL GOVT PORTAL LINKS (COLLAPSIBLE ACCORDIONS) -->
+  <section id="portals" style="display:none;">
+    <div class="sec-head" style="margin-top:6px;">
+      <h2>🏛️ राजस्थान व भारत सरकार के प्रमुख शैक्षिक पोर्टल</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllPortalAccordions(true)">📂 सभी खोलें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleAllPortalAccordions(false)">📁 सभी बंद करें</button>
+      </div>
     </div>
     <div class="links-grid" id="usefulLinksGrid"></div>
   </section>
 
-  <!-- DISCLAIMER, PRIVACY & FEEDBACK SECTION -->
-  <section class="disclaimer-box">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
-      <div style="flex:1;min-width:260px;">
-        <strong style="font-size:14.2px;color:var(--navy);">⚖️ अस्वीकरण (Disclaimer) एवं 🔒 100% प्राइवेसी गारंटी</strong>
-        <p style="margin:5px 0 0;color:var(--muted);">
-          • <strong>स्वतंत्र शैक्षिक सहायता पोर्टल:</strong> यह वेबसाइट शिक्षकों, विद्यालय प्रशासन एवं विद्यार्थियों की सुविधा हेतु निर्मित एक स्वतंत्र डिजिटल सहायता मंच है — यह किसी भी सरकारी विभाग या बोर्ड की आधिकारिक वेबसाइट नहीं है। विभागीय नियमों व अंतिम आदेशों हेतु सदैव आधिकारिक पोर्टल (शाला दर्पण / शिक्षा विभाग राजस्थान) देखें।<br>
-          • <strong>100% लोकल प्राइवेसी:</strong> आपके द्वारा दर्ज विद्यालय, विद्यार्थी, वेतन या कैशबुक का समस्त डेटा <strong>केवल आपके अपने मोबाइल/कंप्यूटर (LocalStorage)</strong> में सुरक्षित रहता है और किसी बाहरी सर्वर पर अपलोड नहीं होता।
+  <!-- COMPACT DISCLAIMER, PRIVACY & FEEDBACK BAR -->
+  <section class="disclaimer-box" style="margin-top:16px;padding:12px 14px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <details class="disc-details" style="flex:1;min-width:250px;">
+        <summary><span>⚖️ अस्वीकरण (Disclaimer) एवं 🔒 100% लोकल प्राइवेसी गारंटी</span><span style="font-size:11.5px;color:var(--orange);">पढ़ें ▾</span></summary>
+        <p style="margin:7px 0 0;color:var(--muted);font-size:12px;">
+          • <strong>स्वतंत्र शैक्षिक सहायता पोर्टल:</strong> यह वेबसाइट शिक्षकों, विद्यालय प्रशासन एवं विद्यार्थियों की सुविधा हेतु निर्मित स्वतंत्र मंच है — किसी सरकारी विभाग की आधिकारिक वेबसाइट नहीं है। विभागीय आदेशों हेतु आधिकारिक पोर्टल (शाला दर्पण / शिक्षा विभाग राजस्थान) देखें।<br>
+          • <strong>100% लोकल प्राइवेसी:</strong> विद्यालय, विद्यार्थी, वेतन या कैशबुक का डेटा केवल आपके डिवाइस (LocalStorage) में सुरक्षित रहता है।
         </p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:7px;min-width:230px;">
-        <strong style="font-size:13.2px;color:var(--navy);">💬 फीडबैक / नया टूल सुझाव (सीधे Admin को)</strong>
-        <button type="button" class="btn btn-orange btn-sm" onclick="openFeedbackModal()">📝 फीडबैक एवं सुझाव फॉर्म भरें</button>
-        <button type="button" class="btn btn-green btn-sm" onclick="sendFeedbackWa()">📲 WhatsApp पर सुझाव / त्रुटि भेजें</button>
-        <button type="button" class="btn btn-navy btn-sm" onclick="openBackupModal()">💾 1-क्लिक डेटा बैकअप / रीस्टोर</button>
+      </details>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button type="button" class="btn btn-orange btn-sm" onclick="openFeedbackModal()">📝 फीडबैक / सुझाव फॉर्म</button>
+        <button type="button" class="btn btn-green btn-sm" onclick="sendFeedbackWa()">📲 WhatsApp सुझाव</button>
+        <button type="button" class="btn btn-navy btn-sm" onclick="openBackupModal()">💾 डेटा बैकअप</button>
       </div>
     </div>
   </section>
@@ -673,7 +746,7 @@ service cloud.firestore {
 <footer>
   <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
-  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 09:30 AM IST</span><br>
+  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 09:45 AM IST</span><br>
   Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
@@ -681,6 +754,11 @@ service cloud.firestore {
 <script>
 let siteData = { site: {}, tools: [], usefulLinks: [] };
 let activeCat = 'ALL';
+let activeHomeTab = 'tools'; // 'tools' | 'student' | 'portals'
+let showAllToolsExpanded = false;
+let gridDensity = 'compact'; // 'compact' | 'detail'
+const INITIAL_VISIBLE_TOOLS = 12;
+try { if (localStorage.getItem('gyanora_grid_density_v1') === 'detail') gridDensity = 'detail'; } catch (e) {}
 let deferredPwaPrompt = null;
 let fbApp = null, fbAuth = null, fbDb = null, currentAdminUser = null;
 
@@ -1427,8 +1505,71 @@ async function pushDataJsonToGithub(){
 }
 
 /* ==================== CATALOG RENDERING ==================== */
+function switchHomeSection(tab){
+  activeHomeTab = (tab === 'student' || tab === 'portals') ? tab : 'tools';
+  const map = { tools:'mnTabTools', student:'mnTabStudent', portals:'mnTabPortals' };
+  Object.keys(map).forEach(k => {
+    const b = document.getElementById(map[k]);
+    if (b) b.classList.toggle('active', k === activeHomeTab);
+  });
+  applyHomeSectionVisibility();
+}
+
+function applyHomeSectionVisibility(){
+  const q = (document.getElementById('globalSearch') && document.getElementById('globalSearch').value || '').trim();
+  const sTools = document.getElementById('tools');
+  const sStu = document.getElementById('student-corner');
+  const sPort = document.getElementById('portals');
+  const sb = document.getElementById('globalSearchBanner');
+  if (q) {
+    if (sTools) sTools.style.display = 'block';
+    if (sStu) sStu.style.display = 'block';
+    if (sPort) sPort.style.display = 'block';
+    if (sb) sb.style.display = 'flex';
+  } else {
+    if (sTools) sTools.style.display = (activeHomeTab === 'tools') ? 'block' : 'none';
+    if (sStu) sStu.style.display = (activeHomeTab === 'student') ? 'block' : 'none';
+    if (sPort) sPort.style.display = (activeHomeTab === 'portals') ? 'block' : 'none';
+    if (sb) sb.style.display = 'none';
+  }
+}
+
+function clearGlobalSearch(){
+  const inp = document.getElementById('globalSearch');
+  if (inp) inp.value = '';
+  renderTools();
+}
+
+function setGridDensity(mode){
+  gridDensity = (mode === 'detail') ? 'detail' : 'compact';
+  try { localStorage.setItem('gyanora_grid_density_v1', gridDensity); } catch (e) {}
+  syncDensityUi();
+}
+
+function syncDensityUi(){
+  const isCmp = (gridDensity === 'compact');
+  const tg = document.getElementById('toolsGrid');
+  const sg = document.getElementById('studentCornerGrid');
+  if (tg) tg.classList.toggle('compact-grid', isCmp);
+  if (sg) sg.classList.toggle('compact-grid', isCmp);
+  const bC = document.getElementById('vtCompact');
+  const bD = document.getElementById('vtDetail');
+  if (bC) bC.classList.toggle('active', isCmp);
+  if (bD) bD.classList.toggle('active', !isCmp);
+}
+
+function toggleShowAllTools(){
+  showAllToolsExpanded = !showAllToolsExpanded;
+  renderTools();
+}
+
+function toggleAllPortalAccordions(openState){
+  document.querySelectorAll('#usefulLinksGrid details.link-acc').forEach(d => { d.open = Boolean(openState); });
+}
+
 function setCatFilter(cat, btn){
   activeCat = cat;
+  showAllToolsExpanded = (cat !== 'ALL');
   document.querySelectorAll('#catPills .c-pill').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
   renderTools();
@@ -1450,7 +1591,7 @@ function toolMatchesCat(t){
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
 }
 
-const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 09:30 AM IST';
+const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 09:45 AM IST';
 
 function formatDocDateIst(){
   try {
@@ -1541,33 +1682,67 @@ function renderTools(){
     return true;
   });
 
-  filtered.sort((a, b) => (favs.includes(a.id) ? 0 : 1) - (favs.includes(b.id) ? 0 : 1));
+  // Prioritize pinned favorites first, then NEW tools, then regular order
+  filtered.sort((a, b) => {
+    const pa = favs.includes(a.id) ? 0 : (NEW_4_IDS.has(a.id) ? 1 : 2);
+    const pb = favs.includes(b.id) ? 0 : (NEW_4_IDS.has(b.id) ? 1 : 2);
+    return pa - pb;
+  });
+
+  // Apply compact pagination (top 12 initially) only on ALL tab when not searching
+  const needCap = (!q && activeCat === 'ALL' && !showAllToolsExpanded && filtered.length > INITIAL_VISIBLE_TOOLS);
+  const visibleTools = needCap ? filtered.slice(0, INITIAL_VISIBLE_TOOLS) : filtered;
 
   document.getElementById('toolCountLbl').textContent = filtered.length;
-  document.getElementById('toolsGrid').innerHTML = filtered.map(t => {
+  const cT = document.getElementById('mnCntTools'); if (cT) cT.textContent = String((siteData.tools || []).length);
+  const cS = document.getElementById('mnCntStudent'); if (cS) cS.textContent = String((siteData.studentLinks || []).length);
+  const totalPortals = (siteData.usefulLinks || []).reduce((acc, c) => acc + ((c.links || []).length), 0);
+  const cP = document.getElementById('mnCntPortals'); if (cP) cP.textContent = String(totalPortals);
+
+  document.getElementById('toolsGrid').innerHTML = visibleTools.map(t => {
     const isPin = favs.includes(t.id);
     const isNew = NEW_4_IDS.has(t.id);
     const icoHtml = renderCardIconHtml(t, '🛠️');
     return `<div class="tool-card ${isPin ? 'pinned' : ''}">
       <div class="tc-top">
-        <div style="display:flex;align-items:center;gap:9px;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
           <div class="tc-ico">${icoHtml}</div>
-          <div>
+          <div style="min-width:0;">
             <h3 class="tc-title">${safe(t.title)}</h3>
-            ${isNew ? '<span style="font-size:10px;background:#FF6B00;color:#fff;padding:1px 7px;border-radius:99px;font-weight:800;">NEW</span>' : ''}
+            ${isNew ? '<span style="font-size:9.8px;background:#FF6B00;color:#fff;padding:1px 6px;border-radius:99px;font-weight:800;">NEW</span>' : ''}
           </div>
         </div>
         <button type="button" class="pin-btn ${isPin ? 'active' : ''}" title="पसंदीदा पिन करें" onclick="handlePinClick(event, '${safe(t.id)}')">${isPin ? '★' : '☆'}</button>
       </div>
-      <p class="tc-desc">${safe(t.description)}</p>
+      <p class="tc-desc" title="${safe(t.description)}">${safe(t.description)}</p>
       <div class="tc-foot">
         <a href="${safe(t.url)}" class="btn btn-navy btn-sm" style="flex:1;">${safe(t.status || 'खोलें')} →</a>
       </div>
     </div>`;
-  }).join('');
+  }).join('') || '<div style="color:var(--muted);font-size:13px;">खोज के अनुसार कोई टूल नहीं मिला।</div>';
 
-  renderStudentCorner(q);
-  renderUsefulLinks(q);
+  const smWrap = document.getElementById('showMoreWrap');
+  const smBtn = document.getElementById('showMoreToolsBtn');
+  if (smWrap && smBtn) {
+    if (!q && activeCat === 'ALL' && filtered.length > INITIAL_VISIBLE_TOOLS) {
+      smWrap.style.display = 'block';
+      const rem = filtered.length - INITIAL_VISIBLE_TOOLS;
+      smBtn.textContent = showAllToolsExpanded
+        ? `⬆️ कम दिखाएँ (केवल प्रमुख ${INITIAL_VISIBLE_TOOLS} टूल्स)`
+        : `⬇️ शेष ${rem} टूल्स और देखें (सभी ${filtered.length} टूल्स)`;
+    } else {
+      smWrap.style.display = 'none';
+    }
+  }
+
+  const stuMatched = renderStudentCorner(q);
+  const linkMatched = renderUsefulLinks(q);
+  if (q) {
+    const sbTxt = document.getElementById('globalSearchTxt');
+    if (sbTxt) sbTxt.textContent = `🔍 "${q}" के परिणाम — टूल्स: ${filtered.length} | विद्यार्थी कॉर्नर: ${stuMatched} | पोर्टल लिंक्स: ${linkMatched}`;
+  }
+  syncDensityUi();
+  applyHomeSectionVisibility();
 }
 
 function renderStudentCorner(q){
@@ -1592,22 +1767,29 @@ function renderStudentCorner(q){
       </div>
     </div>`;
   }).join('') || '<div style="color:var(--muted);font-size:13px;">खोज के अनुसार विद्यार्थी कॉर्नर में कोई लिंक नहीं मिला।</div>';
+  return list.length;
 }
 
 function renderUsefulLinks(q){
   const cats = siteData.usefulLinks || [];
-  const html = cats.map(cat => {
+  let matchedTotal = 0;
+  const html = cats.map((cat, ci) => {
     const links = (cat.links || []).filter(l => !q || (l.title + ' ' + l.description + ' ' + (l.keywords || '')).toLowerCase().includes(q));
     if (!links.length) return '';
-    return `<div class="link-cat">
-      <h3>${safe(cat.icon)} ${safe(cat.title)}</h3>
-      ${links.map(l => `<div class="link-row">
-        <div><strong>${safe(l.icon)} ${safe(l.title)}</strong><div style="font-size:11px;color:var(--muted);">${safe(l.description)}</div></div>
-        <a href="${safe(l.url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">खोलें ↗</a>
-      </div>`).join('')}
-    </div>`;
+    matchedTotal += links.length;
+    const isOpen = Boolean(q) || ci < 2;
+    return `<details class="link-acc" ${isOpen ? 'open' : ''}>
+      <summary><span>${safe(cat.icon)} ${safe(cat.title)}</span><span class="badge" style="font-size:10.6px;padding:1px 7px;">${links.length}</span></summary>
+      <div class="link-acc-body">
+        ${links.map(l => `<div class="link-row">
+          <div><strong>${safe(l.icon)} ${safe(l.title)}</strong><div style="font-size:11px;color:var(--muted);">${safe(l.description)}</div></div>
+          <a href="${safe(l.url)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">खोलें ↗</a>
+        </div>`).join('')}
+      </div>
+    </details>`;
   }).filter(Boolean).join('');
   document.getElementById('usefulLinksGrid').innerHTML = html || '<div style="color:var(--muted);font-size:13px;">खोज के अनुसार कोई पोर्टल लिंक नहीं मिला।</div>';
+  return matchedTotal;
 }
 
 function sharePortalWa(){
