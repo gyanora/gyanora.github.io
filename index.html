@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0F2B5B">
-<meta name="description" content="Gyanora — राजस्थान के शिक्षकों, विद्यालय प्रशासन और विद्यार्थियों के लिए 38 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स एवं सरकारी पोर्टल लिंक्स।">
+<meta name="description" content="Gyanora — राजस्थान के शिक्षकों, विद्यालय प्रशासन और विद्यार्थियों के लिए 40 निःशुल्क ऑफलाइन स्मार्ट शिक्षा टूल्स एवं सरकारी पोर्टल लिंक्स।">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-512.png">
-<title>Gyanora — ज्ञान का आधुनिक संसार | 38 स्मार्ट शिक्षा टूल्स</title>
+<title>Gyanora — ज्ञान का आधुनिक संसार | 40 स्मार्ट शिक्षा टूल्स</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script defer src="./gyanora-core.js"></script>
@@ -184,7 +184,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
       <div class="brand-ico" id="siteLogoLetter">G</div>
       <div>
         <h1 id="siteNameHdr">Gyanora</h1>
-        <small id="siteTaglineHdr">ज्ञान का आधुनिक संसार • 38 निःशुल्क शिक्षा टूल्स</small>
+        <small id="siteTaglineHdr">ज्ञान का आधुनिक संसार • 40 निःशुल्क शिक्षा टूल्स</small>
       </div>
     </div>
     <div class="nav-acts">
@@ -218,7 +218,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         </div>
       </div>
     </div>
-    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 07:00 AM IST</span>
+    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 09:30 AM IST</span>
   </div>
 </div>
 
@@ -254,12 +254,12 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
   <!-- ALL TOOLS SECTION -->
   <section id="tools">
     <div class="sec-head">
-      <h2>🛠️ सभी स्मार्ट शिक्षा टूल्स (<span id="toolCountLbl">38</span>)</h2>
+      <h2>🛠️ सभी स्मार्ट शिक्षा टूल्स (<span id="toolCountLbl">40</span>)</h2>
       <span class="badge">⭐ स्टार दबाकर ऊपर पिन करें</span>
     </div>
     <div class="cat-pills" id="catPills">
       <button type="button" class="c-pill active" onclick="setCatFilter('ALL', this)">सभी टूल्स</button>
-      <button type="button" class="c-pill" onclick="setCatFilter('NEW', this)">✨ नए 6 ज़रूरी टूल्स</button>
+      <button type="button" class="c-pill" onclick="setCatFilter('NEW', this)">✨ नए 8 ज़रूरी टूल्स</button>
       <button type="button" class="c-pill" onclick="setCatFilter('SCHOOL', this)">🏫 विद्यालय व परीक्षा</button>
       <button type="button" class="c-pill" onclick="setCatFilter('TEACHER', this)">👨‍🏫 शिक्षक व कार्मिक</button>
       <button type="button" class="c-pill" onclick="setCatFilter('STUDENT', this)">🎓 विद्यार्थी कॉर्नर</button>
@@ -408,7 +408,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
 
       <div class="adm-tabs">
         <button type="button" class="adm-tab active" id="atSite" onclick="switchAdmTab('site', this)">⚙️ साइट व नोटिस</button>
-        <button type="button" class="adm-tab" id="atTools" onclick="switchAdmTab('tools', this)">🛠️ टूल्स प्रबंधक (<span id="admToolsCnt">38</span>)</button>
+        <button type="button" class="adm-tab" id="atTools" onclick="switchAdmTab('tools', this)">🛠️ टूल्स प्रबंधक (<span id="admToolsCnt">40</span>)</button>
         <button type="button" class="adm-tab" id="atLinks" onclick="switchAdmTab('links', this)">🔗 सरकारी पोर्टल लिंक्स</button>
         <button type="button" class="adm-tab" id="atGh" onclick="switchAdmTab('gh', this)">🐙 GitHub लाइव पुश</button>
         <button type="button" class="adm-tab" id="atFeedback" onclick="switchAdmTab('feedback', this)">💬 यूज़र फीडबैक (<span id="admFbPendingCnt">0</span>)</button>
@@ -470,16 +470,27 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:18px 14px;bord
         <div id="admLinksList" style="max-height:300px;overflow-y:auto;"></div>
       </div>
 
-      <!-- ADMIN TAB 4: DIRECT GITHUB PUSH -->
+      <!-- ADMIN TAB 4: DIRECT GITHUB PUSH + PAT TESTER -->
       <div id="adm-pane-gh" style="display:none;">
         <div style="font-size:12.4px;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;padding:9px 11px;border-radius:9px;margin-bottom:10px;">
-          🐙 यदि आप चाहें तो GitHub Personal Access Token (repo permission) डालकर अपडेटेड <code>data.json</code> को सीधे <strong>gyanora/gyanora.github.io</strong> पर पुश कर सकते हैं। (टोकन केवल इसी सेशन में उपयोग होगा)।
+          🐙 GitHub Classic PAT (<code>ghp_...</code> जिसमें <strong>repo</strong> स्कोप हो) या Fine-grained PAT (<strong>Contents: Read &amp; write</strong>) डालकर पहले <strong>⚡ PAT टेस्ट करें</strong>, फिर <code>data.json</code> लाइव पुश करें। (टोकन ब्राउज़र ऑटोफिल से सुरक्षित रखा गया है)।
         </div>
         <div class="grid-2">
-          <div class="field"><label>GitHub Repo</label><input type="text" id="ghRepoInp" value="gyanora/gyanora.github.io"></div>
-          <div class="field"><label>GitHub Token (PAT)</label><input type="password" id="ghTokenInp" placeholder="ghp_xxxxxxxxxxxx"></div>
+          <div class="field"><label>GitHub Repo (owner/repo)</label><input type="text" id="ghRepoInp" value="gyanora/gyanora.github.io" autocomplete="off"></div>
+          <div class="field">
+            <label>GitHub Token (PAT — बिना स्पेस पेस्ट करें)</label>
+            <div style="display:flex;gap:6px;">
+              <input type="password" id="ghTokenInp" name="gh_pat_manual_entry" autocomplete="new-password" spellcheck="false" placeholder="ghp_xxxxxxxxxxxx या github_pat_...">
+              <button type="button" class="btn btn-outline btn-sm" id="ghToggleEyeBtn" onclick="toggleGhPatEye()" title="टोकन देखें/छिपाएँ">👁️</button>
+            </div>
+          </div>
         </div>
-        <button type="button" class="btn btn-navy" onclick="pushDataJsonToGithub()">🚀 data.json को GitHub पर लाइव पुश करें</button>
+        <div id="ghTestResultBox" style="display:none;border-radius:9px;padding:9px 11px;font-size:12.2px;font-weight:700;margin-bottom:10px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-orange" id="ghTestBtn" onclick="testGithubPatToken()">⚡ PAT टोकन व Repo अनुमति जाँचें</button>
+          <button type="button" class="btn btn-navy" id="ghPushBtn" onclick="pushDataJsonToGithub()">🚀 data.json को GitHub पर लाइव पुश करें</button>
+          <a href="https://github.com/settings/tokens/new?description=Gyanora+Live+Sync&amp;scopes=repo" target="_blank" rel="noopener" class="btn btn-outline btn-sm">🔑 नया Classic PAT बनाएँ ↗</a>
+        </div>
       </div>
 
       <!-- ADMIN TAB 5: FIREBASE CLOUD USAGE & BILLING LIMIT MONITOR -->
@@ -662,7 +673,7 @@ service cloud.firestore {
 <footer>
   <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
-  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 07:00 AM IST</span><br>
+  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 09:30 AM IST</span><br>
   Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
@@ -675,12 +686,12 @@ let fbApp = null, fbAuth = null, fbDb = null, currentAdminUser = null;
 
 const NEW_4_IDS = new Set([
   'leave-application-maker','monthly-attendance-calc',
-  'csg-cashbook-uc','school-stock-register','rbse-10th-board-papers','rbse-5th-8th-board-papers'
+  'csg-cashbook-uc','school-stock-register','rbse-10th-board-papers','rbse-5th-8th-board-papers','board-revision-hub','whatsapp-poster-maker'
 ]);
 const SCHOOL_IDS = new Set([
   'mdm-calculator','result-greensheet','sessional-marks','question-paper','exam-seating-plan',
   'timetable-generator','textbook-library-register','sdmc-smc-balsansad','letterhead-pro','shivira-panchang',
-  'monthly-attendance-calc','csg-cashbook-uc','school-stock-register','rbse-10th-board-papers','rbse-5th-8th-board-papers'
+  'monthly-attendance-calc','csg-cashbook-uc','school-stock-register','rbse-10th-board-papers','rbse-5th-8th-board-papers','whatsapp-poster-maker'
 ]);
 const TEACHER_IDS = new Set([
   'income-tax','seniority-search','apar-acr','pension-ta-calculator','pay-matrix-calculator',
@@ -689,7 +700,7 @@ const TEACHER_IDS = new Set([
 ]);
 const STUDENT_IDS = new Set([
   'nmms-jnvst-sainik-test','student-quiz','fln-worksheet-maker','assembly-nobagday',
-  'career-guide-10-12','rbse-10th-board-papers','rbse-5th-8th-board-papers'
+  'career-guide-10-12','rbse-10th-board-papers','rbse-5th-8th-board-papers','board-revision-hub'
 ]);
 
 function safe(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -1320,25 +1331,99 @@ async function pullFromLocalDataJson(){
   } catch (e) { showToast('❌ data.json रीलोड विफल'); }
 }
 
+function toggleGhPatEye(){
+  const inp = document.getElementById('ghTokenInp');
+  const btn = document.getElementById('ghToggleEyeBtn');
+  if (!inp) return;
+  const isPwd = inp.type === 'password';
+  inp.type = isPwd ? 'text' : 'password';
+  if (btn) btn.textContent = isPwd ? '🙈' : '👁️';
+}
+
+function showGhStatusBox(ok, html){
+  const box = document.getElementById('ghTestResultBox');
+  if (!box) return;
+  box.style.display = 'block';
+  box.style.background = ok ? '#DCFCE7' : '#FEE2E2';
+  box.style.color = ok ? '#14532D' : '#991B1B';
+  box.style.border = ok ? '1.4px solid #15803D' : '1.4px solid #DC2626';
+  box.innerHTML = html;
+}
+
+async function testGithubPatToken(){
+  const repo = document.getElementById('ghRepoInp').value.trim();
+  const token = document.getElementById('ghTokenInp').value.replace(/\s+/g, '');
+  if (!repo || !token) { showToast('⚠️ कृपया Repo और GitHub PAT टोकन दोनों भरें'); return; }
+  const btn = document.getElementById('ghTestBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ जाँच हो रही है...'; }
+  const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' };
+  try {
+    const uRes = await fetch('https://api.github.com/user', { headers });
+    const uJson = await uRes.json().catch(() => ({}));
+    if (!uRes.ok) {
+      const hint = uRes.status === 401
+        ? 'यह PAT अमान्य/रद्द (Revoked/Expired) है या ब्राउज़र ने पुराना पासवर्ड ऑटोफिल कर दिया है। ऊपर "🔑 नया Classic PAT बनाएँ" लिंक से repo स्कोप के साथ नया ghp_ टोकन बनाकर पेस्ट करें।'
+        : (uJson.message || ('HTTP ' + uRes.status));
+      showGhStatusBox(false, `❌ टोकन अस्वीकृत (${uRes.status} ${safe(uJson.message || '')})<br><span style="font-weight:600;">💡 समाधान: ${hint}</span>`);
+      showToast('❌ GitHub PAT अमान्य (Bad credentials)');
+      return;
+    }
+    const scopes = uRes.headers.get('x-oauth-scopes') || (token.startsWith('github_pat_') ? 'Fine-grained PAT' : 'N/A');
+    const rRes = await fetch(`https://api.github.com/repos/${repo}`, { headers });
+    const rJson = await rRes.json().catch(() => ({}));
+    if (!rRes.ok) {
+      showGhStatusBox(false, `⚠️ यूज़र लॉगिन ठीक है (@${safe(uJson.login)}), पर Repo <code>${safe(repo)}</code> नहीं मिला (${rRes.status})। Repo नाम व अनुमति जाँचें।`);
+      return;
+    }
+    const canPush = Boolean(rJson.permissions && rJson.permissions.push);
+    if (canPush) {
+      showGhStatusBox(true, `✅ PAT बिल्कुल सही है! यूज़र: <strong>@${safe(uJson.login)}</strong> • Repo: <strong>${safe(rJson.full_name)}</strong> • Push अनुमति: <strong>सक्रिय ✓</strong> • Scopes: <code>${safe(scopes)}</code>`);
+      showToast('✅ GitHub PAT व Push अनुमति सत्यापित ✓');
+    } else {
+      showGhStatusBox(false, `⚠️ यूज़र <strong>@${safe(uJson.login)}</strong> कनेक्टेड है, पर इस PAT में <strong>Write/Push</strong> अनुमति नहीं है (Scopes: <code>${safe(scopes)}</code>)। नया Classic PAT बनाते समय <strong>repo</strong> बॉक्स पर टिक करें।`);
+    }
+  } catch (e) {
+    showGhStatusBox(false, `❌ नेटवर्क त्रुटि: ${safe(e.message || e)}`);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '⚡ PAT टोकन व Repo अनुमति जाँचें'; }
+  }
+}
+
 async function pushDataJsonToGithub(){
   const repo = document.getElementById('ghRepoInp').value.trim();
-  const token = document.getElementById('ghTokenInp').value.trim();
+  const token = document.getElementById('ghTokenInp').value.replace(/\s+/g, '');
   if (!repo || !token) { showToast('⚠️ Repo और GitHub PAT टोकन दोनों भरें'); return; }
+  const btn = document.getElementById('ghPushBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ पुश हो रहा है...'; }
   try {
     siteData.site.lastUpdated = nowIstLabel();
+    siteData.site.dataVersion = Date.now();
     const apiUrl = `https://api.github.com/repos/${repo}/contents/data.json`;
     const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
     let sha = undefined;
     const getRes = await fetch(apiUrl, { headers });
+    if (getRes.status === 401) {
+      showGhStatusBox(false, '❌ Bad credentials (401): कृपया पहले "⚡ PAT टोकन व Repo अनुमति जाँचें" दबाएँ और नया valid Classic PAT पेस्ट करें।');
+      showToast('❌ GitHub PAT अमान्य (401)');
+      return;
+    }
     if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
     const contentB64 = btoa(unescape(encodeURIComponent(JSON.stringify(siteData, null, 2))));
     const putRes = await fetch(apiUrl, {
       method:'PUT', headers,
       body: JSON.stringify({ message:'Admin Panel update data.json (' + siteData.site.lastUpdated + ')', content:contentB64, sha })
     });
-    if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
+    const putJson = await putRes.json().catch(() => ({}));
+    if (!putRes.ok) throw new Error((putJson && putJson.message) ? `${putRes.status}: ${putJson.message}` : ('HTTP ' + putRes.status));
+    applySiteHeaderMeta();
+    showGhStatusBox(true, `🚀 <strong>सफल!</strong> <code>data.json</code> सीधे <strong>${safe(repo)}</strong> पर लाइव पुश हो गया (${safe(siteData.site.lastUpdated)})।`);
     showToast('🚀 data.json सीधे GitHub पर पुश हो गया ✓');
-  } catch (e) { showToast('❌ GitHub पुश विफल: ' + (e.message || e)); }
+  } catch (e) {
+    showGhStatusBox(false, `❌ GitHub पुश विफल: ${safe(e.message || e)}`);
+    showToast('❌ GitHub पुश विफल: ' + (e.message || e));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🚀 data.json को GitHub पर लाइव पुश करें'; }
+  }
 }
 
 /* ==================== CATALOG RENDERING ==================== */
@@ -1365,7 +1450,7 @@ function toolMatchesCat(t){
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
 }
 
-const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 07:00 AM IST';
+const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 09:30 AM IST';
 
 function formatDocDateIst(){
   try {
@@ -1403,7 +1488,7 @@ function applySiteHeaderMeta(){
   document.getElementById('siteLogoLetter').textContent = nm.charAt(0).toUpperCase();
   document.getElementById('footerBrand').textContent = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
   document.title = nm + ' — ' + (s.tagline || 'ज्ञान का आधुनिक संसार');
-  document.getElementById('siteTaglineHdr').textContent = (s.tagline || 'ज्ञान का आधुनिक संसार') + ' • ' + (siteData.tools && siteData.tools.length ? siteData.tools.length : 38) + ' स्मार्ट टूल्स';
+  document.getElementById('siteTaglineHdr').textContent = (s.tagline || 'ज्ञान का आधुनिक संसार') + ' • ' + (siteData.tools && siteData.tools.length ? siteData.tools.length : 40) + ' स्मार्ट टूल्स';
   const updTxt = (s.lastUpdated && String(s.lastUpdated).trim()) ? String(s.lastUpdated).trim() : (DEFAULT_PORTAL_UPDATED || formatDocDateIst());
   document.getElementById('lastUpdBadge').textContent = '🕒 अपडेट: ' + updTxt;
   const fUpd = document.getElementById('footerLastUpd');
@@ -1490,7 +1575,7 @@ function renderStudentCorner(q){
   const el = document.getElementById('studentCornerGrid');
   if (!el) return;
   el.innerHTML = list.map(item => {
-    const isRbse10 = (item.url || '').includes('rbse-10th-board-papers') || (item.url || '').includes('rbse-5th-8th-board-papers');
+    const isRbse10 = (item.url || '').includes('rbse-10th-board-papers') || (item.url || '').includes('rbse-5th-8th-board-papers') || (item.url || '').includes('board-revision-hub');
     const icoHtml = renderCardIconHtml(item, '🎓');
     return `<div class="tool-card ${isRbse10 ? 'pinned' : ''}">
       <div class="tc-top">
