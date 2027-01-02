@@ -9,7 +9,7 @@
       "white": "#FFFFFF",
       "lightBlue": "#EAF1FF"
     },
-    "lastUpdated": "02 जनवरी 2027, 07:00 PM IST",
+    "lastUpdated": "02 जनवरी 2027, 09:05 PM IST",
     "githubRepo": "gyanora/gyanora.github.io",
     "firebaseDatabaseURL": "",
     "firestoreCollection": "gyanora_data",
@@ -24,6 +24,11 @@
       "measurementId": "G-PW0Z2TG8D0"
     },
     "notices": [
+      {
+        "icon": "🆕",
+        "text": "5 नए ऑफ़लाइन टूल्स लाइव: A4 OMR जनरेटर व कैमरा स्कैनर (10–150 प्रश्न), राजस्थान (41 ज़िले)-भारत-विश्व वास्तविक SVG मैप क्विज़, Mangal/Kruti Dev टाइपिंग टेस्ट, A4 पासपोर्ट फ़ोटो शीट व स्कूल QR स्टूडियो!",
+        "url": "./tools/map-quiz-studio.html"
+      },
       {
         "icon": "✅",
         "text": "नया टूल लाइव: PDF eSign सिग्नेचर वैलिडेटर (ग्रीन टिक ✔) — e-Mitra / RajKaj / शाला दर्पण PDF डिजिटल सिग्नेचर जाँचें व प्रिंट-रेडी ग्रीन टिक PDF बनाएँ!",
@@ -60,7 +65,7 @@
         "url": "#tools"
       }
     ],
-    "dataVersion": 1798900000000,
+    "dataVersion": 1798919000000,
     "homeInitialCount": 12
   },
   "tools": [
@@ -172,6 +177,81 @@
       "hidden": false
     },
     {
+      "id": "omr-sheet-scorer",
+      "icon": "🎯",
+      "iconSvg": "./tools/icons/omr-sheet-scorer.svg",
+      "iconPng": "./tools/icons/omr-sheet-scorer.png",
+      "title": "प्रिंटेबल A4 OMR शीट जनरेटर, कैमरा स्कैनर व स्कोरर (10–150 प्रश्न)",
+      "description": "10–150 प्रश्न ऑटो-फ़िट A4 OMR शीट, मोबाइल कैमरा/फ़ोटो से OMR स्कैन कर ऑटो जाँच, नेगेटिव मार्किंग, कठिन प्रश्न विश्लेषण व CSV/A4 मेरिट लिस्ट!",
+      "search": "omr sheet generator camera scanner photo check 10 20 30 50 100 120 150 reet rpsc nmms autofit a4 merit list ओएमआर शीट स्कैनर जाँच",
+      "url": "./tools/omr-sheet-scorer.html",
+      "status": "शीट बनाएँ",
+      "live": true,
+      "featured": true,
+      "hidden": false,
+      "priority": 8
+    },
+    {
+      "id": "map-quiz-studio",
+      "icon": "🗺️",
+      "iconSvg": "./tools/icons/map-quiz-studio.svg",
+      "iconPng": "./tools/icons/map-quiz-studio.png",
+      "title": "इंटरैक्टिव राजस्थान (41 ज़िले), भारत (28+8) व विश्व मानचित्र अभ्यास",
+      "description": "वास्तविक भौगोलिक SVG मैप — राजस्थान के सभी 41 ज़िले, 22 दुर्ग, 22 नदियाँ/बाँध, भारत के 28 राज्य + 8 UT व विश्व मानचित्र (राजनैतिक, आर्थिक, सामाजिक व भौतिक • 283 स्थान)!",
+      "search": "rajasthan 41 districts india 28 states 8 ut world map quiz svg political economic social forts rivers dams मानचित्र अभ्यास राजस्थान भारत विश्व",
+      "url": "./tools/map-quiz-studio.html",
+      "status": "मैप सीखें",
+      "live": true,
+      "featured": true,
+      "hidden": false,
+      "priority": 9
+    },
+    {
+      "id": "typing-speed-test",
+      "icon": "⌨️",
+      "iconSvg": "./tools/icons/typing-speed-test.svg",
+      "iconPng": "./tools/icons/typing-speed-test.png",
+      "title": "हिन्दी-अंग्रेज़ी टाइपिंग स्पीड टेस्ट (Mangal / Kruti Dev)",
+      "description": "विद्यार्थियों एवं LDC, IA, पटवारी परीक्षाओं हेतु ऑफ़लाइन WPM, Net Speed व Accuracy टेस्ट, Kruti Dev कुंजी संकेत और A4 स्कोर प्रमाण-पत्र!",
+      "search": "typing speed test hindi english mangal kruti dev 010 remington ldc patwari ia wpm accuracy टाइपिंग स्पीड टेस्ट",
+      "url": "./tools/typing-speed-test.html",
+      "status": "टेस्ट दें",
+      "live": true,
+      "featured": true,
+      "hidden": false,
+      "priority": 10
+    },
+    {
+      "id": "passport-photo-sheet",
+      "icon": "📸",
+      "iconSvg": "./tools/icons/passport-photo-sheet.svg",
+      "iconPng": "./tools/icons/passport-photo-sheet.png",
+      "title": "A4 पासपोर्ट-साइज़ फ़ोटो शीट मेकर",
+      "description": "1 फ़ोटो से प्रवेश व बोर्ड फ़ॉर्म हेतु सीधे A4 या 4×6 पेज पर 8, 12, 16, 24 या 30 कट-रेडी पासपोर्ट फ़ोटो, क्रॉप, नाम-दिनांक पट्टी व HD प्रिंट!",
+      "search": "passport size photo sheet maker a4 8 12 24 30 crop print board form admission पासपोर्ट फ़ोटो शीट",
+      "url": "./tools/passport-photo-sheet.html",
+      "status": "शीट बनाएँ",
+      "live": true,
+      "featured": true,
+      "hidden": false,
+      "priority": 11
+    },
+    {
+      "id": "school-qr-studio",
+      "icon": "📱",
+      "iconSvg": "./tools/icons/school-qr-studio.svg",
+      "iconPng": "./tools/icons/school-qr-studio.png",
+      "title": "स्कूल व पोर्टल QR कोड स्टूडियो (ऑफ़लाइन पोस्टर)",
+      "description": "विद्यालय वेबसाइट, Google Drive, Wi-Fi ऑटो-कनेक्ट, WhatsApp व नोटिस के लिए स्कूल नाम व लोगो वाला A4 प्रिंटेबल QR पोस्टर (100% ऑफ़लाइन)!",
+      "search": "school qr code generator studio poster wifi google drive website whatsapp upi notice क्यूआर कोड पोस्टर",
+      "url": "./tools/school-qr-studio.html",
+      "status": "QR बनाएँ",
+      "live": true,
+      "featured": true,
+      "hidden": false,
+      "priority": 12
+    },
+    {
       "id": "question-paper",
       "icon": "📄",
       "title": "प्रश्न पत्र मेकर (RSCERT कक्षा 6–8 • हिन्दी व अंग्रेज़ी माध्यम)",
@@ -182,7 +262,7 @@
       "live": true,
       "iconSvg": "./tools/icons/question-paper.svg",
       "iconPng": "./tools/icons/question-paper.png",
-      "priority": 8,
+      "priority": 13,
       "featured": true,
       "hidden": false
     },
@@ -197,7 +277,7 @@
       "live": true,
       "iconSvg": "./tools/icons/fln-worksheet-maker.svg",
       "iconPng": "./tools/icons/fln-worksheet-maker.png",
-      "priority": 9,
+      "priority": 14,
       "featured": true,
       "hidden": false
     },
@@ -212,7 +292,7 @@
       "live": true,
       "iconSvg": "./tools/icons/result-greensheet.svg",
       "iconPng": "./tools/icons/result-greensheet.png",
-      "priority": 10,
+      "priority": 15,
       "featured": false,
       "hidden": false
     },
@@ -228,7 +308,7 @@
       "installUrl": "https://gups-tkd.github.io/sessional-marks/?install=1",
       "iconSvg": "./tools/icons/sessional-marks.svg",
       "iconPng": "./tools/icons/sessional-marks.png",
-      "priority": 11,
+      "priority": 16,
       "featured": false,
       "hidden": false
     },
@@ -244,7 +324,7 @@
       "installUrl": "https://gups-tkd.github.io/letterhead-pro/?install=1",
       "iconSvg": "./tools/icons/letterhead-pro.svg",
       "iconPng": "./tools/icons/letterhead-pro.png",
-      "priority": 12,
+      "priority": 17,
       "featured": false,
       "hidden": false
     },
@@ -259,7 +339,7 @@
       "live": true,
       "iconSvg": "./tools/icons/csg-cashbook-uc.svg",
       "iconPng": "./tools/icons/csg-cashbook-uc.png",
-      "priority": 13,
+      "priority": 18,
       "featured": true,
       "hidden": false
     },
@@ -274,7 +354,7 @@
       "live": true,
       "iconSvg": "./tools/icons/leave-application-maker.svg",
       "iconPng": "./tools/icons/leave-application-maker.png",
-      "priority": 14,
+      "priority": 19,
       "featured": true,
       "hidden": false
     },
@@ -289,7 +369,7 @@
       "url": "./tools/whatsapp-poster-maker.html",
       "status": "पोस्टर बनाएँ",
       "live": true,
-      "priority": 15,
+      "priority": 20,
       "featured": true,
       "hidden": false
     },
@@ -304,7 +384,7 @@
       "live": true,
       "iconSvg": "./tools/icons/seniority-search.svg",
       "iconPng": "./tools/icons/seniority-search.png",
-      "priority": 16,
+      "priority": 21,
       "featured": false,
       "hidden": false
     },
@@ -320,7 +400,7 @@
       "installUrl": "https://gups-tkd.github.io/acr/?install=1",
       "iconSvg": "./tools/icons/apar-acr.svg",
       "iconPng": "./tools/icons/apar-acr.png",
-      "priority": 17,
+      "priority": 22,
       "featured": false,
       "hidden": false
     },
@@ -335,7 +415,7 @@
       "live": true,
       "iconSvg": "./tools/icons/govt-schemes.svg",
       "iconPng": "./tools/icons/govt-schemes.png",
-      "priority": 18,
+      "priority": 23,
       "featured": false,
       "hidden": false
     },
@@ -350,7 +430,7 @@
       "live": true,
       "iconSvg": "./tools/icons/circulars.svg",
       "iconPng": "./tools/icons/circulars.png",
-      "priority": 19,
+      "priority": 24,
       "featured": false,
       "hidden": false
     },
@@ -365,7 +445,7 @@
       "live": true,
       "iconSvg": "./tools/icons/shivira-panchang.svg",
       "iconPng": "./tools/icons/shivira-panchang.png",
-      "priority": 20,
+      "priority": 25,
       "featured": false,
       "hidden": false
     },
@@ -380,7 +460,7 @@
       "live": true,
       "iconSvg": "./tools/icons/monthly-attendance-calc.svg",
       "iconPng": "./tools/icons/monthly-attendance-calc.png",
-      "priority": 21,
+      "priority": 26,
       "featured": false,
       "hidden": false
     },
@@ -395,7 +475,7 @@
       "live": true,
       "iconSvg": "./tools/icons/school-stock-register.svg",
       "iconPng": "./tools/icons/school-stock-register.png",
-      "priority": 22,
+      "priority": 27,
       "featured": false,
       "hidden": false
     },
@@ -410,7 +490,7 @@
       "live": true,
       "iconSvg": "./tools/icons/exam-seating-plan.svg",
       "iconPng": "./tools/icons/exam-seating-plan.png",
-      "priority": 23,
+      "priority": 28,
       "featured": false,
       "hidden": false
     },
@@ -425,7 +505,7 @@
       "live": true,
       "iconSvg": "./tools/icons/timetable-generator.svg",
       "iconPng": "./tools/icons/timetable-generator.png",
-      "priority": 24,
+      "priority": 29,
       "featured": false,
       "hidden": false
     },
@@ -440,7 +520,7 @@
       "live": true,
       "iconSvg": "./tools/icons/textbook-library-register.svg",
       "iconPng": "./tools/icons/textbook-library-register.png",
-      "priority": 25,
+      "priority": 30,
       "featured": false,
       "hidden": false
     },
@@ -455,7 +535,7 @@
       "live": true,
       "iconSvg": "./tools/icons/sdmc-smc-balsansad.svg",
       "iconPng": "./tools/icons/sdmc-smc-balsansad.png",
-      "priority": 26,
+      "priority": 31,
       "featured": false,
       "hidden": false
     },
@@ -470,7 +550,7 @@
       "live": true,
       "iconSvg": "./tools/icons/pension-ta-calculator.svg",
       "iconPng": "./tools/icons/pension-ta-calculator.png",
-      "priority": 27,
+      "priority": 32,
       "featured": false,
       "hidden": false
     },
@@ -485,7 +565,7 @@
       "live": true,
       "iconSvg": "./tools/icons/pay-matrix-calculator.svg",
       "iconPng": "./tools/icons/pay-matrix-calculator.png",
-      "priority": 28,
+      "priority": 33,
       "featured": false,
       "hidden": false
     },
@@ -500,7 +580,7 @@
       "live": true,
       "iconSvg": "./tools/icons/arrear-maker.svg",
       "iconPng": "./tools/icons/arrear-maker.png",
-      "priority": 29,
+      "priority": 34,
       "featured": false,
       "hidden": false
     },
@@ -515,7 +595,7 @@
       "live": true,
       "iconSvg": "./tools/icons/pl-order.svg",
       "iconPng": "./tools/icons/pl-order.png",
-      "priority": 30,
+      "priority": 35,
       "featured": false,
       "hidden": false
     },
@@ -530,7 +610,7 @@
       "live": true,
       "iconSvg": "./tools/icons/si-emi-calculator.svg",
       "iconPng": "./tools/icons/si-emi-calculator.png",
-      "priority": 31,
+      "priority": 36,
       "featured": false,
       "hidden": false
     },
@@ -545,7 +625,7 @@
       "live": true,
       "iconSvg": "./tools/icons/age-service-calculator.svg",
       "iconPng": "./tools/icons/age-service-calculator.png",
-      "priority": 32,
+      "priority": 37,
       "featured": false,
       "hidden": false
     },
@@ -560,7 +640,7 @@
       "live": true,
       "iconSvg": "./tools/icons/staffing-elementary.svg",
       "iconPng": "./tools/icons/staffing-elementary.png",
-      "priority": 33,
+      "priority": 38,
       "featured": false,
       "hidden": false
     },
@@ -575,7 +655,7 @@
       "live": true,
       "iconSvg": "./tools/icons/nmms-jnvst-sainik-test.svg",
       "iconPng": "./tools/icons/nmms-jnvst-sainik-test.png",
-      "priority": 34,
+      "priority": 39,
       "featured": false,
       "hidden": false
     },
@@ -590,7 +670,7 @@
       "live": true,
       "iconSvg": "./tools/icons/student-quiz.svg",
       "iconPng": "./tools/icons/student-quiz.png",
-      "priority": 35,
+      "priority": 40,
       "featured": false,
       "hidden": false
     },
@@ -605,7 +685,7 @@
       "live": true,
       "iconSvg": "./tools/icons/assembly-nobagday.svg",
       "iconPng": "./tools/icons/assembly-nobagday.png",
-      "priority": 36,
+      "priority": 41,
       "featured": false,
       "hidden": false
     },
@@ -620,7 +700,7 @@
       "live": true,
       "iconSvg": "./tools/icons/career-guide-10-12.svg",
       "iconPng": "./tools/icons/career-guide-10-12.png",
-      "priority": 37,
+      "priority": 42,
       "featured": false,
       "hidden": false
     },
@@ -635,7 +715,7 @@
       "live": true,
       "iconSvg": "./tools/icons/image-pdf-tools.svg",
       "iconPng": "./tools/icons/image-pdf-tools.png",
-      "priority": 38,
+      "priority": 43,
       "featured": false,
       "hidden": false
     },
@@ -650,7 +730,7 @@
       "live": true,
       "iconSvg": "./tools/icons/hindi-font-converter.svg",
       "iconPng": "./tools/icons/hindi-font-converter.png",
-      "priority": 39,
+      "priority": 44,
       "featured": false,
       "hidden": false
     },
@@ -665,7 +745,7 @@
       "live": true,
       "iconSvg": "./tools/icons/pdf-to-json-pro.svg",
       "iconPng": "./tools/icons/pdf-to-json-pro.png",
-      "priority": 40,
+      "priority": 45,
       "featured": false,
       "hidden": false
     },
@@ -680,7 +760,7 @@
       "live": true,
       "iconSvg": "./tools/icons/excel-json-tools.svg",
       "iconPng": "./tools/icons/excel-json-tools.png",
-      "priority": 41,
+      "priority": 46,
       "featured": false,
       "hidden": false
     },
@@ -695,7 +775,7 @@
       "url": "./tools/board-revision-hub.html",
       "status": "रिवीज़न हब खोलें",
       "live": true,
-      "priority": 42,
+      "priority": 47,
       "featured": false,
       "hidden": true
     }
@@ -906,6 +986,24 @@
     }
   ],
   "studentLinks": [
+    {
+      "icon": "⌨️",
+      "title": "हिन्दी-अंग्रेज़ी टाइपिंग स्पीड टेस्ट",
+      "url": "./tools/typing-speed-test.html",
+      "desc": "Mangal, Kruti Dev व English WPM टेस्ट"
+    },
+    {
+      "icon": "🗺️",
+      "title": "राजस्थान (41 ज़िले), भारत व विश्व मानचित्र अभ्यास",
+      "url": "./tools/map-quiz-studio.html",
+      "desc": "वास्तविक SVG मैप — राजनैतिक, आर्थिक, सामाजिक व भौतिक (283 स्थान)"
+    },
+    {
+      "icon": "🎯",
+      "title": "A4 OMR शीट जनरेटर व कैमरा स्कैनर",
+      "url": "./tools/omr-sheet-scorer.html",
+      "desc": "10–150 प्रश्न OMR प्रिंट, कैमरा स्कैन जाँच व मेरिट लिस्ट"
+    },
     {
       "icon": "🎓",
       "title": "RBSE कक्षा 5वीं व 8वीं बोर्ड पेपर (हिन्दी व English Medium)",
