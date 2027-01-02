@@ -185,13 +185,19 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:14px;border-to
     <div class="card no-print">
       <h2>
         <span>🏫 1. विद्यालय विवरण एवं पैटर्न मोड चुनें</span>
-        <span class="badge" id="profileSyncBadge">⚙️ स्कूल प्रोफाइल ऑटो-लोड</span>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+          <label style="font-size:11.4px;font-weight:800;color:#9A3412;background:#FFEDD5;border:1.3px solid #FB923C;padding:3px 9px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">
+            <input type="checkbox" id="chkPrivacyHide" checked onchange="togglePrivacyMode()" style="width:14px;height:14px;accent-color:#FF6B00;margin:0;">
+            <span>🔒 स्कूल नाम, कोड व पर्सनल डिटेल्स छिपाएँ</span>
+          </label>
+          <span class="badge" id="profileSyncBadge">🔒 प्राइवेसी मोड सक्रिय</span>
+        </div>
       </h2>
 
       <div class="mode-switch">
         <button type="button" class="ms-btn active" id="modeIfmsBtn" onclick="setPatternMode('ifms2027')">
           🏛️ IFMS वास्तविक / स्थापित उ.मा.वि. पैटर्न (20+ नियम)
-          <small>कक्षा 11–12 नामांकन 20+ पर 5 व्याख्याता आधार (VP होने पर 1 VP + 4 व्याख्याता + 3 व.अ. = 8) • IFMS 02/01/2027 मिलान</small>
+          <small>कक्षा 11–12 नामांकन 20+ पर 5 व्याख्याता आधार (VP होने पर 1 VP + 4 व्याख्याता + 3 व.अ. = 8) • वास्तविक IFMS मिलान</small>
         </button>
         <button type="button" class="ms-btn" id="modeNewBtn" onclick="setPatternMode('new2026')">
           ⚡ 70-नामांकन स्लैब सिम्युलेटर (संभावित बदलाव)
@@ -204,8 +210,8 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:14px;border-to
       </div>
 
       <div class="grid-4">
-        <div class="field"><label>विद्यालय का नाम</label><input type="text" id="schName" placeholder="रा.उ.मा.वि. ..." oninput="calculateStaffing()"></div>
-        <div class="field"><label>UDISE / शाला दर्पण कोड</label><input type="text" id="schUdise" placeholder="0815..." oninput="calculateStaffing()"></div>
+        <div class="field" id="schNameWrap"><label>विद्यालय का नाम (वैकल्पिक)</label><input type="text" id="schName" placeholder="गोपनीय (प्राइवेसी मोड)" oninput="calculateStaffing()"></div>
+        <div class="field" id="schUdiseWrap"><label>UDISE / IFMS कोड (वैकल्पिक)</label><input type="text" id="schUdise" placeholder="गोपनीय (हाइड)" oninput="calculateStaffing()"></div>
         <div class="field">
           <label>विद्यालय श्रेणी (School Type) *</label>
           <select id="schType" onchange="onSchoolTypeChange()">
@@ -236,7 +242,7 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:14px;border-to
               🎯 अनिवार्य व्याख्याता सीमा:
               <input type="number" id="slab70Limit" min="25" max="200" value="70" oninput="calculateStaffing()" style="width:52px;padding:2px 4px;border:1px solid var(--line);border-radius:5px;font-weight:900;text-align:center;font-size:12px;">
             </label>
-            <button type="button" class="btn btn-orange btn-sm" onclick="applyPreset('ifms_borunda')">📑 IFMS उदाहरण (39 नामांकन)</button>
+            <button type="button" class="btn btn-orange btn-sm" onclick="applyPreset('ifms_sample39')">📑 IFMS उदाहरण (39 नामांकन)</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="applyPreset('peeo_lt20')">⚡ PEEO (&lt;20)</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="applyPreset('peeo_45')">⚡ PEEO (45)</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="applyPreset('peeo_85')">⚡ PEEO (70+)</button>
@@ -476,13 +482,13 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:14px;border-to
       <h2>
         <span>📑 IFMS बजट-हेडवार कुल पद मिलान (State Fund + Central Assistance संयोजक)</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
-          <button type="button" class="btn btn-orange btn-sm" onclick="loadBorundaIfmsSample()">📑 उदाहरण लोड (GGSSS बोरुंदा • 02/01/2027)</button>
+          <button type="button" class="btn btn-orange btn-sm" onclick="loadIfmsSample39()">📑 उदाहरण लोड (नमूना उ.मा.वि. • 39 नामांकन)</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="clearIfmsInputs()">🧹 खाली करें</button>
           <button type="button" class="btn btn-green btn-sm" onclick="copyIfmsToSurplus()">⚖️ अधिशेष टैब में भेजें</button>
         </div>
       </h2>
       <div style="font-size:12.3px;background:var(--sky);border-left:4px solid var(--orange);padding:8px 11px;border-radius:8px;margin-bottom:10px;font-weight:700;">
-        💡 IFMS 3.0 पर एक ही विद्यालय के पद 3 से 4 अलग-अलग बजट हेड (जैसे <code>2202-02-109-28-01</code>, <code>109-01-00</code>, <code>109-02-00</code>, <code>113-01-01</code>) में बंटे दिखते हैं। नीचे चारों हेड के पद भरें — कुल पद अपने-आप जुड़कर दिख जाएँगे।
+        💡 IFMS 3.0 पर एक ही विद्यालय के पद 3 से 4 अलग-अलग बजट हेड (State Fund के विभिन्न हेड व Central Assistance / समग्र शिक्षा हेड) में बंटे दिखते हैं। नीचे चारों हेड के पद भरें — कुल पद अपने-आप जुड़कर दिख जाएँगे।
       </div>
       <div class="kpi-grid" style="grid-template-columns:repeat(5,minmax(0,1fr));" id="ifmsSummaryKpis"></div>
       <div class="tbl-wrap">
@@ -490,10 +496,10 @@ footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:14px;border-to
           <thead>
             <tr>
               <th>पदनाम (IFMS Designation)</th>
-              <th style="text-align:center;">2202-02-109-28-01<br><small>(State Fund मुख्य)</small></th>
-              <th style="text-align:center;">2202-02-109-01-00<br><small>(State Fund VP/मा.)</small></th>
-              <th style="text-align:center;">2202-02-109-02-00<br><small>(State Fund बालिका/उ.मा.)</small></th>
-              <th style="text-align:center;">2202-02-113-01-01<br><small>(Central / समग्र शिक्षा)</small></th>
+              <th style="text-align:center;">बजट हेड – 1<br><small>(State Fund मुख्य)</small></th>
+              <th style="text-align:center;">बजट हेड – 2<br><small>(State Fund VP/मा.)</small></th>
+              <th style="text-align:center;">बजट हेड – 3<br><small>(State Fund उ.मा./अतिरिक्त)</small></th>
+              <th style="text-align:center;">बजट हेड – 4<br><small>(Central Assistance / समग्र शिक्षा)</small></th>
               <th style="text-align:center;background:#FF6B00;">कुल IFMS स्वीकृत पद</th>
             </tr>
           </thead>
@@ -579,6 +585,22 @@ function switchTab(tab, btn){
   if (tab === 'ifms') renderIfmsTable();
 }
 
+function isPrivacyHidden(){
+  const cb = document.getElementById('chkPrivacyHide');
+  return cb ? Boolean(cb.checked) : true;
+}
+
+function togglePrivacyMode(){
+  const hid = isPrivacyHidden();
+  const w1 = document.getElementById('schNameWrap');
+  const w2 = document.getElementById('schUdiseWrap');
+  if (w1) w1.style.display = hid ? 'none' : 'block';
+  if (w2) w2.style.display = hid ? 'none' : 'block';
+  const b = document.getElementById('profileSyncBadge');
+  if (b) b.textContent = hid ? '🔒 प्राइवेसी मोड सक्रिय (विवरण छिपे हैं)' : '👁️ विद्यालय विवरण दृश्य';
+  calculateStaffing();
+}
+
 function setPatternMode(mode){
   patternMode = (mode === 'old2015' || mode === 'new2026') ? mode : 'ifms2027';
   document.getElementById('modeIfmsBtn').classList.toggle('active', patternMode === 'ifms2027');
@@ -648,10 +670,10 @@ function updateSubjectState(sid, checkedVal, enrVal){
 }
 
 function applyPreset(kind){
-  if (kind === 'ifms_borunda') {
+  if (kind === 'ifms_sample39') {
     setPatternMode('ifms2027');
-    document.getElementById('schName').value = 'GGSSS, BORUNDA (13110)';
-    document.getElementById('schUdise').value = '13110';
+    document.getElementById('schName').value = 'राजकीय उच्च माध्यमिक विद्यालय (उदाहरण)';
+    document.getElementById('schUdise').value = '';
     document.getElementById('schType').value = 'GSSS_NON_PEEO';
     document.getElementById('vpStatus').value = 'sanctioned';
     document.getElementById('enr15').value = 60;
@@ -925,8 +947,10 @@ function calculateStaffing(){
   const activeRes = (patternMode === 'old2015') ? computeModel(inp, 'old2015') : newRes;
   lastCalcResult = { inp, newRes, oldRes, activeRes };
 
-  // Print header sync
-  document.getElementById('prSchoolTitle').textContent = `${inp.schName} ${inp.schUdise ? '(UDISE: ' + inp.schUdise + ')' : ''}`;
+  // Print header sync (respects Privacy Mode)
+  const priv = isPrivacyHidden();
+  const dispSchool = priv ? 'राजकीय उच्च माध्यमिक विद्यालय (विद्यालय विवरण गोपनीय)' : `${inp.schName}${inp.schUdise ? ' (कोड: ' + inp.schUdise + ')' : ''}`;
+  document.getElementById('prSchoolTitle').textContent = dispSchool;
   document.getElementById('prSchoolMeta').textContent = `कुल नामांकन: ${totalEnr} (कक्षा 11–12: ${inp.enr1112}) • संकाय: ${inp.facs.length} • रिपोर्ट तिथि: ${new Date().toLocaleDateString('hi-IN')}`;
 
   // KPI Grid
@@ -1066,7 +1090,7 @@ function exportCsvReport(){
   const oldMap = {}; oldRes.rows.forEach(r => { oldMap[r.key] = r.cnt; });
   const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const lines = [
-    ['विद्यालय का नाम', inp.schName, 'UDISE', inp.schUdise || '-', 'कुल नामांकन', newRes.totalEnr, 'कक्षा 11-12 नामांकन', inp.enr1112].map(esc).join(','),
+    ['विद्यालय का नाम', isPrivacyHidden() ? 'गोपनीय (Hidden)' : inp.schName, 'कोड', isPrivacyHidden() ? 'Hidden' : (inp.schUdise || '-'), 'कुल नामांकन', newRes.totalEnr, 'कक्षा 11-12 नामांकन', inp.enr1112].map(esc).join(','),
     ['क्र.','पदनाम','संवर्ग','नया पैटर्न (2026-27)','पुराना पैटर्न','अंतर','कार्यरत','रिक्त','अधिशेष','नियम टिप्पणी'].map(esc).join(',')
   ];
   newRes.rows.forEach((r, i) => {
@@ -1085,7 +1109,8 @@ function exportCsvReport(){
 function shareReportWa(){
   if (!lastCalcResult) return;
   const { inp, newRes } = lastCalcResult;
-  const txt = `🏛️ *माध्यमिक शिक्षा स्टाफिंग पैटर्न 2026-27 (संभावित विश्लेषण)*\n🏫 विद्यालय: ${inp.schName}\n👨‍🎓 कुल नामांकन: ${newRes.totalEnr} (कक्षा 11–12: ${inp.enr1112})\n✅ प्रधानाचार्य: ${newRes.principal} | VP: ${newRes.vp}\n✅ व्याख्याता: ${newRes.lecturer} | वरिष्ठ अध्यापक: ${newRes.srTeacher}\n✅ अध्यापक (L1+L2): ${newRes.l1 + newRes.l2} | कुल पद: ${newRes.grandTotal}\n🔗 अपना विद्यालय जाँचें: https://gyanora.github.io/tools/secondary-staffing-tool.html`;
+  const schLine = isPrivacyHidden() ? '' : `🏫 विद्यालय: ${inp.schName}\n`;
+  const txt = `🏛️ *माध्यमिक शिक्षा स्टाफिंग पैटर्न 2026-27 (विश्लेषण)*\n${schLine}👨‍🎓 कुल नामांकन: ${newRes.totalEnr} (कक्षा 11–12: ${inp.enr1112})\n✅ प्रधानाचार्य: ${newRes.principal} | VP: ${newRes.vp}\n✅ व्याख्याता: ${newRes.lecturer} | वरिष्ठ अध्यापक: ${newRes.srTeacher}\n✅ अध्यापक (L1+L2): ${newRes.l1 + newRes.l2} | कुल पद: ${newRes.grandTotal}\n🔗 अपना विद्यालय जाँचें: https://gyanora.github.io/tools/secondary-staffing-tool.html`;
   window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 }
 
@@ -1140,10 +1165,10 @@ function updateIfmsCell(key, colIdx, val){
   renderIfmsTable();
 }
 
-function loadBorundaIfmsSample(){
+function loadIfmsSample39(){
   IFMS_ROWS_DEF.forEach(r => { ifmsMatrix[r.key] = r.d.slice(); });
   renderIfmsTable();
-  showToast('📑 GGSSS, BORUNDA-13110 (02/01/2027) के चारों IFMS बजट हेड (कुल 20 पद) लोड ✓');
+  showToast('📑 नमूना रा.उ.मा.वि. (IFMS उदाहरण) के चारों IFMS बजट हेड (कुल 20 पद) लोड ✓');
 }
 
 function clearIfmsInputs(){
@@ -1206,6 +1231,7 @@ function initTool(){
   } catch (e) {}
 
   renderLecturerSubjectGrid();
+  togglePrivacyMode();
   onSchoolTypeChange();
 }
 
