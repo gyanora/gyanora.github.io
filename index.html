@@ -268,7 +268,7 @@ body.dark .disc-details summary{color:#FDE68A;}
         </div>
       </div>
     </div>
-    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 10:05 AM IST</span>
+    <span id="lastUpdBadge" class="upd-pill">🕒 अपडेट: 02 जनवरी 2027, 11:38 AM IST</span>
   </div>
 </div>
 
@@ -778,7 +778,7 @@ service cloud.firestore {
 <footer>
   <strong id="footerBrand">Gyanora — ज्ञान का आधुनिक संसार</strong><br>
   राजस्थान विद्यालय, शिक्षक एवं विद्यार्थी डिजिटल सहायता पोर्टल • 100% निःशुल्क व ऑफलाइन PWA<br>
-  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 10:05 AM IST</span><br>
+  <span id="footerLastUpd" style="color:#FDE68A;font-weight:700;">🕒 अंतिम पोर्टल अपडेट: 02 जनवरी 2027, 11:38 AM IST</span><br>
   Developed &amp; Managed by <strong style="color:#FDE047;">FD Sir</strong> &nbsp;•&nbsp; <a href="javascript:void(0)" onclick="openAdminModal()" style="color:#93C5FD;text-decoration:underline;">Admin Login</a>
 </footer>
 <div class="toast" id="toast"></div>
@@ -796,12 +796,12 @@ let fbApp = null, fbAuth = null, fbDb = null, currentAdminUser = null;
 
 const NEW_4_IDS = new Set([
   'leave-application-maker','monthly-attendance-calc',
-  'csg-cashbook-uc','school-stock-register','rbse-10th-board-papers','rbse-5th-8th-board-papers','board-revision-hub','whatsapp-poster-maker'
+  'csg-cashbook-uc','school-stock-register','rbse-10th-board-papers','rbse-10th-urdu-papers','rbse-5th-8th-board-papers','board-revision-hub','whatsapp-poster-maker'
 ]);
 const SCHOOL_IDS = new Set([
   'mdm-calculator','result-greensheet','sessional-marks','question-paper','exam-seating-plan',
   'timetable-generator','textbook-library-register','sdmc-smc-balsansad','letterhead-pro','shivira-panchang',
-  'monthly-attendance-calc','csg-cashbook-uc','school-stock-register','rbse-10th-board-papers','rbse-5th-8th-board-papers','whatsapp-poster-maker'
+  'monthly-attendance-calc','csg-cashbook-uc','school-stock-register','rbse-10th-board-papers','rbse-10th-urdu-papers','rbse-5th-8th-board-papers','whatsapp-poster-maker'
 ]);
 const TEACHER_IDS = new Set([
   'income-tax','seniority-search','apar-acr','pension-ta-calculator','pay-matrix-calculator',
@@ -810,7 +810,7 @@ const TEACHER_IDS = new Set([
 ]);
 const STUDENT_IDS = new Set([
   'nmms-jnvst-sainik-test','student-quiz','fln-worksheet-maker','assembly-nobagday',
-  'career-guide-10-12','rbse-10th-board-papers','rbse-5th-8th-board-papers','board-revision-hub'
+  'career-guide-10-12','rbse-10th-board-papers','rbse-10th-urdu-papers','rbse-5th-8th-board-papers','board-revision-hub'
 ]);
 
 function safe(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -1740,7 +1740,7 @@ function toolMatchesCat(t){
   return !SCHOOL_IDS.has(t.id) && !TEACHER_IDS.has(t.id) && !STUDENT_IDS.has(t.id);
 }
 
-const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 10:05 AM IST';
+const DEFAULT_PORTAL_UPDATED = '02 जनवरी 2027, 11:38 AM IST';
 
 function formatDocDateIst(){
   try {
