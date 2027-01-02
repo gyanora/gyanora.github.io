@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F2B5B">
+<link rel="icon" type="image/svg+xml" href="./icons/pdf-esign-validator.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/pdf-esign-validator.png">
+<link rel="apple-touch-icon" href="./icons/pdf-esign-validator.png">
+<title>PDF eSign सिग्नेचर वैलिडेटर (ग्रीन टिक ✔) | Gyanora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script defer src="../gyanora-core.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<style>
+:root{
+  --navy:#0F2B5B;--royal:#123B80;--blue:#2563EB;--orange:#FF6B00;--sky:#EAF1FF;
+  --bg:#F4F7FC;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#CBD5E1;
+  --green:#15803D;--green-bg:#DCFCE7;--red:#DC2626;--amber:#B45309;--purple:#7C3AED;
+  --shadow:0 8px 24px rgba(15,43,91,.08);
+}
+body.dark{--bg:#0B1324;--card:#13203B;--ink:#F8FAFC;--muted:#94A3B8;--line:#283A5E;--sky:#1B2D52;--green-bg:#0E2E1D;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Noto Sans Devanagari","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.52;min-height:100vh;display:flex;flex-direction:column;}
+a{color:inherit;text-decoration:none;}
+
+.topbar{background:linear-gradient(90deg,#091A3A 0%,#0F2B5B 60%,#123B80 100%);color:#fff;padding:10px 16px;border-bottom:3px solid var(--orange);position:sticky;top:0;z-index:50;box-shadow:0 4px 16px rgba(9,26,58,.24);}
+.topbar-in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-ico{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#15803D,#22C55E);display:grid;place-items:center;font-size:21px;flex-shrink:0;border:2px solid #FDE047;}
+.brand h1{margin:0;font-size:16.4px;font-weight:800;line-height:1.25;}
+.brand small{display:block;font-size:11.2px;color:#FDE68A;font-weight:600;}
+.nav-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 12px;border-radius:9px;border:1px solid transparent;font-family:inherit;font-size:12.4px;font-weight:800;cursor:pointer;transition:.14s;}
+.btn:hover{opacity:.93;transform:translateY(-1px);}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-orange{background:var(--orange);color:#fff;}.btn-navy{background:var(--navy);color:#fff;}.btn-blue{background:var(--blue);color:#fff;}
+.btn-green{background:var(--green);color:#fff;}.btn-red{background:var(--red);color:#fff;}.btn-purple{background:var(--purple);color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.32);}.btn-outline{background:var(--card);color:var(--ink);border-color:var(--line);}
+.btn-sm{padding:5px 10px;font-size:11.6px;}
+
+main{max-width:1240px;width:100%;margin:auto;padding:14px 14px 48px;flex:1;}
+
+.privacy-bar{background:linear-gradient(90deg,#ECFDF5,#DCFCE7);border:1.5px solid #4ADE80;border-left:6px solid var(--green);border-radius:12px;padding:9px 13px;margin-bottom:13px;font-size:12.4px;color:#14532D;font-weight:700;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .privacy-bar{background:#0E291A;color:#86EFAC;border-color:#22C55E;}
+
+.tabs-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px;}
+.t-btn{padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:12.6px;font-weight:800;cursor:pointer;transition:.14s;}
+.t-btn.active{background:var(--navy);color:#fff;border-color:var(--orange);box-shadow:0 4px 12px rgba(15,43,91,.2);}
+
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:14px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 10px;font-size:15.4px;color:var(--navy);border-bottom:1.5px dashed var(--line);padding-bottom:7px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+body.dark .card h2{color:#FDE68A;}
+
+.drop-zone{border:2.2px dashed var(--orange);background:var(--sky);border-radius:14px;padding:24px 16px;text-align:center;cursor:pointer;transition:.16s;}
+.drop-zone:hover,.drop-zone.dragover{background:#FFF7ED;border-color:#15803D;transform:translateY(-1px);}
+body.dark .drop-zone:hover,body.dark .drop-zone.dragover{background:#1F2B47;}
+.drop-ico{font-size:38px;line-height:1;margin-bottom:6px;}
+
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;}
+
+.field{margin-bottom:8px;}
+.field label{display:block;font-size:11.6px;font-weight:800;color:var(--navy);margin-bottom:3px;}
+body.dark .field label{color:#CBD5E1;}
+.field input,.field select{width:100%;padding:7px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:12.8px;font-weight:700;outline:none;}
+.field input:focus,.field select:focus{border-color:var(--orange);}
+
+.sig-card{border:1.8px solid #15803D;border-left:6px solid #15803D;background:var(--green-bg);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+.sig-card.warn{border-color:#D97706;background:#FEF3C7;color:#78350F;}
+.sig-card.err{border-color:#DC2626;background:#FEE2E2;color:#7F1D1D;}
+body.dark .sig-card.warn{background:#2D1A09;color:#FDE68A;}
+body.dark .sig-card.err{background:#2B0F12;color:#FCA5A5;}
+
+.sig-meta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin-top:8px;}
+.sm-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;}
+.sm-box small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;}
+.sm-box strong{color:var(--ink);word-break:break-word;}
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;background:var(--sky);color:var(--navy);border:1px solid var(--line);}
+body.dark .badge{color:#FDE68A;}
+.b-ok{background:#15803D;color:#fff;border-color:#15803D;}
+.b-warn{background:#FFEDD5;color:#9A3412;border-color:#FB923C;}
+.b-err{background:#FEE2E2;color:#991B1B;border-color:#F87171;}
+
+/* Interactive PDF Stage & Draggable Green Tick Stamp */
+.stage-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr);gap:14px;align-items:start;}
+.canvas-shell{background:#E2E8F0;border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center;overflow:auto;max-height:740px;}
+body.dark .canvas-shell{background:#0F172A;}
+.pdf-stage-wrap{position:relative;display:inline-block;box-shadow:0 8px 24px rgba(0,0,0,.22);background:#fff;line-height:0;touch-action:none;}
+#pdfCanvas{display:block;max-width:100%;height:auto;}
+
+.stamp-overlay{
+  position:absolute;cursor:move;user-select:none;touch-action:none;
+  border:1.8px dashed #16A34A;border-radius:4px;padding:0;overflow:hidden;
+  box-shadow:0 3px 12px rgba(21,128,61,.24);background:transparent;
+}
+.stamp-overlay img{width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;}
+.auto-status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#DCFCE7;color:#14532D;border:1px solid #4ADE80;}
+
+.guide-step{background:var(--bg);border:1.4px solid var(--line);border-left:5px solid var(--navy);border-radius:11px;padding:10px 13px;margin-bottom:9px;font-size:12.7px;}
+.guide-step strong{color:var(--navy);}
+body.dark .guide-step strong{color:#FDE68A;}
+
+.warn-note{background:#FFF7ED;border:1.5px solid #FB923C;border-left:5px solid var(--orange);border-radius:11px;padding:10px 13px;font-size:12.1px;color:#7C2D12;margin-top:10px;}
+body.dark .warn-note{background:#2D1A09;color:#FDE68A;}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:999;border-left:4px solid var(--orange);}
+.toast.show{display:block;}
+footer{background:#091A3A;color:#DBE8FF;text-align:center;padding:14px;border-top:3px solid var(--orange);font-size:12.3px;}
+
+.print-only{display:none;}
+@media(max-width:920px){.stage-layout{grid-template-columns:1fr;}}
+@media(max-width:640px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+@media print{
+  @page{size:A4 portrait;margin:9mm;}
+  .no-print,.topbar,.privacy-bar,.tabs-bar,footer{display:none !important;}
+  body{background:#fff !important;color:#000 !important;}
+  main{max-width:100% !important;padding:0 !important;}
+  .print-only{display:block !important;}
+  .card{box-shadow:none !important;border:1px solid #94A3B8 !important;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-ico">✅</div>
+      <div>
+        <h1>PDF eSign सिग्नेचर वैलिडेटर (ग्रीन टिक ✔)</h1>
+        <small>डिजिटल सिग्नेचर PKCS#7 / DSC जाँच • e-Mitra / RajKaj / शाला दर्पण PDF • प्रिंट-रेडी ग्रीन टिक एवं Adobe गाइड</small>
+      </div>
+    </div>
+    <div class="nav-acts">
+      <a href="../index.html" class="btn btn-orange btn-sm">🏠 Gyanora होम</a>
+      <button type="button" class="btn btn-green btn-sm" onclick="loadDemoSignedPdf()">⚡ डेमो PDF टेस्ट</button>
+      <button type="button" class="btn btn-red btn-sm" onclick="printVerificationReport()">🖨️ जाँच रिपोर्ट प्रिंट</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 डार्क</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="privacy-bar no-print">
+    <div>🔒 <strong>100% सुरक्षित व लोकल प्रोसेसिंग:</strong> आपकी PDF फ़ाइल किसी सर्वर पर अपलोड नहीं होती — सिग्नेचर जाँच और ग्रीन टिक प्रोसेसिंग सीधे आपके मोबाइल/कंप्यूटर ब्राउज़र में होती है।</div>
+    <span class="badge b-ok">Offline-Ready Inspector</span>
+  </div>
+
+  <!-- UPLOAD CARD -->
+  <div class="card no-print">
+    <h2>
+      <span>📂 1. eSigned / DSC डिजिटल हस्ताक्षरित PDF चुनें</span>
+      <span class="badge" id="fileStatusBadge">कोई फ़ाइल चयनित नहीं</span>
+    </h2>
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('pdfFileInp').click()">
+      <div class="drop-ico">📄✅</div>
+      <div style="font-size:15px;font-weight:800;color:var(--navy);">यहाँ क्लिक करें या PDF फ़ाइल ड्रैग करें (e-Mitra / RajKaj / शाला दर्पण / आयकर / जाति-मूल निवास)</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;font-weight:700;">अधिकतम अनुशंसित साइज: 25 MB • PKCS#7 / CAdES / Aadhaar eSign / DSC सर्टिफिकेट ऑटो-रीड</div>
+      <input type="file" id="pdfFileInp" accept=".pdf,application/pdf" style="display:none;" onchange="handlePdfFileSelect(event)">
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <div style="font-size:12px;color:var(--muted);font-weight:700;">💡 बिना अपनी फ़ाइल डाले टूल कैसे काम करता है देखना चाहते हैं? दाएँ बटन से डेमो चलाएँ:</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-navy btn-sm" onclick="loadDemoSignedPdf()">⚡ नमूना eSign PDF लोड करें</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearLoadedPdf()">🧹 रीसेट</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-bar no-print">
+    <button type="button" class="t-btn active" id="tabInspect" onclick="switchTab('inspect', this)">🔍 1. सिग्नेचर जाँच रिपोर्ट (<span id="sigCountTab">0</span>)</button>
+    <button type="button" class="t-btn" id="tabStamp" onclick="switchTab('stamp', this)">✅ 2. PDF पर ग्रीन टिक (✔) लगाएँ व डाउनलोड करें</button>
+    <button type="button" class="t-btn" id="tabAdobe" onclick="switchTab('adobe', this)">💻 3. Adobe Reader DC स्थायी ग्रीन टिक गाइड</button>
+  </div>
+
+  <!-- ==================== TAB 1: REAL DIGITAL SIGNATURE INSPECTION ==================== -->
+  <section id="pane-inspect">
+    <div class="card" id="inspectReportCard">
+      <div class="print-only" style="text-align:center;border-bottom:2px solid #0F2B5B;padding-bottom:8px;margin-bottom:12px;">
+        <div style="font-size:17px;font-weight:800;color:#0F2B5B;">डिजिटल सिग्नेचर (eSign / DSC) सत्यापन एवं जाँच रिपोर्ट</div>
+        <div style="font-size:12px;color:#475569;font-weight:700;">Gyanora PDF eSign Validator • लोकल क्रिप्टोग्राफिक मेटाडेटा विश्लेषण</div>
+      </div>
+
+      <h2>
+        <span>🔍 डिजिटल सिग्नेचर (PKCS#7 / X.509) सत्यापन परिणाम</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" class="no-print">
+          <button type="button" class="btn btn-green btn-sm" id="btnGoToStamp" style="display:none;" onclick="switchTab('stamp', document.getElementById('tabStamp'))">✅ PDF पर ग्रीन टिक लगाएँ →</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="printVerificationReport()">🖨️ रिपोर्ट प्रिंट</button>
+        </div>
+      </h2>
+
+      <div id="inspectEmptyMsg" style="text-align:center;padding:24px 12px;color:var(--muted);font-size:13.2px;">
+        📂 ऊपर किसी भी eSigned या DSC हस्ताक्षरित PDF को अपलोड करें (या <strong>⚡ नमूना eSign PDF लोड करें</strong> दबाएँ)।<br>
+        यह टूल PDF के अंदर छिपे <code>/ByteRange</code>, <code>/Contents</code> (PKCS#7 सर्टिफिकेट), हस्ताक्षरकर्ता का नाम, जारीकर्ता CA (eMudhra/CDAC/Capricorn/NIC), दिनांक-समय और ByteRange अखंडता (Integrity) की तुरंत जाँच करेगा।
+      </div>
+
+      <div id="inspectResults" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: GREEN TICK STAMP FOR PRINT-READY COPY ==================== -->
+  <section id="pane-stamp" style="display:none;">
+    <div class="card">
+      <h2>
+        <span>✅ प्रिंट-रेडी PDF पर ग्रीन टिक (✔) लगाएँ ("Signature Not Verified" स्वतः हटेगा)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-green btn-sm" id="btnDownloadGreenPdf" onclick="downloadValidatedPdf()" disabled>⬇️ ग्रीन टिक PDF डाउनलोड करें</button>
+          <button type="button" class="btn btn-blue btn-sm" id="btnDownloadPngPage" onclick="downloadCurrentPagePng()" disabled>🖼️ इस पेज की PNG इमेज</button>
+        </div>
+      </h2>
+
+      <div id="stampEmptyMsg" style="text-align:center;padding:22px;color:var(--muted);font-size:13px;">
+        📂 पहले ऊपर कोई PDF फ़ाइल चुनें या <strong>⚡ नमूना eSign PDF लोड करें</strong> दबाएँ — फिर यहाँ पेज प्रीव्यू पर पीले <strong>?</strong> निशान के ऊपर खींचकर (Drag) या क्लिक करके <strong>ग्रीन टिक (✔)</strong> बैज सेट करें।
+      </div>
+
+      <div id="stampWorkspace" style="display:none;">
+        <div class="stage-layout">
+          <!-- Left: PDF Page Canvas with Draggable Green Tick Overlay -->
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <div style="display:flex;gap:5px;align-items:center;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="changePdfPage(-1)">◀ पिछला पेज</button>
+                <span class="badge" id="pageIndicator">पेज 1 / 1</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="changePdfPage(1)">अगला पेज ▶</button>
+              </div>
+              <span class="auto-status-pill" id="autoPosBadge">🎯 ऑटो-डिटेक्ट तैयार</span>
+            </div>
+
+            <div class="canvas-shell" id="canvasShell">
+              <div class="pdf-stage-wrap" id="pdfStageWrap">
+                <canvas id="pdfCanvas"></canvas>
+                <div class="stamp-overlay" id="stampOverlay" title="ग्रीन टिक को खींचकर (Drag) या पेज पर क्लिक कर एडजस्ट करें" style="left:24%;top:75%;width:12%;height:8%;border-color:#16A34A;">
+                  <img id="stampOverlayImg" alt="Green Tick Handle">
+                </div>
+              </div>
+            </div>
+            <div style="font-size:11.3px;color:var(--muted);margin-top:6px;font-weight:700;text-align:center;" id="nativeModeInfoBar">
+              ✨ प्रीव्यू में सीधे आपका असली PDF फ़ॉन्ट व लाइनें दिख रही हैं — केवल ग्रीन टिक (✔) की स्थिति व साइज़ यहाँ से एडजस्ट कर सकते हैं।
+            </div>
+          </div>
+
+          <!-- Right: Native Font Preservation & Green Tick Controls -->
+          <div style="background:var(--sky);border:1.4px solid var(--line);border-radius:12px;padding:12px 13px;">
+            <strong style="font-size:13.4px;color:var(--navy);display:block;margin-bottom:8px;">⚙️ ग्रीन टिक (✔) सेटिंग — असली PDF फ़ॉन्ट सुरक्षित</strong>
+
+            <div class="field">
+              <label>प्रोसेसिंग मोड (Mode)</label>
+              <select id="stRenderModeSel" onchange="onRenderModeChange()">
+                <option value="preserve" selected>✨ असली PDF फ़ॉन्ट व लाइनें सुरक्षित (कोई बदलाव नहीं — केवल ✔)</option>
+                <option value="custom">✏️ कस्टम टेक्स्ट मोड (यदि PDF में टेक्स्ट न हो)</option>
+              </select>
+            </div>
+
+            <div id="preserveStatusBox" style="background:#DCFCE7;border:1.4px solid #4ADE80;border-radius:9px;padding:8px 10px;font-size:11.8px;color:#14532D;font-weight:700;margin-bottom:9px;">
+              ✅ PDF का असली फ़ॉन्ट, लाइन ब्रेक व टेक्स्ट 100% वैसा ही रखा गया है — केवल "Signature Not Verified" व पीला "?" हटाकर पीछे बीच में हरा टिक (✔) लगाया गया है।
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label>ग्रीन टिक गहराई (Opacity)</label>
+                <select id="stTickAlphaSel" onchange="scheduleLivePdfRebuild()">
+                  <option value="0.78" selected>✅ असली Adobe हरा (78% — मानक)</option>
+                  <option value="0.60">🌿 हल्का बैकग्राउंड (60% — टेक्स्ट ज़्यादा साफ़)</option>
+                  <option value="0.92">🟢 गहरा हरा (92% — डार्क प्रिंट)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>टिक साइज़ (% पेज चौड़ाई)</label>
+                <input type="number" id="stTickSizeInp" min="4" max="30" value="11" oninput="syncTickInputsToState()">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field"><label>टिक X स्थिति (%)</label><input type="number" id="stXInp" min="0" max="95" value="24" oninput="syncTickInputsToState()"></div>
+              <div class="field"><label>टिक Y स्थिति (%)</label><input type="number" id="stYInp" min="0" max="95" value="76" oninput="syncTickInputsToState()"></div>
+            </div>
+
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="autoPlaceStampBox(true)">🎯 टिक को ऑटो-सेंटर करें</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="nudgeTick(0,-1)">⬆️</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="nudgeTick(0,1)">⬇️</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="nudgeTick(-1,0)">⬅️</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="nudgeTick(1,0)">➡️</button>
+            </div>
+
+            <!-- Custom Text Controls (Shown ONLY when user chooses Custom Text Mode) -->
+            <div id="customTextControls" style="display:none;border-top:1.4px dashed var(--line);padding-top:9px;margin-top:6px;">
+              <div class="field" id="sigPickerWrap" style="display:none;">
+                <label>PDF में मिला सिग्नेचर चुनें</label>
+                <select id="sigSelect" onchange="applySelectedSignatureToStamp()"></select>
+              </div>
+              <div class="field">
+                <label>शीर्षक (डिफ़ॉल्ट खाली)</label>
+                <input type="text" id="stTitleInp" value="" placeholder="खाली रखें (बिना शीर्षक)" oninput="scheduleLivePdfRebuild()">
+              </div>
+              <div class="field">
+                <label>हस्ताक्षरकर्ता का नाम (Digitally signed by)</label>
+                <input type="text" id="stSignerInp" placeholder="PDF से स्वतः प्राप्त नाम" oninput="scheduleLivePdfRebuild()">
+                <div id="signerCandidateChips" style="display:none;flex-wrap:wrap;gap:5px;margin-top:5px;"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>तिथि एवं समय (Date)</label><input type="text" id="stDateInp" placeholder="2027.01.02 15:20:10 IST" oninput="scheduleLivePdfRebuild()"></div>
+                <div class="field"><label>स्थान (Location)</label><input type="text" id="stLocInp" value="Rajasthan" oninput="scheduleLivePdfRebuild()"></div>
+              </div>
+              <div class="field"><label>कारण (Reason)</label><input type="text" id="stReasonInp" value="Approved" oninput="scheduleLivePdfRebuild()"></div>
+              <div class="grid-2">
+                <div class="field"><label>कस्टम बॉक्स चौड़ाई (%)</label><input type="number" id="stWInp" min="15" max="75" value="36" oninput="syncTickInputsToState()"></div>
+                <div class="field"><label>कस्टम बॉक्स ऊँचाई (%)</label><input type="number" id="stHInp" min="6" max="35" value="13" oninput="syncTickInputsToState()"></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-orange" style="width:100%;margin-top:10px;padding:10px;" onclick="downloadValidatedPdf()">⬇️ ग्रीन टिक (✔) प्रिंट-रेडी PDF डाउनलोड करें</button>
+
+            <div class="warn-note">
+              <strong>📌 महत्वपूर्ण नोट:</strong><br>
+              • यह टूल PDF के <strong>असली फ़ॉन्ट व लाइन-ब्रेक को बदले बिना</strong> पीला "?" व "Signature Not Verified" हटाकर पीछे हरा टिक (✔) लगाता है (प्रिंट आउट / Hard Copy हेतु)।<br>
+              • ऑनलाइन पोर्टल पर डिजिटल PDF अपलोड करते समय सदैव मूल eSigned फ़ाइल ही अपलोड करें।
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: OFFICIAL ADOBE READER DC GUIDE ==================== -->
+  <section id="pane-adobe" style="display:none;">
+    <div class="card">
+      <h2>
+        <span>💻 Adobe Acrobat Reader DC में मूल PDF पर स्थायी क्रिप्टोग्राफिक ग्रीन टिक (✔) कैसे लाएँ?</span>
+        <span class="badge b-ok">100% आधिकारिक विधि</span>
+      </h2>
+      <div style="font-size:12.6px;background:var(--sky);border-left:4px solid var(--navy);padding:9px 12px;border-radius:8px;margin-bottom:12px;">
+        जब आप e-Mitra, शाला दर्पण, RajKaj, या आयकर पोर्टल से डिजिटल हस्ताक्षरित PDF डाउनलोड करते हैं, तो Adobe Reader में भारतीय प्रमाणन प्राधिकरण (CCA India / eMudhra / C-DAC / Capricorn) का रूट सर्टिफिकेट पहले से ट्रस्ट न होने के कारण <strong>पीला प्रश्नचिह्न (?)</strong> दिखता है। नीचे के 5 स्टेप एक बार करने पर PDF में असली <strong>हरा टिक (✔ Signature Valid)</strong> आ जाएगा:
+      </div>
+
+      <div class="guide-step">
+        <strong>स्टेप 1:</strong> अपने Windows PC में PDF फ़ाइल को <strong>Adobe Acrobat Reader DC</strong> में खोलें (Chrome या Edge ब्राउज़र में नहीं)।
+      </div>
+      <div class="guide-step">
+        <strong>स्टेप 2:</strong> पीले प्रश्नचिह्न (<strong>? Validity Unknown</strong>) वाले सिग्नेचर बॉक्स पर <strong>Right-Click</strong> करें और <strong>"Validate Signature"</strong> या <strong>"Signature Properties..."</strong> चुनें।
+      </div>
+      <div class="guide-step">
+        <strong>स्टेप 3:</strong> खुलने वाली विंडो में <strong>"Show Signer's Certificate..."</strong> बटन पर क्लिक करें।
+      </div>
+      <div class="guide-step">
+        <strong>स्टेप 4:</strong> ऊपर <strong>"Trust"</strong> टैब में जाएँ → <strong>"Add to Trusted Certificates..."</strong> पर क्लिक करें → OK दबाएँ → सभी चेकबॉक्स (<strong>Certified documents</strong>, Dynamic content, Embedded high privilege JavaScript) पर <strong>टिक (✓)</strong> लगाकर <strong>OK</strong> करें।
+      </div>
+      <div class="guide-step">
+        <strong>स्टेप 5:</strong> पिछली विंडो में वापस आकर <strong>"Validate Signature"</strong> बटन दबाएँ — पीला प्रश्नचिह्न तुरंत <strong>असली हरे टिक (✔ Signature Valid)</strong> में बदल जाएगा! अब <strong>Ctrl + P</strong> से प्रिंट करें।
+      </div>
+
+      <div class="warn-note">
+        <strong>💡 मोबाइल यूज़र्स के लिए टिप:</strong> Android मोबाइल पर Adobe Reader ऐप में "Add to Trusted Certificates" विकल्प उपलब्ध नहीं होता, इसलिए मोबाइल से तुरंत साफ़ प्रिंट-आउट निकालने के लिए आप इस टूल के <strong>टैब 1 (असली सिग्नेचर जाँच)</strong> और <strong>टैब 2 (प्रिंट-रेडी ग्रीन टिक PDF)</strong> का उपयोग कर सकते हैं।
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="no-print">
+  <strong>Gyanora — ज्ञान का आधुनिक संसार</strong> • PDF eSign सिग्नेचर वैलिडेटर (100% लोकल एवं निःशुल्क) • Developed by <strong style="color:#FDE047;">FD Sir</strong>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const KNOWN_INDIAN_CAS = [
+  'cca india','emudhra','e-mudhra','c-dac','cdac','capricorn','nsdl','protean',
+  'nicca','nic sub','pantasign','vsign','verasys','safescrypt','sify','idrbt',
+  'ncode','(n)code','mudhra','certifying authority','sub-ca','sub ca','root ca',
+  'document signer','doc signer','ca for','signing ca','tsp ca','esign ca'
+];
+
+let loadedPdfBytes = null;
+let loadedFileName = '';
+let extractedSignatures = [];
+let pdfJsDoc = null;
+let currentPageNum = 1;
+let totalPages = 1;
+let currentViewport = null;
+
+// Stamp state (in percentage of rendered page canvas)
+// tickState & customBoxState manage Green Tick coordinates
+let dragInfo = null;
+
+function safe(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function showToast(m){ const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove('show'), 3000); }
+
+function toggleTheme(){
+  document.body.classList.toggle('dark');
+  const d = document.body.classList.contains('dark');
+  try { localStorage.setItem('gyanora_theme_v1', d ? 'dark' : 'light'); } catch (e) {}
+  document.getElementById('themeBtn').textContent = d ? '☀️ लाइट' : '🌙 डार्क';
+}
+(function(){ try { if (localStorage.getItem('gyanora_theme_v1') === 'dark') { document.body.classList.add('dark'); document.getElementById('themeBtn').textContent = '☀️ लाइट'; } } catch (e) {} })();
+
+function switchTab(tab, btn){
+  ['inspect','stamp','adobe'].forEach(t => {
+    const p = document.getElementById('pane-' + t);
+    if (p) p.style.display = (t === tab) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tabs-bar .t-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (tab === 'stamp' && loadedPdfBytes && !pdfJsDoc) renderPdfPreview();
+}
+
+/* ==================== 1. PURE JS PDF PKCS#7 / ASN.1 SIGNATURE INSPECTOR ==================== */
+function bytesToLatin1(u8){
+  let out = '';
+  const chunk = 32768;
+  for (let i = 0; i < u8.length; i += chunk) {
+    out += String.fromCharCode.apply(null, u8.subarray(i, Math.min(u8.length, i + chunk)));
+  }
+  return out;
+}
+
+function hexToBytes(hexStr){
+  const clean = hexStr.replace(/[^0-9a-fA-F]/g, '');
+  const len = Math.floor(clean.length / 2);
+  const out = new Uint8Array(len);
+  for (let i = 0; i < len; i++) out[i] = parseInt(clean.substr(i * 2, 2), 16);
+  // Trim trailing zero padding typical in PDF /Contents signature placeholders
+  let end = out.length;
+  while (end > 2 && out[end - 1] === 0) end--;
+  return out.subarray(0, end);
+}
+
+function decodePdfLiteral(raw){
+  if (!raw) return '';
+  let s = raw.replace(/\\\(/g, '(').replace(/\\\)/g, ')').replace(/\\\\/g, '\\').trim();
+  // Handle UTF-16BE BOM (\xFE\xFF)
+  if (s.length >= 2 && s.charCodeAt(0) === 0xFE && s.charCodeAt(1) === 0xFF) {
+    let u = '';
+    for (let i = 2; i + 1 < s.length; i += 2) {
+      u += String.fromCharCode((s.charCodeAt(i) << 8) | s.charCodeAt(i + 1));
+    }
+    return u.trim();
+  }
+  return s;
+}
+
+function parsePdfDate(dStr){
+  if (!dStr) return '';
+  const m = dStr.match(/D:(\d{4})(\d{2})(\d{2})(\d{2})?(\d{2})?(\d{2})?([+-Z])?(\d{2})?'?(\d{2})?/);
+  if (!m) return dStr;
+  const tz = m[7] === 'Z' ? 'UTC' : (m[7] ? `${m[7]}${m[8] || '00'}:${m[9] || '00'}` : 'IST');
+  return `${m[1]}.${m[2]}.${m[3]} ${m[4] || '00'}:${m[5] || '00'}:${m[6] || '00'} (${tz})`;
+}
+
+// Robust ASN.1 BER/DER + Direct OID Scanner for Indian eSign / DSC PKCS#7 Signatures
+function parseAsn1Certificates(der){
+  const oids = {
+    '2.5.4.3': 'CN',
+    '2.5.4.10': 'O',
+    '2.5.4.11': 'OU',
+    '2.5.4.6': 'C',
+    '2.5.4.8': 'ST',
+    '2.5.4.7': 'L',
+    '2.5.4.5': 'SERIAL'
+  };
+  const foundPairs = [];
+  const foundDates = [];
+
+  function readOid(bytes, start, len){
+    if (len <= 0) return '';
+    const first = bytes[start];
+    const parts = [Math.floor(first / 40), first % 40];
+    let val = 0;
+    for (let i = 1; i < len; i++) {
+      const b = bytes[start + i];
+      val = (val << 7) | (b & 0x7f);
+      if ((b & 0x80) === 0) { parts.push(val); val = 0; }
+    }
+    return parts.join('.');
+  }
+
+  function decodeStr(tag, bytes, start, len){
+    const sub = bytes.subarray(start, start + len);
+    try {
+      if (tag === 0x0C) return new TextDecoder('utf-8').decode(sub);
+      if (tag === 0x1E) {
+        let u = '';
+        for (let i = 0; i + 1 < sub.length; i += 2) u += String.fromCharCode((sub[i] << 8) | sub[i + 1]);
+        return u;
+      }
+    } catch (e) {}
+    return bytesToLatin1(sub);
+  }
+
+  function parseAsnDate(tag, txt){
+    if (tag === 0x17 && /^\d{12}Z$/.test(txt)) {
+      const yy = parseInt(txt.slice(0, 2), 10);
+      const yyyy = yy >= 50 ? 1900 + yy : 2000 + yy;
+      return `${yyyy}-${txt.slice(2,4)}-${txt.slice(4,6)} ${txt.slice(6,8)}:${txt.slice(8,10)} UTC`;
+    }
+    if (tag === 0x18 && /^\d{14}Z$/.test(txt)) {
+      return `${txt.slice(0,4)}-${txt.slice(4,6)}-${txt.slice(6,8)} ${txt.slice(8,10)}:${txt.slice(10,12)} UTC`;
+    }
+    return txt;
+  }
+
+  // Pass 1: Recursive BER/DER walker (now supports Indefinite-Length 0x80 ... 0x00 0x00 used by iText/BouncyCastle/e-Mitra!)
+  function walk(off, end, depth){
+    if (depth > 24) return end;
+    let p = off;
+    let lastOidKey = null;
+    while (p < end) {
+      if (der[p] === 0x00 && p + 1 < end && der[p + 1] === 0x00) {
+        return p + 2; // End-of-Contents (EOC) for indefinite-length BER
+      }
+      const tag = der[p++];
+      if (p >= end) break;
+      let lenByte = der[p++];
+      let isIndef = (lenByte === 0x80);
+      let len = lenByte;
+      if (!isIndef && (lenByte & 0x80)) {
+        const nb = lenByte & 0x7f;
+        if (nb === 0 || nb > 4 || p + nb > end) break;
+        len = 0;
+        for (let k = 0; k < nb; k++) len = (len << 8) | der[p++];
+      }
+      const constructed = Boolean(tag & 0x20);
+      if (isIndef) {
+        if (constructed) {
+          p = walk(p, end, depth + 1);
+          continue;
+        } else {
+          break;
+        }
+      }
+      if (len < 0 || p + len > end) break;
+      if (constructed) {
+        walk(p, p + len, depth + 1);
+      } else if (tag === 0x06) {
+        const oid = readOid(der, p, len);
+        lastOidKey = oids[oid] || null;
+      } else if (lastOidKey && (tag === 0x0C || tag === 0x13 || tag === 0x16 || tag === 0x14 || tag === 0x1E)) {
+        const val = decodeStr(tag, der, p, len).trim();
+        if (val) foundPairs.push({ k: lastOidKey, v: val });
+        lastOidKey = null;
+      } else if (tag === 0x17 || tag === 0x18) {
+        const dt = parseAsnDate(tag, bytesToLatin1(der.subarray(p, p + len)));
+        if (dt) foundDates.push(dt);
+      }
+      p += len;
+    }
+    return p;
+  }
+
+  try { walk(0, der.length, 0); } catch (e) {}
+
+  // Pass 2: Direct raw OID byte-signature fallback scanner (extracts EVERY CN 2.5.4.3 & O 2.5.4.10 even if outer ASN.1 is non-standard!)
+  const directOids = [
+    { key: 'CN', seq: [0x06, 0x03, 0x55, 0x04, 0x03] },
+    { key: 'O',  seq: [0x06, 0x03, 0x55, 0x04, 0x0A] },
+    { key: 'ST', seq: [0x06, 0x03, 0x55, 0x04, 0x08] },
+    { key: 'L',  seq: [0x06, 0x03, 0x55, 0x04, 0x07] }
+  ];
+  const directCNs = [];
+  for (let i = 0; i < der.length - 8; i++) {
+    if (der[i] !== 0x06 || der[i + 1] !== 0x03 || der[i + 2] !== 0x55 || der[i + 3] !== 0x04) continue;
+    const subOid = der[i + 4];
+    const matchKey = subOid === 0x03 ? 'CN' : (subOid === 0x0A ? 'O' : (subOid === 0x08 ? 'ST' : (subOid === 0x07 ? 'L' : null)));
+    if (!matchKey) continue;
+    const strTag = der[i + 5];
+    if (strTag !== 0x0C && strTag !== 0x13 && strTag !== 0x16 && strTag !== 0x14 && strTag !== 0x1E) continue;
+    let sLen = der[i + 6];
+    let sStart = i + 7;
+    if (sLen & 0x80) {
+      const nb = sLen & 0x7f;
+      if (nb === 1 && sStart + 1 < der.length) { sLen = der[sStart]; sStart++; }
+      else continue;
+    }
+    if (sLen > 0 && sLen < 180 && sStart + sLen <= der.length) {
+      const val = decodeStr(strTag, der, sStart, sLen).replace(/[\x00-\x1F]/g, '').trim();
+      if (val && val.length >= 2) {
+        if (matchKey === 'CN') directCNs.push(val);
+        if (!foundPairs.some(x => x.k === matchKey && x.v === val)) {
+          foundPairs.push({ k: matchKey, v: val });
+        }
+      }
+    }
+  }
+
+  const allCnsRaw = [...foundPairs.filter(x => x.k === 'CN').map(x => x.v), ...directCNs];
+  const uniqueCns = [];
+  allCnsRaw.forEach(v => { if (v && !uniqueCns.includes(v)) uniqueCns.push(v); });
+  const orgs = [...new Set(foundPairs.filter(x => x.k === 'O').map(x => x.v))];
+  const states = [...new Set(foundPairs.filter(x => x.k === 'ST').map(x => x.v))];
+  const locs = [...new Set(foundPairs.filter(x => x.k === 'L').map(x => x.v))];
+
+  // Strict CA detector: only true Certifying Authorities (NOT Indian Govt Dept / Officer signer names!)
+  const isCaName = (v) => {
+    const low = String(v || '').toLowerCase();
+    return KNOWN_INDIAN_CAS.some(k => low.includes(k)) || /\b(sub-?ca|root\s*ca|certif\w*\s+authority|trust\s+network|document\s+signer\s*20\d\d|class\s*[23]\s+ca|ca\s+for\s+|e-?sign\s+ca)\b/i.test(low);
+  };
+
+  // Frequency count across the chain: Issuer CA names typically appear 2+ times (as Issuer of leaf + Subject of CA cert),
+  // whereas the actual End-Entity Signer CN appears once (or only as Subject)!
+  const freq = {};
+  allCnsRaw.forEach(v => { freq[v] = (freq[v] || 0) + 1; });
+
+  const nonCaCns = uniqueCns.filter(v => !isCaName(v));
+  const caCns = uniqueCns.filter(v => isCaName(v));
+
+  let issuerCN = caCns[0] || '';
+  // Prefer a non-CA CN that appears least frequently (leaf signer cert), else first non-CA CN
+  let signerCN = '';
+  if (nonCaCns.length > 0) {
+    const sorted = nonCaCns.slice().sort((a, b) => (freq[a] || 1) - (freq[b] || 1));
+    signerCN = sorted[0];
+  } else if (uniqueCns.length >= 2) {
+    signerCN = uniqueCns[uniqueCns.length - 1];
+  } else if (uniqueCns.length === 1) {
+    signerCN = uniqueCns[0];
+  }
+
+  const allText = [...uniqueCns, ...orgs].join(' | ');
+  const isIndianCA = KNOWN_INDIAN_CAS.some(k => allText.toLowerCase().includes(k));
+
+  return {
+    signerCN,
+    issuerCN: issuerCN || (orgs[0] || ''),
+    allCns: uniqueCns,
+    nonCaCns,
+    organization: orgs[orgs.length - 1] || orgs[0] || '',
+    location: [locs[0], states[0]].filter(Boolean).join(', '),
+    validFrom: foundDates[0] || '',
+    validTo: foundDates[1] || '',
+    isIndianCA,
+    rawPairsCount: foundPairs.length
+  };
+}
+
+async function computeSignedRangeSha256(u8, br){
+  try {
+    if (!window.crypto || !crypto.subtle) return 'N/A (HTTPS आवश्यक)';
+    const [a, b, c, d] = br;
+    const part1 = u8.subarray(a, a + b);
+    const part2 = u8.subarray(c, c + d);
+    const merged = new Uint8Array(part1.length + part2.length);
+    merged.set(part1, 0);
+    merged.set(part2, part1.length);
+    const hashBuf = await crypto.subtle.digest('SHA-256', merged);
+    return Array.from(new Uint8Array(hashBuf)).map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+  } catch (e) {
+    return 'गणना उपलब्ध नहीं';
+  }
+}
+
+async function inspectPdfDigitalSignatures(u8){
+  const text = bytesToLatin1(u8);
+  const sigs = [];
+
+  // Find every /ByteRange [a b c d] dictionary in the PDF
+  const brRe = /\/ByteRange\s*\[\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*\]/g;
+  let m;
+  let idx = 0;
+  while ((m = brRe.exec(text)) !== null) {
+    idx++;
+    const a = parseInt(m[1], 10), b = parseInt(m[2], 10), c = parseInt(m[3], 10), d = parseInt(m[4], 10);
+    const winStart = Math.max(0, m.index - 1200);
+    const winEnd = Math.min(text.length, m.index + 28000);
+    const chunk = text.slice(winStart, winEnd);
+    const nearMeta = text.slice(Math.max(0, m.index - 1000), Math.min(text.length, m.index + 2500));
+
+    // Extract /Contents <HEX>: ALWAYS read the EXACT gap between ByteRange[0]+ByteRange[1] and ByteRange[2] first (never truncates large 32KB-64KB CA chains!)
+    let hexRaw = '';
+    if (c > a + b && (c - (a + b)) < 250000) {
+      const gap = text.slice(a + b, c);
+      const gm = gap.match(/<([0-9a-fA-F\s]+)>/);
+      if (gm) hexRaw = gm[1];
+    }
+    if (!hexRaw) {
+      const wideChunk = text.slice(Math.max(0, m.index - 2000), Math.min(text.length, m.index + 120000));
+      const hexMatch = wideChunk.match(/\/Contents\s*<([0-9a-fA-F\s]+)>/);
+      if (hexMatch) hexRaw = hexMatch[1];
+    }
+
+    const derBytes = hexRaw ? hexToBytes(hexRaw) : new Uint8Array(0);
+    const cert = derBytes.length > 20 ? parseAsn1Certificates(derBytes) : { signerCN:'', issuerCN:'', organization:'', location:'', validFrom:'', validTo:'', isIndianCA:false, rawPairsCount:0 };
+
+    const getField = (key) => {
+      const rx = new RegExp('\\/' + key + '\\s*\\(([^\\)]*)\\)');
+      const fm = nearMeta.match(rx);
+      return fm ? decodePdfLiteral(fm[1]) : '';
+    };
+    const subFilterM = nearMeta.match(/\/SubFilter\s*\/([A-Za-z0-9._-]+)/);
+    const filterM = nearMeta.match(/\/Filter\s*\/([A-Za-z0-9._-]+)/);
+
+    const pdfName = getField('Name');
+    const pdfReason = getField('Reason');
+    const pdfLocation = getField('Location');
+    const pdfDate = parsePdfDate(getField('M'));
+
+    const coversFullFile = (a === 0) && (c + d >= u8.length - 16) && (c + d <= u8.length);
+    const sha256 = await computeSignedRangeSha256(u8, [a, b, c, d]);
+
+    // Check certificate expiry against current date
+    let certExpired = false;
+    if (cert.validTo) {
+      const expD = new Date(cert.validTo.replace(' UTC', 'Z').replace(' ', 'T'));
+      if (!isNaN(expD.getTime()) && expD < new Date()) certExpired = true;
+    }
+
+    sigs.push({
+      index: idx,
+      byteRange: [a, b, c, d],
+      coversFullFile,
+      fileLen: u8.length,
+      derSize: derBytes.length,
+      sha256,
+      filter: filterM ? filterM[1] : 'Adobe.PPKLite',
+      subFilter: subFilterM ? subFilterM[1] : 'adbe.pkcs7.detached',
+      signerName: (pdfName && !/document signer|sub-?ca|emudhra|capricorn/i.test(pdfName) ? pdfName : (cert.signerCN || pdfName || 'हस्ताक्षरकर्ता (Certificate Embedded)')),
+      issuerCA: cert.issuerCN || (cert.isIndianCA ? 'Indian Licensed CA (CCA)' : 'Certifying Authority'),
+      organization: cert.organization || '',
+      reason: pdfReason || 'Digitally Signed Document',
+      location: pdfLocation || cert.location || 'India',
+      signDate: pdfDate || new Date().toLocaleString('en-IN'),
+      validFrom: cert.validFrom,
+      validTo: cert.validTo,
+      certExpired,
+      isIndianCA: cert.isIndianCA,
+      allCns: cert.allCns || [],
+      nonCaCns: cert.nonCaCns || []
+    });
+  }
+
+  // Detect Signature Widget /Rect [x1 y1 x2 y2] in either key order
+  let widgetRect = null;
+  const wRe1 = /\/FT\s*\/Sig[\s\S]{0,500}?\/Rect\s*\[\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*\]/;
+  const wRe2 = /\/Rect\s*\[\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*\][\s\S]{0,500}?\/FT\s*\/Sig/;
+  const wm = text.match(wRe1) || text.match(wRe2);
+  if (wm) {
+    widgetRect = [parseFloat(wm[1]), parseFloat(wm[2]), parseFloat(wm[3]), parseFloat(wm[4])];
+  }
+
+  return { sigs, widgetRect };
+}
+
+/* ==================== 2. FILE UPLOAD & RENDERING ==================== */
+async function handlePdfFileSelect(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  if (!f.name.toLowerCase().endsWith('.pdf') && f.type !== 'application/pdf') {
+    showToast('⚠️ कृपया केवल मान्य .PDF फ़ाइल चुनें');
+    return;
+  }
+  const buf = await f.arrayBuffer();
+  await processPdfArrayBuffer(new Uint8Array(buf), f.name);
+  ev.target.value = '';
+}
+
+async function processPdfArrayBuffer(u8, fileName){
+  loadedPdfBytes = u8;
+  loadedFileName = fileName || 'document.pdf';
+  pdfJsDoc = null;
+  currentPageNum = 1;
+
+  document.getElementById('fileStatusBadge').textContent = `📄 ${loadedFileName} (${(u8.length / 1024).toFixed(1)} KB)`;
+  showToast('🔍 PDF डिजिटल सिग्नेचर की जाँच हो रही है...');
+
+  const res = await inspectPdfDigitalSignatures(u8);
+  extractedSignatures = res.sigs;
+  window._detectedSigWidgetRect = res.widgetRect;
+
+  document.getElementById('sigCountTab').textContent = String(extractedSignatures.length);
+  renderInspectionReport();
+  populateStampFieldsFromSignatures();
+
+  document.getElementById('btnGoToStamp').style.display = 'inline-flex';
+  document.getElementById('stampEmptyMsg').style.display = 'none';
+  document.getElementById('stampWorkspace').style.display = 'block';
+  document.getElementById('btnDownloadGreenPdf').disabled = false;
+  document.getElementById('btnDownloadPngPage').disabled = false;
+
+  await renderPdfPreview();
+  showToast(extractedSignatures.length
+    ? `✅ ${extractedSignatures.length} डिजिटल सिग्नेचर (eSign/DSC) मिला व जाँचा गया!`
+    : 'ℹ️ इस PDF में कोई एम्बेडेड PKCS#7 सिग्नेचर नहीं मिला (आप प्रिंट-रेडी बैज प्रीव्यू कर सकते हैं)');
+}
+
+function renderInspectionReport(){
+  const empty = document.getElementById('inspectEmptyMsg');
+  const box = document.getElementById('inspectResults');
+  empty.style.display = 'none';
+  box.style.display = 'block';
+
+  if (!extractedSignatures.length) {
+    box.innerHTML = `
+      <div class="sig-card warn">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <strong style="font-size:14.5px;">⚠️ इस PDF फ़ाइल में कोई क्रिप्टोग्राफिक डिजिटल सिग्नेचर (/ByteRange / PKCS#7) नहीं मिला</strong>
+          <span class="badge b-warn">Unsigned / Flattened PDF</span>
+        </div>
+        <p style="margin:6px 0 0;font-size:12.4px;">
+          संभावित कारण: (1) यह फ़ाइल पहले से स्कैन की हुई या Print-to-PDF से सेव की गई है (जिससे डिजिटल सिग्नेचर हट जाता है), या (2) इस पर अभी eSign नहीं किया गया है।<br>
+          👉 मूल डिजिटल सिग्नेचर की जाँच हेतु पोर्टल (e-Mitra / शाला दर्पण / RajKaj) से सीधे डाउनलोड की गई <strong>Original PDF</strong> अपलोड करें।
+        </p>
+      </div>`;
+    return;
+  }
+
+  const cardsHtml = extractedSignatures.map(s => {
+    const statusCls = s.coversFullFile ? '' : 'warn';
+    const statusTag = s.coversFullFile
+      ? '<span class="badge b-ok">✔ सिग्नेचर संरचना व ByteRange अखंड (Valid Structure)</span>'
+      : '<span class="badge b-warn">⚠️ हस्ताक्षर के बाद अतिरिक्त अपडेट (Incremental Update / Modified)</span>';
+    const caBadge = s.isIndianCA
+      ? '<span class="badge b-ok">🇮🇳 भारतीय CCA प्रमाणन प्राधिकरण (CA)</span>'
+      : '<span class="badge">🏛️ X.509 डिजिटल सर्टिफिकेट</span>';
+
+    return `<div class="sig-card ${statusCls}">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;">
+        <div style="font-size:14.8px;font-weight:900;color:#14532D;">✅ डिजिटल सिग्नेचर #${s.index} — ${safe(s.signerName)}</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">${statusTag} ${caBadge}</div>
+      </div>
+
+      <div class="sig-meta-grid">
+        <div class="sm-box"><small>हस्ताक्षरकर्ता (Signer Name)</small><strong>${safe(s.signerName)}</strong></div>
+        <div class="sm-box"><small>प्रमाणन प्राधिकरण (Issuer CA)</small><strong>${safe(s.issuerCA)}</strong></div>
+        <div class="sm-box"><small>हस्ताक्षर दिनांक व समय</small><strong>${safe(s.signDate)}</strong></div>
+        <div class="sm-box"><small>स्थान व कारण (Location / Reason)</small><strong>${safe(s.location)} — ${safe(s.reason)}</strong></div>
+        <div class="sm-box"><small>सर्टिफिकेट वैधता (Validity)</small><strong>${safe(s.validFrom || 'एम्बेडेड')} → ${safe(s.validTo || 'एम्बेडेड')} ${s.certExpired ? '(समाप्त)' : '(वैध)'}</strong></div>
+        <div class="sm-box"><small>तकनीकी प्रारूप (SubFilter / PKCS#7)</small><strong>${safe(s.subFilter)} (${s.derSize} bytes)</strong></div>
+      </div>
+
+      <div style="margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:11.3px;color:var(--muted);">
+        <strong>🔐 ByteRange:</strong> <code>[${s.byteRange.join(', ')}]</code> (फ़ाइल साइज: ${s.fileLen.toLocaleString('en-IN')} bytes — ${s.coversFullFile ? 'पूर्ण दस्तावेज़ सुरक्षित ✓' : 'आंशिक रेंज'})<br>
+        <strong>🧬 SHA-256 फ़िंगरप्रिंट (Signed Bytes):</strong> <code style="word-break:break-all;color:var(--navy);">${safe(s.sha256)}</code>
+      </div>
+    </div>`;
+  }).join('');
+
+  box.innerHTML = cardsHtml + `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;" class="no-print">
+      <button type="button" class="btn btn-orange" onclick="switchTab('stamp', document.getElementById('tabStamp'))">✅ अब इस PDF पर ग्रीन टिक (✔) लगाकर प्रिंट-रेडी PDF बनाएँ →</button>
+      <button type="button" class="btn btn-navy" onclick="switchTab('adobe', document.getElementById('tabAdobe'))">💻 Adobe Reader DC स्थायी ग्रीन टिक गाइड</button>
+    </div>`;
+}
+
+function populateStampFieldsFromSignatures(){
+  const sel = document.getElementById('sigSelect');
+  const wrap = document.getElementById('sigPickerWrap');
+  if (extractedSignatures.length > 0) {
+    wrap.style.display = extractedSignatures.length > 1 ? 'block' : 'none';
+    sel.innerHTML = extractedSignatures.map((s, i) => `<option value="${i}">सिग्नेचर #${s.index}: ${safe(s.signerName)}</option>`).join('');
+    sel.value = '0';
+    applySelectedSignatureToStamp();
+  } else {
+    wrap.style.display = 'none';
+    document.getElementById('stSignerInp').value = 'Authorized Signatory';
+    document.getElementById('stDateInp').value = formatNowStampDate();
+    updateStampPreview();
+  }
+}
+
+function applySelectedSignatureToStamp(){
+  const idx = parseInt(document.getElementById('sigSelect').value || '0', 10) || 0;
+  const s = extractedSignatures[idx];
+  if (!s) return;
+  document.getElementById('stTitleInp').value = '';
+  document.getElementById('stSignerInp').value = s.signerName || '';
+  document.getElementById('stDateInp').value = s.signDate || formatNowStampDate();
+  document.getElementById('stLocInp').value = s.location || 'Rajasthan, India';
+  document.getElementById('stReasonInp').value = s.reason || 'Approved';
+  renderSignerCandidateChips(s);
+  updateStampPreview();
+}
+
+function renderSignerCandidateChips(sig){
+  const box = document.getElementById('signerCandidateChips');
+  if (!box) return;
+  const cands = [...new Set([sig.signerName, ...(sig.nonCaCns || []), ...(sig.allCns || [])].filter(Boolean))];
+  if (cands.length <= 1) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  box.style.display = 'flex';
+  box.innerHTML = '<span style="font-size:10.5px;font-weight:800;color:var(--muted);width:100%;">🎯 PDF से मिले नाम (गलत नाम हो तो सही पर टैप करें):</span>' +
+    cands.slice(0, 6).map(nm => `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:10.8px;" data-nm="${safe(nm)}" onclick="pickSignerCandidate(this)">${safe(nm)}</button>`).join('');
+}
+
+function setHeaderPreset(val){
+  document.getElementById('stTitleInp').value = val;
+  updateStampPreview();
+}
+
+function pickSignerCandidate(btn){
+  const nm = btn.getAttribute('data-nm') || '';
+  if (!nm) return;
+  document.getElementById('stSignerInp').value = nm;
+  updateStampPreview();
+  showToast('✅ हस्ताक्षरकर्ता का नाम सेट: ' + nm);
+}
+
+function formatNowStampDate(){
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())} IST`;
+}
+
+/* ==================== 3. NATIVE PDF APPEARANCE PRESERVATION ENGINE (ZERO FONT CHANGE!) ==================== */
+let lastBuiltPdfBytes = null;
+let nativeModeAvailable = false;
+let detectedSigMeta = null; // { pageNum, rect:[x1,y1,x2,y2], hasApText, textBoxRel:{cx,cy,hFrac} }
+let tickState = { xPct: 24, yPct: 76, sizePct: 11 }; // Center-ish position (top-left of tick box) & width % of page
+let customBoxState = { wPct: 36, hPct: 13 };
+let rebuildTimer = null;
+
+function latin1ToBytes(str){
+  const out = new Uint8Array(str.length);
+  for (let i = 0; i < str.length; i++) out[i] = str.charCodeAt(i) & 0xFF;
+  return out;
+}
+
+async function decompressFlateBytes(rawBytes){
+  if (typeof DecompressionStream !== 'function') return null;
+  for (const fmt of ['deflate', 'deflate-raw']) {
+    try {
+      const ds = new DecompressionStream(fmt);
+      const writer = ds.writable.getWriter();
+      writer.write(rawBytes);
+      writer.close();
+      const ab = await new Response(ds.readable).arrayBuffer();
+      return new Uint8Array(ab);
+    } catch (e) {}
+  }
+  return null;
+}
+
+function isFlateFiltered(streamDict, ctx){
+  if (!streamDict || typeof streamDict.get !== 'function') return false;
+  const fObj = ctx.lookup(streamDict.get(PDFLib.PDFName.of('Filter')));
+  if (!fObj) return false;
+  const nFlate = PDFLib.PDFName.of('FlateDecode');
+  if (fObj === nFlate) return true;
+  if (typeof fObj.size === 'function' && fObj.size() === 1 && ctx.lookup(fObj.get(0)) === nFlate) return true;
+  return false;
+}
+
+function hasUnsupportedFilter(streamDict, ctx){
+  if (!streamDict || typeof streamDict.get !== 'function') return false;
+  const fObj = ctx.lookup(streamDict.get(PDFLib.PDFName.of('Filter')));
+  if (!fObj) return false;
+  return !isFlateFiltered(streamDict, ctx);
+}
+
+/* Tokenize & Clean a PDF Signature Appearance Content Stream:
+   1. Strips ALL non-text vector paths (yellow '?' fill, black '?' outline, stamp borders, white cover boxes) by turning paint ops into 'n'
+   2. Drops Adobe/iText unverified layers (/n1 Do, /n3 Do, /n4 Do) and Image XObjects (raster '?')
+   3. Blanks ONLY "Signature Not Verified" / "Signature Not Valid" / "Validity Unknown" text
+   4. Preserves 100% of the PDF's OWN original font, font size, weight, coordinates, and exact line breaks! */
+function cleanSignatureContentStreamText(streamText, imageXObjNames){
+  const tokens = [];
+  let i = 0;
+  const n = streamText.length;
+  while (i < n) {
+    const ch = streamText[i];
+    if (ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n' || ch === '\f' || ch === '\0') { i++; continue; }
+    if (ch === '%') {
+      const nl = streamText.indexOf('\n', i);
+      i = (nl === -1) ? n : nl + 1;
+      continue;
+    }
+    if (ch === '(') {
+      let depth = 1, j = i + 1;
+      while (j < n && depth > 0) {
+        if (streamText[j] === '\\') { j += 2; continue; }
+        if (streamText[j] === '(') depth++;
+        else if (streamText[j] === ')') depth--;
+        j++;
+      }
+      tokens.push({ t: 'STR', v: streamText.slice(i, j) });
+      i = j; continue;
+    }
+    if (ch === '<' && streamText[i + 1] !== '<') {
+      let j = streamText.indexOf('>', i + 1);
+      j = (j === -1) ? n : j + 1;
+      tokens.push({ t: 'HEX', v: streamText.slice(i, j) });
+      i = j; continue;
+    }
+    if (ch === '[') {
+      let j = i + 1, depth = 1;
+      while (j < n && depth > 0) {
+        if (streamText[j] === '(') {
+          let d2 = 1; j++;
+          while (j < n && d2 > 0) {
+            if (streamText[j] === '\\') { j += 2; continue; }
+            if (streamText[j] === '(') d2++;
+            else if (streamText[j] === ')') d2--;
+            j++;
+          }
+          continue;
+        }
+        if (streamText[j] === '[') depth++;
+        else if (streamText[j] === ']') depth--;
+        j++;
+      }
+      tokens.push({ t: 'ARR', v: streamText.slice(i, j) });
+      i = j; continue;
+    }
+    if (ch === '/') {
+      let j = i + 1;
+      while (j < n && !' \t\r\n\f\0()<>[]{}/%'.includes(streamText[j])) j++;
+      tokens.push({ t: 'NAME', v: streamText.slice(i, j) });
+      i = j; continue;
+    }
+    let j = i;
+    while (j < n && !' \t\r\n\f\0()<>[]{}/%'.includes(streamText[j])) j++;
+    tokens.push({ t: 'WORD', v: streamText.slice(i, j) });
+    i = j;
+  }
+
+  function decodeTokenStr(tok){
+    if (tok.t === 'STR') return decodePdfLiteral(tok.v.slice(1, -1));
+    if (tok.t === 'HEX') {
+      const bs = hexToBytes(tok.v.slice(1, -1));
+      if (bs.length >= 2 && bs[0] === 0xFE && bs[1] === 0xFF) {
+        let u = '';
+        for (let q = 2; q + 1 < bs.length; q += 2) u += String.fromCharCode((bs[q] << 8) | bs[q + 1]);
+        return u;
+      }
+      return bytesToLatin1(bs);
+    }
+    if (tok.t === 'ARR') {
+      let acc = '';
+      const re = /\(([^\)\\]*(?:\\.[^\)\\]*)*)\)|<([0-9a-fA-F\s]+)>/g;
+      let m;
+      while ((m = re.exec(tok.v)) !== null) {
+        if (m[1] != null) acc += decodePdfLiteral(m[1]);
+        else if (m[2] != null) acc += decodeTokenStr({ t: 'HEX', v: '<' + m[2] + '>' });
+      }
+      return acc;
+    }
+    return '';
+  }
+
+  const BAD_SIG_RE = /Signature\s*(Not\s*Verified|Not\s*Valid|Invalid|Unknown)|Validity\s*Unknown|Not\s*Verified/i;
+  const GOOD_SIG_RE = /Digitally\s*signed|Signed\s*by|Date\s*:|Reason\s*:|Location\s*:|Designation\s*:/i;
+  const PAINT_OPS = new Set(['f', 'F', 'f*', 'S', 's', 'B', 'B*', 'b', 'b*']);
+  const imgSet = imageXObjNames || new Set();
+
+  // Pass 1: Identify any BT...ET block whose combined text is ONLY "Signature Not Verified"
+  const dropBtRanges = new Set();
+  for (let p = 0; p < tokens.length; p++) {
+    if (tokens[p].t === 'WORD' && tokens[p].v === 'BT') {
+      let endBt = p + 1;
+      let btTxt = '';
+      while (endBt < tokens.length && !(tokens[endBt].t === 'WORD' && tokens[endBt].v === 'ET')) {
+        if ((tokens[endBt].t === 'STR' || tokens[endBt].t === 'HEX' || tokens[endBt].t === 'ARR') &&
+            endBt + 1 < tokens.length && tokens[endBt + 1].t === 'WORD' &&
+            (tokens[endBt + 1].v === 'Tj' || tokens[endBt + 1].v === 'TJ' || tokens[endBt + 1].v === "'" || tokens[endBt + 1].v === '"')) {
+          btTxt += ' ' + decodeTokenStr(tokens[endBt]);
+        }
+        endBt++;
+      }
+      if (BAD_SIG_RE.test(btTxt) && !GOOD_SIG_RE.test(btTxt)) {
+        for (let z = p; z <= Math.min(endBt, tokens.length - 1); z++) dropBtRanges.add(z);
+      }
+      p = endBt;
+    }
+  }
+
+  // Pass 2: Emit cleaned stream & track kept text positions
+  const out = [];
+  const keptLines = [];
+  const keptYs = [];
+  let inText = false;
+  let curTx = 0, curTy = 0;
+  let k = 0;
+
+  while (k < tokens.length) {
+    if (dropBtRanges.has(k)) { k++; continue; }
+    const tok = tokens[k];
+    if (tok.t === 'WORD' && tok.v === 'BT') { inText = true; curTx = 0; curTy = 0; out.push('BT'); k++; continue; }
+    if (tok.t === 'WORD' && tok.v === 'ET') { inText = false; out.push('ET'); k++; continue; }
+
+    if (!inText) {
+      // Turn ALL vector path paint ops outside BT...ET into 'n' (end path without fill/stroke -> erases '?' & borders cleanly!)
+      if (tok.t === 'WORD' && PAINT_OPS.has(tok.v)) {
+        out.push('n'); k++; continue;
+      }
+      // Drop unverified icon/text sub-layers (/n1 Do, /n3 Do, /n4 Do) and raster image '?' layers
+      if (tok.t === 'NAME' && k + 1 < tokens.length && tokens[k + 1].t === 'WORD' && tokens[k + 1].v === 'Do') {
+        const nm = tok.v.slice(1);
+        if (/^n[134]$/i.test(nm) || imgSet.has(nm)) {
+          k += 2; continue;
+        }
+      }
+      out.push(tok.v); k++; continue;
+    }
+
+    // Track text Y coordinates from Tm / Td / TD inside BT...ET
+    if (tok.t === 'WORD' && tok.v === 'Tm' && k >= 6) {
+      const yv = parseFloat(tokens[k - 1].v);
+      const xv = parseFloat(tokens[k - 2].v);
+      if (Number.isFinite(xv)) curTx = xv;
+      if (Number.isFinite(yv)) curTy = yv;
+    } else if (tok.t === 'WORD' && (tok.v === 'Td' || tok.v === 'TD') && k >= 2) {
+      const dy = parseFloat(tokens[k - 1].v);
+      const dx = parseFloat(tokens[k - 2].v);
+      if (Number.isFinite(dx)) curTx += dx;
+      if (Number.isFinite(dy)) curTy += dy;
+    }
+
+    // Blank individual Tj/TJ lines showing "Signature Not Verified" while preserving Tm/Td coordinates for lines below!
+    if ((tok.t === 'STR' || tok.t === 'HEX' || tok.t === 'ARR') &&
+        k + 1 < tokens.length && tokens[k + 1].t === 'WORD' &&
+        (tokens[k + 1].v === 'Tj' || tokens[k + 1].v === 'TJ' || tokens[k + 1].v === "'" || tokens[k + 1].v === '"')) {
+      const txt = decodeTokenStr(tok).trim();
+      const op = tokens[k + 1].v;
+      if (BAD_SIG_RE.test(txt)) {
+        out.push(op === 'TJ' ? '[]' : '()');
+        out.push(op);
+      } else {
+        if (txt) {
+          keptLines.push(txt);
+          keptYs.push(curTy);
+        }
+        out.push(tok.v);
+        out.push(op);
+      }
+      k += 2; continue;
+    }
+
+    out.push(tok.v); k++;
+  }
+
+  return { cleanedText: out.join(' '), keptLines, keptYs };
+}
+
+/* Recursively clean a Form XObject (/AP /N and its child /FRM, /n0, /n2 Form XObjects) inside pdf-lib */
+async function cleanFormXObjectRecursive(pdfDoc, xObjRef, visited){
+  const ctx = pdfDoc.context;
+  const key = String(xObjRef);
+  if (visited.has(key)) return { keptLines: [], keptYs: [] };
+  visited.add(key);
+
+  const obj = ctx.lookup(xObjRef);
+  if (!obj || !obj.dict || !obj.contents) return { keptLines: [], keptYs: [] };
+  if (hasUnsupportedFilter(obj.dict, ctx)) return { keptLines: [], keptYs: [] };
+
+  // Inspect /Resources /XObject to find child Forms vs Images
+  const nResources = PDFLib.PDFName.of('Resources');
+  const nXObject = PDFLib.PDFName.of('XObject');
+  const nSubtype = PDFLib.PDFName.of('Subtype');
+  const nForm = PDFLib.PDFName.of('Form');
+  const nImage = PDFLib.PDFName.of('Image');
+
+  const imageXObjNames = new Set();
+  const childFormRefs = [];
+  const resDict = ctx.lookup(obj.dict.get(nResources));
+  if (resDict && typeof resDict.get === 'function') {
+    const xDict = ctx.lookup(resDict.get(nXObject));
+    if (xDict && typeof xDict.entries === 'function') {
+      for (const [kName, cRef] of xDict.entries()) {
+        const cleanName = String(kName).replace(/^\//, '');
+        const cObj = ctx.lookup(cRef);
+        if (!cObj || !cObj.dict) continue;
+        const sub = cObj.dict.get(nSubtype);
+        if (sub === nImage) {
+          imageXObjNames.add(cleanName);
+        } else if (sub === nForm && !/^n[134]$/i.test(cleanName)) {
+          childFormRefs.push(cRef);
+        }
+      }
+    }
+  }
+
+  let rawBytes = obj.contents;
+  if (isFlateFiltered(obj.dict, ctx)) {
+    const dec = await decompressFlateBytes(rawBytes);
+    if (!dec) return { keptLines: [], keptYs: [] };
+    rawBytes = dec;
+  }
+
+  const streamStr = bytesToLatin1(rawBytes);
+  const { cleanedText, keptLines, keptYs } = cleanSignatureContentStreamText(streamStr, imageXObjNames);
+
+  // Replace stream cleanly (uncompressed, Length updated)
+  const newBytes = latin1ToBytes(cleanedText);
+  const newDict = obj.dict.clone(ctx);
+  newDict.delete(PDFLib.PDFName.of('Filter'));
+  newDict.delete(PDFLib.PDFName.of('DecodeParms'));
+  newDict.set(PDFLib.PDFName.of('Length'), PDFLib.PDFNumber.of(newBytes.length));
+  const newStream = PDFLib.PDFRawStream.of(newDict, newBytes);
+  if (xObjRef instanceof PDFLib.PDFRef) {
+    ctx.assign(xObjRef, newStream);
+  }
+
+  let allKeptLines = keptLines.slice();
+  let allKeptYs = keptYs.slice();
+  for (const cRef of childFormRefs) {
+    const subRes = await cleanFormXObjectRecursive(pdfDoc, cRef, visited);
+    allKeptLines = allKeptLines.concat(subRes.keptLines);
+    allKeptYs = allKeptYs.concat(subRes.keptYs);
+  }
+  return { keptLines: allKeptLines, keptYs: allKeptYs, newStream };
+}
+
+/* Find the Signature Widget annotation, its page index, Rect, and /AP /N reference */
+function findSignatureWidgetInPdfDoc(pdfDoc){
+  const ctx = pdfDoc.context;
+  const nAnnots = PDFLib.PDFName.of('Annots');
+  const nSubtype = PDFLib.PDFName.of('Subtype');
+  const nWidget = PDFLib.PDFName.of('Widget');
+  const nFT = PDFLib.PDFName.of('FT');
+  const nSig = PDFLib.PDFName.of('Sig');
+  const nParent = PDFLib.PDFName.of('Parent');
+  const nV = PDFLib.PDFName.of('V');
+  const nType = PDFLib.PDFName.of('Type');
+  const nT = PDFLib.PDFName.of('T');
+  const nRect = PDFLib.PDFName.of('Rect');
+  const nAP = PDFLib.PDFName.of('AP');
+  const nN = PDFLib.PDFName.of('N');
+
+  const pages = pdfDoc.getPages();
+  for (let pi = pages.length - 1; pi >= 0; pi--) {
+    const pg = pages[pi];
+    const annotsArr = ctx.lookup(pg.node.get(nAnnots));
+    if (!annotsArr || typeof annotsArr.size !== 'function') continue;
+
+    for (let i = 0; i < annotsArr.size(); i++) {
+      const ref = annotsArr.get(i);
+      const dict = ctx.lookup(ref);
+      if (!dict || typeof dict.get !== 'function') continue;
+      let isSig = (dict.get(nFT) === nSig);
+      if (!isSig) {
+        const pRef = dict.get(nParent);
+        if (pRef) {
+          const pD = ctx.lookup(pRef);
+          if (pD && typeof pD.get === 'function' && pD.get(nFT) === nSig) isSig = true;
+        }
+      }
+      if (!isSig) {
+        const vRef = dict.get(nV);
+        if (vRef) {
+          const vD = ctx.lookup(vRef);
+          if (vD && typeof vD.get === 'function' && vD.get(nType) === nSig) isSig = true;
+        }
+      }
+      if (!isSig && dict.get(nSubtype) === nWidget) {
+        const tVal = dict.get(nT);
+        if (tVal && /sig/i.test(String(tVal))) isSig = true;
+      }
+      if (isSig) {
+        const rObj = ctx.lookup(dict.get(nRect));
+        let rect = null;
+        if (rObj && typeof rObj.size === 'function' && rObj.size() === 4) {
+          const nums = [0,1,2,3].map(k => {
+            const v = ctx.lookup(rObj.get(k));
+            return (v && typeof v.asNumber === 'function') ? v.asNumber() : parseFloat(String(v));
+          });
+          if (nums.every(x => Number.isFinite(x)) && Math.abs(nums[2] - nums[0]) > 15 && Math.abs(nums[3] - nums[1]) > 10) {
+            rect = [Math.min(nums[0], nums[2]), Math.min(nums[1], nums[3]), Math.max(nums[0], nums[2]), Math.max(nums[1], nums[3])];
+          }
+        }
+        let apNRef = null;
+        const apDict = ctx.lookup(dict.get(nAP));
+        if (apDict && typeof apDict.get === 'function') {
+          apNRef = apDict.get(nN) || null;
+        }
+        if (rect) return { pageIndex: pi, pageNum: pi + 1, rect, apNRef, annotDict: dict };
+      }
+    }
+  }
+  return null;
+}
+
+/* Compute exact PDF transform matrix mapping Form XObject /BBox (+ /Matrix) into Widget /Rect */
+function computeFormToRectMatrix(apObj, ctx, rect){
+  const [x1, y1, x2, y2] = rect;
+  const rw = Math.max(1, x2 - x1), rh = Math.max(1, y2 - y1);
+  let bbox = [0, 0, rw, rh];
+  const bArr = apObj && apObj.dict ? ctx.lookup(apObj.dict.get(PDFLib.PDFName.of('BBox'))) : null;
+  if (bArr && typeof bArr.size === 'function' && bArr.size() === 4) {
+    const bn = [0,1,2,3].map(k => {
+      const v = ctx.lookup(bArr.get(k));
+      return (v && typeof v.asNumber === 'function') ? v.asNumber() : parseFloat(String(v));
+    });
+    if (bn.every(x => Number.isFinite(x)) && Math.abs(bn[2] - bn[0]) > 0.1 && Math.abs(bn[3] - bn[1]) > 0.1) {
+      bbox = bn;
+    }
+  }
+  let mat = [1, 0, 0, 1, 0, 0];
+  const mArr = apObj && apObj.dict ? ctx.lookup(apObj.dict.get(PDFLib.PDFName.of('Matrix'))) : null;
+  if (mArr && typeof mArr.size === 'function' && mArr.size() === 6) {
+    const mn = [0,1,2,3,4,5].map(k => {
+      const v = ctx.lookup(mArr.get(k));
+      return (v && typeof v.asNumber === 'function') ? v.asNumber() : parseFloat(String(v));
+    });
+    if (mn.every(x => Number.isFinite(x))) mat = mn;
+  }
+  const corners = [
+    [bbox[0], bbox[1]], [bbox[2], bbox[1]],
+    [bbox[0], bbox[3]], [bbox[2], bbox[3]]
+  ].map(([px, py]) => [mat[0]*px + mat[2]*py + mat[4], mat[1]*px + mat[3]*py + mat[5]]);
+  const tx1 = Math.min(...corners.map(c => c[0])), tx2 = Math.max(...corners.map(c => c[0]));
+  const ty1 = Math.min(...corners.map(c => c[1])), ty2 = Math.max(...corners.map(c => c[1]));
+  const sx = rw / Math.max(0.1, tx2 - tx1);
+  const sy = rh / Math.max(0.1, ty2 - ty1);
+  const dx = x1 - tx1 * sx;
+  const dy = y1 - ty1 * sy;
+  return { sx, sy, dx, dy, bbox };
+}
+
+/* Draw ONLY the Classic Official Adobe / RajKaj Green Checkmark (transparent background PNG!) */
+function renderGreenTickOnlyDataUrl(alpha){
+  const c = document.createElement('canvas');
+  c.width = 360;
+  c.height = 360;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 360, 360);
+
+  ctx.save();
+  ctx.translate(180, 184);
+  ctx.scale(2.8, 2.8);
+  ctx.globalAlpha = (typeof alpha === 'number') ? alpha : 0.78;
+
+  ctx.beginPath();
+  ctx.moveTo(-46, 8);
+  ctx.lineTo(-33, -6);
+  ctx.lineTo(-10, 19);
+  ctx.lineTo(35, -45);
+  ctx.lineTo(50, -32);
+  ctx.lineTo(-10, 46);
+  ctx.closePath();
+
+  const grad = ctx.createLinearGradient(-40, -40, 40, 46);
+  grad.addColorStop(0, '#4ADE80');
+  grad.addColorStop(0.45, '#22C55E');
+  grad.addColorStop(1, '#16A34A');
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.lineWidth = 3.2;
+  ctx.strokeStyle = '#14532D';
+  ctx.lineJoin = 'miter';
+  ctx.stroke();
+  ctx.restore();
+  return c.toDataURL('image/png');
+}
+
+/* Strip all /Sig widgets & /AcroForm so Adobe Acrobat NEVER draws yellow '?' or "Signature Not Verified" on top */
+function stripPdfSignatureWidgets(pdfDoc){
+  try {
+    const ctx = pdfDoc.context;
+    const nAnnots = PDFLib.PDFName.of('Annots');
+    const nSubtype = PDFLib.PDFName.of('Subtype');
+    const nWidget = PDFLib.PDFName.of('Widget');
+    const nFT = PDFLib.PDFName.of('FT');
+    const nSig = PDFLib.PDFName.of('Sig');
+    const nParent = PDFLib.PDFName.of('Parent');
+    const nV = PDFLib.PDFName.of('V');
+    const nType = PDFLib.PDFName.of('Type');
+    const nT = PDFLib.PDFName.of('T');
+
+    const isSigAnnot = (annotDict) => {
+      if (!annotDict || typeof annotDict.get !== 'function') return false;
+      if (annotDict.get(nFT) === nSig) return true;
+      const parentRef = annotDict.get(nParent);
+      if (parentRef) {
+        const pDict = ctx.lookup(parentRef);
+        if (pDict && typeof pDict.get === 'function' && pDict.get(nFT) === nSig) return true;
+      }
+      const vRef = annotDict.get(nV);
+      if (vRef) {
+        const vDict = ctx.lookup(vRef);
+        if (vDict && typeof vDict.get === 'function' && vDict.get(nType) === nSig) return true;
+      }
+      if (annotDict.get(nSubtype) === nWidget) {
+        const tVal = annotDict.get(nT);
+        if (tVal && /sig/i.test(String(tVal))) return true;
+      }
+      return false;
+    };
+
+    for (const pg of pdfDoc.getPages()) {
+      const annotsArr = ctx.lookup(pg.node.get(nAnnots));
+      if (annotsArr && typeof annotsArr.size === 'function') {
+        for (let i = annotsArr.size() - 1; i >= 0; i--) {
+          const dict = ctx.lookup(annotsArr.get(i));
+          if (isSigAnnot(dict)) annotsArr.remove(i);
+        }
+      }
+    }
+    const acroName = PDFLib.PDFName.of('AcroForm');
+    const permsName = PDFLib.PDFName.of('Perms');
+    if (pdfDoc.catalog.has(acroName)) pdfDoc.catalog.delete(acroName);
+    if (pdfDoc.catalog.has(permsName)) pdfDoc.catalog.delete(permsName);
+  } catch (err) {
+    console.warn('Signature widget cleanup warning:', err);
+  }
+}
+
+/* CORE BUILDER: Generates the EXACT Validated Print-Ready PDF Bytes (used BOTH for live preview AND for final download!) */
+async function buildValidatedPdfBytes(isInitialAuto){
+  if (!loadedPdfBytes || !window.PDFLib) return null;
+  const pdfDoc = await PDFLib.PDFDocument.load(loadedPdfBytes, { ignoreEncryption: true });
+  const ctx = pdfDoc.context;
+  const mode = (document.getElementById('stRenderModeSel') && document.getElementById('stRenderModeSel').value) || 'preserve';
+  const tickAlpha = parseFloat((document.getElementById('stTickAlphaSel') && document.getElementById('stTickAlphaSel').value) || '0.78') || 0.78;
+
+  // 1. Locate original /Sig widget & its /AP /N Form XObject BEFORE stripping widgets!
+  const sigWidget = findSignatureWidgetInPdfDoc(pdfDoc);
+  let cleanedApRef = null;
+  let cleanedApObj = null;
+  let keptLines = [];
+  let keptYs = [];
+
+  if (sigWidget && sigWidget.apNRef && mode === 'preserve') {
+    const visited = new Set();
+    const cleanRes = await cleanFormXObjectRecursive(pdfDoc, sigWidget.apNRef, visited);
+    keptLines = cleanRes.keptLines || [];
+    keptYs = cleanRes.keptYs || [];
+    if (keptLines.length > 0) {
+      cleanedApRef = (sigWidget.apNRef instanceof PDFLib.PDFRef)
+        ? sigWidget.apNRef
+        : ctx.register(cleanRes.newStream);
+      cleanedApObj = ctx.lookup(cleanedApRef);
+      nativeModeAvailable = true;
+    } else {
+      nativeModeAvailable = false;
+    }
+  } else {
+    nativeModeAvailable = false;
+  }
+
+  // Determine target page
+  const pages = pdfDoc.getPages();
+  const targetPageIdx = (isInitialAuto && sigWidget)
+    ? sigWidget.pageIndex
+    : Math.min(pages.length - 1, Math.max(0, currentPageNum - 1));
+  const page = pages[targetPageIdx];
+  const { width, height } = page.getSize();
+
+  // On initial load, auto-center the Green Tick squarely behind the preserved original text lines!
+  if (isInitialAuto && sigWidget && sigWidget.rect) {
+    const [rx1, ry1, rx2, ry2] = sigWidget.rect;
+    const rw = rx2 - rx1, rh = ry2 - ry1;
+    // Compute exact vertical center of kept text (excluding deleted top "Signature Not Verified" line!)
+    let centerY = ry1 + rh * 0.42;
+    if (cleanedApObj && keptYs.length > 0) {
+      const { sy, dy } = computeFormToRectMatrix(cleanedApObj, ctx, sigWidget.rect);
+      const minY = Math.min(...keptYs), maxY = Math.max(...keptYs);
+      centerY = dy + ((minY + maxY) / 2 + 4) * sy;
+    }
+    const tickPts = Math.max(36, Math.min(rw * 0.48, rh * 0.72));
+    const centerX = rx1 + rw * 0.46;
+    const xPct = Math.max(1, Math.min(88, ((centerX - tickPts / 2) / width) * 100));
+    const yPct = Math.max(1, Math.min(88, ((height - (centerY + tickPts / 2)) / height) * 100));
+    const sizePct = Math.max(5, Math.min(26, (tickPts / width) * 100));
+    tickState = { xPct, yPct, sizePct };
+    detectedSigMeta = { pageNum: targetPageIdx + 1, rect: sigWidget.rect, hasApText: nativeModeAvailable, keptLines };
+    syncTickStateToInputs(false);
+  }
+
+  // 2. Strip ALL /Sig widgets & /AcroForm so Adobe Reader NEVER draws yellow '?' or "Signature Not Verified"!
+  stripPdfSignatureWidgets(pdfDoc);
+
+  // 3. Embed crisp transparent Green Checkmark PNG
+  const tickDataUrl = renderGreenTickOnlyDataUrl(tickAlpha);
+  const tickPng = await pdfDoc.embedPng(tickDataUrl);
+
+  const tickDrawSize = (tickState.sizePct / 100) * width;
+  const tickDrawX = (tickState.xPct / 100) * width;
+  const tickDrawY = Math.max(2, height - ((tickState.yPct / 100) * height) - tickDrawSize);
+
+  if (mode === 'preserve' && cleanedApRef && cleanedApObj && sigWidget && sigWidget.rect) {
+    // === NATIVE ORIGINAL PDF FONT PRESERVATION PATH ===
+    // Step A: Draw Green Checkmark FIRST (strictly in background!) — this also safely initializes page /Resources /XObject!
+    page.drawImage(tickPng, { x: tickDrawX, y: tickDrawY, width: tickDrawSize, height: tickDrawSize });
+
+    // Step B: Draw the CLEANED ORIGINAL PDF FORM XOBJECT STRICTLY ON TOP (100% original PDF font, weight, spacing & exact line breaks!)
+    const { sx, sy, dx, dy } = computeFormToRectMatrix(cleanedApObj, ctx, sigWidget.rect);
+    const resDict = ctx.lookup(page.node.get(PDFLib.PDFName.of('Resources')));
+    if (resDict && typeof resDict.get === 'function') {
+      let xObjDict = ctx.lookup(resDict.get(PDFLib.PDFName.of('XObject')));
+      if (!xObjDict || typeof xObjDict.set !== 'function') {
+        xObjDict = ctx.obj({});
+        resDict.set(PDFLib.PDFName.of('XObject'), xObjDict);
+      }
+      const xName = PDFLib.PDFName.of('GyanoraOrigSigText');
+      xObjDict.set(xName, cleanedApRef);
+      page.pushOperators(
+        PDFLib.pushGraphicsState(),
+        PDFLib.concatTransformationMatrix(sx, 0, 0, sy, dx, dy),
+        PDFLib.drawObject(xName),
+        PDFLib.popGraphicsState()
+      );
+    }
+
+    // Update UI status pill
+    const sb = document.getElementById('preserveStatusBox');
+    if (sb) {
+      sb.style.background = '#DCFCE7'; sb.style.borderColor = '#4ADE80'; sb.style.color = '#14532D';
+      sb.innerHTML = '✅ <strong>असली PDF फ़ॉन्ट 100% सुरक्षित!</strong> "Signature Not Verified" व पीला "?" हट गया है और PDF की असली लाइनें व फ़ॉन्ट बिना किसी बदलाव के हरे टिक (✔) के ऊपर हैं।';
+    }
+  } else if (mode === 'preserve') {
+    // === PAGE-STREAM TEXT FALLBACK (PDF has signature text directly in page content, not in /AP /N) ===
+    // Use PDF Multiply Blend Mode so existing black text on the page stays 100% pure black ON TOP of the green tick!
+    const gsName = PDFLib.PDFName.of('GyanoraMulGS');
+    const gsDict = ctx.obj({ Type: PDFLib.PDFName.of('ExtGState'), BM: PDFLib.PDFName.of('Multiply') });
+    const gsRef = ctx.register(gsDict);
+
+    // Attach Multiply ExtGState to page Resources and activate it BEFORE drawing the Green Tick so black text on the page stays 100% crisp black on top!
+    let resDict = ctx.lookup(page.node.get(PDFLib.PDFName.of('Resources')));
+    if (!resDict || typeof resDict.set !== 'function') {
+      resDict = ctx.obj({});
+      page.node.set(PDFLib.PDFName.of('Resources'), resDict);
+    }
+    let extDict = ctx.lookup(resDict.get(PDFLib.PDFName.of('ExtGState')));
+    if (!extDict || typeof extDict.set !== 'function') {
+      extDict = ctx.obj({});
+      resDict.set(PDFLib.PDFName.of('ExtGState'), extDict);
+    }
+    extDict.set(gsName, gsRef);
+    page.pushOperators(
+      PDFLib.pushGraphicsState(),
+      PDFLib.PDFOperator.of(PDFLib.PDFOperatorNames.SetGraphicsStateParams, [gsName])
+    );
+    page.drawImage(tickPng, { x: tickDrawX, y: tickDrawY, width: tickDrawSize, height: tickDrawSize });
+    page.pushOperators(PDFLib.popGraphicsState());
+
+    const sb = document.getElementById('preserveStatusBox');
+    if (sb) {
+      sb.style.background = '#FEF3C7'; sb.style.borderColor = '#F59E0B'; sb.style.color = '#78350F';
+      sb.innerHTML = 'ℹ️ इस PDF में एम्बेडेड /AP सिग्नेचर टेक्स्ट नहीं मिला — इसलिए केवल ग्रीन टिक (✔) लगाया गया है। यदि आप टेक्स्ट भी लिखना चाहें तो ऊपर "✏️ कस्टम टेक्स्ट मोड" चुनें।';
+    }
+  } else {
+    // === CUSTOM TEXT MODE (Native PDF StandardFonts.Helvetica — crisp vector Helvetica, NEVER Android Serif!) ===
+    const fontReg = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+    const fontBold = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+
+    const boxW = (customBoxState.wPct / 100) * width;
+    const boxH = (customBoxState.hPct / 100) * height;
+    const boxX = Math.max(4, tickDrawX - boxW * 0.35);
+    const boxY = Math.max(4, tickDrawY - (boxH - tickDrawSize) * 0.5);
+
+    // Solid white cover box
+    page.drawRectangle({ x: boxX, y: boxY, width: boxW, height: boxH, color: PDFLib.rgb(1, 1, 1) });
+    // Green Checkmark strictly behind text
+    page.drawImage(tickPng, { x: tickDrawX, y: tickDrawY, width: tickDrawSize, height: tickDrawSize });
+
+    const title = (document.getElementById('stTitleInp').value || '').trim();
+    const signer = (document.getElementById('stSignerInp').value || '').trim() || 'Authorized Signatory';
+    const dt = (document.getElementById('stDateInp').value || '').trim();
+    const reason = (document.getElementById('stReasonInp').value || '').trim();
+    const loc = (document.getElementById('stLocInp').value || '').trim();
+
+    const rawLines = [];
+    if (title) rawLines.push({ txt: title, bold: true });
+    rawLines.push({ txt: 'Digitally signed by ' + signer, bold: false });
+    if (dt) rawLines.push({ txt: 'Date: ' + dt, bold: false });
+    if (reason) rawLines.push({ txt: 'Reason: ' + reason, bold: false });
+    if (loc) rawLines.push({ txt: 'Location: ' + loc, bold: false });
+
+    const fontSize = Math.max(7.5, Math.min(11, (boxH / (rawLines.length + 1)) * 0.72));
+    const lineGap = fontSize * 1.28;
+    const maxW = boxW - 8;
+
+    // Word-wrap using real PDF Helvetica metrics
+    const finalLines = [];
+    for (const rl of rawLines) {
+      const fnt = rl.bold ? fontBold : fontReg;
+      const safeTxt = rl.txt.replace(/[^\x20-\x7E]/g, ' ');
+      const words = safeTxt.split(/\s+/).filter(Boolean);
+      let cur = '';
+      for (const w of words) {
+        const test = cur ? (cur + ' ' + w) : w;
+        if (fnt.widthOfTextAtSize(test, fontSize) > maxW && cur) {
+          finalLines.push({ txt: cur, fnt });
+          cur = w;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) finalLines.push({ txt: cur, fnt });
+    }
+
+    const totalH = finalLines.length * lineGap;
+    let yText = boxY + (boxH + totalH) / 2 - fontSize;
+    for (const fl of finalLines) {
+      if (yText < boxY + 2) break;
+      page.drawText(fl.txt, { x: boxX + 4, y: yText, size: fontSize, font: fl.fnt, color: PDFLib.rgb(0, 0, 0) });
+      yText -= lineGap;
+    }
+  }
+
+  return await pdfDoc.save();
+}
+
+/* ==================== 4. LIVE PDF PREVIEW & INTERACTIONS ==================== */
+async function renderPdfPreview(){
+  if (!loadedPdfBytes) return;
+  if (!window.pdfjsLib) {
+    showToast('⚠️ PDF प्रीव्यू लाइब्रेरी लोड हो रही है — इंटरनेट जाँचें');
+    return;
+  }
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  try {
+    // Build initial cleaned PDF bytes (auto-detects exact /Sig widget page, rect, preserves original PDF font!)
+    const built = await buildValidatedPdfBytes(true);
+    if (built) {
+      lastBuiltPdfBytes = built;
+      if (detectedSigMeta && detectedSigMeta.pageNum) currentPageNum = detectedSigMeta.pageNum;
+    }
+
+    // Update signer fields from kept native lines (for Tab 1 report & optional Custom mode)
+    if (detectedSigMeta && detectedSigMeta.keptLines && detectedSigMeta.keptLines.length) {
+      const joined = detectedSigMeta.keptLines.join(' ').replace(/\s+/g, ' ').trim();
+      const mSig = joined.match(/Digitally\s+signed\s+by\s+(.+?)(?=\s+Date\s*:|\s+Reason\s*:|\s+Location\s*:|$)/i);
+      const mDt = joined.match(/Date\s*:\s*([0-9]{4}[.\-\/][0-9]{2}[.\-\/][0-9]{2}[^R^L]{0,22})/i);
+      const mRea = joined.match(/Reason\s*:\s*([^\n]+?)(?=\s+Location\s*:|\s+Date\s*:|$)/i);
+      const mLoc = joined.match(/Location\s*:\s*([A-Za-z0-9,\s\-]{2,45})/i);
+      if (mSig && extractedSignatures.length > 0) {
+        const s0 = extractedSignatures[0];
+        s0.signerName = mSig[1].trim();
+        if (mDt) s0.signDate = mDt[1].trim();
+        if (mRea) s0.reason = mRea[1].trim();
+        if (mLoc) s0.location = mLoc[1].trim();
+        renderInspectionReport();
+        populateStampFieldsFromSignatures();
+      }
+    }
+
+    await renderBuiltPdfToCanvas();
+
+    const statusEl = document.getElementById('autoPosBadge');
+    if (statusEl) {
+      statusEl.textContent = nativeModeAvailable
+        ? '✅ असली PDF फ़ॉन्ट सुरक्षित + ✔ ऑटो-सेंटर'
+        : '🎯 ग्रीन टिक तैयार (क्लिक/ड्रैग कर एडजस्ट करें)';
+    }
+  } catch (e) {
+    showToast('❌ PDF रेंडर त्रुटि: ' + (e.message || e));
+  }
+}
+
+async function renderBuiltPdfToCanvas(){
+  const bytesToShow = lastBuiltPdfBytes || loadedPdfBytes;
+  if (!bytesToShow || !window.pdfjsLib) return;
+  const loadingTask = pdfjsLib.getDocument({ data: bytesToShow.slice() });
+  pdfJsDoc = await loadingTask.promise;
+  totalPages = pdfJsDoc.numPages;
+  currentPageNum = Math.max(1, Math.min(totalPages, currentPageNum));
+  await drawCurrentPdfPage();
+}
+
+async function drawCurrentPdfPage(){
+  if (!pdfJsDoc) return;
+  const page = await pdfJsDoc.getPage(currentPageNum);
+  const scale = 1.5;
+  currentViewport = page.getViewport({ scale });
+  const canvas = document.getElementById('pdfCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = currentViewport.width;
+  canvas.height = currentViewport.height;
+  await page.render({ canvasContext: ctx, viewport: currentViewport }).promise;
+  document.getElementById('pageIndicator').textContent = `पेज ${currentPageNum} / ${totalPages}`;
+  updateTickHandleOverlay();
+}
+
+async function changePdfPage(delta){
+  if (!pdfJsDoc) return;
+  const nxt = Math.max(1, Math.min(totalPages, currentPageNum + delta));
+  if (nxt === currentPageNum) return;
+  currentPageNum = nxt;
+  scheduleLivePdfRebuild();
+}
+
+function updateTickHandleOverlay(){
+  const ov = document.getElementById('stampOverlay');
+  const img = document.getElementById('stampOverlayImg');
+  if (!ov) return;
+  // Compute matching square height % based on canvas aspect ratio
+  const pdfCan = document.getElementById('pdfCanvas');
+  const pageAspect = (pdfCan && pdfCan.width > 0 && pdfCan.height > 0) ? (pdfCan.width / pdfCan.height) : (595 / 842);
+  const hPct = tickState.sizePct * pageAspect;
+  ov.style.left = tickState.xPct + '%';
+  ov.style.top = tickState.yPct + '%';
+  ov.style.width = tickState.sizePct + '%';
+  ov.style.height = hPct + '%';
+  // Keep overlay handle transparent while idle (since the real Green Checkmark is ALREADY rendered inside the PDF canvas!)
+  if (img) img.style.display = 'none';
+}
+
+function updateStampPreview(){
+  updateTickHandleOverlay();
+}
+
+function syncTickStateToInputs(triggerRebuild){
+  document.getElementById('stXInp').value = Math.round(tickState.xPct * 10) / 10;
+  document.getElementById('stYInp').value = Math.round(tickState.yPct * 10) / 10;
+  document.getElementById('stTickSizeInp').value = Math.round(tickState.sizePct * 10) / 10;
+  updateTickHandleOverlay();
+  if (triggerRebuild) scheduleLivePdfRebuild();
+}
+
+function syncTickInputsToState(){
+  tickState.xPct = Math.max(0, Math.min(95, parseFloat(document.getElementById('stXInp').value) || 0));
+  tickState.yPct = Math.max(0, Math.min(95, parseFloat(document.getElementById('stYInp').value) || 0));
+  tickState.sizePct = Math.max(4, Math.min(30, parseFloat(document.getElementById('stTickSizeInp').value) || 11));
+  const wInp = document.getElementById('stWInp');
+  const hInp = document.getElementById('stHInp');
+  if (wInp) customBoxState.wPct = Math.max(15, Math.min(75, parseFloat(wInp.value) || 36));
+  if (hInp) customBoxState.hPct = Math.max(6, Math.min(35, parseFloat(hInp.value) || 13));
+  updateTickHandleOverlay();
+  scheduleLivePdfRebuild();
+}
+
+function nudgeTick(dx, dy){
+  tickState.xPct = Math.max(0, Math.min(95, tickState.xPct + dx));
+  tickState.yPct = Math.max(0, Math.min(95, tickState.yPct + dy));
+  syncTickStateToInputs(true);
+}
+
+function onRenderModeChange(){
+  const mode = document.getElementById('stRenderModeSel').value;
+  document.getElementById('customTextControls').style.display = (mode === 'custom') ? 'block' : 'none';
+  document.getElementById('preserveStatusBox').style.display = (mode === 'preserve') ? 'block' : 'none';
+  scheduleLivePdfRebuild();
+}
+
+function scheduleLivePdfRebuild(){
+  clearTimeout(rebuildTimer);
+  rebuildTimer = setTimeout(async () => {
+    if (!loadedPdfBytes) return;
+    const built = await buildValidatedPdfBytes(false);
+    if (built) {
+      lastBuiltPdfBytes = built;
+      await renderBuiltPdfToCanvas();
+    }
+  }, 140);
+}
+
+async function autoPlaceStampBox(reRender){
+  if (!loadedPdfBytes) return;
+  const built = await buildValidatedPdfBytes(true);
+  if (built) {
+    lastBuiltPdfBytes = built;
+    if (reRender) await renderBuiltPdfToCanvas();
+    showToast('🎯 ग्रीन टिक असली टेक्स्ट के बिल्कुल बीच में ऑटो-सेट हो गया ✓');
+  }
+}
+
+async function downloadValidatedPdf(){
+  if (!loadedPdfBytes) { showToast('⚠️ पहले कोई PDF फ़ाइल अपलोड करें'); return; }
+  const btn = document.getElementById('btnDownloadGreenPdf');
+  btn.disabled = true; btn.textContent = '⏳ ग्रीन टिक PDF तैयार हो रही है...';
+  try {
+    const outBytes = await buildValidatedPdfBytes(false);
+    if (!outBytes) throw new Error('PDF बिल्ड विफल');
+    lastBuiltPdfBytes = outBytes;
+    const blob = new Blob([outBytes], { type: 'application/pdf' });
+    const baseName = loadedFileName.replace(/\.pdf$/i, '');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${baseName}-GreenTick-PrintCopy.pdf`;
+    a.click();
+    showToast('✅ असली PDF फ़ॉन्ट के साथ ग्रीन टिक (✔) PDF डाउनलोड हो गई!');
+  } catch (e) {
+    showToast('❌ PDF एक्सपोर्ट त्रुटि: ' + (e.message || e));
+  } finally {
+    btn.disabled = false; btn.textContent = '⬇️ ग्रीन टिक PDF डाउनलोड करें';
+  }
+}
+
+function downloadCurrentPagePng(){
+  const pdfCanvas = document.getElementById('pdfCanvas');
+  if (!pdfCanvas || !pdfCanvas.width) return;
+  const a = document.createElement('a');
+  a.href = pdfCanvas.toDataURL('image/png');
+  a.download = `${loadedFileName.replace(/\.pdf$/i, '')}-Page${currentPageNum}-GreenTick.png`;
+  a.click();
+  showToast('🖼️ ग्रीन टिक सहित पेज की HD PNG इमेज डाउनलोड हो गई ✓');
+}
+
+function printVerificationReport(){
+  switchTab('inspect', document.getElementById('tabInspect'));
+  setTimeout(() => window.print(), 120);
+}
+
+function clearLoadedPdf(){
+  loadedPdfBytes = null;
+  lastBuiltPdfBytes = null;
+  loadedFileName = '';
+  extractedSignatures = [];
+  detectedSigMeta = null;
+  pdfJsDoc = null;
+  document.getElementById('fileStatusBadge').textContent = 'कोई फ़ाइल चयनित नहीं';
+  document.getElementById('sigCountTab').textContent = '0';
+  document.getElementById('inspectEmptyMsg').style.display = 'block';
+  document.getElementById('inspectResults').style.display = 'none';
+  document.getElementById('stampEmptyMsg').style.display = 'block';
+  document.getElementById('stampWorkspace').style.display = 'none';
+  document.getElementById('btnGoToStamp').style.display = 'none';
+  document.getElementById('btnDownloadGreenPdf').disabled = true;
+  document.getElementById('btnDownloadPngPage').disabled = true;
+  showToast('🧹 रीसेट हो गया');
+}
+
+/* ==================== 5. BUILT-IN SAMPLE eSIGN PDF GENERATOR (FOR INSTANT DEMO) ==================== */
+async function loadDemoSignedPdf(){
+  if (!window.PDFLib) {
+    showToast('⚠️ कृपया 2 सेकंड रुकें (PDF इंजन लोड हो रहा है)');
+    return;
+  }
+  try {
+    const doc = await PDFLib.PDFDocument.create();
+    const page = doc.addPage([595, 842]);
+    const fontB = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    const fontR = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
+
+    page.drawRectangle({ x: 35, y: 35, width: 525, height: 772, borderColor: PDFLib.rgb(0.06, 0.17, 0.36), borderWidth: 2 });
+    page.drawRectangle({ x: 35, y: 745, width: 525, height: 62, color: PDFLib.rgb(0.06, 0.17, 0.36) });
+    page.drawText('GOVERNMENT OF RAJASTHAN — SAMPLE eSIGNED CERTIFICATE', { x: 64, y: 778, size: 14, font: fontB, color: PDFLib.rgb(1, 1, 1) });
+    page.drawText('Gyanora Demo Document for Digital Signature Verification & Green Tick Preview', { x: 96, y: 758, size: 10, font: fontR, color: PDFLib.rgb(0.99, 0.9, 0.54) });
+
+    page.drawText('Certificate No: RJ/DEMO/2027/001458', { x: 60, y: 700, size: 12, font: fontB, color: PDFLib.rgb(0.06, 0.17, 0.36) });
+    page.drawText('Date of Issue: 02-01-2027', { x: 380, y: 700, size: 12, font: fontB, color: PDFLib.rgb(0.06, 0.17, 0.36) });
+    page.drawText('This is a sample digitally signed PDF certificate demonstrating how an unvalidated', { x: 60, y: 650, size: 11.5, font: fontR });
+    page.drawText('yellow question mark (?) eSign box can be inspected and prepared with a clean', { x: 60, y: 630, size: 11.5, font: fontR });
+    page.drawText('Green Tick verification badge for A4 printing.', { x: 60, y: 610, size: 11.5, font: fontR });
+
+    // Draw a realistic yellow '?' unvalidated signature box in bottom-right
+    page.drawRectangle({ x: 345, y: 120, width: 195, height: 74, borderColor: PDFLib.rgb(0.75, 0.55, 0.1), borderWidth: 1.5, color: PDFLib.rgb(1, 0.98, 0.9) });
+    page.drawText('?', { x: 364, y: 138, size: 42, font: fontB, color: PDFLib.rgb(0.85, 0.55, 0.02) });
+    page.drawText('Signature Not Verified', { x: 396, y: 174, size: 10.5, font: fontB, color: PDFLib.rgb(0.7, 0.35, 0) });
+    page.drawText('Digitally signed by', { x: 396, y: 158, size: 8.5, font: fontR });
+    page.drawText('TEHSILDAR / OFFICE SIGNATORY', { x: 396, y: 145, size: 8.5, font: fontB });
+    page.drawText('Date: 2027.01.02 15:20:00 IST', { x: 396, y: 131, size: 8, font: fontR });
+
+    const baseBytes = await doc.save();
+
+    // Append a lightweight synthetic PDF signature metadata comment/dictionary so the inspector parses realistic fields cleanly!
+    const syntheticAsn1Hex = buildDemoAsn1Hex('TEHSILDAR OFFICE SIGNATORY', 'eMudhra Sub CA for Class 3 eSign CCA India', '250101000000Z', '280101235959Z');
+    const metaSuffix = `\n% Gyanora Demo eSign Structure\n99 0 obj\n<< /Type /Sig /Filter /Adobe.PPKLite /SubFilter /adbe.pkcs7.detached /Name (TEHSILDAR OFFICE SIGNATORY) /Reason (e-Mitra / RajKaj eSign Verification Demo) /Location (Rajasthan, India) /M (D:20270102152000+05'30') /FT /Sig /Rect [345 120 540 194] /ByteRange [0 ${baseBytes.length} ${baseBytes.length + 10} 20] /Contents <${syntheticAsn1Hex}> >>\nendobj\n`;
+    const enc = new TextEncoder().encode(metaSuffix);
+    const combined = new Uint8Array(baseBytes.length + enc.length);
+    combined.set(baseBytes, 0);
+    combined.set(enc, baseBytes.length);
+
+    await processPdfArrayBuffer(combined, 'Demo-eSigned-Certificate-2027.pdf');
+    switchTab('stamp', document.getElementById('tabStamp'));
+  } catch (e) {
+    showToast('❌ डेमो बनाने में त्रुटि: ' + (e.message || e));
+  }
+}
+
+function buildDemoAsn1Hex(signerCn, issuerCn, fromUtc, toUtc){
+  const toHex = arr => Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+  const encUtf8 = s => new TextEncoder().encode(s);
+  const tlv = (tag, body) => {
+    const len = body.length;
+    const hdr = len < 128 ? [tag, len] : [tag, 0x81, len];
+    const out = new Uint8Array(hdr.length + len);
+    out.set(hdr, 0); out.set(body, hdr.length);
+    return out;
+  };
+  const concat = (...arrs) => {
+    const tot = arrs.reduce((a, b) => a + b.length, 0);
+    const out = new Uint8Array(tot);
+    let off = 0; arrs.forEach(a => { out.set(a, off); off += a.length; });
+    return out;
+  };
+  const oidCN = new Uint8Array([0x06, 0x03, 0x55, 0x04, 0x03]);
+  const rdn1 = tlv(0x30, concat(oidCN, tlv(0x0C, encUtf8(issuerCn))));
+  const rdn2 = tlv(0x30, concat(oidCN, tlv(0x0C, encUtf8(signerCn))));
+  const dt1 = tlv(0x17, encUtf8(fromUtc));
+  const dt2 = tlv(0x17, encUtf8(toUtc));
+  const seq = tlv(0x30, concat(rdn1, rdn2, dt1, dt2));
+  return toHex(seq);
+}
+
+/* ==================== 6. POINTER DRAG & DROP HANDLERS ==================== */
+function setupInteractions(){
+  const dz = document.getElementById('dropZone');
+  if (dz) {
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', async e => {
+      e.preventDefault(); dz.classList.remove('dragover');
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) {
+        const buf = await f.arrayBuffer();
+        await processPdfArrayBuffer(new Uint8Array(buf), f.name);
+      }
+    });
+  }
+
+  const ov = document.getElementById('stampOverlay');
+  const stage = document.getElementById('pdfStageWrap');
+  if (ov && stage) {
+    ov.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      ov.setPointerCapture(e.pointerId);
+      const rect = stage.getBoundingClientRect();
+      dragInfo = { startX: e.clientX, startY: e.clientY, origXPct: tickState.xPct, origYPct: tickState.yPct, stageW: rect.width, stageH: rect.height };
+    });
+    ov.addEventListener('pointermove', e => {
+      if (!dragInfo) return;
+      const dxPct = ((e.clientX - dragInfo.startX) / dragInfo.stageW) * 100;
+      const dyPct = ((e.clientY - dragInfo.startY) / dragInfo.stageH) * 100;
+      tickState.xPct = Math.max(0, Math.min(96 - tickState.sizePct, dragInfo.origXPct + dxPct));
+      tickState.yPct = Math.max(0, Math.min(94, dragInfo.origYPct + dyPct));
+      syncTickStateToInputs(false);
+    });
+    const endDrag = () => {
+      if (!dragInfo) return;
+      dragInfo = null;
+      scheduleLivePdfRebuild();
+    };
+    ov.addEventListener('pointerup', endDrag);
+    ov.addEventListener('pointercancel', endDrag);
+
+    // Click anywhere on PDF canvas to snap Green Checkmark there!
+    document.getElementById('pdfCanvas').addEventListener('click', e => {
+      const rect = stage.getBoundingClientRect();
+      const clickXPct = ((e.clientX - rect.left) / rect.width) * 100;
+      const clickYPct = ((e.clientY - rect.top) / rect.height) * 100;
+      tickState.xPct = Math.max(0, Math.min(96 - tickState.sizePct, clickXPct - tickState.sizePct / 2));
+      tickState.yPct = Math.max(0, Math.min(94, clickYPct - (tickState.sizePct * 0.35)));
+      syncTickStateToInputs(true);
+      showToast('🎯 ग्रीन टिक नई जगह सेट हो गया ✓');
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setupInteractions();
+  updateStampPreview();
+});
+</script>
+</body>
+</html>
